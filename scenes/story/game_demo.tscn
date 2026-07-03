@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3 uid="uid://bx4q9n2m7wktz"]
+
+[ext_resource type="Script" path="res://scenes/story/game_demo.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/book/book.tscn" id="2_book"]
+[ext_resource type="Resource" path="res://scenes/book/themes/grimoire_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://scenes/dice/dice_roller.tscn" id="4_dice"]
+[ext_resource type="PackedScene" path="res://scenes/story/validation_dialog.tscn" id="5_validation"]
+[ext_resource type="PackedScene" path="res://scenes/story/end_screen.tscn" id="6_end"]
+[ext_resource type="Script" path="res://scripts/story/narrative_controller.gd" id="7_narrative"]
+[ext_resource type="Script" path="res://scripts/combat/combat_controller.gd" id="8_combat_controller"]
+[ext_resource type="PackedScene" path="res://scenes/combat/combat_panel.tscn" id="9_combat_panel"]
+
+[node name="GameDemo" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.06, 0.05, 1)
+
+[node name="Book" parent="." instance=ExtResource("2_book")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_resource = ExtResource("3_theme")
+
+[node name="DiceRoller" parent="." instance=ExtResource("4_dice")]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -170.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ValidationDialog" parent="." instance=ExtResource("5_validation")]
+
+[node name="EndScreen" parent="." instance=ExtResource("6_end")]
+
+[node name="CombatController" type="Node" parent="."]
+script = ExtResource("8_combat_controller")
+
+[node name="CombatPanel" parent="." instance=ExtResource("9_combat_panel")]
+
+[node name="NarrativeController" type="Node" parent="."]
+script = ExtResource("7_narrative")

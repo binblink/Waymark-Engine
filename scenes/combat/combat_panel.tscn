@@ -1,0 +1,416 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/combat/combat_panel.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/dice/dice_roller.tscn" id="2_dice"]
+[ext_resource type="PackedScene" path="res://scenes/combat/scratch_mark.tscn" id="3_scratch"]
+
+[sub_resource type="StyleBoxFlat" id="CardStyle"]
+bg_color = Color(0.93, 0.87, 0.76, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.62, 0.47, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="MedallionStyle"]
+bg_color = Color(0.78, 0.66, 0.47, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.62, 0.47, 0.2, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_left = 40
+corner_radius_bottom_right = 40
+
+[sub_resource type="StyleBoxFlat" id="StaminaBg"]
+bg_color = Color(0.29, 0.14, 0.13, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StaminaFill"]
+bg_color = Color(0.55, 0.19, 0.17, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="LogStyle"]
+bg_color = Color(0.85, 0.76, 0.58, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15, 0.1, 0.05, 0.2)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="ActionButtonStyle"]
+bg_color = Color(0.93, 0.87, 0.76, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.47, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 14
+content_margin_top = 8
+content_margin_right = 14
+content_margin_bottom = 8
+
+[node name="CombatPanel" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.04, 0.04, 0.78)
+mouse_filter = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(620, 0)
+theme_override_styles/panel = SubResource("CardStyle")
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/Content"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 16
+text = "Carnet de duel"
+
+[node name="RoundLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.27, 0.18, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+text = "Round 1"
+
+[node name="DuelRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="PlayerColumn" type="VBoxContainer" parent="CenterContainer/Panel/Margin/Content/DuelRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Medallion" type="Panel" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("MedallionStyle")
+
+[node name="Letter" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn/Medallion"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "V"
+
+[node name="ScratchMarks" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn/Medallion" instance=ExtResource("3_scratch")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text = "Vous"
+
+[node name="StaminaBar" type="ProgressBar" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StaminaBg")
+theme_override_styles/fill = SubResource("StaminaFill")
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.27, 0.18, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "0 / 0"
+
+[node name="StatsRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="SkillChip" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 12
+text = "Habileté 0"
+
+[node name="LuckChip" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/PlayerColumn/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 12
+text = "Chance 0"
+
+[node name="Divider" type="ColorRect" parent="CenterContainer/Panel/Margin/Content/DuelRow"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(0.62, 0.47, 0.2, 0.45)
+
+[node name="EnemyColumn" type="VBoxContainer" parent="CenterContainer/Panel/Margin/Content/DuelRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Medallion" type="Panel" parent="CenterContainer/Panel/Margin/Content/DuelRow/EnemyColumn"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("MedallionStyle")
+
+[node name="Letter" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/EnemyColumn/Medallion"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "E"
+
+[node name="ScratchMarks" parent="CenterContainer/Panel/Margin/Content/DuelRow/EnemyColumn/Medallion" instance=ExtResource("3_scratch")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/EnemyColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text = "Ennemi"
+
+[node name="StaminaBar" type="ProgressBar" parent="CenterContainer/Panel/Margin/Content/DuelRow/EnemyColumn"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StaminaBg")
+theme_override_styles/fill = SubResource("StaminaFill")
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/EnemyColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.27, 0.18, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "0 / 0"
+
+[node name="StatsRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/Content/DuelRow/EnemyColumn"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="SkillChip" type="Label" parent="CenterContainer/Panel/Margin/Content/DuelRow/EnemyColumn/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 12
+text = "Habileté 0"
+
+[node name="DiceRow" type="HBoxContainer" parent="CenterContainer/Panel/Margin/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="RollForLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/DiceRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.27, 0.18, 1)
+theme_override_font_sizes/font_size = 13
+text = "—"
+
+[node name="DieA" parent="CenterContainer/Panel/Margin/Content/DiceRow" instance=ExtResource("2_dice")]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size = Vector2(52, 52)
+min_value = 1
+max_value = 6
+spin_duration = 1.0
+
+[node name="DieB" parent="CenterContainer/Panel/Margin/Content/DiceRow" instance=ExtResource("2_dice")]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size = Vector2(52, 52)
+min_value = 1
+max_value = 6
+spin_duration = 1.0
+
+[node name="ScoreBoard" type="VBoxContainer" parent="CenterContainer/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PlayerScoreLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/ScoreBoard"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text = "Vous : –"
+
+[node name="EnemyScoreLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/ScoreBoard"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text = "Ennemi : –"
+
+[node name="LogPanel" type="Panel" parent="CenterContainer/Panel/Margin/Content"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_styles/panel = SubResource("LogStyle")
+
+[node name="LogMargin" type="MarginContainer" parent="CenterContainer/Panel/Margin/Content/LogPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="Log" type="RichTextLabel" parent="CenterContainer/Panel/Margin/Content/LogPanel/LogMargin"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.28, 0.22, 0.15, 1)
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = false
+scroll_active = true
+
+[node name="ActionArea" type="VBoxContainer" parent="CenterContainer/Panel/Margin/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="HintLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/ActionArea"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.27, 0.18, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "Cliquez sur les dés pour lancer le round"
+
+[node name="LuckPrompt" type="VBoxContainer" parent="CenterContainer/Panel/Margin/Content/ActionArea"]
+visible = false
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="PromptLabel" type="Label" parent="CenterContainer/Panel/Margin/Content/ActionArea/LuckPrompt"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Tenter votre Chance ?"
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Panel/Margin/Content/ActionArea/LuckPrompt"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="YesButton" type="Button" parent="CenterContainer/Panel/Margin/Content/ActionArea/LuckPrompt/Buttons"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("ActionButtonStyle")
+theme_override_styles/hover = SubResource("ActionButtonStyle")
+theme_override_styles/pressed = SubResource("ActionButtonStyle")
+theme_override_styles/focus = SubResource("ActionButtonStyle")
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+text = "Tenter la Chance"
+
+[node name="NoButton" type="Button" parent="CenterContainer/Panel/Margin/Content/ActionArea/LuckPrompt/Buttons"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("ActionButtonStyle")
+theme_override_styles/hover = SubResource("ActionButtonStyle")
+theme_override_styles/pressed = SubResource("ActionButtonStyle")
+theme_override_styles/focus = SubResource("ActionButtonStyle")
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+text = "Garder le résultat"
+
+[node name="ResultPanel" type="VBoxContainer" parent="CenterContainer/Panel/Margin/Content"]
+visible = false
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="ResultTitle" type="Label" parent="CenterContainer/Panel/Margin/Content/ResultPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.42, 0.12, 1)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+text = "VICTOIRE"
+
+[node name="ResultSubtitle" type="Label" parent="CenterContainer/Panel/Margin/Content/ResultPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Vous avez triomphé."
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/Panel/Margin/Content/ResultPanel"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("ActionButtonStyle")
+theme_override_styles/hover = SubResource("ActionButtonStyle")
+theme_override_styles/pressed = SubResource("ActionButtonStyle")
+theme_override_styles/focus = SubResource("ActionButtonStyle")
+theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+text = "Continuer"

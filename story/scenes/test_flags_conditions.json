@@ -1,0 +1,125 @@
+{
+  "scenes": [
+    {
+      "id": "test_debut",
+      "text": "Vous entrez dans une chambre poussiéreuse. Une clé rouillée traîne sur une table branlante, à côté d'un levier de pierre grippé.",
+      "choices": [
+        { "text": "Prendre la clé avant d'aller plus loin", "flag": "a_la_cle", "next": "test_effort" },
+        { "text": "Ignorer la clé et s'occuper directement du levier", "next": "test_effort" }
+      ],
+      "_notes": "Pose (ou non) le flag 'a_la_cle', lu plus loin dans test_salle_a."
+    },
+    {
+      "id": "test_effort",
+      "text": "Le levier refuse de bouger. Comment forcer le passage ?",
+      "choices": [
+        { "text": "Forcer de toutes vos forces", "effects": [{ "op": "set", "var": "force", "value": 15 }], "next": "test_porte" },
+        { "text": "Forcer prudemment, sans excès", "effects": [{ "op": "set", "var": "force", "value": 8 }], "next": "test_porte" },
+        { "text": "Renoncer et chercher une autre voie", "effects": [{ "op": "set", "var": "force", "value": 0 }], "next": "test_porte" }
+      ],
+      "_notes": "Fixe 'force' à trois valeurs différentes selon le chemin choisi, lues juste après par test_porte."
+    },
+    {
+      "id": "test_porte",
+      "text": "Le levier a plus ou moins cédé selon l'effort fourni.",
+      "choices": [
+        {
+          "text": "Passer par la porte grande ouverte",
+          "condition": { "var": "force", "op": "gte", "value": 10 },
+          "next": "test_salle_a"
+        },
+        {
+          "text": "Se faufiler par l'interstice entrouvert",
+          "condition": { "and": [
+            { "var": "force", "op": "gte", "value": 5 },
+            { "var": "force", "op": "lt", "value": 10 }
+          ] },
+          "next": "test_salle_b"
+        },
+        {
+          "text": "Chercher une autre voie, la porte n'a pas bougé",
+          "condition": { "var": "force", "op": "eq", "value": 0 },
+          "next": "test_salle_c"
+        }
+      ],
+      "_notes": "Un seul de ces trois choix est visible selon la valeur de 'force' — teste gte, and+lt, et eq. Les trois valeurs possibles (15/8/0) couvrent chaque branche exactement une fois."
+    },
+    {
+      "id": "test_salle_a",
+      "text": "La porte cède complètement. Un coffre en bois clouté trône au centre de la pièce.",
+      "choices": [
+        { "text": "Ouvrir le coffre avec la clé", "requires_flag": "a_la_cle", "next": "fin_tresor" },
+        {
+          "text": "Forcer le coffre, faute de clé",
+          "condition": { "not": { "flag": "a_la_cle" } },
+          "next": "fin_coffre_force"
+        }
+      ],
+      "_notes": "Teste requires_flag d'un côté et condition+not+flag de l'autre — mutuellement exclusifs selon test_debut."
+    },
+    {
+      "id": "test_salle_b",
+      "text": "Vous vous glissez par l'interstice, non sans mal. Un garde somnole un peu plus loin.",
+      "choices": [
+        { "text": "Avancer sur la pointe des pieds", "next": "test_verification" },
+        { "text": "Courir pour rattraper le temps perdu", "flag": "garde_alerte", "next": "test_verification" }
+      ],
+      "_notes": "Pose (ou non) le flag 'garde_alerte', lu juste après par test_verification."
+    },
+    {
+      "id": "test_verification",
+      "text": [
+        "Vous progressez dans le couloir suivant.",
+        {
+          "text": "Derrière vous, le garde se redresse en jurant — il vous a entendu.",
+          "condition": { "flag": "garde_alerte" }
+        },
+        {
+          "text": "Le silence retombe. Personne ne vous a remarqué.",
+          "condition": { "not": { "flag": "garde_alerte" } }
+        }
+      ],
+      "choices": [
+        {
+          "text": "Continuer sans se retourner",
+          "condition": { "not": { "flag": "garde_alerte" } },
+          "next": "fin_discrete"
+        },
+        { "text": "Accélérer le pas, poursuivi", "requires_flag": "garde_alerte", "next": "fin_poursuite" }
+      ],
+      "_notes": "Le champ 'text' est ici un tableau de blocs conditionnels — démontre que flag/not fonctionnent aussi bien dans le texte que dans les choix."
+    },
+    {
+      "id": "test_salle_c",
+      "text": "Vous renoncez à forcer et repérez une fenêtre entrouverte.",
+      "choices": [
+        { "text": "Passer par la fenêtre", "next": "fin_fenetre" }
+      ]
+    },
+    {
+      "id": "fin_tresor",
+      "text": "La clé tourne sans effort. Le trésor est à vous, honnêtement gagné.",
+      "end": { "type": "victory", "title": "Le coffre s'ouvre sans un bruit.", "rewards": ["Trésor intact"] }
+    },
+    {
+      "id": "fin_coffre_force",
+      "text": "Le bois éclate sous vos coups. Le trésor est à vous, un peu abîmé.",
+      "end": { "type": "victory", "title": "Le coffre cède sous la force.", "rewards": ["Trésor endommagé"] }
+    },
+    {
+      "id": "fin_fenetre",
+      "text": "Vous vous échappez par la fenêtre, les mains vides mais libre.",
+      "end": { "type": "victory", "title": "Une sortie discrète, sans butin." }
+    },
+    {
+      "id": "fin_discrete",
+      "text": "Vous filez sans un bruit, votre passage totalement ignoré.",
+      "end": { "type": "victory", "title": "Personne ne vous a jamais vu." }
+    },
+    {
+      "id": "fin_poursuite",
+      "text": "Le garde vous rattrape avant la sortie.",
+      "end": { "type": "death", "title": "Rattrapé par le garde." }
+    }
+  ]
+}

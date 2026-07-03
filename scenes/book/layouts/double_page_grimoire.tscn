@@ -1,0 +1,98 @@
+[gd_scene load_steps=4 format=3 uid="uid://bx7q2m9k4tznw"]
+
+[ext_resource type="Script" path="res://scenes/book/layouts/double_page_grimoire.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/book/page_flip_panel.tscn" id="2_page_flip"]
+[ext_resource type="Script" path="res://scenes/book/continue_arrow_button.gd" id="3_continue_arrow"]
+
+[node name="DoublePageGrimoireLayout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LeftContent" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Illustration" type="TextureRect" parent="LeftContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Character" type="TextureRect" parent="LeftContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="RightContent" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="PageFlipPanel" parent="RightContent" instance=ExtResource("2_page_flip")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContinueArrow" type="BaseButton" parent="RightContent"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+script = ExtResource("3_continue_arrow")
+
+[node name="StoryText" type="RichTextLabel" parent="RightContent/PageFlipPanel/Viewport/ContentRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 0.68
+grow_horizontal = 2
+mouse_filter = 1
+bbcode_enabled = true
+fit_content = false
+scroll_active = true
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="RightContent/PageFlipPanel/Viewport/ContentRoot"]
+layout_mode = 1
+anchor_top = 0.7
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_constants/separation = 10
+alignment = 0

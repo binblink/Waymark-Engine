@@ -1,0 +1,46 @@
+{
+  "scenes": [
+    {
+      "id": "intro",
+      "text": "Le vent hurle à travers les volets brisés de la vieille tour. Devant vous, les ruines de Karn s'étendent, silencieuses depuis des siècles.",
+      "illustration": "res://assets/scenes/ruines_karn.png",
+      "character": null,
+      "choices": [
+        {
+          "text": "Entrer directement dans les ruines",
+          "next": "scene_interieur"
+        },
+        {
+          "text": "Observer les alentours avant d'entrer",
+          "next": "scene_alentours"
+        }
+      ],
+      "_notes": "Scène d'ouverture"
+    },
+    {
+      "id": "scene_interieur",
+      "text": "L'intérieur est plongé dans l'obscurité. Une odeur de pierre humide et de temps figé flotte dans l'air.",
+      "choices": [
+        {
+          "text": "Avancer vers la salle centrale",
+          "next": "scene_suite"
+        }
+      ]
+    },
+    {
+      "id": "scene_alentours",
+      "text": "Les alentours sont jonchés de pierres effondrées. Rien ne bouge, à part quelques corbeaux perchés sur les créneaux.",
+      "choices": [
+        {
+          "text": "Entrer dans les ruines",
+          "next": "scene_suite"
+        }
+      ]
+    },
+    {
+      "id": "scene_suite",
+      "text": "Vous atteignez la salle centrale des ruines. La suite de cette histoire reste à écrire.",
+      "_notes": "Scène sans choix — démontre l'affichage du bouton Continuer."
+    }
+  ]
+}

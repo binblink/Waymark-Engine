@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3 uid="uid://dg2x8k1m4vwqf"]
+
+[ext_resource type="Script" path="res://scenes/dice/dice_roller.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.93, 0.87, 0.76, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.62, 0.47, 0.2, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 4
+
+[node name="DiceRoller" type="Control"]
+custom_minimum_size = Vector2(140, 140)
+size = Vector2(140, 140)
+script = ExtResource("1_script")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="ValueLabel" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.42, 0.07, 0.09, 1)
+theme_override_colors/font_outline_color = Color(0.93, 0.87, 0.76, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "-"
+
+[node name="SpinTimer" type="Timer" parent="."]

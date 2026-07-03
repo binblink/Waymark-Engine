@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqk7n2x9w4hst"]
+
+[ext_resource type="Script" path="res://scenes/dice/dice_roller_demo.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/dice/dice_roller.tscn" id="2_roller"]
+
+[node name="DiceRollerDemo" type="Control"]
+custom_minimum_size = Vector2(360, 460)
+size = Vector2(360, 460)
+script = ExtResource("1_script")
+
+[node name="DiceRoller" parent="." instance=ExtResource("2_roller")]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 330.0
+offset_bottom = 330.0
+
+[node name="RollButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 350.0
+offset_right = 180.0
+offset_bottom = 390.0
+text = "Roll"
+
+[node name="ResultLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 400.0
+offset_right = 330.0
+offset_bottom = 440.0
+text = "Result: -"

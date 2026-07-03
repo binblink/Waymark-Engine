@@ -1,0 +1,104 @@
+{
+  "scenes": [
+    {
+      "id": "rencontre_gobelin",
+      "text": "Un gobelin des cavernes surgit devant vous, arme au clair. Il vous barre l'unique passage vers la salle du trésor.",
+      "illustration": "res://assets/scenes/couloir_ruines.png",
+      "character": "res://assets/characters/gobelin.png",
+      "choices": [
+        {
+          "text": "Attaquer le gobelin",
+          "roll": {
+            "dice": "1d20",
+            "stat": "force",
+            "difficulty": 12,
+            "success_next": "gobelin_vaincu",
+            "failure_next": "blesse_par_gobelin",
+            "success_effects": [
+              { "op": "set", "var": "gobelin_vaincu", "value": 1 }
+            ],
+            "failure_effects": [
+              { "op": "sub", "var": "vie", "value": 3 }
+            ]
+          }
+        },
+        {
+          "text": "Tenter de fuir",
+          "next": "fuite"
+        },
+        {
+          "text": "Se faufiler discrètement derrière lui",
+          "condition": { "var": "agilite", "op": "gte", "value": 3 },
+          "next": "fuite_discrete"
+        }
+      ]
+    },
+    {
+      "id": "gobelin_vaincu",
+      "text": "Le gobelin s'effondre. En fouillant sa dépouille, vous trouvez une petite bourse d'or.",
+      "next": "fin_victoire",
+      "_notes": "Scène sans choix — le bouton Continuer mène directement à next."
+    },
+    {
+      "id": "blesse_par_gobelin",
+      "text": "La lame du gobelin vous entaille le bras. La douleur est vive.",
+      "choices": [
+        {
+          "text": "Continuer, ensanglanté mais vivant",
+          "condition": { "var": "vie", "op": "gt", "value": 0 },
+          "next": "fuite"
+        },
+        {
+          "text": "Vous succombez à vos blessures",
+          "condition": { "var": "vie", "op": "lte", "value": 0 },
+          "next": "fin_mort_gobelin"
+        }
+      ],
+      "_notes": "Les deux choix sont mutuellement exclusifs et couvrent tous les cas — il y a toujours une option visible."
+    },
+    {
+      "id": "fuite",
+      "text": "Vous rebroussez chemin dans les couloirs sombres.",
+      "choices": [
+        {
+          "text": "Se cacher dans les décombres",
+          "condition": {
+            "and": [
+              { "var": "agilite", "op": "gte", "value": 2 },
+              { "not": { "flag": "repere" } }
+            ]
+          },
+          "next": "fin_victoire"
+        },
+        {
+          "text": "Continuer à fuir sans se retourner",
+          "next": "fin_victoire"
+        }
+      ],
+      "_notes": "Démontre une condition composée (and + not) à côté d'un choix de repli sans condition, toujours visible."
+    },
+    {
+      "id": "fuite_discrete",
+      "text": "Vous passez derrière le gobelin sans qu'il ne remarque rien.",
+      "next": "fin_victoire"
+    },
+    {
+      "id": "fin_victoire",
+      "text": "Vous ressortez des ruines, vivant.",
+      "end": {
+        "type": "victory",
+        "title": "Vous avez survécu aux ruines de Karn.",
+        "rewards": ["Bourse d'or"],
+        "effects_summary_vars": ["vie", "force", "agilite"]
+      }
+    },
+    {
+      "id": "fin_mort_gobelin",
+      "text": "Vos forces vous abandonnent.",
+      "end": {
+        "type": "death",
+        "title": "Tué par un gobelin des cavernes."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+class_name Book
+extends Control
+
+## Top-level book controller. Instantiates whichever layout scene the
+## current BookTheme points to and forwards content/theme changes into it.
+## Callers only ever talk to this stable API — never to the concrete
+## layout directly — so swapping BookTheme (including its layout_scene)
+## never requires callers to change.
+
+signal choice_selected(index: int)
+
+@export var theme_resource: BookTheme:
+	set(value):
+		theme_resource = value
+		if is_inside_tree():
+			_apply_theme()
+
+var _layout: Control
+
+
+func _ready() -> void:
+	if theme_resource:
+		_apply_theme()
+
+
+func set_theme_resource(new_theme: BookTheme) -> void:
+	theme_resource = new_theme
+
+
+func set_page(text: String, choices: Array[String], illustration: Texture2D = null, character: Texture2D = null) -> void:
+	if _layout == null:
+		push_warning("Book.set_page() called before a theme with a layout_scene was applied.")
+		return
+	_layout.set_page(text, choices, illustration, character)
+
+
+func _apply_theme() -> void:
+	if _layout:
+		_layout.queue_free()
+		_layout = null
+
+	if theme_resource == null or theme_resource.layout_scene == null:
+		push_warning("BookTheme has no layout_scene assigned.")
+		return
+
+	_layout = theme_resource.layout_scene.instantiate()
+	add_child(_layout)
+	_layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_layout.apply_theme(theme_resource)
+	if _layout.has_signal("choice_selected"):
+		_layout.choice_selected.connect(_on_layout_choice_selected)
+
+
+func _on_layout_choice_selected(index: int) -> void:
+	choice_selected.emit(index)

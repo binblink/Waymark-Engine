@@ -1,0 +1,43 @@
+{
+  "scenes": [
+    {
+      "id": "test_combat_intro",
+      "text": "Un gobelin bondit d'entre les pierres, la lame haute.",
+      "choices": [
+        {
+          "text": "Se préparer au combat",
+          "effects": [
+            { "op": "set", "var": "habilete", "value": 9 },
+            { "op": "set", "var": "endurance", "value": 12 },
+            { "op": "set", "var": "chance", "value": 8 }
+          ],
+          "next": "test_combat_duel"
+        }
+      ]
+    },
+    {
+      "id": "test_combat_duel",
+      "text": "Le duel commence.",
+      "combat": {
+        "enemy_name": "Gobelin des cavernes",
+        "enemy_skill": 6,
+        "enemy_stamina": 9,
+        "player_skill_var": "habilete",
+        "player_stamina_var": "endurance",
+        "player_luck_var": "chance",
+        "victory_next": "test_combat_victoire",
+        "defeat_next": "test_combat_defaite"
+      }
+    },
+    {
+      "id": "test_combat_victoire",
+      "text": "Le gobelin s'effondre, vaincu.",
+      "end": { "type": "victory", "title": "Vous avez triomphé du gobelin." }
+    },
+    {
+      "id": "test_combat_defaite",
+      "text": "Vos forces vous abandonnent.",
+      "end": { "type": "death", "title": "Vaincu par le gobelin." }
+    }
+  ]
+}
