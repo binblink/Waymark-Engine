@@ -19,6 +19,7 @@ var note: Label
 var info: Label
 var action := ""
 var replies := 0
+var lost_hp := 0
 var session
 var last := ""
 
@@ -51,6 +52,7 @@ func start() -> void:
 
 func retry() -> void:
 	duel.reset()
+	lost_hp = 0
 	panel._history_lines.clear()
 	panel._art.material.set_shader_parameter("defeated",0.0)
 	panel._player.setup(duel.hero.nom,duel.hero.pv,duel.hero.pv_max,duel.hero.agilite,duel.hero.force,null)
@@ -74,7 +76,7 @@ func begin_turn() -> void:
 func sync() -> void:
 	panel._player.update_hp(duel.hero.pv)
 	panel._enemy.update_hp(duel.foe.pv)
-	panel._art.material.set_shader_parameter("standing",duel.count_alive())
+	panel._art.material.set_shader_parameter("standing",maxi(1,duel.count_alive()))
 
 func clear() -> void:
 	for child in buttons.get_children():
@@ -145,13 +147,32 @@ func landed(face: int) -> void:
 	info.text = detail
 	if face in [1,20]:
 		info.text = ("Échec critique  ·  " if face == 1 else "Réussite critique  ·  ")+detail
-		panel._flash(1.0 if (action == "Ennemi") == (face == 1) else -1.0)
 	info.modulate.a = 0
 	create_tween().tween_property(info,"modulate:a",1.0,0.28)
 	panel._after(0.75,apply.bind(face))
 
 func apply(face: int) -> void:
+	panel._history.hide()
+	panel._help.hide()
+	var before: int = duel.hero.pv
+	var enemy_before: int = duel.foe.pv
 	var result := duel.resolve(action,face)
+	lost_hp += maxi(0,before-duel.hero.pv)
+	var contact := _at_contact.bind(face,result)
+	if action not in ["Ennemi","Attaque","Puissante","Esquive"]:
+		contact.call()
+		return
+	var direction := -1.0 if action in ["Ennemi","Esquive"] else 1.0
+	var hit: bool = duel.hero.pv < before or duel.foe.pv < enemy_before
+	var counter: bool = hit and ((direction > 0) != (duel.foe.pv < enemy_before))
+	var strong := action == "Puissante" or (direction < 0 and duel.heavy) or face == 20
+	if counter:
+		var reply := panel.strike.bind(-direction,true,false,contact)
+		panel.strike(direction,false,strong,panel._after.bind(0.23,reply))
+	else:
+		panel.strike(direction,hit,strong,contact)
+
+func _at_contact(face: int, result: Dictionary) -> void:
 	if action != "Ennemi": replies = result.replies
 	last = result.message
 	panel._history.show()
@@ -167,7 +188,7 @@ func enemy_turn() -> void:
 
 func advance() -> void:
 	if duel.destination != "":
-		leave(duel.destination)
+		panel.open_journal(action,lost_hp,duel.hero.pv_max,leave.bind(duel.destination))
 	elif duel.foe.pv <= 0 or duel.hero.pv <= 0:
 		end_duel()
 	elif replies > 0:
@@ -188,6 +209,7 @@ func end_duel() -> void:
 	headline.text = "Victoire" if won else "Défaite"
 	note.text = scene.get("end",{}).get("title","")
 	if not won and scene.get("end",{}).get("type") == "death":
+		panel.open_journal("mort",lost_hp,duel.hero.pv_max,panel.show)
 		info.text = scene.get("text",last)
 		option("Recommencer le combat",463,247,retry,true,true)
 		if session and session.options.get("saves",false) and FileAccess.file_exists(session.file_path):
@@ -195,7 +217,7 @@ func end_duel() -> void:
 		option("Recommencer l’aventure",463,395,leave.bind(""),true,true)
 	else:
 		if not won: duel.hero.pv = maxi(1,duel.config.get("recovery",1))
-		option("Continuer",463,318,leave.bind(target),true,true)
+		panel.open_journal("victoire" if won else "défaite",lost_hp,duel.hero.pv_max,leave.bind(target))
 
 func load_game() -> void:
 	if session._load_save():

@@ -1,11 +1,12 @@
 class_name ScratchMark
 extends Control
 
-## Damage-taken flash overlay. Draws jagged red claw marks procedurally by
-## default (4 parallel tapering slashes, torn-edge jitter) — or shows a
-## story-supplied texture instead when a combat's JSON "damage_effect"
-## field points at one. Either way, CombatPanel just toggles this node's
-## visibility/modulate; it doesn't care which mode is active.
+## A swept blade with a short-lived hot edge and trailing flecks.
+var direction := 1.0
+var age := 0.0:
+	set(value):
+		age = value
+		queue_redraw()
 
 @onready var _texture_rect: TextureRect = $TextureRect
 
@@ -27,41 +28,35 @@ func _apply_mode() -> void:
 
 
 func _draw() -> void:
-	if custom_texture:
+	if custom_texture or age >= 1.0:
 		return
-	_draw_claw_marks()
+	var center := size * 0.5
+	var tip := 1.0 - pow(1.0 - minf(age * 4.5,1.0),3.0)
+	var tail := maxf(0.0,age-0.28)
+	var fade := 1.0 - smoothstep(0.24,0.96,age)
+	for layer in 4:
+		var tint: Color = [Color("41101b"),Color("991e16"),Color("ff9c40"),Color("fff6ce")][layer]
+		tint.a = fade * (1.0 if layer < 2 else pow(1.0-age,4.0))
+		var width: float = [9.0,6.0,4.0,1.65][layer]
+		for i in 36:
+			var u := lerpf(tail,tip,i/36.0)
+			var v := lerpf(tail,tip,(i+1)/36.0)
+			var weight := sin(PI*u) * (1.0 - 0.2*sin(17.0*u))
+			draw_line(center+_arc(u),center+_arc(v),tint,maxf(0.4,width*weight),true)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 181
+	for i in 32:
+		var u := rng.randf_range(0.21,0.84)
+		var velocity := Vector2(direction*rng.randf_range(25,160),rng.randf_range(-124,72))
+		var radius := rng.randf_range(0.6,2.4)
+		var elapsed := maxf(0.0,age-u*0.15)
+		if elapsed <= 0.0:
+			continue
+		var point := center + _arc(u) + velocity*elapsed + Vector2.DOWN*84*elapsed*elapsed
+		var tint := Color("ffcb75") if i%3 == 0 else Color("8c1715")
+		tint.a = fade
+		draw_line(point,point-velocity*0.056*fade,tint,radius,true)
 
 
-func _draw_claw_marks() -> void:
-	var claw_lengths := [1.0, 0.86, 0.7, 0.52]
-	var spacing: float = size.x / (claw_lengths.size() + 1.0)
-	for i in claw_lengths.size():
-		var top := Vector2(spacing * (i + 1) - size.x * 0.18, size.y * 0.02)
-		_draw_claw(top, size.y * 0.9 * claw_lengths[i])
-
-
-func _draw_claw(top: Vector2, length: float) -> void:
-	var angle := deg_to_rad(18.0)
-	var dir := Vector2(sin(angle), cos(angle))
-	var perp := Vector2(-dir.y, dir.x)
-	var half_widths := [3.0, 5.5, 6.5, 6.0, 5.0, 3.5, 1.5]
-	var jitter := [0.6, -0.8, 0.5, -0.5, 0.7, -0.6, 0.0]
-	var steps := half_widths.size() - 1
-
-	var left := PackedVector2Array()
-	var right := PackedVector2Array()
-	for s in half_widths.size():
-		var t: float = float(s) / steps
-		var p := top + dir * (length * t)
-		var w: float = half_widths[s] + jitter[s]
-		left.append(p - perp * w)
-		right.append(p + perp * w)
-
-	var points := PackedVector2Array()
-	points.append_array(left)
-	for i in range(right.size() - 1, -1, -1):
-		points.append(right[i])
-
-	draw_colored_polygon(points, Color(0.72, 0.04, 0.03, 0.92))
-	for i in points.size():
-		draw_line(points[i], points[(i + 1) % points.size()], Color(0.32, 0.02, 0.02, 0.9), 1.2)
+func _arc(u: float) -> Vector2:
+	return Vector2(direction*(u-0.5)*214.0, (u-0.5)*154.0-32.0*sin(PI*u))

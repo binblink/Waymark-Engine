@@ -32,10 +32,12 @@ func set_headings(chapter: String, heading: String, caption: String) -> void:
 		_layout.set_headings(chapter, heading, caption)
 
 
-func set_page(text: String, choices: Array[String], illustration: Texture2D = null, character: Texture2D = null) -> void:
+func set_page(text: String, choices: Array[String], illustration: Texture2D = null, character: Texture2D = null, wounds := 0.0) -> void:
 	if _layout == null:
 		push_warning("Book.set_page() called before a theme with a layout_scene was applied.")
 		return
+	if _layout.has_method("set_wounds"):
+		_layout.set_wounds(wounds)
 	_layout.set_page(text, choices, illustration, character)
 
 

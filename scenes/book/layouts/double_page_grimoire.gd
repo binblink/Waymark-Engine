@@ -10,6 +10,7 @@ var _chapter := ""
 var _heading := ""
 var _caption := ""
 var _number := 0
+var _wounds := 0.0
 
 
 func _ready() -> void:
@@ -53,9 +54,13 @@ func set_headings(chapter: String, heading: String, caption: String) -> void:
 	_caption = caption
 
 
+func set_wounds(wounds: float) -> void:
+	_wounds = wounds
+
+
 func set_page(text: String, choices: Array[String], illustration: Texture2D = null, character: Texture2D = null) -> void:
 	_number += 1
-	var update := _spread.show_page.bind(text, choices, illustration, character, _chapter, _heading, _caption, _number)
+	var update := _spread.show_page.bind(text, choices, illustration, character, _chapter, _heading, _caption, _number, _wounds)
 	if _number == 1:
 		update.call()
 	else:

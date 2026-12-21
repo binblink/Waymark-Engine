@@ -21,6 +21,7 @@ var _continue_next := ""
 var _in_continue_mode := false
 var _pending_roll: Dictionary = {}
 const HunterCheck = preload("res://scenes/book/hunter_check.gd")
+var _journal_resume := Callable()
 var _ending_in_combat := false
 var session
 var preview_id := ""
@@ -37,6 +38,7 @@ func start(
 	_end_screen = end_screen
 	_combat_controller = combat_controller
 	_combat_panel = combat_panel
+	_combat_panel.journal_requested.connect(_open_journal)
 
 	_book.choice_selected.connect(_on_choice_selected)
 	_dice_roller.dice_rolled.connect(_on_dice_rolled)
@@ -114,6 +116,14 @@ func select_choice(index: int) -> void:
 	if _combat_panel.visible or _end_screen.visible or _validation_dialog.visible:
 		return
 
+	if _journal_resume.is_valid():
+		var resume := _journal_resume
+		_journal_resume = Callable()
+		resume.call()
+		if _combat_panel.visible:
+			_book.hide()
+		return
+
 	if _in_continue_mode:
 		_play_scene(_continue_next)
 		return
@@ -188,8 +198,42 @@ func _on_outcome_decided(next_scene_id: String, victory: bool) -> void:
 	var title: String = ending.get("title", "")
 	if not title.is_empty() and title.length() <= 38:
 		_ending_in_combat = true
-		_current_scene_id = next_scene_id
 		_combat_panel.set_ending(title)
+
+
+func _open_journal(outcome: String, wounds: float, resume: Callable) -> void:
+	var combat: Dictionary = StoryLoader.get_scene(_current_scene_id).get("combat",{})
+	_journal_resume = resume
+	_book.show()
+	_book.set_headings("Carnet de chasse","De ma main",_combat_panel._enemy._title)
+	_book.set_page(_journal_entry(outcome,wounds),[],
+		StoryArt.texture(combat.get("background",combat.get("artwork")),vars),
+		StoryArt.texture(combat.get("enemy_portrait"),vars),wounds)
+
+
+static func _journal_entry(outcome: String, wounds: float) -> String:
+	if outcome == "mort":
+		return "Je n’arrive plus à tenir la plume. Si quelqu’un trouve ce carnet…"
+	var lines := {
+		"victoire":"J’ai eu le dernier mot.",
+		"défaite":"J’ai repris connaissance avec de la terre plein la bouche.",
+		"Fuite":"J’ai couru jusqu’à ne plus entendre que mes propres pas.",
+		"Corrompre":"J’ai acheté mon passage. Je déteste payer pour une route qui ne mène à rien de bon.",
+		"Reddition":"J’ai accepté sa reddition.",
+		"Persuader":"J’ai trouvé les mots pour qu’on en reste là.",
+		"Intimider":"J’ai bluffé. Pour une fois, ça a suffi."
+	}
+	if wounds == 0.0:
+		match outcome:
+			"victoire": return "J’ai vérifié deux fois. Pas une goutte de ce sang n’est à moi."
+			"Fuite": return "J’ai sauvé ma peau. Mon orgueil s’en remettra."
+			_: return lines[outcome]
+	var first: String = lines[outcome].get_slice(".",0)
+	if wounds < 0.25:
+		return first + ". Ça saigne juste assez pour tacher ces pages."
+	if wounds < 0.55:
+		return first + ". J’ai dû déchirer ma chemise pour serrer la plaie."
+	return first + ". Le sang traverse déjà le deuxième bandage."
 
 
 func _on_combat_finished(next_scene_id: String) -> void:

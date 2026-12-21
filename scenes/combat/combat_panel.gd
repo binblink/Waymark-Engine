@@ -1,6 +1,7 @@
 class_name CombatPanel
 extends CanvasLayer
 
+signal journal_requested(outcome: String, wounds: float, resume: Callable)
 signal round_requested()
 signal dice_resolved(player_sum: int, enemy_sum: int)
 signal luck_test_requested(accepted: bool)
@@ -54,6 +55,7 @@ var _delay: Tween
 var _entrance: Tween
 var intro := preload("res://scenes/combat/duel_intro.gd").new()
 var presenting := false
+var _strike: Tween
 var _impact: Tween
 var _return_focus: Control
 var hunter
@@ -88,6 +90,30 @@ func _fit() -> void:
 	intro.scale = _stage.scale
 	intro.position = _stage.position
 	_art.material.set_shader_parameter("play_area", scaled / _arena.size)
+
+
+# Positive direction attacks from the left. Resolve HP at contact, before recovery.
+func strike(direction: float, hit: bool, strong: bool, contact: Callable) -> void:
+	if _strike:
+		_strike.kill()
+	var strength := 1.4 if strong else 1.0
+	var attacker := Vector3.RIGHT if direction > 0 else Vector3.UP
+	var defender := Vector3.DOWN if direction > 0 else Vector3.LEFT
+	var thrust := attacker * strength
+	thrust.z = direction
+	var prop := "shader_parameter/motion"
+	_strike = create_tween().set_trans(Tween.TRANS_CUBIC)
+	_strike.tween_property(_art.material,prop,-thrust*0.022,0.14*strength).from(Vector3.ZERO).set_ease(Tween.EASE_OUT)
+	var reach := thrust*0.092
+	reach.z = direction
+	if not hit:
+		reach += defender*0.055
+	_strike.tween_property(_art.material,prop,reach,0.095).set_ease(Tween.EASE_IN)
+	_strike.tween_callback(contact)
+	if hit:
+		_strike.tween_property(_art.material,prop,reach+defender*0.046*strength,0.065).set_ease(Tween.EASE_OUT)
+		_strike.tween_interval(0.045*strength)
+	_strike.tween_property(_art.material,prop,Vector3.ZERO,0.33).set_ease(Tween.EASE_OUT)
 
 
 func _flash(side: float) -> void:
@@ -199,6 +225,9 @@ func hide_combat() -> void:
 		_delay.kill()
 	if _entrance:
 		_entrance.kill()
+	if _strike:
+		_strike.kill()
+	_art.material.set_shader_parameter("motion",Vector3.ZERO)
 	if _impact:
 		_impact.kill()
 	_art.material.set_shader_parameter("impact",0.0)
@@ -366,6 +395,14 @@ func ready_for_next_round() -> void:
 	_after(0.32 if declined else 1.25,_next_round)
 
 
+func open_journal(outcome: String, lost: int, maximum: int, resume: Callable) -> void:
+	if journal_requested.get_connections().is_empty():
+		resume.call()
+		return
+	hide()
+	journal_requested.emit(outcome,clampf(float(lost)/maxi(1,maximum),0.0,1.0),resume)
+
+
 func show_result(victory: bool, enemy_name: String) -> void:
 	_phase = Phase.WAIT
 	_after(1.2,_display_result.bind(victory,enemy_name))
@@ -386,7 +423,7 @@ func _display_result(victory: bool, enemy_name: String) -> void:
 	_history_lines.push_front("%s   ·   %s" % [_score.text,enemy_name])
 	if not _ending.is_empty():
 		_caption.text = _ending
-	_action.text = "Recommencer" if not _ending.is_empty() else "Continuer"
+	_action.text = "Ouvrir le carnet"
 	_action.show()
 
 

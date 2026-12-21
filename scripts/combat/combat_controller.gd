@@ -108,6 +108,14 @@ func _on_dice_resolved(player_sum: int, enemy_sum: int) -> void:
 	var winner: String = result["winner"]
 	var damage: int = result["base_damage"]
 
+	if winner == "draw":
+		_report_exchange(player_sum,enemy_sum,winner,damage)
+	else:
+		_panel.strike(1.0 if winner == "player" else -1.0,true,false,
+			_report_exchange.bind(player_sum,enemy_sum,winner,damage))
+
+
+func _report_exchange(player_sum: int, enemy_sum: int, winner: String, damage: int) -> void:
 	if winner == "player":
 		_enemy_stamina = maxi(0, _enemy_stamina - damage)
 	elif winner == "enemy":
@@ -179,5 +187,10 @@ func _next_scene() -> String:
 
 
 func _on_result_acknowledged() -> void:
+	_panel.open_journal("victoire" if _victory else "défaite",
+		_player_stamina_max-_player_stamina,_player_stamina_max,_close_duel)
+
+
+func _close_duel() -> void:
 	_panel.hide_combat()
 	combat_finished.emit(_next_scene())

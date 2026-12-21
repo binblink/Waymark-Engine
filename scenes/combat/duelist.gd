@@ -73,11 +73,14 @@ func update_hp(hp: int) -> void:
 	_float_text.position = Vector2(0,-102)
 	_float_text.modulate = Color("ffab90" if delta_hp < 0 else "95ffd2")
 	_float_text.show()
+	_scratch.direction = 1.0 if opponent else -1.0
+	_scratch.age = 0.0
 	_scratch.visible = delta_hp < 0
 	if delta_hp < 0:
 		wounded.emit()
 	_scratch.modulate.a = 1.0
 	_hurt = create_tween().set_parallel()
+	_hurt.tween_property(_scratch,"age",1.0,0.64)
 	_hurt.tween_property(_scratch, "modulate:a", 0.0, 0.48).set_delay(0.15)
 	_hurt.tween_property(_float_text, "position:y", -176.0, 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_hurt.tween_property(_float_text, "modulate:a", 0.0, 0.45).set_delay(0.62)

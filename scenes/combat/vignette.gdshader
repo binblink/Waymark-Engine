@@ -4,6 +4,8 @@ render_mode unshaded;
 // Fade to ink outside the artwork on narrow or ultra-wide windows.
 uniform vec2 play_area = vec2(1.0);
 uniform bool illustrated = false;
+// Signed portrait travel in stage space. z is the attacker's forward lean.
+uniform vec3 motion = vec3(0.0);
 uniform float impact = 0.0;
 uniform float defeated = 0.0;
 uniform int standing = 1;
@@ -84,10 +86,14 @@ void fragment() {
 	vec2 actor = (p-vec2(0.5,0.35))/(1.0+push*0.075)+vec2(0.5,0.35);
 	if (player_extent.x > 0.0) {
 		vec2 origin = vec2(0.0,0.28*(1.0-player_extent.y));
+		origin.x += motion.x * (1.32 - actor.y * 0.8);
+		origin.y += abs(motion.x) * 0.13 - max(motion.z,0.0)*0.024;
 		scene = composite(scene,player_portrait,(actor-origin)/player_extent);
 	}
 	if (enemy_extent.x > 0.0) {
 		vec2 origin = vec2(1.0-enemy_extent.x,0.28*(1.0-enemy_extent.y));
+		origin.x += motion.y * (1.32 - actor.y * 0.8);
+		origin.y += abs(motion.y) * 0.13 - max(-motion.z,0.0)*0.024;
 		origin.x += poised * (sin(TIME*3.0)*0.004-0.007);
 		if (standing >= 3) scene = composite(scene,enemy_portrait,(actor-origin-vec2(0.13,0.05))/enemy_extent);
 		if (standing >= 2) scene = composite(scene,enemy_portrait,(actor-origin+vec2(0.11,0.04))/enemy_extent);

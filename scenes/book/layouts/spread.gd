@@ -15,12 +15,16 @@ const JADE := Color("103f3b")
 @onready var _actions: ScrollContainer = $Actions
 @onready var _choices: VBoxContainer = $Actions/Choices
 
+var _stains := preload("res://scenes/book/layouts/blood_stains.gd").new()
 var is_linear := false
 var button_color := ""
 var _skin: BookTheme
 
 
 func apply_theme(skin: BookTheme) -> void:
+	if not _stains.get_parent():
+		add_child(_stains)
+		move_child(_stains,_plate.get_index()+1)
 	_skin = skin
 	_paper.texture = skin.background
 	for label in [_chapter, _heading, _caption, $LeftNumber, $RightNumber]:
@@ -31,7 +35,8 @@ func apply_theme(skin: BookTheme) -> void:
 
 
 func show_page(text: String, choices: Array[String], landscape: Texture2D, actor: Texture2D,
-		chapter: String, heading: String, caption: String, number: int) -> void:
+		chapter: String, heading: String, caption: String, number: int, wounds := 0.0) -> void:
+	_stains.set_wounds(wounds)
 	_chapter.text = chapter.to_upper()
 	_heading.text = heading
 	_fit_label(_heading, 51)
