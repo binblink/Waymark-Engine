@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/modules/theme_pack.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/book/book_theme.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/terminal/terminal.tscn" id="3"]
+
+[sub_resource type="Resource" id="skin"]
+script = ExtResource("2")
+layout_scene = ExtResource("3")
+
+[resource]
+script = ExtResource("1")
+id = "Terminal"
+title = "Terminal"
+author = "Waymark"
+skin = SubResource("skin")
+colors = {"terminal_color":"Texte","screen_color":"Écran","frame_color":"Cadre"}
+defaults = {"terminal_color":"78ffba","screen_color":"061713","frame_color":"214539","font_size":24}
+allow_paper = false

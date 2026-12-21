@@ -20,6 +20,11 @@ var _current_choices: Array = []
 var _continue_next := ""
 var _in_continue_mode := false
 var _pending_roll: Dictionary = {}
+const HunterCheck = preload("res://scenes/book/hunter_check.gd")
+var _ending_in_combat := false
+var session
+var preview_id := ""
+var _creator
 
 
 func start(
@@ -38,6 +43,7 @@ func start(
 	_validation_dialog.continue_pressed.connect(restart)
 	_end_screen.restart_pressed.connect(restart)
 	_combat_controller.combat_finished.connect(_on_combat_finished)
+	_combat_controller.outcome_decided.connect(_on_outcome_decided)
 
 	var report: Dictionary = StoryValidator.validate(
 		StoryLoader.get_all_scenes(), StoryLoader.get_start_scene(), StoryLoader.get_load_errors()
@@ -62,7 +68,38 @@ func start(
 func restart() -> void:
 	flags.clear()
 	vars.clear()
-	_play_scene(StoryLoader.get_start_scene())
+	vars.merge(StoryLoader.get_initial_vars())
+	if preview_id.is_empty() and StoryLoader.settings.get("character_creation", false):
+		_book.hide()
+		_end_screen.hide()
+		if session:
+			session.shortcut.hide()
+			session.ledger.hide()
+		if not _creator:
+			_creator = preload("res://scenes/book/character_creator.gd").new()
+			_book.get_parent().add_child(_creator)
+			_creator.completed.connect(_on_created)
+		return
+	if not preview_id.is_empty():
+		vars.merge(StoryLoader.settings.get("preview_vars", {}), true)
+	_play_scene(preview_id if preview_id != "" else StoryLoader.get_start_scene())
+
+
+func _on_created(data: Dictionary) -> void:
+	vars.merge(data, true)
+	_creator.hide()
+	_creator.queue_free()
+	_creator = null
+	var target: String = StoryLoader.settings.get("after_creation", StoryLoader.get_start_scene())
+	_play_scene(target if StoryLoader.has_scene(target) else StoryLoader.get_start_scene())
+
+
+func restore(data: Dictionary) -> void:
+	if not StoryLoader.has_scene(data.get("scene","")) or not data.get("vars") is Dictionary or not data.get("flags") is Dictionary:
+		return
+	vars = data.vars
+	flags = data.flags
+	_play_scene(data.scene)
 
 
 func get_current_scene_id() -> String:
@@ -70,6 +107,13 @@ func get_current_scene_id() -> String:
 
 
 func select_choice(index: int) -> void:
+	if _creator:
+		return
+	if session and session.blocked():
+		return
+	if _combat_panel.visible or _end_screen.visible or _validation_dialog.visible:
+		return
+
 	if _in_continue_mode:
 		_play_scene(_continue_next)
 		return
@@ -85,26 +129,75 @@ func select_choice(index: int) -> void:
 		return
 
 	var choice: Dictionary = _current_choices[index]
-
-	if choice.has("roll"):
-		_pending_roll = choice["roll"]
-		_dice_roller.visible = true
-		_dice_roller.roll()
+	if _hunter_check(choice):
+		_pending_roll = choice.roll
+		if HunterCheck.automatic(choice.roll,vars):
+			_finish_check(true,0,choice)
+			return
+		var check := HunterCheck.new()
+		check.roll = choice.roll
+		check.data = vars
+		check.resolved.connect(_finish_check.bind(choice),CONNECT_ONE_SHOT)
+		session.add_child(check)
 		return
 
 	EffectRunner.apply_effects(choice.get("effects", []), vars)
-	if choice.has("flag"):
+	if not str(choice.get("flag","")).is_empty():
 		flags[choice["flag"]] = true
+	if choice.has("roll"):
+		var parsed := DiceRollResolver.parse_dice_notation(choice.roll.dice)
+		_dice_roller.max_value = parsed.sides
+		_dice_roller.min_value = 1
+		_pending_roll = choice["roll"]
+		_dice_roller.visible = true
+		_dice_roller.prompt()
+		return
 
 	_play_scene(choice.get("next", ""))
+
+
+func _hunter_check(choice: Dictionary) -> bool:
+	return vars.has("profil") and choice.get("roll",{}).get("dice","") == "1d20" and session != null
+
+
+func _finish_check(success: bool, face: int, choice: Dictionary) -> void:
+	var roll := _pending_roll
+	_pending_roll = {}
+	EffectRunner.apply_effects(choice.get("effects",[]),vars)
+	if choice.get("flag","") != "":
+		flags[choice.flag] = true
+	var branch := "success" if success else "failure"
+	EffectRunner.apply_effects(roll.get(branch+"_effects",[]),vars)
+	if face in [1,20]:
+		EffectRunner.apply_effects(roll.get("critical_"+branch+"_effects",[]),vars)
+	_play_scene(roll[branch+"_next"])
 
 
 func _on_choice_selected(index: int) -> void:
 	select_choice(index)
 
 
+## A simple ending can share the duel's result screen. Keep the dedicated
+## screen for rewards, stat summaries, or endings that reverse the outcome.
+func _on_outcome_decided(next_scene_id: String, victory: bool) -> void:
+	var ending = StoryLoader.get_scene(next_scene_id).get("end")
+	if not ending is Dictionary or ending.get("type") != ("victory" if victory else "death"):
+		return
+	if ending.has("rewards") or ending.has("effects_summary_vars"):
+		return
+	var title: String = ending.get("title", "")
+	if not title.is_empty() and title.length() <= 38:
+		_ending_in_combat = true
+		_current_scene_id = next_scene_id
+		_combat_panel.set_ending(title)
+
+
 func _on_combat_finished(next_scene_id: String) -> void:
-	_play_scene(next_scene_id)
+	if _ending_in_combat:
+		_ending_in_combat = false
+		restart()
+	else:
+		_play_scene(next_scene_id)
 
 
 func _on_dice_rolled(result: int) -> void:
@@ -133,18 +226,41 @@ func _on_dice_rolled(result: int) -> void:
 func _play_scene(scene_id: String) -> void:
 	_current_scene_id = scene_id
 	var scene: Dictionary = StoryLoader.get_scene(scene_id)
+	if session:
+		session.enter(scene)
 
 	if scene.get("end", null) != null:
+		_book.hide()
 		_end_screen.show_end(scene["end"], vars)
 		return
 
 	if scene.has("combat"):
+		_book.hide()
+		if scene.combat.has("d20") and vars.has("profil"):
+			_combat_controller.start_hunter(scene.combat,vars,_combat_panel,session)
+			return
 		_combat_controller.start_combat(scene["combat"], vars, _combat_panel)
 		return
 
+	_render_reading(scene)
+
+
+func refresh_reading() -> void:
+	var scene := StoryLoader.get_scene(_current_scene_id)
+	if _book.visible and not scene.has("combat") and not scene.has("end"):
+		_render_reading(scene)
+
+
+func _render_reading(scene: Dictionary) -> void:
+	_book.show()
 	var text := _resolve_text(scene.get("text", ""))
-	var illustration := _load_texture(scene.get("illustration", null))
-	var character := _load_texture(scene.get("character", null))
+	var illustration := StoryArt.texture(scene.get("illustration"), vars)
+	var character := StoryArt.texture(scene.get("character"), vars)
+	_book.set_headings(
+		EffectRunner.apply_templates(scene.get("chapter", ""), vars),
+		EffectRunner.apply_templates(scene.get("heading", StoryLoader.get_title()), vars),
+		EffectRunner.apply_templates(scene.get("caption", ""), vars)
+	)
 
 	var raw_choices: Array = scene.get("choices", [])
 	_current_choices = []
@@ -160,7 +276,8 @@ func _play_scene(scene_id: String) -> void:
 		_in_continue_mode = false
 		var choice_labels: Array[String] = []
 		for choice in _current_choices:
-			choice_labels.append(EffectRunner.apply_templates(choice.get("text", ""), vars))
+			var prefix := HunterCheck.prefix(choice.roll,vars) if _hunter_check(choice) else ""
+			choice_labels.append(prefix+EffectRunner.apply_templates(choice.get("text", ""), vars))
 		_book.set_page(text, choice_labels, illustration, character)
 
 
@@ -188,10 +305,3 @@ func _resolve_text(text_field) -> String:
 	return ""
 
 
-func _load_texture(path) -> Texture2D:
-	if path == null or path == "":
-		return null
-	if not ResourceLoader.exists(path):
-		push_warning("NarrativeController: ressource introuvable: %s" % path)
-		return null
-	return load(path) as Texture2D

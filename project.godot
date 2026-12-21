@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Waymark Engine"
 run/main_scene="uid://bx4q9n2m7wktz"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -24,6 +24,10 @@ StoryLoader="*res://scripts/story/story_loader.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/mode=2
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/story_editor/plugin.cfg")
 
 [physics]
 

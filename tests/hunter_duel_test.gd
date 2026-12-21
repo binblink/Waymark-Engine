@@ -1,0 +1,56 @@
+extends SceneTree
+
+const Duel = preload("res://scripts/combat/hunter_duel.gd")
+
+func _initialize() -> void:
+	var hero := {"pv":40,"pv_max":40,"agilite":4,"force":5,"perception":5,"arme":"Épée",
+		"armure":"Armure légère","talent":"Riposte","potions":2,"eloquence":3,"couronnes":50}
+	var config := {"enemy":{"pv":30,"force":4,"agilite":4,"weapon":5,"armor":1},
+		"group":3,"flee":"road","dialogue":{"*":{"Persuader":{"dc":14,"next":"peace"},
+		"Corrompre":{"price":20,"next":"peace"},"Reddition":{"next":"peace"}}}}
+	var d := Duel.new(hero,config)
+	d.reset()
+	assert(not d.opening and d.count_alive()==3)
+	for key in ["Attaque","Puissante","Esquive"]:
+		var hits := 0
+		for face in range(1,21):
+			d.reset()
+			d.heavy = false
+			d.resolve(key,face)
+			if d.foe.pv < 30: hits += 1
+		assert(hits == {"Attaque":13,"Puissante":9,"Esquive":11}[key])
+	d.reset()
+	d.resolve("Esquive",20)
+	assert(d.foe.pv==26 and hero.pv==40)
+	d.resolve("Puissante",20)
+	assert(d.foe.pv==0 and d.count_alive()==0)
+	d.reset()
+	d.resolve("Attaque",1)
+	assert(hero.pv==36)
+	d.resolve("Défense",0)
+	d.heavy = false
+	d.resolve("Ennemi",12)
+	assert(hero.pv==33 and not d.guard)
+	d.resolve("Potion",0)
+	assert(hero.pv==40 and hero.potions==1 and not d.available("Potion"))
+	d.resolve("Esquive",1)
+	assert(hero.pv==27)
+	d.reset()
+	assert(hero.potions==2 and hero.pv==40)
+	assert(d.resolve("Fuite",1).replies==2 and d.destination=="")
+	d.foe.pv = 20
+	assert(d.count_alive()==2 and not d.available("Reddition"))
+	d.foe.pv = 10
+	assert(d.count_alive()==1 and d.available("Reddition"))
+	d.foe.pv = 9
+	assert(d.test("Persuader").y==14)
+	d.foe.pv = 8
+	assert(d.test("Persuader").y==12)
+	d.resolve("Persuader",2)
+	assert(not d.available("Persuader") and d.available("Corrompre"))
+	d.resolve("Corrompre",0)
+	assert(hero.couronnes==30 and d.destination=="peace")
+	d.reset()
+	assert(hero.couronnes==50 and d.available("Persuader"))
+	print("D20 PASS")
+	quit()

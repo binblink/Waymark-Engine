@@ -3,7 +3,7 @@
     {
       "id": "intro",
       "text": "Le vent hurle à travers les volets brisés de la vieille tour. Devant vous, les ruines de Karn s'étendent, silencieuses depuis des siècles.",
-      "illustration": "res://assets/scenes/ruines_karn.png",
+      "illustration": "res://assets/combat/forest.png",
       "character": null,
       "choices": [
         {
@@ -40,7 +40,7 @@
     {
       "id": "scene_suite",
       "text": "Vous atteignez la salle centrale des ruines. La suite de cette histoire reste à écrire.",
-      "_notes": "Scène sans choix — démontre l'affichage du bouton Continuer."
+      "next": "test_combat_intro"
     }
   ]
 }

@@ -28,6 +28,9 @@ static func validate(scenes: Dictionary, start_scene: String, load_errors: Array
 	for id in scenes:
 		var scene: Dictionary = scenes[id]
 		var ctx := "[%s]" % id
+		for key in ["illustration", "character", "heading", "chapter", "caption"]:
+			if scene.has(key) and not scene[key] is String and not (key in ["illustration", "character"] and scene[key] == null):
+				errors.append("%s '%s' doit être une chaîne." % [ctx, key])
 
 		if scene.has("choices") and not (scene["choices"] as Array).is_empty() and scene.has("end"):
 			warnings.append("%s a à la fois 'choices' et 'end'." % ctx)
@@ -89,11 +92,18 @@ static func _check_roll_field(roll: Dictionary, ctx: String, scenes: Dictionary,
 	var parsed := DiceRollResolver.parse_dice_notation(dice)
 	if parsed.is_empty():
 		errors.append("%s: notation de dé invalide '%s'." % [ctx, dice])
-	elif not DiceRollResolver.is_single_die(parsed):
-		warnings.append("%s: seuls les dés uniques ('1dN') sont supportés pour l'instant — '%s' ne sera pas résolu correctement." % [ctx, dice])
+	elif not DiceRollResolver.is_single_die(parsed) or parsed.sides < 2:
+		errors.append("%s: utilisez un dé unique de deux faces ou plus." % ctx)
 
 	_check_effects_field(roll.get("success_effects", []), ctx, errors)
 	_check_effects_field(roll.get("failure_effects", []), ctx, errors)
+	_check_effects_field(roll.get("critical_success_effects", []), ctx, errors)
+	_check_effects_field(roll.get("critical_failure_effects", []), ctx, errors)
+	if roll.get("dice") == "1d20":
+		if not (roll.get("difficulty") is int or roll.get("difficulty") is float):
+			errors.append("%s Seuil de D20 invalide." % ctx)
+		if not roll.get("bonuses",{}) is Dictionary:
+			errors.append("%s Bonus de D20 invalides." % ctx)
 
 
 static func _check_combat_field(combat, ctx: String, scenes: Dictionary, errors: Array[String]) -> void:
@@ -107,6 +117,11 @@ static func _check_combat_field(combat, ctx: String, scenes: Dictionary, errors:
 			errors.append("%s: 'combat.%s' manquant ou invalide." % [ctx, field])
 
 	var required_ints := ["enemy_skill", "enemy_stamina"]
+	if combat.has("d20"):
+		_check_d20(combat.d20,ctx,scenes,errors)
+	for key in ["player_name", "opening", "background", "artwork", "damage_effect", "player_portrait", "enemy_portrait"]:
+		if combat.has(key) and not combat[key] is String:
+			errors.append("%s 'combat.%s' doit être une chaîne." % [ctx, key])
 	for field in required_ints:
 		if not combat.has(field) or not (combat[field] is int or combat[field] is float):
 			errors.append("%s: 'combat.%s' manquant ou invalide." % [ctx, field])
@@ -115,6 +130,37 @@ static func _check_combat_field(combat, ctx: String, scenes: Dictionary, errors:
 		errors.append("%s: 'combat.victory_next' pointe vers '%s', introuvable." % [ctx, combat["victory_next"]])
 	if combat.has("defeat_next") and combat["defeat_next"] is String and not scenes.has(combat["defeat_next"]):
 		errors.append("%s: 'combat.defeat_next' pointe vers '%s', introuvable." % [ctx, combat["defeat_next"]])
+
+
+static func _check_d20(rules, ctx: String, scenes: Dictionary, errors: Array[String]) -> void:
+	if not rules is Dictionary or not rules.get("variants",{}) is Dictionary or not rules.get("dialogue",{}) is Dictionary:
+		errors.append("%s Configuration D20 invalide." % ctx)
+		return
+	for enemy in [rules.get("enemy")] + rules.get("variants",{}).values():
+		if not enemy is Dictionary:
+			errors.append("%s Adversaire D20 manquant." % ctx)
+			continue
+		for key in ["pv","agilite","force","weapon","armor"]:
+			var value = enemy.get(key,0 if key == "armor" else null)
+			if not (value is int or value is float) or value < (1 if key == "pv" else 0) or int(value) != value:
+				errors.append("%s Valeur D20 invalide pour %s." % [ctx,key])
+	if rules.get("group",1) not in [1,2,3]:
+		errors.append("%s Le groupe doit compter de 1 à 3 ennemis." % ctx)
+	for key in ["flee","flee_critical"]:
+		if rules.has(key) and not scenes.has(rules[key]):
+			errors.append("%s Destination D20 inconnue pour %s." % [ctx,key])
+	for options in rules.get("dialogue",{}).values():
+		if not options is Dictionary:
+			errors.append("%s Dialogue D20 invalide." % ctx)
+			continue
+		for key in options:
+			var item = options[key]
+			if not item is Dictionary or not scenes.has(item.get("next","")):
+				errors.append("%s Destination de dialogue inconnue pour %s." % [ctx,key])
+				continue
+			var value = item.get("price") if key == "Corrompre" else item.get("dc",14)
+			if not (value is int or value is float) or value < 0:
+				errors.append("%s Prix ou seuil invalide pour %s." % [ctx,key])
 
 
 static func _check_condition_field(cond, ctx: String, errors: Array[String]) -> void:
@@ -148,5 +194,5 @@ static func _check_effects_field(effects, ctx: String, errors: Array[String]) ->
 		var op = eff.get("op", "")
 		if not VALID_EFFECT_OPS.has(op):
 			errors.append("%s: opérateur d'effet inconnu '%s'." % [ctx, op])
-		elif not eff.has("var") or not eff.has("value"):
+		elif str(eff.get("var", "")).strip_edges().is_empty() or not eff.has("value"):
 			errors.append("%s: effet '%s' incomplet (var/value manquant)." % [ctx, op])

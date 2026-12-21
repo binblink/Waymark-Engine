@@ -11,6 +11,8 @@ const SCENES_DIR := "res://story/scenes"
 
 var _title := ""
 var _start_scene := ""
+var _initial_vars: Dictionary = {}
+var settings: Dictionary = {}
 var _scenes: Dictionary = {}
 var _load_errors: Array[String] = []
 
@@ -22,6 +24,8 @@ func _ready() -> void:
 func reload() -> void:
 	_title = ""
 	_start_scene = ""
+	_initial_vars = {}
+	settings = {}
 	_scenes.clear()
 	_load_errors.clear()
 	_load_story()
@@ -34,6 +38,10 @@ func get_title() -> String:
 
 func get_start_scene() -> String:
 	return _start_scene
+
+
+func get_initial_vars() -> Dictionary:
+	return _initial_vars.duplicate(true)
 
 
 func has_scene(id: String) -> bool:
@@ -62,7 +70,12 @@ func _load_story() -> void:
 		_load_errors.append("story.json introuvable ou invalide.")
 		return
 	_title = data.get("title", "")
+	settings = data
 	_start_scene = data.get("start_scene", "")
+	if data.get("variables", {}) is Dictionary:
+		_initial_vars = data.get("variables", {})
+	else:
+		_load_errors.append("story.json : 'variables' doit être un objet JSON.")
 
 
 func _load_scenes_dir() -> void:

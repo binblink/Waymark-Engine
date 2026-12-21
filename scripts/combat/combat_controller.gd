@@ -12,6 +12,7 @@ extends Node
 ## and PageFlipPanel elsewhere in this project.
 
 signal combat_finished(next_scene_id: String)
+signal outcome_decided(next_scene_id: String, victory: bool)
 
 var _combat_data: Dictionary
 var _vars: Dictionary
@@ -23,12 +24,41 @@ var _player_stamina_max := 0
 var _player_luck := 0
 
 var _enemy_skill := 0
+var _enemy_name := ""
 var _enemy_stamina := 0
 var _enemy_stamina_max := 0
 
 var _round := 0
 var _pending_round: Dictionary = {}
 var _victory := false
+
+
+func start_hunter(data: Dictionary, vars: Dictionary, panel: CombatPanel, session) -> void:
+	var rules: Dictionary = data.d20.duplicate(true)
+	rules.victory_next = data.victory_next
+	rules.defeat_next = data.defeat_next
+	rules.enemy = rules.get("variants",{}).get(vars.get("ennemi",""),rules.enemy)
+	var nameplate := EffectRunner.apply_templates(data.enemy_name,vars)
+	rules.enemy.name = nameplate
+	panel.show_combat(nameplate,vars.pv,vars.pv_max,vars.agilite,vars.force,
+		rules.enemy.pv,rules.enemy.pv,rules.enemy.agilite,null,
+		StoryArt.texture(data.get("background"),vars),"",
+		StoryArt.texture(data.get("player_portrait"),vars),StoryArt.texture(data.get("enemy_portrait"),vars),vars.nom,true)
+	var arena := preload("res://scenes/combat/hunter_arena.gd").new()
+	arena.panel = panel
+	arena.session = session
+	arena.duel = preload("res://scripts/combat/hunter_duel.gd").new(vars,rules)
+	panel.hunter = arena
+	panel._player.hunter_mode = true
+	panel._enemy.hunter_mode = true
+	panel._stage.add_child(arena)
+	panel._stage.move_child(arena,panel._modal.get_index())
+	arena.finished.connect(func(target: String):
+		if target.is_empty():
+			session.story.restart()
+		else:
+			combat_finished.emit(target))
+	arena.start()
 
 
 func start_combat(combat_data: Dictionary, vars: Dictionary, panel: CombatPanel) -> void:
@@ -53,21 +83,20 @@ func start_combat(combat_data: Dictionary, vars: Dictionary, panel: CombatPanel)
 		_panel.luck_dice_resolved.connect(_on_luck_dice_resolved)
 		_panel.result_acknowledged.connect(_on_result_acknowledged)
 
+	_enemy_name = EffectRunner.apply_templates(combat_data["enemy_name"], vars)
+	var background := StoryArt.texture(combat_data.get("background"), vars)
+	if not background:
+		background = StoryArt.texture(combat_data.get("artwork"), vars)
 	_panel.show_combat(
-		combat_data.get("enemy_name", ""),
+		_enemy_name,
 		_player_stamina, _player_stamina_max, _player_skill, _player_luck,
 		_enemy_stamina, _enemy_stamina_max, _enemy_skill,
-		_load_damage_effect(combat_data.get("damage_effect", ""))
+		StoryArt.texture(combat_data.get("damage_effect"), vars), background,
+		EffectRunner.apply_templates(combat_data.get("opening", ""), vars),
+		StoryArt.texture(combat_data.get("player_portrait"), vars),
+		StoryArt.texture(combat_data.get("enemy_portrait"), vars),
+		EffectRunner.apply_templates(combat_data.get("player_name", "Vous"), vars)
 	)
-
-
-## Optional per-encounter override for the damage-flash art (a scratch mark
-## by default) — lets a story swap in its own image, e.g. a sword slash for
-## a human enemy, without the engine needing to know about monster "types".
-func _load_damage_effect(path: String) -> Texture2D:
-	if path == "" or not ResourceLoader.exists(path):
-		return null
-	return load(path) as Texture2D
 
 
 func _on_round_requested() -> void:
@@ -141,10 +170,14 @@ func _finish_combat() -> void:
 	_vars[_combat_data["player_stamina_var"]] = _player_stamina
 	_vars[_combat_data["player_luck_var"]] = _player_luck
 	_victory = _enemy_stamina <= 0
-	_panel.show_result(_victory, _combat_data.get("enemy_name", ""))
+	_panel.show_result(_victory, _enemy_name)
+	outcome_decided.emit(_next_scene(), _victory)
+
+
+func _next_scene() -> String:
+	return _combat_data["victory_next"] if _victory else _combat_data["defeat_next"]
 
 
 func _on_result_acknowledged() -> void:
 	_panel.hide_combat()
-	var next_scene: String = _combat_data["victory_next"] if _victory else _combat_data["defeat_next"]
-	combat_finished.emit(next_scene)
+	combat_finished.emit(_next_scene())

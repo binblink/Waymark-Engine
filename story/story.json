@@ -1,4 +1,14 @@
 {
-  "title": "Les Ruines de Karn",
-  "start_scene": "test_combat_intro"
+  "title": "Les Cloches de Karn",
+  "character_creation": true,
+  "after_creation": "karn_route",
+  "quest_items": {
+    "fiole_ysilde": "Fiole d’Ysilde",
+    "medaillon": "Médaillon",
+    "registre": "Registre des biens confisqués"
+  },
+  "start_scene": "test_combat_intro",
+  "variables": {
+    "lieu": "forest"
+  }
 }

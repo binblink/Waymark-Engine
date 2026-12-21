@@ -2,10 +2,107 @@
   "scenes": [
     {
       "id": "test_combat_intro",
-      "text": "Un gobelin bondit d'entre les pierres, la lame haute.",
+      "chapter": "Prologue",
+      "heading": "Les Ruines de Karn",
+      "illustration": "res://assets/combat/{lieu}.png",
+      "caption": "La tour des Veilleurs",
+      "text": "Après cent ans de silence, les cloches de Karn sonnent à nouveau.\n\nAu pied de la tour, deux voyageurs lèvent les yeux. Qui franchira le seuil avant le dernier coup ?",
       "choices": [
         {
-          "text": "Se préparer au combat",
+          "text": "Kaël, le rôdeur",
+          "effects": [
+            { "op": "set", "var": "heros", "value": "ranger" },
+            { "op": "set", "var": "nom", "value": "Kaël" }
+          ],
+          "next": "karn_route"
+        },
+        {
+          "text": "Mira, la chasseuse",
+          "effects": [
+            { "op": "set", "var": "heros", "value": "huntress" },
+            { "op": "set", "var": "nom", "value": "Mira" }
+          ],
+          "next": "karn_route"
+        }
+      ]
+    },
+    {
+      "id": "karn_route",
+      "chapter": "Chapitre I",
+      "heading": "Les deux passages",
+      "illustration": "res://assets/combat/{lieu}.png",
+      "character": "res://assets/combat/{heros}.png",
+      "caption": "{nom}",
+      "text": "Le bronze vous brûle la paume. La porte reste close. Une lueur filtre entre les dalles disjointes.",
+      "choices": [
+        {
+          "text": "Descendre dans la crypte",
+          "effects": [
+            { "op": "set", "var": "lieu", "value": "cave" },
+            { "op": "set", "var": "ennemi", "value": "goblin" },
+            { "op": "set", "var": "adversaire", "value": "Gobelin des cavernes" },
+            { "op": "set", "var": "titre", "value": "Sous la voûte" },
+            { "op": "set", "var": "legende", "value": "La crypte de Karn" },
+            { "op": "set", "var": "rencontre", "value": "Une lame racle la pierre. Au pied du pont, un gobelin glisse une clef de cuivre dans sa ceinture.\n\nIl vous a vu. Son sourire découvre deux crocs jaunes." },
+            { "op": "set", "var": "assaut", "value": "Le gobelin lève sa lame. À vous de frapper." }
+          ],
+          "next": "karn_rencontre"
+        },
+        {
+          "text": "Suivre le sentier des bois",
+          "effects": [
+            { "op": "set", "var": "lieu", "value": "forest" },
+            { "op": "set", "var": "ennemi", "value": "wolf" },
+            { "op": "set", "var": "adversaire", "value": "Loup des remparts" },
+            { "op": "set", "var": "titre", "value": "Le gardien des bois" },
+            { "op": "set", "var": "legende", "value": "Le bois des Cendres" },
+            { "op": "set", "var": "rencontre", "value": "Les oiseaux se taisent. Un loup immense sort des fougères.\n\nUne clef de cuivre tinte contre son collier. La bête se ramasse et bondit." },
+            { "op": "set", "var": "assaut", "value": "Le loup bondit. À vous de frapper." }
+          ],
+          "next": "karn_rencontre"
+        },
+        {
+          "text": "Fouiller les dalles",
+          "condition": {"not":{"flag":"fouille"}},
+          "flag":"fouille",
+          "roll":{
+            "dice":"1d20", "stat":"perception", "difficulty":12,
+            "bonuses":{"Instinct":2,"Nécessaire d’investigation":2},
+            "success_next":"karn_cache", "failure_next":"karn_poussiere",
+            "success_effects":[{"op":"add","var":"potions","value":1}],
+            "critical_success_effects":[{"op":"add","var":"couronnes","value":5},{"op":"set","var":"fouille_critique","value":1}],
+            "critical_failure_effects":[{"op":"sub","var":"couronnes","value":1},{"op":"set","var":"fouille_critique","value":1}]
+          }
+        }
+      ]
+    },
+    {
+      "id":"karn_cache",
+      "heading":"La sacoche du veilleur",
+      "illustration":"res://assets/combat/forest.png",
+      "text":["Sous une dalle, vous trouvez une potion de soin enveloppée dans un avis de recherche. Le visage est le vôtre. Le portrait vous vieillit de dix ans.",
+        {"condition":{"var":"fouille_critique","op":"eq","value":1},"text":"Cinq couronnes tombent du papier. Un acompte, sans doute."}],
+      "next":"karn_route"
+    },
+    {
+      "id":"karn_poussiere",
+      "heading":"La poussière des morts",
+      "illustration":"res://assets/combat/forest.png",
+      "text":["Vous dégagez une vieille botte. Le pied est encore dedans. Vous remettez le tout en place.",
+        {"condition":{"var":"fouille_critique","op":"eq","value":1},"text":"Une couronne glisse de votre poche et disparaît entre les dalles."}],
+      "next":"karn_route"
+    },
+    {
+      "id": "karn_rencontre",
+      "chapter": "Chapitre II",
+      "heading": "{titre}",
+      "illustration": "res://assets/combat/{lieu}.png",
+      "character": "res://assets/combat/{ennemi}.png",
+      "caption": "{legende}",
+      "text": "{rencontre}",
+      "choices": [
+        {
+          "text": "☠  Engager le combat · Risque de mort",
           "effects": [
             { "op": "set", "var": "habilete", "value": 9 },
             { "op": "set", "var": "endurance", "value": 12 },
@@ -17,10 +114,28 @@
     },
     {
       "id": "test_combat_duel",
-      "text": "Le duel commence.",
       "combat": {
-        "enemy_name": "Gobelin des cavernes",
+        "background": "res://assets/combat/{lieu}.png",
+        "player_portrait": "res://assets/combat/{heros}.png",
+        "enemy_portrait": "res://assets/combat/{ennemi}.png",
+        "player_name": "{nom}",
+        "enemy_name": "{adversaire}",
+        "opening": "{assaut}",
         "enemy_skill": 6,
+        "d20": {
+          "enemy": {"pv": 22, "agilite": 3, "force": 3, "weapon": 3, "armor": 1},
+          "variants": {"wolf": {"pv": 19, "agilite": 5, "force": 3, "weapon": 4}},
+          "flee": "karn_route",
+          "flee_bonus": [{"op":"add","var":"potions","value":1}],
+          "dialogue": {
+            "goblin": {
+              "Intimider": {"dc":15, "next":"test_combat_victoire", "success":"Le gobelin lâche la clef et détale."},
+              "Persuader": {"dc":14, "next":"test_combat_victoire", "success":"Le gobelin vous confie la clef."},
+              "Corrompre": {"price":20, "next":"test_combat_victoire", "success":"Le gobelin vous vend la clef."},
+              "Reddition": {"dc":11, "next":"test_combat_victoire", "success":"Il dépose les armes et la clef."}
+            }
+          }
+        },
         "enemy_stamina": 9,
         "player_skill_var": "habilete",
         "player_stamina_var": "endurance",
@@ -31,13 +146,19 @@
     },
     {
       "id": "test_combat_victoire",
-      "text": "Le gobelin s'effondre, vaincu.",
-      "end": { "type": "victory", "title": "Vous avez triomphé du gobelin." }
+      "text": "La voie est libre.",
+      "end": {
+        "type": "victory",
+        "title": "La clef de Karn est à vous."
+      }
     },
     {
       "id": "test_combat_defaite",
       "text": "Vos forces vous abandonnent.",
-      "end": { "type": "death", "title": "Vaincu par le gobelin." }
+      "end": {
+        "type": "death",
+        "title": "La dernière cloche a sonné."
+      }
     }
   ]
 }

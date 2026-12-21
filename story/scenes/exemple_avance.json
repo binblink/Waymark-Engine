@@ -3,8 +3,8 @@
     {
       "id": "rencontre_gobelin",
       "text": "Un gobelin des cavernes surgit devant vous, arme au clair. Il vous barre l'unique passage vers la salle du trésor.",
-      "illustration": "res://assets/scenes/couloir_ruines.png",
-      "character": "res://assets/characters/gobelin.png",
+      "illustration": "res://assets/combat/cave.png",
+      "character": "res://assets/combat/goblin.png",
       "choices": [
         {
           "text": "Attaquer le gobelin",

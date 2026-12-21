@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 100 100">
+<defs><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#b57931"/><stop offset=".4" stop-color="#fff3ba"/><stop offset=".67" stop-color="#e5be70"/><stop offset="1" stop-color="#935421"/></linearGradient></defs>
+<g fill="url(#metal)" stroke="#39220e" stroke-width="1.4">
+<g transform="rotate(45 50 50)"><path d="M50 -9L56 6L55 70L50 75L45 70L44 6Z"/><path fill="#81502a" stroke="none" d="M50 -4L54 8L53 64L50 68Z"/><path d="M46 74H54V95H46Z M50 91L57 98L50 105L43 98Z M30 65L40 70L50 65L60 70L70 65L67 74L54 75L50 80L46 75L33 74Z"/><path d="M47 80L53 83M47 85L53 88M47 90L53 93" fill="none"/></g><g transform="rotate(-45 50 50)"><path d="M50 -9L56 6L55 70L50 75L45 70L44 6Z"/><path fill="#81502a" stroke="none" d="M50 -4L54 8L53 64L50 68Z"/><path d="M46 74H54V95H46Z M50 91L57 98L50 105L43 98Z M30 65L40 70L50 65L60 70L70 65L67 74L54 75L50 80L46 75L33 74Z"/><path d="M47 80L53 83M47 85L53 88M47 90L53 93" fill="none"/></g>
+</g><path fill="#ffdf94" d="M50 10L52 20L59 22L52 24L50 34L48 24L41 22L48 20Z"/></svg>

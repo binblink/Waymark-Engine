@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/modules/theme_pack.gd" id="1"]
+[ext_resource type="Resource" path="res://scenes/book/themes/grimoire_theme.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "Grimoire"
+title = "Grimoire"
+author = "Waymark"
+skin = ExtResource("2")
+colors = {"ink":"Encre","button_color":"Boutons"}
+defaults = {"ink":"261a0d","button_color":"144541","font_size":27}
+allow_paper = true

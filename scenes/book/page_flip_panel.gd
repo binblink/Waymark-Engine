@@ -1,100 +1,108 @@
 class_name PageFlipPanel
-extends SubViewportContainer
+extends Control
 
-## Self-contained, optional page-turn effect. Wraps whatever content is
-## placed under get_content_root() in a SubViewport, then animates THIS
-## container (not the content) to simulate the page rotating around its
-## vertical spine edge. Content is swapped at the mid-animation point,
-## when the panel is edge-on and effectively invisible, so there's no
-## visible pop.
-##
-## Fully optional: set enabled = false (or leave it) and flip() becomes a
-## plain passthrough — callers never need to branch on whether the effect
-## is active. Everything about the *look* of the flip lives in
-## _apply_progress() below; upgrading to a real curl/shader later only
-## means replacing this one function.
-##
-## Uses signal .connect() rather than chained `await`s to sequence the
-## midpoint swap and completion — `await tween.finished` was observed to
-## never resolve in this node's context (reproducible even in isolation,
-## while a plain .connect() on the same signal fires reliably), so this
-## sidesteps that rather than depending on it.
-
-signal flip_finished()
+## One live spread and one frozen spread. The recto is the old right page,
+## the verso is the new left page. The spine stays fixed during the turn.
+signal flip_finished
 
 @export var enabled := true
-@export var duration := 0.45
-@export_range(0.0, 1.0) var shade_amount := 0.45
+@export_range(0.2, 2.0) var duration := 0.94
 
-@onready var _viewport: SubViewport = $Viewport
-@onready var _content_root: Control = $Viewport/ContentRoot
-
-var _tween: Tween
-var _flip_generation := 0
-var _pre_flip_mouse_filter: MouseFilter = MOUSE_FILTER_STOP
+@onready var _verso: BackBufferCopy = $Verso
+@onready var _leaf: MeshInstance2D = $Leaf
+@onready var _shadow: TextureRect = $Shadow
+var turning := false
+var _turn: Tween
 
 
 func _ready() -> void:
-	pivot_offset = size * 0.5
-	resized.connect(func() -> void: pivot_offset = size * 0.5)
+	_leaf.mesh = _paper_grid()
+	resized.connect(_sync_rect)
 
 
 func get_content_root() -> Control:
-	return _content_root
+	return $ContentRoot
 
 
-## Plays the flip and calls on_midpoint when the content underneath
-## should be swapped. Safe to call even if enabled is false or an
-## animation is already in progress — a new call always wins; any
-## in-flight flip's pending callbacks detect they've been superseded
-## (via _flip_generation) and quietly no-op instead of firing late.
-func flip(on_midpoint: Callable) -> void:
-	_flip_generation += 1
-	var my_generation := _flip_generation
+# Both sides use the same screen rectangle, including any letterboxing.
+func _screen_rect() -> Rect2i:
+	var rect := get_global_transform_with_canvas() * Rect2(Vector2.ZERO, size)
+	return Rect2i(rect.position.round(), rect.size.round())
 
-	if _tween:
-		_tween.kill()
 
-	if not enabled:
-		# Always leave the panel in a neutral, fully-visible state — this
-		# matters if enabled is toggled off while a previous flip was
-		# still mid-animation (or got superseded), not just on a clean start.
-		scale.x = 1.0
-		modulate = Color.WHITE
-		mouse_filter = _pre_flip_mouse_filter
-		on_midpoint.call()
-		flip_finished.emit()
+func _sync_rect() -> void:
+	var rect := _screen_rect()
+	_leaf.material.set_shader_parameter("page_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
+
+
+func flip(update_content: Callable) -> void:
+	if turning:
+		cancel()
+	turning = true
+	if enabled and DisplayServer.get_name() != "headless":
+		var screen := get_viewport().get_texture().get_image()
+		var rect := _screen_rect()
+		if screen and rect.has_area() and Rect2i(Vector2i.ZERO, screen.get_size()).encloses(rect):
+			var snapshot := ImageTexture.create_from_image(screen.get_region(rect))
+			_shadow.texture = snapshot
+			_leaf.texture = snapshot
+			_sync_rect()
+			_set_progress(0)
+			_verso.show()
+			_leaf.show()
+			_shadow.show()
+	update_content.call()
+	if not enabled or not _leaf.visible:
+		_finish()
 		return
-
-	_pre_flip_mouse_filter = mouse_filter
-	mouse_filter = MOUSE_FILTER_IGNORE
-
-	_tween = create_tween()
-	_tween.tween_method(_apply_progress, 0.0, 1.0, duration)
-	_tween.finished.connect(_on_tween_finished.bind(my_generation))
-
-	get_tree().create_timer(duration * 0.5).timeout.connect(
-		_on_midpoint_reached.bind(my_generation, on_midpoint)
-	)
+	_turn = create_tween()
+	_turn.tween_method(_set_progress, 0.0, 1.0, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_turn.tween_callback(_finish)
 
 
-func _on_midpoint_reached(my_generation: int, on_midpoint: Callable) -> void:
-	if my_generation != _flip_generation:
-		return
-	on_midpoint.call()
+func cancel() -> void:
+	if _turn:
+		_turn.kill()
+	_finish()
 
 
-func _on_tween_finished(my_generation: int) -> void:
-	if my_generation != _flip_generation:
-		return
-	scale.x = 1.0
-	modulate = Color.WHITE
-	mouse_filter = _pre_flip_mouse_filter
+func _set_progress(progress: float) -> void:
+	_shadow.material.set_shader_parameter("progress", progress)
+	_leaf.material.set_shader_parameter("progress", progress)
+
+
+func _finish() -> void:
+	_leaf.hide()
+	_shadow.hide()
+	_shadow.texture = null
+	_leaf.texture = null
+	_verso.hide()
+	turning = false
 	flip_finished.emit()
 
 
-func _apply_progress(progress: float) -> void:
-	var angle := progress * PI
-	scale.x = absf(cos(angle))
-	var shade: float = 1.0 - shade_amount * sin(angle)
-	modulate = Color(shade, shade, shade, 1.0)
+func _paper_grid() -> ArrayMesh:
+	# Strip order runs from the bound edge to the free edge. As the page
+	# lifts, the nearer strips cover the farther ones on both sides.
+	const COLS := 96
+	const ROWS := 24
+	var vertices := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for col in COLS + 1:
+		for row in ROWS + 1:
+			var uv := Vector2(float(col) / COLS, float(row) / ROWS)
+			vertices.append(Vector2(800, 27) + uv * Vector2(612, 782))
+			uvs.append(uv)
+			if col < COLS and row < ROWS:
+				var a := col * (ROWS + 1) + row
+				var b := a + ROWS + 1
+				indices.append_array(PackedInt32Array([a,b,b+1, a,b+1,a+1]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh

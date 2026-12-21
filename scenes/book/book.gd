@@ -27,6 +27,11 @@ func set_theme_resource(new_theme: BookTheme) -> void:
 	theme_resource = new_theme
 
 
+func set_headings(chapter: String, heading: String, caption: String) -> void:
+	if _layout and _layout.has_method("set_headings"):
+		_layout.set_headings(chapter, heading, caption)
+
+
 func set_page(text: String, choices: Array[String], illustration: Texture2D = null, character: Texture2D = null) -> void:
 	if _layout == null:
 		push_warning("Book.set_page() called before a theme with a layout_scene was applied.")
@@ -53,3 +58,7 @@ func _apply_theme() -> void:
 
 func _on_layout_choice_selected(index: int) -> void:
 	choice_selected.emit(index)
+
+func configure(style: Dictionary) -> void:
+	if _layout and _layout.has_method("configure"):
+		_layout.configure(style)

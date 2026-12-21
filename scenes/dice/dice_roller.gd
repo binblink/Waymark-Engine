@@ -23,17 +23,29 @@ var _rolling := false
 var _last_result := 0
 var _elapsed := 0.0
 var _final_result := 0
+var _launch := Button.new()
 
 
 func _ready() -> void:
 	_spin_timer.one_shot = true
 	_spin_timer.timeout.connect(_on_spin_tick)
 	_value_label.pivot_offset = _value_label.size / 2.0
+	add_child(_launch)
+	_launch.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_launch.text = "Lancer le dé"
+	_launch.hide()
+	_launch.pressed.connect(roll)
+
+
+func prompt() -> void:
+	_launch.show()
+	_launch.grab_focus()
 
 
 func roll() -> void:
 	if _rolling:
 		return
+	_launch.hide()
 	_rolling = true
 	_elapsed = 0.0
 	_final_result = randi_range(min_value, max_value)

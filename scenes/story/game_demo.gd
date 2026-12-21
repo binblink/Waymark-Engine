@@ -15,4 +15,10 @@ extends Control
 
 func _ready() -> void:
 	_dice_roller.visible = false
+	var session := preload("res://scripts/modules/session.gd").new()
+	add_child(session)
+	_narrative.session = session
+	if scene_file_path == "res://scenes/story/preview.tscn" and OS.is_debug_build():
+		_narrative.preview_id = FileAccess.get_file_as_string("res://.godot/waymark_preview.txt").strip_edges()
+	session.setup(_narrative, _book, StoryLoader.settings, not _narrative.preview_id.is_empty())
 	_narrative.start(_book, _dice_roller, _validation_dialog, _end_screen, _combat_controller, _combat_panel)

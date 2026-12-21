@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/modules/theme_pack.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/book/book_theme.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/terminal/terminal.tscn" id="3"]
+
+[sub_resource type="Resource" id="skin"]
+script = ExtResource("2")
+layout_scene = ExtResource("3")
+
+[resource]
+script = ExtResource("1")
+id = "Ambre"
+title = "Terminal ambre"
+author = "Waymark"
+skin = SubResource("skin")
+colors = {"terminal_color":"Texte","screen_color":"Écran","frame_color":"Cadre"}
+defaults = {"terminal_color":"ffc465","screen_color":"190e05","frame_color":"583617","font_size":26}
+allow_paper = false

@@ -1,0 +1,45 @@
+# Créer une histoire avec Story Editor
+
+Ouvre le project.godot de ce dossier. Si Story Editor est absent, vérifie que le plugin est actif dans les paramètres du projet, onglet Plugins.
+
+## Configurer le jeu
+
+Dans **Projet et modules**, sélectionne la première scène et le titre dans **Jeu**. Choisis un identifiant de sauvegarde différent pour chaque histoire. La sauvegarde automatique utilise le même emplacement que la sauvegarde manuelle. Active les deux pour enregistrer la progression en lecture, hors scène de départ, combat et fin.
+
+Dans **Interface**, choisis Grimoire ou Terminal. Les deux utilisent les mêmes scènes et les mêmes choix. Règle la couleur du terminal ou le papier et l’encre du livre. Les animations de lecture peuvent être désactivées.
+
+Dans **Bibliothèque**, associe une image du projet à un identifiant comme garde. Utilise @garde dans les scènes qui partagent ce portrait. Changer l’image du catalogue suffit pour toutes ces références. Dans **Son**, choisis les fichiers audio du projet. Chaque scène peut définir sa propre musique et son son d’entrée.
+
+## Créer un objet et une porte verrouillée
+
+1. Dans **Inventaire**, crée un objet cle avec une quantité initiale de 0. Pour réutiliser une variable numérique existante, choisis **Afficher dans la fiche** dans **Variables**.
+2. Sur la scène de découverte, ouvre **Règles de la scène**. Sur le choix de ramassage, ajoute un effet add de 1 sur cle.
+3. Sur le choix d’ouverture de la porte, ajoute une condition qui exige cle supérieur ou égal à 1. Pour consommer la clé, ajoute un effet sub de 1.
+4. Utilise **Valider**, puis **Jouer cette scène**. Pour tester la porte directement, donne à cle la valeur 1 dans **Variables → Valeurs de test uniquement**. Retire cette valeur pour essayer sans clé.
+
+## Tester un dé ou un combat
+
+Dans **Choix et règles**, utilise **Tester un dé** pour transformer un choix en jet. Indique un seul dé, par exemple 1d6, une caractéristique, la difficulté et les destinations de réussite et d’échec. Les effets communs s’appliquent aux deux résultats.
+
+Dans **Combat**, renseigne les combattants, les variables utilisées, les images et les destinations de victoire et de défaite. En test direct, initialise les caractéristiques que les scènes précédentes auraient données au joueur.
+
+Le test direct démarre sur la scène sélectionnée sans rejouer le chemin précédent. Les sauvegardes y sont désactivées. Pour vérifier la progression complète, lance le projet normalement avec F5.
+
+## Créer une variante sans code
+
+Dans **Projet et modules → Interface**, choisis Grimoire, Terminal ou Terminal ambre. Chaque thème conserve ses propres réglages après enregistrement. **Réinitialiser ce thème** restaure uniquement les valeurs du thème sélectionné.
+
+1. Personnalise les couleurs, la taille et la vitesse de lecture.
+2. Dans **Créer une variante**, donne un identifiant unique (par exemple studio_polar), un nom et un auteur.
+3. **Créer le dossier du thème** écrit immédiatement une ressource dans res://themes/pack_studio_polar/. Annuler la fenêtre ne supprime pas ce dossier.
+4. Applique et enregistre pour associer la variante à l’histoire. Lance le jeu avec F5.
+
+La variante reprend la mise en page de départ. Les images et les polices restent des références aux fichiers du projet. Une variante ne constitue donc pas encore un paquet autonome à distribuer.
+
+## Architecture des thèmes de lecture
+
+Le catalogue détecte les ressources res://themes/<dossier>/pack.tres. Conserve un identifiant stable entre versions. Le projet enregistre la sélection dans presentation et les personnalisations dans theme_options par identifiant. Le champ api décrit la compatibilité avec le moteur, version décrit la révision du contenu. Les réglages du projet ont priorité sur les valeurs du pack. Si le thème sélectionné manque, le lecteur essaie Grimoire sans effacer la sélection.
+
+La ressource theme_pack.gd référence un BookTheme et sa scène de lecture. La scène expose apply_theme, set_page et le signal choice_selected. Elle peut aussi exposer configure et set_headings. Les champs colors et defaults décrivent les couleurs modifiables et les valeurs initiales. Le catalogue ne gère ni les branches de l’histoire ni les sauvegardes. Une mise en page inédite demande encore une scène Godot.
+
+Pour la distribution, utiliser uniquement des ressources Godot de confiance. Les scènes peuvent exécuter des scripts. L’export actuel embarque tous les packs du projet. Avant commercialisation, prévoir un format de distribution sans scripts pour les variantes, un contrôle des dépendances et un export limité aux contenus nécessaires. Vérifier chaque pack dans un projet vierge, puis dans le jeu exporté.

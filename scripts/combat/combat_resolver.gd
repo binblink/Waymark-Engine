@@ -26,6 +26,15 @@ static func test_luck(luck_roll: int, current_luck: int) -> bool:
 	return luck_roll <= current_luck
 
 
+static func luck_percent(current_luck: int) -> int:
+	var successes := 0
+	for first in range(1,7):
+		for second in range(1,7):
+			if test_luck(first+second,current_luck):
+				successes += 1
+	return roundi(100.0 * successes / 36.0)
+
+
 ## Classic FF luck-adjusted damage: winning + Lucky doubles it, winning +
 ## Unlucky halves it (rounded down to 1); losing + Lucky softens it to 1,
 ## losing + Unlucky worsens it to 3.
