@@ -87,7 +87,7 @@ Quand le dernier s’en va, votre voisin a fini votre pain.
 
 Perrine, qui vient d’arriver, prend un morceau dans la corbeille du voisin et vous le tend.
 
-« Vous avez trouvé la couturière ? » vous demande Perrine.
+« Vous avez trouvé la couturière ? » demande-t-elle.
 
 « Oui. Et j’ai parlé au prêtre. »
 
@@ -183,7 +183,7 @@ Vous rallumez la bougie.
 
 Sur la table, à côté du lit, votre carnet est ouvert à la dernière page.
 
-Vous approchez la bougie.
+Vous approchez la flamme.
 
 Votre écriture.
 

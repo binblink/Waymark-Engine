@@ -100,7 +100,7 @@ Aldren ne répond pas tout de suite.
 
 « Vous savez ce que je me rappelle de cette messe ? Gaspard a gardé le manteau d’Isolde sur les genoux tout du long. »
 
-« Frère Aldren, c’est vous qui avez dit la messe. Est-ce qu’on a sonné pour elle ? »
+« Frère Aldren, est-ce qu’on a sonné pour elle ? »
 
 « Voilà une question que sa fille m’a posée, elle aussi. »
 

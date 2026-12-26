@@ -107,15 +107,19 @@ func _fill_left(text: String, initial: bool) -> String:
 			break
 		height -= line
 		cut = _cut(_left, text, initial, height)
-	# Prefer a paragraph boundary if it costs at most one line.
-	var paragraph := text.rfind("\n", cut)
-	if paragraph > 0 and paragraph < cut:
+	# Keep a sentence together when it costs at most one line on the left.
+	var boundary := cut
+	while boundary > 0 and boundary < text.length():
+		if text[boundary] == "\n" or (text[boundary] == " " and text[boundary - 1] in ".!?…»"):
+			break
+		boundary -= 1
+	if boundary > 0 and boundary < cut:
 		_write(_left, text.left(cut), initial)
 		var used := _left.get_content_height()
-		_write(_left, text.left(paragraph), initial)
-		_write(_body, text.substr(paragraph).strip_edges(), false)
+		_write(_left, text.left(boundary), initial)
+		_write(_body, text.substr(boundary).strip_edges(), false)
 		if used - _left.get_content_height() <= line + 2 and _left.get_content_height() >= 120 and _body.get_content_height() <= _body.size.y:
-			cut = paragraph
+			cut = boundary
 	_write(_left, text.left(cut).strip_edges(), initial)
 	return text.substr(cut).strip_edges()
 

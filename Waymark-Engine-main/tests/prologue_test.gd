@@ -180,6 +180,8 @@ func _ready() -> void:
 						get_viewport().get_texture().get_image().save_png("res://.godot/p_pli_long.png")
 					signed_copy.set_signature("Aloïs")
 			check(spread.continuation.is_empty(),id + " suite imprévue")
+			if id == "p_porte":
+				check(not spread._body.get_parsed_text().begins_with("lanterne s’arrête."), "Phrase de la lanterne coupée")
 			if spread._left.visible and spread.is_linear:
 				check(spread._left.get_content_height() >= 500, id + " marge basse excessive")
 			if not spread.is_linear:

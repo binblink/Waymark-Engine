@@ -86,7 +86,7 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		var report := {"libre":"La route est libre. On a rapporté la charrette à son propriétaire.","patures":"Les familles ont pris le chemin des pâtures. Les hommes du péage sont toujours là.","couple":"Huit couronnes pour faire passer le couple. La file n’a pas bougé.","defaite":"J’ai repris connaissance dans le fossé. La femme aux chaises m’a rendu ce carnet.","bloque":"Le couple est rentré au Sanglier. La route est toujours barrée."}
 		result.append({"title":"Le péage", "text":report[v.peage]})
 	if v.has("fer"):
-		var order := {"deux":"Les deux commandes seront prêtes.","gonds":"L’homme aux gonds aura ses deux pièces. Les muletiers ont repris leur argent.","fers":"L’homme aux gonds a repris son argent. Les mules auront leurs fers.","mensonge":"Cinq couronnes pour faire porter le chapeau à l’apprentie. J’ai pris l’argent.","aucun":"J’ai laissé le maître régler ses comptes."}
+		var order := {"deux":"Les deux commandes seront prêtes.","gonds":"Les gonds seront prêts. Le muletier a repris son argent.","fers":"L’homme aux gonds a repris son argent. Les mules auront leurs fers.","mensonge":"Cinq couronnes pour faire porter le chapeau à l’apprentie. J’ai pris l’argent.","aucun":"J’ai laissé le maître régler ses comptes."}
 		result.append({"title":"La forge","text":order[v.fer]})
 	if v.get("moulin_visite",0):
 		var rings := "La meunière cherche le propriétaire d’une alliance trouvée dans la farine. Elle a servi deux tasses. Je ne suis pas resté.\n\nLa marche du seuil est usée à gauche."

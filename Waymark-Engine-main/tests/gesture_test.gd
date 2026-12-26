@@ -43,7 +43,8 @@ func run() -> void:
 		if delta.length()>0: assert(die.velocity.dot(delta)>0)
 		if delta.length()==12: assert(die.velocity.length()<1500)
 		expected += 1
-		await check_landing(expected)
+		if not await check_landing(expected):
+			return
 	die.prepare(false)
 	await process_frame
 	var button: Button = die.launch_button
@@ -54,17 +55,27 @@ func run() -> void:
 	mouse(center,true)
 	mouse(center,false)
 	assert(die.rolling)
-	await check_landing(expected+1)
+	if not await check_landing(expected+1):
+		return
 	die.prepare(true)
 	assert(die.rolling and not die.launch_button.visible)
-	await check_landing(expected+2)
+	if not await check_landing(expected+2):
+		return
 	print("D20 GESTURES PASS")
 	quit()
 
-func check_landing(expected: int) -> void:
-	for frame in 180:
-		if die.value: break
+func check_landing(expected: int) -> bool:
+	# The die moves in simulation time, independent of render frequency.
+	var timeout := create_timer(3.0)
+	while not die.value and timeout.time_left > 0:
 		await process_frame
-	assert(hits==expected and die.value in range(1,21))
-	assert(die.model.gem.basis.is_equal_approx(die.model.orientations[die.value-1]))
-	assert(die.position.is_equal_approx(die.clamp_center(die.position+die.HALF)-die.HALF))
+	if hits != expected or die.value not in range(1,21):
+		push_error("Lancer %d, signaux reçus %d, face %d" % [expected,hits,die.value])
+	elif not die.model.gem.basis.is_equal_approx(die.model.orientations[die.value-1]):
+		push_error("Orientation incorrecte du dé")
+	elif not die.position.is_equal_approx(die.clamp_center(die.position+die.HALF)-die.HALF):
+		push_error("Dé hors du plateau")
+	else:
+		return true
+	quit(1)
+	return false

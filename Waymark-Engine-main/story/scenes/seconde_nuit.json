@@ -100,7 +100,7 @@
     {
       "id": "i1_tournee",
       "heading": "",
-      "text": "Quand le dernier s’en va, votre voisin a fini votre pain.\n« Vous en vouliez encore ? » demande-t-il.\nPerrine, qui vient d’arriver, prend un morceau dans la corbeille du voisin et vous le tend.\n« Vous avez trouvé la couturière ? » vous demande Perrine.\n« Oui. Et j’ai parlé au prêtre. »\n« Ah. »\nElle tire sa chaise près de la fenêtre.\n« Vous devinez ce qu’il m’a dit ? » demandez-vous.\n« Sur le garçon ? Rien. À sa mère non plus. »\nPerrine pose sa sacoche sur la table. Une feuille de sauge est restée prise dans la boucle.\n« Je reviens de chez Ysilde. La couturière y est passée avant moi. »",
+      "text": "Quand le dernier s’en va, votre voisin a fini votre pain.\n« Vous en vouliez encore ? » demande-t-il.\nPerrine, qui vient d’arriver, prend un morceau dans la corbeille du voisin et vous le tend.\n« Vous avez trouvé la couturière ? » demande-t-elle.\n« Oui. Et j’ai parlé au prêtre. »\n« Ah. »\nElle tire sa chaise près de la fenêtre.\n« Vous devinez ce qu’il m’a dit ? » demandez-vous.\n« Sur le garçon ? Rien. À sa mère non plus. »\nPerrine pose sa sacoche sur la table. Une feuille de sauge est restée prise dans la boucle.\n« Je reviens de chez Ysilde. La couturière y est passée avant moi. »",
       "choices": [
         {
           "text": "« C’est qui, Ysilde ? »",
@@ -194,7 +194,7 @@
       "id": "i1_reveil_cloches",
       "heading": "",
       "text": [
-        "Vous ouvrez les yeux.\nIl fait noir.\nQuelque chose vous a réveillé.\nLes cloches.\nVous vous redressez et attendez que la dernière vibration s’éteigne.\nVous rallumez la bougie.\nSur la table, à côté du lit, votre carnet est ouvert à la dernière page.\nVous approchez la bougie.\nVotre écriture.\nVous en êtes certain.\nPourtant, vous n’avez aucun souvenir d’avoir écrit ces quelques lignes.",
+        "Vous ouvrez les yeux.\nIl fait noir.\nQuelque chose vous a réveillé.\nLes cloches.\nVous vous redressez et attendez que la dernière vibration s’éteigne.\nVous rallumez la bougie.\nSur la table, à côté du lit, votre carnet est ouvert à la dernière page.\nVous approchez la flamme.\nVotre écriture.\nVous en êtes certain.\nPourtant, vous n’avez aucun souvenir d’avoir écrit ces quelques lignes.",
         "Demain, dormir chez Ysilde.\nLes cloches n’y prennent pas les souvenirs.\nC’est Perrine qui me l’a dit.",
         "Vous relisez la dernière phrase.\nPuis une troisième fois.\nVous refermez lentement le carnet.\n« Merde. »"
       ],

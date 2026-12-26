@@ -5,6 +5,7 @@ const LABELS := {
 	"i1_carte":"Marché · les trois détours",
 	"forge_marche":"Forge · négocier une épée",
 	"i1_peage":"Route du sud · le péage",
+	"i1_refus_route":"Péage · face au chef",
 	"i1_bandits":"Péage · combat",
 	"i1_forge":"Forge · les deux commandes",
 	"i1_gabarit":"Forge · mesurer les bandes",
@@ -37,7 +38,8 @@ const LABELS := {
 	"i1_matin":"Réveil",
 	"i1_gaspard":"Gaspard",
 	"i1_arrivee":"Auberge",
-	"p_route":"Prologue"
+	"p_route":"Prologue",
+	"p_porte":"Prologue · la porte de Brumeval"
 }
 var states: Dictionary
 var game
@@ -48,7 +50,7 @@ func _ready() -> void:
 	if not OS.has_feature("editor"):
 		return
 	states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
-	for id in ["i1_peage","i1_bandits","i1_forge","i1_gabarit","i1_rembourser","i1_moulin"]:
+	for id in ["i1_peage","i1_refus_route","i1_bandits","i1_forge","i1_gabarit","i1_rembourser","i1_moulin"]:
 		var start_state: Dictionary = states.i1_carte.duplicate(true)
 		start_state.scene = id
 		states[id] = start_state

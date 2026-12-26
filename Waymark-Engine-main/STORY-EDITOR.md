@@ -29,6 +29,10 @@ Dans **Bibliothèque**, associe une image du projet à un identifiant comme gard
 3. Sur le choix d’ouverture de la porte, ajoute une condition qui exige cle supérieur ou égal à 1. Pour consommer la clé, ajoute un effet sub de 1.
 4. Utilise **Valider**, puis **Jouer cette scène**. Pour tester la porte directement, donne à cle la valeur 1 dans **Variables → Valeurs de test uniquement**. Retire cette valeur pour essayer sans clé.
 
+## Ajouter une indication sous un choix
+
+Dans le JSON du choix, ajoute le champ facultatif `"hint": "Puissante · dégâts × 1,5"` à côté de `"text": "Frapper fort"`. Le grimoire affiche cette indication en plus petit et en doré sur la deuxième ligne du bouton. Elle ne modifie aucun jet. La difficulté affichée tient déjà compte de `roll.modifier`. Pour vérifier le résultat, ouvre `Tester_Karn.tscn`, lance **F6** et sélectionne **Colin · attaque**.
+
 ## Tester un dé ou un combat
 
 Dans **Choix et règles**, utilise **Tester un dé** pour transformer un choix en jet. Indique un seul dé, par exemple 1d6, une caractéristique, la difficulté et les destinations de réussite et d’échec. Les effets communs s’appliquent aux deux résultats.

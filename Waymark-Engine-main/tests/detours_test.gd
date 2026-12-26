@@ -56,6 +56,8 @@ func play(path: String) -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var spread = layout._spread
+		if target == "i1_refus_route":
+			check(not spread._body.get_parsed_text().begins_with("mains."), "Phrase des rênes coupée")
 		check(spread.continuation.is_empty(),"Suite inattendue")
 		check(spread._choices.size.y <= spread._actions.size.y+1 or spread.is_linear,"Choix coupés")
 		check(spread._body.get_content_height() <= spread._body.size.y+1,"Texte coupé")

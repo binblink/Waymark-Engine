@@ -352,9 +352,9 @@ Colin revient chercher la clé. En passant devant vous, il glisse le papier moui
 
 « Faudra demander au frère Aldren, dit Tobin. Tout ce que j’ai pu récupérer, moi, c’est la corde. »
 
-« Vous étiez là quand ils l’ont démontée ? »
+« Vous étiez là quand ils ont descendu la cloche ? »
 
-« Je l’ai rachetée le mois dernier. Un marchand de reliques. Le vendeur m’a juré sur sa tête qu’elle était unique. »
+« La corde, je l’ai rachetée le mois dernier. Un marchand de reliques. Le vendeur m’a juré sur sa tête qu’elle était unique. »
 
 « Vous l’avez toujours ? »
 

@@ -22,7 +22,7 @@ Vous rallumez la bougie.
 
 Sur la table, à côté du lit, votre carnet est ouvert à la dernière page.
 
-Vous approchez la bougie.
+Vous approchez la flamme.
 
 Votre écriture.
 

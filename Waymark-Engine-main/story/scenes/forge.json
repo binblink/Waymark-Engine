@@ -218,10 +218,10 @@
     {
       "id": "i1_rembourser",
       "heading": "",
-      "text": "Le forgeron sort les deux reçus de son tablier.\n« Si je rends un acompte, il reste assez de fer pour honorer l’autre commande. »\n« Je pars demain à l’aube, dit le muletier. Si je livre pas à temps, je suis pas payé. Vous leur expliquerez ça, à mes gars ? »\nL’homme aux gonds pose les deux morceaux de fer sur l’enclume.\n« Ma sœur vit seule. Ça fait trois nuits qu’elle dort avec sa commode contre la porte. Vous voulez que je lui dise quoi, ce soir ? »\nL’apprentie pousse les reçus de votre côté de l’enclume.",
+      "text": "Le forgeron sort les deux reçus de son tablier.\n« Si je rends un acompte, il reste assez de fer pour honorer l’autre commande. »\n« Je pars demain à l’aube, dit le muletier. Si je livre pas à temps, je suis pas payé. Vous leur expliquerez ça, à mes gars ? »\nL’autre client pose ses gonds cassés sur l’enclume.\n« Ma sœur vit seule. Ça fait trois nuits qu’elle dort avec sa commode contre la porte. Vous voulez que je lui dise quoi, ce soir ? »\nL’apprentie pousse les reçus de votre côté de l’enclume.",
       "choices": [
         {
-          "text": "Rembourser les muletiers et livrer les gonds.",
+          "text": "Rembourser le muletier et livrer les gonds.",
           "next": "i1_forge_issue",
           "effects": [
             {
@@ -306,7 +306,7 @@
             "op": "eq",
             "value": "mensonge"
           },
-          "text": "Vous racontez avoir croisé la livraison. L’apprentie vous écoute jusqu’au bout.\n« Elle était de quelle couleur, la mule ? »\nLe maître vous coupe la parole.\n« Ça suffit. Retourne au travail. »\nElle décroche son tablier et le pose sur le comptoir."
+          "text": "Vous racontez avoir croisé la livraison. L’apprentie vous écoute jusqu’au bout.\n« Elle était de quelle couleur, la mule ? »\nLe maître vous coupe la parole.\n« Ça suffit. Retourne au travail. »\nElle renoue son tablier sans vous quitter des yeux."
         },
         "Un client vous cède sa place devant le comptoir. Il reste quelques articles à vendre."
       ],

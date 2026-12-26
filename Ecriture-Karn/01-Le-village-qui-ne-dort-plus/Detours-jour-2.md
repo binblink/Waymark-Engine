@@ -138,7 +138,7 @@ Vous descendez dans le fossé. Votre botte accroche une ficelle. Une clochette t
 
 Il appelle un garçon qui traîne près des bœufs et lui ordonne de ramener les bêtes sur le chemin. Lui-même va fermer la clôture à clé.
 
-La femme aux chaises vous attend toujours, assise sur sa chaise.
+La femme aux chaises vous attend toujours, assise sur l’une d’elles.
 
 - « Faites voir ce reçu. » → Le reçu
 - Parler au chef. → La barrière
@@ -453,13 +453,13 @@ Le forgeron sort les deux reçus de son tablier.
 
 « Je pars demain à l’aube, dit le muletier. Si je livre pas à temps, je suis pas payé. Vous leur expliquerez ça, à mes gars ? »
 
-L’homme aux gonds pose les deux morceaux de fer sur l’enclume.
+L’autre client pose ses gonds cassés sur l’enclume.
 
 « Ma sœur vit seule. Ça fait trois nuits qu’elle dort avec sa commode contre la porte. Vous voulez que je lui dise quoi, ce soir ? »
 
 L’apprentie pousse les reçus de votre côté de l’enclume.
 
-- Rembourser les muletiers et livrer les gonds. → Le règlement
+- Rembourser le muletier et livrer les gonds. → Le règlement
 - Rembourser l’homme aux gonds et ferrer les mules. → Le règlement
 - Chercher une autre solution. → Le coffre
 
@@ -503,7 +503,7 @@ Le maître vous coupe la parole.
 
 « Ça suffit. Retourne au travail. »
 
-Elle décroche son tablier et le pose sur le comptoir.
+Elle renoue son tablier sans vous quitter des yeux.
 
 Un client vous cède sa place devant le comptoir. Il reste quelques articles à vendre.
 
@@ -644,6 +644,6 @@ Elle se retourne pour regarder derrière elle.
 
 Vous notez les initiales dans votre carnet. Sur la grande bague, M et H. Sur la petite, H et M.
 
-En sortant, vous manquez vous tordre la cheville. La marche du seuil est creusée à gauche. À droite, on voit encore les traces du ciseau.
+En sortant, vous manquez de vous tordre la cheville. La marche du seuil est creusée à gauche. À droite, on voit encore les traces du ciseau.
 
 - Revenir sur la place. → La carte
