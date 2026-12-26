@@ -1,0 +1,230 @@
+# Quêtes annexes · Les dix détours de Brumeval
+
+[Sommaire](README.md) · [Calendrier](05-Chapitres.md#calendrier-de-travail) · [Règles de mémoire](08-Memoire.md)
+
+**Document de travail.** Le calendrier principal, les appels et les conditions des six fins restent ceux de la bible. Les nouveaux personnages, prix et conséquences ci-dessous sont proposés pour le découpage. La charrette, la maison de Lise et la sacoche développent des rencontres déjà prévues. Le joueur peut ignorer les dix détours.
+
+## Quand laisser le joueur explorer
+
+| Jour | Ouverture | Détours et retours | Ce qui fait avancer le récit |
+|---|---|---|---|
+| 1 | Route du sud puis auberge | Apercevoir la charrette avant la rencontre avec Anselme. Entendre un couple se disputer le prix du passage. | Monter se coucher. Aucune mission à accepter ce soir. |
+| 2 | Depuis le marché | Entraînement facultatif avec Colin dans la cour du poste avant de choisir la route du sud. Forge et cimetière. Premiers indices au moulin. Le mari de la charrette témoigne au marché, même si le chasseur évite la route. Chez Berthe, promesse à Perrine au souper. | Rentrer souper clôt les affaires du péage et de la forge. Le souper et le carnet ont lieu dans tous les cas. |
+| 3 | Sacoche au réveil, puis retour de chez Ysilde si le chasseur reste | Moulin, lavoir, maison de Lise. Chez Aubin, amorce de la chasse aux loups. Conserver la visite sous l’église. | Rejoindre la cabane clôt les trois affaires du village. Le secours au gué reste commun. |
+| 4 | Départ de Lise puis préparatifs **avant** le manoir | Marchand de reçus, loups à la lisière. Autoriser les deux dans chaque ordre. | Entrer au manoir. L’inventaire du clerc a déjà eu lieu. Après la patrouille privée, retour direct chez Ysilde. |
+| 5 | Après Marrek, sur le sentier commun du ravin | Avis de recherche. Dans Karn, retrouver les traces de Mathilde. Après les retrouvailles avec Éléonore, rendre la sacoche si le chasseur reste. | Franchir la brèche clôt la prime. Rejoindre les catacombes clôt le détour de Mathilde. Le retour immédiat avec Éléonore reste libre. |
+| 6 | Clocher et épilogues | Aucun nouveau détour. Réutiliser seulement les conséquences compatibles avec la fin. | Le choix du joueur au clocher. |
+
+Avant chaque départ définitif, nommer dans la prose les affaires découvertes encore ouvertes. À chaque retour, masquer les scènes terminées et conserver les autres visites. L’ordre des détours ne déclenche ni nuit ni appel. Ne jamais bloquer « Poursuivre » derrière une dépense ou une victoire.
+
+### Prendre la mesure de Colin · Jour 2
+
+Au marché, Colin cherche quelqu’un pour montrer aux recrues comment on tombe sans se casser le poignet. L’option « Lui donner une leçon » mène à la cour du poste. Colin rejoint ensuite la grille pour son service. « Je tiens à mes poignets » rend la main immédiatement. L’offre reste accessible jusqu’au souper.
+
+Trois échanges au bâton, à interrompre à tout moment. Le joueur lance son dé par clic ou geste. Colin montre la différence entre attaque normale et puissante, annonce un coup appuyé pour laisser essayer la garde ou l’esquive, puis offre une ouverture. On peut en profiter, parlementer ou poser son bâton. Il commente le résultat obtenu, même sur un 1. Terminer après le troisième échange, sans exiger de victoire.
+
+Utiliser une copie des combattants, sans consommation de ressources, prime, blessure ni page sanglante. La rencontre commune à la grille, la confidence militaire, le rapport du gué et les conditions de passage chez Marrek restent inchangés. Cette initiation facultative de quelques minutes est hors décompte des dix détours.
+
+## Les dix propositions
+
+Les durées visent une première lecture avec décisions. Elles excluent les scènes communes, les retours en arrière et les autres branches d’une même décision. Les seuils suivent les [règles du jeu](06-Jeu.md). Tous les jets du chasseur restent manuels.
+
+### 1 · La charrette du sud — 15 min
+
+**Jour 2 · Route du sud · Combat possible.** Des hommes ont dressé une barrière avec les ridelles de la charrette. Ils vendent aux familles une protection jusqu’au prochain tournant. Au tournant, un autre homme réclame la même somme. Le couple de l’auberge a déjà payé une fois.
+
+Depuis le fossé, repérer un second guetteur (Perception 12) pour prévenir les familles et leur indiquer le chemin des pâtures. En cas d’échec, le guetteur bloque le sentier des pâtures. Autre piste, examiner le laissez-passer du couple et sa mention « jusqu’à la sortie de la vallée », puis emprunter le talus, obtenir du deuxième collecteur son prix pour la route entière et lui annoncer qu’un rival encaisse déjà à sa place. Chacun croit l’autre en train de garder sa part. Les familles profitent de la dispute pour lever la barrière. Plus vite, payer 8 couronnes pour le couple, intimider le premier groupe (Force 12) ou combattre. Un échec laisse la possibilité de battre en retraite.
+
+**Retour.** Si les familles passent par les pâtures, les hommes restent devant une barrière déserte. Si le péage tombe, les charrettes reprennent la route et Berthe reçoit enfin son tonneau de sel. Si le chasseur ne paie que pour le couple, leur table est vide mais la file demeure. Sinon ils remettent leur départ.
+
+**Témoignage commun, indépendant du détour.** La charrette à roue cerclée de cuivre appartient au survivant. Dans l’extrait jouable, les hommes du péage ont gardé le cheval au pré la journée et l’ont ramené à la charrette le soir. Dès la tombée de la nuit, les hommes du péage rentrent se mettre au sec. Le chasseur ne les a donc pas vus la veille, qu’il ait examiné la roue ou contourné la charrette. Le mari a récupéré son cheval au matin du jour 2 en payant le fourrage. Le foin frais est visible sur la route si on examine la charrette. Les bandits ont récupéré les ridelles après son départ à pied avec sa femme. Au marché du jour 2, le chasseur peut décrire la charrette aperçue la veille. Sinon le mari décrit lui-même la roue et explique pourquoi ils ont continué à pied. Seule sa femme a entendu l’appel à deux jours de marche. Le couple de l’auberge est une autre famille.
+
+### 2 · Le prix du fer — 7 min
+
+**Jour 2 · Forge · Marchandage.** Le fer attendu hier n’est pas arrivé. Le maître a encaissé deux acomptes. Il voudrait que son apprentie endosse la faute.
+
+Le muletier doit partir à l’aube du jour 3 avec ses mules ferrées. S’il livre en retard, il ne sera pas payé. L’homme aux gonds apporte les deux gonds cassés de la porte de sa sœur. Depuis trois nuits, elle bloque sa porte avec une commode. Le matin du jour 3, si les gonds ont été livrés, on entend la porte s’ouvrir et se refermer à côté du Sanglier.
+
+Faire restituer un acompte au client de son choix, négocier le rachat de vieux clous aux muletiers (Éloquence 12) ou calculer comment découper les chutes (Intelligence 12). Chacune des deux réussites sauve les deux commandes. Sans jet, comparer le gabarit au bon de livraison. Chaque bande de dix pouces, une fois redressée, suffit pour un gond de neuf pouces, boucle comprise. Une tentative ratée ferme cette approche seule. Le maître propose aussi 5 couronnes pour accuser l’apprentie.
+
+**Retour.** Au matin du jour 3, montrer les gonds neufs ou entendre les sabots ferrés, les deux si chacun a obtenu son dû. Si le chasseur a accepté l’argent, l’apprentie réclame sa paie devant les clients et quitte la forge. Sans intervention, les commandes restent en souffrance. L’achat ordinaire d’équipement conserve ses tarifs et son jet unique.
+
+### 3 · Les deux alliances — 15 min
+
+**Jours 2 et 3 · Moulin · Enquête et choix intime.** Une meunière porte deux alliances à un cordon. Elle a trouvé la seconde dans la farine et veut retrouver son propriétaire. Elle ne se souvient d’aucun mari. En attendant que l’eau chauffe, elle sort deux tasses. Vous lui dites que vous ne restez pas. Elle vous regarde, surprise. « Je sais. » Le joueur peut remarquer les initiales à l’intérieur des deux anneaux. S’il manque l’amorce, la meunière est encore au moulin le jour 3 et reprend sa demande.
+
+Après la visite chez Ysilde, identifier la page de l’emprunt en reconstituant les comptes (Intelligence 12) ou suivre les initiales des bagues jusqu’à la signature, en examinant les deux anneaux puis le registre. En cas d’échec, on peut encore comparer les initiales. Laisser au joueur le soin de faire le rapprochement. Le mur cite Hugues, meunier qui boite à gauche. Une marche est creusée du même côté. Dans le livre de comptes, les deux époux ont signé ensemble un emprunt pour leur moulin. La meunière seule décide si elle veut lire les lettres retrouvées dans le livre. Le chasseur peut lui montrer l’acte, lui laisser la liasse fermée ou repartir avec son silence.
+
+**Retour.** Si elle connaît le lien, elle demande au chasseur d’écrire le nom de son mari en grosses lettres et cloue le papier au-dessus de son lit. Si elle a reçu les lettres seules, une enveloppe ouverte repose près de la balance. Sinon elle continue à chercher le propriétaire. Hugues est l’appelé 11. Sa femme était au moulin, sur les terres du pacte, aux appels 11 à 13. Elle peut apprendre qu’elle est mariée sans retrouver le souvenir de son mariage.
+
+> — Il chantait comment ?
+>
+> Vous repensez à la fiche sur le mur d’Ysilde.
+>
+> — Il paraît que le moulin couvrait une bonne partie du bruit.
+
+### 4 · La voix du lavoir — 12 min
+
+**Jour 3 · Lavoir en contrebas du cimetière · Exploration et danger.** Tobin a entendu une femme appeler au secours derrière la grille d’évacuation. Le chasseur distingue à son tour deux mots entre les coups de l’eau. « Ouvrez… pitié… » À chaque reprise, la femme reprend son souffle au même endroit. Tobin veut briser la grille. La crue emporterait les deux hommes.
+
+Tobin tend une corde à la lavandière pour qu’elle garde la tête hors de l’eau. Observer la roue en amont et le linge accroché à ses pales. On peut gagner le déversoir par la poutre (Agilité 12) ou soulever le contrepoids avec Tobin (Force 12). Sur un échec, le chasseur se rattrape, perd 2 PV sans descendre sous 1 et peut encore chercher le chemin sec. En suivant la rigole jusqu’au jardin du fossoyeur, on découvre la trappe de visite. Faire le tour permet d’ouvrir la trappe sans jet. La lavandière a la cheville prise sous un panier coincé dans le conduit. À chaque tour, la roue envoie une vague contre son visage. Depuis la trappe, dégager le panier à la gaffe. Depuis le déversoir, bloquer la roue avec le frein. La voie du contrepoids relève la vanne de dérivation. Dans les deux derniers cas, la baisse du courant permet à la lavandière de soulever le panier. Tobin la hisse sur la berge.
+
+**Retour.** La lavandière reprend son souffle sur la berge. Tobin la couvre de son manteau. Le frein finit par immobiliser la roue. De l’autre côté de la grille, la même voix supplie encore une fois qu’on ouvre. Puis plus rien. Le chasseur peut consigner la phrase ou refermer le carnet. Si le joueur passe son chemin, Tobin hèle les gens du jardin et la lavandière est secourue hors scène. Aucun appel supplémentaire, aucun nom prononcé. Cet écho des supplications de Karn ne révèle ni le rite ni l’identité de la prochaine victime.
+
+### 5 · La maison de personne — 12 min
+
+**Jours 2 à 4 · Maison de Lise · Combat possible.** Deux hommes misent sur la peur de l’oubli pour emporter une malle en plein jour. Lise est toujours au fournil. La preuve tient dans un détail du pain acheté la veille. Voir la [fiche dialoguée](#jour-2--la-marque-du-pain) ci-dessous. Le départ de Lise et son appel chez sa sœur restent fixes.
+
+### 6 · Les loups ne sonnent pas les cloches — 15 min
+
+**Jours 3 et 4 · Atelier puis lisière · Pistage et combat possible.** Aubin a reçu trois bottes à ressemeler, toutes déchirées au talon. Il pense que les loups chassent les voyageurs. Le lendemain, sa boutique est fermée. Même sans avoir vu les bottes, l’avis de prime sur la porte permet de commencer.
+
+Au jour 4, suivre les traces en plein jour (Perception 12) ou examiner la boue au ruisseau puis la mousse arrachée au col. Les pattes recouvrent des empreintes de pieds nus. La meute suit des marcheurs isolés. Ces indices convainquent les bergers d’organiser une ronde. On peut aussi escalader le ressaut (Agilité 12) pour rabattre les bêtes au son des sonnailles ou les affronter pour la prime de 12 couronnes. Une piste perdue ou une glissade ferme uniquement le jet tenté. La recherche à pied reste possible. Une fuite ou une défaite laisse le sentier dangereux. Aucun appelé ne participe à ce combat.
+
+**Retour.** À la lisière, le chasseur croise la ronde ou aperçoit les bêtes qui se tiennent désormais à distance. En cas d’abandon, les bergers ferment leurs enclos avant la nuit. Dans tous les cas, Colin atteint Karn. La ronde protège les troupeaux, elle ne garde pas les accès à la cité. L’affaire se joue avant le manoir, quelle que soit la route choisie au jour 5.
+
+### 7 · Le prix du silence — 12 min
+
+**Jour 4 · Marché · Négociation.** Un marchand propose un reçu qui prouverait que Mortemer tire profit des disparitions. Le reçu est authentique. Il concerne l’achat d’huile pour les lanternes du gué. Sur le comptoir, une souche numérotée atteste un paiement en espèces par la garde. Le reçu du conseil atteste un second versement, le lendemain, sur le même bon de livraison. Les deux portent la signature du marchand. Il compte sur le sceau du doyen pour détourner les soupçons.
+
+Payer 6 couronnes pour examiner l’original, obtenir de comparer les dates et les numéros en marchandant (Éloquence 12) ou retrouver chez le lampiste la copie du conseil après avoir relevé le numéro sur la souche. En cas d’échec, laisser tomber, payer ou faire le détour chez le lampiste. Une fois la fraude découverte, exiger un remboursement à la garde, prendre 4 couronnes pour se taire ou faire remettre l’huile manquante aux familles.
+
+**Retour.** Avant de quitter le marché, montrer les familles qui remplissent leurs lampes, le sergent qui reprend l’argent ou le marchand qui remballe tranquillement, selon le choix du joueur. Si le chasseur décline l’affaire, le marchand cherche un autre acheteur. Mortemer a bien fait installer les lanternes. Face à lui, une réplique facultative permet de reconnaître ce geste sans l’absoudre. Le reçu ne donne accès ni au registre ni à la preuve des tirages.
+
+### 8 · La sacoche de Perrine — 8 min
+
+**Jours 2, 3 et 5 · Auberge puis Karn · Promesse.** Conserver [la scène du réveil](09-Refuge.md#matin-du-jour-3--la-sacoche) et [la lettre dans les ruines](05-Chapitres.md#la-lettre-de-perrine). Au matin, choisir de lire le courrier, de le laisser ou de prendre la sacoche. Lire ne vaut pas prendre. À Karn, celui qui repart immédiatement avec Éléonore peut manquer la remise.
+
+**Retour.** Seule la restitution permet la variante de la bière dans les deux relèves et la vérité. Berthe a oublié Perrine, même si celle-ci retrouve son trait d’humour. Aucun paiement, aucun objet additionnel, aucun second marqueur de souvenir. C’est le fil émotionnel le plus long et le plus court à jouer.
+
+### 9 · La tête mise à prix — 15 min
+
+**Jour 5 · Ravin, après Marrek · Métier du chasseur et combat possible.** Sur les deux itinéraires, une ancienne affiche offre 20 couronnes pour la capture d’un déserteur. Un homme qui lui ressemble aide un blessé à remonter du ravin. Une chasseuse de primes a déjà tiré son épée. Elle propose la moitié de la somme pour l’aider à le maîtriser.
+
+Observer les mains du soigneur avant qu’il remette ses gants (Perception 15) ou, avant de descendre, soulever le coin replié de l’avis et lire le signalement. Le déserteur a perdu l’index droit. Le joueur qui a examiné l’avis peut demander à voir la main droite sans jet. Celui qui a réussi son observation peut contester le portrait en montrant le doigt intact. Sans ces indices, on peut encore persuader sa consœur de renoncer (Éloquence 15), s’interposer par les armes ou accepter de l’aider. La chasseuse promet de payer après vérification au bailliage. L’homme est innocent, donc la prime ne sera jamais versée.
+
+**Retour.** S’il accepte le marché, le chasseur doit choisir, dès que l’erreur apparaît, entre défaire les liens et laisser partir la chasseuse avec l’innocent. Une fuite ou une défaite laisse le captif aux mains de la chasseuse. S’il est sauvé, il termine l’attelle et le blessé se remet debout. Sinon le chasseur entend le blessé appeler son compagnon. Rejoindre les empreintes des appelés sans repasser par le poste. Le joueur peut passer au large dès le début.
+
+### 10 · Les pommes rouges — 8 min
+
+**Jours 3 et 5 · Mur d’Ysilde puis rues de Karn · Exploration.** La fiche de Mathilde indique qu’elle aimait les pommes rouges. À Karn, après la rencontre avec le médecin et avant les catacombes, une enfant fait rouler des cailloux peints en rouge sur un étal effondré. Elle compte ses ventes et réserve toujours le meilleur caillou à une cliente qui ne vient plus.
+
+Le chasseur peut lui acheter une pomme pour une feuille morte ou s’asseoir près d’elle. Si on joue, elle rend la monnaie en pépins de pierre. Si on attend, elle explique que sa cliente est sa mère. C’est un souvenir de Karn. Rien ne permet d’en déduire le sort de la mère de Mathilde à Brumeval.
+
+**Retour.** Si le chasseur s’est arrêté, il peut aider l’enfant à recouvrir son étal avant de repartir. Dans ce cas seulement, dans les deux relèves et la vérité, ajouter une seule image au retour des appelés. Mathilde garde au creux de sa paume la pierre qu’elle réservait. La pierre reste un objet ordinaire. Dans le Silence, aucun retour. Dans le Mercenaire, le souvenir de l’étal reste dans le carnet.
+
+## Répartition des approches
+
+| Caractéristique | Épreuves hors combat | Autres voies |
+|---|---|---|
+| Force | Péage, contrepoids, intimidation des pillards | Laissez-passer, trappe, témoignage du voisin |
+| Agilité | Poutre, malle, ressaut | Contrepoids, garde, ronde des bergers |
+| Intelligence | Découpe du fer, comptes du moulin | Gabarit et chutes, initiales et signatures |
+| Éloquence | Vieux clous, reçu, chasseuse | Chercher les chutes, retrouver la copie, examiner le signalement |
+| Perception | Guetteur, pistage, main du soigneur | Talus, traces au ruisseau et au col, coin de l’affiche |
+
+Une preuve dispense de jet seulement après une observation ou un rapprochement effectué par le joueur. Afficher l’action concrète avant de dévoiler ce qu’elle prouve. Si l’information arrive par un jet, conserver le même résultat narratif. Aucun joueur ne doit répéter un jet déjà raté pour pouvoir quitter une scène.
+
+## Rythme et limites
+
+| Famille | Détours | Estimation |
+|---|---|---:|
+| Affrontements évitables | Charrette, maison, loups, prime | 57 min |
+| Négociations et litiges | Forge, reçu | 19 min |
+| Enquêtes et rencontres intimes | Alliances, sacoche, pommes | 31 min |
+| Exploration et danger | Lavoir | 12 min |
+| **Ensemble** | **10 détours** | **119 min** |
+
+Avec les 140 minutes de trame principale estimées, un parcours complet viserait **4 h 19**. Une partie qui couvre 60 % du temps annexe donnerait environ **3 h 31**. Chronométrer séparément une partie directe, une partie diplomatique et une partie exploratoire. Les dialogues courts risquent de réduire cette estimation. Si le jour 2 dépasse 45 minutes, raccourcir les trajets et les rappels avant de retirer des choix.
+
+Chaque détour rend la main au lieu de départ ou au prochain point commun. Une conséquence locale suffit. Réserver les rappels après la fin à Perrine et Mathilde. Aucune récompense de caractéristique, aucune septième façon d’obtenir le registre. Les combats facultatifs sont non mortels. Une défaite conserve les objets de quête et permet de poursuivre avec au moins 1 PV.
+
+Dans le carnet, écrire une phrase à la découverte et la remplacer à la résolution. Un passage ignoré n’y laisse rien. Garder les entrées acquises après une sonnerie. Voici les deux notes possibles pour les alliances.
+
+> Deux alliances au moulin. Elle ne se souvient d’aucun mari. Elle a tout de même sorti deux tasses.
+
+> Elle m’a demandé de lui écrire le nom de son mari en grosses lettres. Elle a cloué le papier au-dessus de son lit.
+
+*Réserver cette deuxième note au joueur qui a montré l’acte et assisté à ce geste.*
+
+## Fiche dialoguée · La maison de personne
+
+## Jour 2 · La marque du pain
+
+*Marché, sur le chemin commun. Lise a déjà préparé le pain du chasseur. Il peut s’attarder ou poursuivre sa visite.*
+
+> Un épi de blé court tout le long de la croûte. Il lui manque un grain, juste au milieu.
+>
+> — Vous le vendez entier, au moins ?
+>
+> — Pour ce que vous me payez, j’ai déjà mis le blé.
+
+**Lui demander comment elle fait l’épi.** Lise sort de sa poche un petit tampon en bois. Une dent a sauté.
+
+> — Ma sœur l’a taillé le jour où on a ouvert le fournil. Elle avait douze ans. Elle me demande encore si je m’en sers.
+>
+> Lise essuie la farine du creux de l’épi avec son pouce.
+>
+> — Je le range ce soir avec mes affaires. Après-demain, je vais le lui montrer.
+
+Le carnet conserve le détail du tampon. **Reprendre le marché** termine la conversation, avec ou sans cette confidence.
+
+## Jour 3 · Les déménageurs
+
+*Au retour de chez Ysilde, uniquement si le chasseur poursuit son contrat. Lise finit sa fournée au fournil. Depuis la rue, proposer « M’arrêter devant la maison de Lise » ou « Poursuivre mon chemin ». Le détour reste disponible jusqu’au départ pour la cabane.*
+
+> Deux hommes descendent une malle par les marches du perron. L’un marche à reculons. L’autre vous sourit avec cette assurance particulière aux gens qui ont les deux mains prises.
+>
+> — Un coup de main, l’ami ? La dame est partie. On porte ça à sa sœur.
+>
+> Le couvercle bâille. Entre deux chemises, vous apercevez un manche de bois blanc.
+
+| Choix | Résolution |
+|---|---|
+| « Et comment elle s’appelle, la dame ? » | Lire la scène du voisin ci-dessous, puis reprendre les autres choix une seule fois. |
+| « Retournez le tampon. Il manque un grain à l’épi de Lise. » | Après la confidence du marché. Le voisin vérifie et part chercher Lise au fournil. Les hommes lâchent la malle. Aucun jet. |
+| « La garde ! Deux voleurs devant chez Lise ! » | Les hommes filent. Dans leur fuite, ils emportent la bourse qui dépassait de la malle. Le tampon reste. Aucun jet. |
+| « Posez ça doucement. Je tiens à vos doigts. » | Intimidation par un jet de Force moyen lancé par le joueur. Réussite, tout reste. Échec, ils sortent leurs couteaux. On peut encore appeler la garde, combattre ou se retirer. |
+| Attendre qu’ils descendent la dernière marche et tirer la malle en arrière. | Agilité 12. Sur une réussite, les hommes lâchent prise et filent à la vue du voisin. Sur un échec, ils filent avec la bourse en abandonnant la malle. Même retour que pour l’appel à la garde. |
+| Dégainer | Combat non mortel contre les deux hommes. Une victoire ou leur reddition sauve tout. Fuite ou défaite, la malle disparaît. |
+| Les laisser passer | Ils emportent la malle. |
+
+### Le voisin
+
+> — C’est justement ça, dit le premier. On cherche son nom depuis ce matin. Vous savez comment ça se passe, ces jours-ci.
+>
+> À la fenêtre d’en face, un vieil homme hoche lentement la tête.
+>
+> — Il se pourrait bien que je l’aie oubliée.
+>
+> Vous avez acheté votre pain à Lise hier. Le vieux aussi. Vous étiez derrière lui.
+
+Les pillards exploitent la peur de l’oubli. Lise est encore au village. Aucun souvenir d’elle ne s’est effacé.
+
+### Retour à la rue
+
+Si la malle est sauvée, le chasseur la rapporte au fournil et prévient Lise de la disparition éventuelle de la bourse. Elle confie ses affaires à une voisine jusqu’au matin. Dans tous les cas, rendre au joueur les visites encore disponibles, notamment la piste du prisonnier. La nuit au gué attend le départ volontaire pour la cabane.
+
+## Jour 4 · Au départ de Lise
+
+**Malle intacte.** Lise tend au chasseur un petit pain marqué de deux épis.
+
+> — Le deuxième, c’est pour le service rendu.
+>
+> — J’aurais préféré un deuxième pain.
+
+**Bourse volée.** Elle compte les pièces qui lui restent pour la route. Le tampon pend à son poignet par une ficelle.
+
+> — Ma sœur me prêtera de quoi rentrer. Elle aurait eu plus de mal à me refaire ça.
+
+**Malle perdue.** Elle s’est enveloppée dans un châle emprunté. Elle demande au chasseur de lui décrire les deux hommes. Il en donne le signalement à la garde.
+
+**Détour ignoré.** Conserver le départ commun sans attribuer au chasseur une rencontre qu’il n’a pas vécue.
+
+Lise part chez sa sœur et entendra le dix-huitième appel dans toutes les variantes. Le pain de l’expédition reste acquis. Aucune variante ne modifie les conditions des fins.
+
+## Contrôle avant intégration
+
+Une variable locale à la quête suffit. Elle vaut initialement « inconnue », puis éventuellement « tampon reconnu ». La résolution remplace cet état par « intacte », « bourse volée » ou « perdue » et ferme le détour. Au départ du jour 4, les deux états non résolus donnent la scène commune. Les répliques déjà utilisées disparaissent pendant la confrontation.
+
+Tester la route sans confidence, l’intimidation ratée suivie d’un appel à la garde, la défaite, la preuve sans jet et le départ direct. Vérifier que chaque parcours mène une seule fois au gué et qu’aucun ne révèle le futur appel de Lise.

@@ -1,0 +1,568 @@
+{
+  "scenes": [
+    {
+      "id": "i1_arrivee",
+      "heading": "",
+      "text": "À l’angle de la rue, deux hommes se passent une lanterne. Celui qui prend la relève vous indique l’auberge.\n« Vous verrez, il y a de la lumière. »\nVous jetez un œil aux fenêtres. Elles sont toutes éclairées.\nVous repérez le Sanglier boiteux à l’odeur des oignons qui dorent dans le beurre. Votre cheval trouve l’écurie tout seul.\nLe temps de le bouchonner, de lui donner du foin et d’accrocher la selle, vous avez de l’eau jusqu’aux chevilles.\nVous retirez une botte sur le seuil de l’auberge.\n« Dehors, s’il vous plaît ! » lance une femme depuis le comptoir.\nVous la videz dans la rue.\n« L’autre aussi. »\nElle reprend son torchon. Au-dessus de la cheminée, un sanglier taillé dans le bois file à toute allure.\n« Il a l’air de bien se porter, votre sanglier », dites-vous.\n« Vous auriez dû le voir avant. »",
+      "next": "i1_berthe"
+    },
+    {
+      "id": "i1_berthe",
+      "heading": "",
+      "text": "« Vous avez une chambre pour la nuit ? » demandez-vous.\n« J’en ai même plusieurs. Les clients se font rares depuis que les gens disparaissent. »\nVous ôtez votre gant pour lui serrer la main.\n« Je m’appelle {nom}. »\n« Berthe. »\n« Dites-moi, Berthe. Les cloches que j’ai entendues en arrivant, c’est tous les soirs ? »\nElle repose son torchon.\n« Quatorze nuits, avec celle-ci. »\n« Et avant ? »\n« Avant, on dormait. »",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/berthe.png",
+      "next": "i1_prix"
+    },
+    {
+      "id": "i1_prix",
+      "heading": "",
+      "text": "« Vous paierez d’avance », dit Berthe.\nVous alignez cinq couronnes sur le comptoir.\n« Ça, c’est pour cette nuit. Et demain soir ? »\n« Vous avez peur que je parte sans payer ? »\n« On m’a déjà fait le coup. »\n« Ceux qui sont partis, ils avaient laissé leurs affaires ? » demandez-vous.\n« Toutes. »\nVous sortez cinq autres pièces.\n« Et si je disparais cette nuit, vous remboursez la différence à qui ? »\n« Vous avez de la famille dans le coin ? »\n« Non. »\n« Alors on va pas se compliquer la vie. »\nBerthe décroche une clé.\n« Deuxième porte à gauche. Le ragoût, c’est trois couronnes de plus, avec du pain et autant de sauce que vous voulez. »",
+      "choices": [
+        {
+          "text": "Deux nuits et le repas de ce soir (13 couronnes).",
+          "next": "i1_feu",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 10
+            },
+            {
+              "op": "set",
+              "var": "nuits_payees",
+              "value": 2
+            },
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 3
+            },
+            {
+              "op": "set",
+              "var": "ragout",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "pv",
+              "value": 5,
+              "max_var": "pv_max"
+            }
+          ]
+        },
+        {
+          "text": "Deux nuits sans repas (10 couronnes).",
+          "next": "i1_feu",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 10
+            },
+            {
+              "op": "set",
+              "var": "nuits_payees",
+              "value": 2
+            },
+            {
+              "op": "set",
+              "var": "ragout",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_feu",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "ragout",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous ajoutez trois pièces. Berthe vous sert une pleine assiette et pose un morceau de pain dessus. La sauce traverse la mie avant même que vous ayez atteint la cheminée."
+        },
+        {
+          "condition": {
+            "var": "ragout",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous rangez les quarante couronnes qui vous restent et sortez un morceau de fromage enveloppé dans un linge. Le pain a pris l’eau. Vous en sauvez un quignon."
+        },
+        "Près du feu, un couple a empilé ses bagages contre le mur. Vous tirez une chaise. La femme retient le dossier.\n« Pardon. On attend du monde. »\n« Ils arrivent bientôt ? » demandez-vous.\nElle se tourne vers son mari. Il baisse le nez sur son assiette.",
+        {
+          "condition": {
+            "var": "charrette_examinee",
+            "op": "eq",
+            "value": true
+          },
+          "text": "« Ils viennent du sud ? En charrette, avec du cuivre sur une roue ? »\n« Non, les nôtres sont à pied, répond la femme. Enfin, ils devaient venir à pied. »"
+        },
+        {
+          "condition": {
+            "var": "charrette_examinee",
+            "op": "eq",
+            "value": false
+          },
+          "text": "« Je peux toujours me lever quand ils arriveront », proposez-vous.\nSa main ne bouge pas. Vous lâchez la chaise."
+        },
+        "Un vieil homme se lève avec quelque peine pour vous céder son fauteuil. Vous protestez. Il s’y prend à deux mains pour vous y asseoir.\n« Théobald de Mortemer. Je suis le doyen du conseil. Donnez donc vos gants à Berthe. Elle vous les fera sécher. »"
+      ],
+      "next": "i1_mortemer"
+    },
+    {
+      "id": "i1_mortemer",
+      "heading": "",
+      "text": "« Vous croyez que mes gants seront secs demain matin ? » demandez-vous à Berthe.\nElle en tord un au-dessus d’un seau.\n« Demain, oui. Pour le matin, je m’avance pas. »\nMortemer vous tend les siens.\n« Gardez-les. J’en ai une autre paire à la maison. »\nVous enfilez les gants. Le cuir est encore tiède.\n« Ça va mieux ? » demande Mortemer.\nVous fermez le poing, puis vous le rouvrez.\n« J’avais oublié que ça pouvait se faire sans avoir mal. »",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/mortemer.png",
+      "next": "i1_gue"
+    },
+    {
+      "id": "i1_gue",
+      "heading": "",
+      "text": "Un garçon tend une note à Mortemer.\n« Il manque deux sous, monsieur. »\nLe doyen relit le billet.\n« Tu as raison. J’ai oublié un pot d’huile. Ça fait bien deux sous. Tu as dû refaire tout le chemin pour ça ? »\nLe garçon acquiesce.\n« Pardon, mon grand. Tiens. »\nMortemer compte les pièces dans la paume du garçon. De l’autre main, il plie le billet en quatre.\n« Va vite, on va finir par n’y voir goutte. »\nIl suit le garçon des yeux jusqu’à la porte, puis se tourne vers vous.\n« C’est pour les lanternes du gué, vous explique le doyen. On les laisse brûler toute la nuit depuis qu’on a retrouvé la chaussure de la petite Mathilde. »\n« Et la petite ? » demandez-vous.\nMortemer secoue la tête.\n« Vous aussi, vous cherchez quelqu’un ? »",
+      "choices": [
+        {
+          "text": "« Éléonore Veyr. »",
+          "next": "i1_sud",
+          "effects": [
+            {
+              "op": "set",
+              "var": "mortemer_informe",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "« C’est une affaire privée. »",
+          "next": "i1_sud",
+          "effects": [
+            {
+              "op": "set",
+              "var": "mortemer_informe",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_sud",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "mortemer_informe",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Ah, la fille de Gaspard, dit Mortemer. À votre place, je demanderais aux cochers de la route du sud. Elle a très bien pu prendre une voiture sans le dire à son père. »\nLa femme qui vous a refusé la chaise lève la tête.\n« Une voiture ? Bonne chance pour en faire passer une. »"
+        },
+        {
+          "condition": {
+            "var": "mortemer_informe",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Bien sûr, dit Mortemer. Pardonnez-moi. »\nIl rapproche vos bottes du feu. À côté de vous, la femme qui gardait les places hausse la voix.\n« Eh bien, tu la prendras tout seul, ta foutue route du sud. »"
+        },
+        "Elle brandit un bout de papier sous le nez de son mari.\n« Les types qui barrent la route, on les a payés. J’ai le reçu. Et au premier tournant, il faudrait payer encore ? »\n« Tu préfères rentrer chez ta mère ? » réplique son mari.\nElle lui laisse le reçu.",
+        "Mortemer rajuste son col de fourrure et se penche vers vous.\n« Si vous retrouvez quelqu’un, faites prévenir ses proches avant de venir me voir. Je peux attendre. Eux, beaucoup moins. »\nLe mari rattrape le doyen à la porte, le reçu à la main."
+      ],
+      "next": "i1_gaspard"
+    },
+    {
+      "id": "i1_gaspard",
+      "heading": "",
+      "text": "Une fois le doyen parti, un homme vous fait signe.\n« {nom} ? On peut parler en privé ? »\nIl vous conduit derrière le rideau rouge, sous l’escalier.\nVous reconnaissez le V du contrat dans la cire rouge du pli qu’il pose entre vous. Le même V brille sur sa chevalière.\n« Gaspard Veyr. Vous avez reçu l’avance ? »\n« Berthe aussi », répondez-vous.\nDes pas font craquer l’escalier. Gaspard lève les yeux. Une pincée de poussière tombe sur la lettre.",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/gaspard.png",
+      "next": "i1_questions"
+    },
+    {
+      "id": "i1_questions",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "questions_veyr",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Quand les pas s’arrêtent, Gaspard tire le rideau.\n« Ça fait trois jours aujourd’hui. Elle est sortie le matin, juste après le petit déjeuner. Elle m’a demandé si je rentrais dîner. J’ai dit oui. »\n« Et le soir ? »\n« Le soir, j’ai dîné seul. »\nIl ramène la bougie entre vous.\n« Vous êtes sûr du jour ? » demandez-vous.\n« Oui ! »\nGaspard a répondu un peu trop fort. De l’autre côté du rideau, une conversation s’interrompt.\n« J’en suis sûr. »\nIl jette un coup d’œil au rideau.\n« Je ne peux pas rester longtemps. Deux questions, si vous voulez. »"
+        },
+        {
+          "condition": {
+            "var": "questions_veyr",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Encore une chose », reprenez-vous.\nDerrière le rideau, un client réclame une autre assiette.\nGaspard attend qu’il s’éloigne.\n« Une dernière question, dit-il à voix basse. Après, il faut que je rentre. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Comment la reconnaître ?",
+          "next": "i1_portrait",
+          "effects": [
+            {
+              "op": "set",
+              "var": "question_portrait",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "questions_veyr",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "question_portrait",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Pourquoi payer autant ?",
+          "next": "i1_prime",
+          "effects": [
+            {
+              "op": "set",
+              "var": "question_prime",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "questions_veyr",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "question_prime",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Par où commencer ?",
+          "next": "i1_karn",
+          "effects": [
+            {
+              "op": "set",
+              "var": "question_karn",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "questions_veyr",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "question_karn",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "En rester là.",
+          "next": "i1_lettre"
+        }
+      ]
+    },
+    {
+      "id": "i1_portrait",
+      "heading": "",
+      "text": "« Comment je la reconnaîtrai ? »\nGaspard vous donne sa taille au pouce près, la couleur de ses yeux, puis celle qu’ils prennent au soleil. Une petite dent de travers en bas, à gauche. Il passe la langue sur les siennes pour vérifier le côté.\n« Et si elle me donne un faux nom ? »\nIl brise le cachet, sort une lettre et la déplie devant vous.\n« Faites-la écrire. »\nVous lisez le mot d’Éléonore.\nPapa, si tu passes devant chez Jeanne, prends-moi deux bobines de fil blanc. Du solide, cette fois. J’ai déjà perdu un bouton en mettant mon manteau.",
+      "choices": [
+        {
+          "text": "Examiner l’écriture.",
+          "next": "i1_ecriture",
+          "effects": [
+            {
+              "op": "set",
+              "var": "barre_des_t",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Poser une autre question.",
+          "next": "i1_questions",
+          "condition": {
+            "var": "questions_veyr",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "En rester là.",
+          "next": "i1_lettre"
+        }
+      ]
+    },
+    {
+      "id": "i1_ecriture",
+      "heading": "",
+      "text": "Sur le mot « mettant », les deux t partagent une seule barre. Elle part de très bas, traverse les deux lettres de biais et revient en crochet sur la gauche.\nVous cherchez un t tout seul. Même crochet.\n« Elle les fait tous comme ça ? »\n« Depuis qu’elle écrit. Son précepteur lui faisait recopier des pages entières pour lui ôter cette habitude. »\n« Ça lui a pris combien de temps ? »\n« Pour renoncer ? Deux ans », répond Gaspard.\nC’est la première fois que vous le voyez sourire.\nDans la marge de votre carnet, vous essayez de faire le même geste. La plume accroche le papier au retour.\n« Vous appuyez trop », dit Gaspard.\nVous lui tendez la plume. Il la prend par réflexe, puis vous la rend sans écrire.",
+      "choices": [
+        {
+          "text": "Poser une autre question.",
+          "next": "i1_questions",
+          "condition": {
+            "var": "questions_veyr",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "En rester là.",
+          "next": "i1_lettre"
+        }
+      ]
+    },
+    {
+      "id": "i1_prime",
+      "heading": "",
+      "text": [
+        "« Deux cents couronnes pour trois jours d’absence ? Vous auriez pu engager dix hommes. »\n« Je ne veux pas que dix hommes aillent frapper aux portes en demandant où est passée ma fille », répond Gaspard.\n« Vous avez peur que ça s’ébruite ? »\n« Je veux savoir où elle est avant que le conseil l’apprenne. »",
+        {
+          "condition": {
+            "var": "mortemer_informe",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous repensez à Mortemer. Il vous a suffi d’une paire de gants pour lui donner le nom d’Éléonore."
+        },
+        "« Et si elle est partie pour une bonne raison ? » demandez-vous.\nGaspard pose les mains à plat sur la table.\n« Je ne vous paie pas pour comprendre ma fille. Je vous paie pour me la ramener. Directement chez moi. »"
+      ],
+      "choices": [
+        {
+          "text": "Lui rappeler les limites du contrat.",
+          "next": "i1_limites",
+          "effects": [
+            {
+              "op": "set",
+              "var": "limites_contrat",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Poser une autre question.",
+          "next": "i1_questions",
+          "condition": {
+            "var": "questions_veyr",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "En rester là.",
+          "next": "i1_lettre"
+        }
+      ]
+    },
+    {
+      "id": "i1_limites",
+      "heading": "",
+      "text": "« Je vous ai vendu mes services, monsieur Veyr. Si votre fille a quelque chose à me dire, je l’écouterai. »\n« Et si elle vous paie pour me faire croire que vous ne l’avez jamais retrouvée ? »\n« Ça arrive souvent, chez vous, qu’on se balade avec deux cents couronnes dans les poches ? »\nGaspard vous regarde droit dans les yeux.\n« J’ai fait vérifier ses comptes. Elle n’a rien retiré. »\n« Vous êtes passé chez ses amies ? » demandez-vous.\n« Chez toutes », répond Gaspard.\n« Celles que vous connaissez. »\nIl hésite.\n« Oui. Celles que je connais. »",
+      "choices": [
+        {
+          "text": "Poser une autre question.",
+          "next": "i1_questions",
+          "condition": {
+            "var": "questions_veyr",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "En rester là.",
+          "next": "i1_lettre"
+        }
+      ]
+    },
+    {
+      "id": "i1_karn",
+      "heading": "",
+      "text": "« Où chercheriez-vous à ma place ? »\nGaspard regarde par la fente du rideau, vers la fenêtre qui donne sur la rue.\n« À l’église. Elle y rapportait des livres. »\nVous suivez son regard.\n« Qu’est-ce que vous regardez, dehors ? »\n« La pluie. Vous comptiez sortir ce soir ? »\n« Ça dépend un peu d’où vous m’envoyez. »\nIl replie les mains sur la table.\n« Il y a des endroits où je ne vous enverrais pas de nuit », dit Gaspard.\n« Et de jour ? »\nIl tourne sa bague. Le V disparaît dans sa paume.",
+      "choices": [
+        {
+          "text": "Insister.",
+          "next": "i1_soupcon",
+          "effects": [
+            {
+              "op": "set",
+              "var": "soupcon_karn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Poser une autre question.",
+          "next": "i1_questions",
+          "condition": {
+            "var": "questions_veyr",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "En rester là.",
+          "next": "i1_lettre"
+        }
+      ]
+    },
+    {
+      "id": "i1_soupcon",
+      "heading": "",
+      "text": "« Vous avez un endroit en tête, insistez-vous. Lequel ? »\n« Karn. »\n« Pourquoi Karn ? »\n« Éléonore m’a demandé combien de temps il fallait pour y aller à pied. Quand je lui ai demandé pourquoi, elle m’a dit que ça paraissait tout près, sur la carte. »\n« Vous en avez parlé au conseil ? »\n« Pour qu’ils envoient des hommes se casser le cou là-haut ? » réplique Gaspard. « Je ne sais même pas si ma fille y est allée. »\n« Et cette carte, elle l’a trouvée où ? »\n« Dans un des livres de l’église. »\n« Vous avez demandé à la voir ? »\n« Non. Il aurait fallu expliquer au prêtre pourquoi je m’intéressais à Karn. »",
+      "choices": [
+        {
+          "text": "Poser une autre question.",
+          "next": "i1_questions",
+          "condition": {
+            "var": "questions_veyr",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "En rester là.",
+          "next": "i1_lettre"
+        }
+      ]
+    },
+    {
+      "id": "i1_lettre",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "question_portrait",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Gaspard ouvre le pli et en tire une lettre de sa fille. Vous la parcourez. Éléonore demande à son père de lui acheter du fil blanc. Le précédent a lâché dès qu’elle a passé son manteau."
+        },
+        {
+          "condition": {
+            "var": "question_portrait",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous rendez la lettre à Gaspard. Il la lisse du plat de la main et s’arrête un instant sur la signature."
+        },
+        "« Gardez-la, dit Gaspard. Si vous trouvez quelque chose de sa main, vous pourrez comparer. »\nIl vous tend le feuillet.\n« Demain, allez à l’église. Demandez les livres qu’elle a rapportés. Elle laissait toujours quelque chose dedans. Des notes, des listes de courses… Une fois, j’y ai retrouvé la clé de ma cave. »\nVous ouvrez votre carnet. Gaspard pose deux doigts sur la page.\n« Vous me préviendrez, même si vous n’avez rien ? »\n« Pour l’instant, tout ce que je peux vous promettre, c’est d’aller voir ces livres. »\nIl retire sa main."
+      ],
+      "choices": [
+        {
+          "text": "Ranger la lettre dans le carnet.",
+          "next": "i1_table",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lettre_eleonore",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_table",
+      "heading": "",
+      "text": "Quand vous sortez de l’alcôve, Berthe tire un tabouret à la table des habitués.\n« Venez donc, que je vous présente. »\nElle n’en a pas le temps. Un homme pose sa chope et montre le carnet que vous avez encore à la main.\n« Vous pourriez noter un nom dans votre carnet ? »\nVous ouvrez le carnet à une page vierge.\n« Germain. Charpentier. »\nVous notez les deux mots.\n« Depuis quand il a disparu ? » demandez-vous.\nL’homme compte sur ses doigts.\n« Il a livré les poutres le… Attendez, dit-il. C’était le lendemain de… »\nIl se tourne vers les autres. Personne ne l’aide.\n« Il devait me refaire le toit avant l’hiver. J’ai encore tout son bois dans ma cour. Sa femme voudrait que je lui rapporte ses outils. »",
+      "choices": [
+        {
+          "text": "« Ça doit être dur pour elle. »",
+          "next": "i1_nuit",
+          "effects": [
+            {
+              "op": "set",
+              "var": "germain_note",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "compassion",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "« Une autre affaire, ça se paie. »",
+          "next": "i1_nuit",
+          "effects": [
+            {
+              "op": "set",
+              "var": "germain_note",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "compassion",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_nuit",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "compassion",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Oui, dit l’homme. Et moi, comme un con, je lui ai demandé si elle avait trouvé un autre charpentier. »\nIl se frotte les yeux.\n« Je sais même pas pourquoi je vous raconte ça. »"
+        },
+        {
+          "condition": {
+            "var": "compassion",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Je vous demande juste de l’écrire, dit l’homme. Pour le reste, faudra que j’en parle à sa femme. »\nIl sort une pièce. Vous lui repoussez la main.\n« Pour deux mots, ça ira », lui dites-vous."
+        },
+        "Une chaise racle le sol. Puis une autre. Une femme vous demande si vous savez écrire Mathilde.\nQuand vous montez vous coucher, la page est pleine des deux côtés. En bas, quelqu’un demande à quelle heure on vient le relever.",
+        "Vous calez vos bottes sous la fenêtre. La couture de la gauche a lâché. À travers le trou, vous voyez très bien la lumière des lanternes qui passent dans la rue.\nVous glissez le carnet sous l’oreiller.\nPour cinq couronnes, vous avez même droit à une bouillotte au fond du lit.\nVous commencez à vous endormir quand la bouillotte s’étire, vous plante une griffe dans le gros orteil et descend réclamer qu’on lui ouvre la porte."
+      ],
+      "choices": [
+        {
+          "text": "Laisser sortir le chat et dormir.",
+          "next": "i1_matin",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "nuits_payees",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "jour",
+              "value": 2
+            },
+            {
+              "op": "add",
+              "var": "pv",
+              "value": 0.5,
+              "max_var": "pv_max",
+              "fraction_of_max": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

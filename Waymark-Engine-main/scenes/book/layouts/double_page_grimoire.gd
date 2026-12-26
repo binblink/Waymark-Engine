@@ -1,0 +1,128 @@
+class_name DoublePageGrimoireLayout
+extends Control
+
+signal choice_selected(index: int)
+
+@onready var _page_flip: PageFlipPanel = $PageFlipPanel
+@onready var _spread: GrimoireSpread = $PageFlipPanel/ContentRoot/Spread
+
+var _chapter := ""
+var _heading := ""
+var _caption := ""
+var _number := 0
+var _wounds := -1.0
+var _plate_data := {}
+var _atlas: Control
+
+
+func set_plate(inscription: String, signature: String, title: String, handwritten := "") -> void:
+	_plate_data = {"inscription":inscription, "signature":signature, "title":title, "handwritten":handwritten}
+
+
+func set_plate_style(ink: bool, flip: bool) -> void:
+	_plate_data["ink_on_paper"] = ink
+	_plate_data["flip_illustration"] = flip
+
+
+func _ready() -> void:
+	resized.connect(_fit)
+	visibility_changed.connect(_reset_if_hidden)
+	_spread.choice_selected.connect(_on_choice)
+	_fit()
+
+
+func _fit() -> void:
+	var ratio := size / _page_flip.size
+	_page_flip.scale = Vector2.ONE * minf(ratio.x, ratio.y)
+	_page_flip.position = ((size - _page_flip.size * _page_flip.scale) * 0.5).round()
+	if _page_flip.turning:
+		_page_flip._sync_rect()
+
+
+func _reset_if_hidden() -> void:
+	if not is_visible_in_tree():
+		_number = 0
+		if _page_flip.turning:
+			_page_flip.cancel()
+
+
+func apply_theme(skin: BookTheme) -> void:
+	_spread.apply_theme(skin)
+
+
+func configure(options: Dictionary) -> void:
+	_page_flip.enabled = options.get("animate", true)
+	_page_flip.duration = options.get("duration", 0.94)
+	_spread.button_color = options.get("button_color", "")
+	var pt := int(options.get("font_size", 27))
+	for key in ["normal_font_size","bold_font_size"]:
+		_spread._body.add_theme_font_size_override(key,pt)
+		_spread._left.add_theme_font_size_override(key,pt)
+
+
+func set_headings(chapter: String, heading: String, caption: String) -> void:
+	_chapter = chapter
+	_heading = heading
+	_caption = caption
+
+
+func set_wounds(wounds: float) -> void:
+	_wounds = wounds
+
+
+func set_page(text: String, choices: Array[String], illustration: Texture2D = null, character: Texture2D = null) -> void:
+	_number += 1
+	var render := _spread.show_page.bind(text, choices, illustration, character, _chapter, _heading, _caption, _number, _wounds, _plate_data)
+	var update := func():
+		if _atlas:
+			_atlas.hide()
+			_atlas.queue_free()
+			_atlas = null
+		_spread.show()
+		render.call()
+	_plate_data = {}
+	if _number == 1:
+		update.call()
+	else:
+		_page_flip.flip(update)
+
+
+func show_atlas(atlas: String, choices: Array, state: Dictionary) -> bool:
+	if atlas != "brumeval":
+		return false
+	_number += 1
+	_plate_data = {}
+	var update := func():
+		if _atlas:
+			_atlas.hide()
+			_atlas.queue_free()
+		_spread.hide()
+		var view := preload("res://scenes/book/layouts/brumeval.gd").new()
+		_atlas = view
+		_spread.get_parent().add_child(view)
+		view.present(_spread._skin, choices, state)
+		view.travel.connect(_on_choice)
+	if _number == 1:
+		update.call()
+	else:
+		_page_flip.flip(update)
+	return true
+
+
+func _on_choice(index: int) -> void:
+	if is_visible_in_tree() and not _page_flip.turning:
+		if not _atlas and not _spread.continuation.is_empty():
+			_caption = ""
+			_heading = ""
+			_chapter = ""
+			set_page(_spread.continuation, _spread.pending_choices)
+			return
+		choice_selected.emit(index)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or _page_flip.turning:
+		return
+	if not _atlas and event.is_action_pressed("ui_accept") and _spread.is_linear:
+		get_viewport().set_input_as_handled()
+		_on_choice(0)

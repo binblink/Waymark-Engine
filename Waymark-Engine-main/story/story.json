@@ -1,0 +1,43 @@
+{
+  "title": "Les Cloches de Karn",
+  "character_creation": true,
+  "after_creation": "p_route",
+  "saves": true,
+  "font_size": 27,
+  "save_id": "karn_prologue",
+  "journal": "karn",
+  "scene_aliases": {
+    "p_fin": "i1_matin",
+    "p_merci": "i1_arrivee",
+    "i1_depart": "i1_sud",
+    "i1_coucher": "i1_nuit",
+    "p_pluie": "p_avance",
+    "p_talus": "p_virage",
+    "p_longe": "p_traces",
+    "p_henni": "p_pre",
+    "p_lumieres": "p_cloches",
+    "p_priere": "p_cloches",
+    "p_boue": "p_manche",
+    "p_marche": "p_escorte",
+    "p_deuxieme": "p_voix",
+    "p_question": "p_pli",
+    "p_jours": "p_virage",
+    "p_ronces": "p_roue",
+    "p_descente": "p_cloches",
+    "p_fenetre": "p_escorte",
+    "p_appel": "p_voix",
+    "p_demain": "p_porte",
+    "p_don": "p_porte",
+    "p_passer": "p_porte"
+  },
+  "quest_items": {
+    "lettre_eleonore": "Lettre d’Éléonore",
+    "fiole_ysilde": "Fiole d’Ysilde",
+    "medaillon": "Médaillon",
+    "registre": "Registre des biens confisqués"
+  },
+  "start_scene": "p_route",
+  "variables": {
+    "lieu": "forest"
+  }
+}

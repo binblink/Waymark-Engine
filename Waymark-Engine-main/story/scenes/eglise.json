@@ -1,0 +1,294 @@
+{
+  "scenes": [
+    {
+      "id": "i1_aldren",
+      "heading": "",
+      "text": "Un vieux prêtre est assis à une table, près de la porte. Il tient un livre ouvert à bout de bras.\n« Frère Aldren ? »\n« Un instant. »\nIl rapproche le livre de son nez, soupire et vous le tend.\n« Vous arrivez à lire le nom, là, en bas ? »\n« Jeanne Roussel. »\n« Merci. Je lui ai déjà réclamé ce livre deux fois. Il était sous ma chaise. »\nIl raye une ligne dans son registre.\n« Et vous, qu’est-ce que vous cherchez ? »\n« Pour commencer, vos cloches. J’en ai entendu deux hier soir. »\nAldren repose sa plume.\n« Celle d’ici, on l’a descendue il y a vingt-sept ans. »",
+      "choices": [
+        {
+          "text": "« Qui a donné l’ordre ? »",
+          "next": "i1_cloche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "cloche_date",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "ordre_cloche",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "« Je peux aller voir ? »",
+          "next": "i1_cloche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "cloche_date",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "attache_vue",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_cloche",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "ordre_cloche",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Moi », répond Aldren.\n« Vous étiez déjà prêtre ici ? »\n« Oui. J’ai payé les hommes qui l’ont descendue. J’ai même gardé leur reçu. Si vous voulez vérifier, j’ai les comptes. »\n« Je voudrais surtout savoir pourquoi vous l’avez fait. »\nIl remet le bouchon sur l’encrier.\n« Vous n’êtes pas le premier à me poser la question. »"
+        },
+        {
+          "condition": {
+            "var": "attache_vue",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Aldren vous indique un escalier dans l’épaisseur du mur.\nEn haut, il faut vous baisser pour passer sous la poutre. Il reste deux étriers de fer, assez grands pour y passer le poing. La pluie entre par la baie et tombe sur les marches.\nÀ votre retour, le prêtre vous tend un linge.\n« Pour vos bottes. J’ai déjà eu un bras cassé dans cet escalier. »"
+        },
+        "« Alors les deux que j’ai entendues, elles sont où ? » demandez-vous.\n« Si vous les trouvez, venez me le dire. »"
+      ],
+      "choices": [
+        {
+          "text": "« Isolde Veyr a été enterrée la même année. Pourquoi ? »",
+          "next": "i1_isolde_aldren",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lien_cloche",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "dates_tobin",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Demander les livres d’Éléonore.",
+          "next": "i1_prets"
+        }
+      ]
+    },
+    {
+      "id": "i1_isolde_aldren",
+      "heading": "",
+      "text": [
+        "« Qui vous a parlé d’Isolde ? » demande Aldren.\n« Tobin. Il se souvient très bien de l’enterrement. Et vous ? »\nLe prêtre se lève et pousse la porte de l’église pour la fermer. Il revient s’asseoir.",
+        {
+          "condition": {
+            "var": "lest_connu",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Tobin a trouvé des pierres dans son cercueil », dites-vous.\n« Je sais. Il m’a envoyé un garçon ce matin. »\n« Je vous parle de ce que vous saviez le jour de l’enterrement. »"
+        },
+        {
+          "condition": {
+            "var": "lest_connu",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Il a ouvert trois cercueils, dites-vous. Pas un seul corps. »\n« Il m’a fait prévenir ce matin. »\n« C’est pas ce matin qu’on a enterré Isolde. »"
+        },
+        "« J’ai dit la messe », répond Aldren.\n« Et la cloche ? »\nAldren ne répond pas tout de suite.\n« Vous savez ce que je me rappelle de cette messe ? Gaspard a gardé le manteau d’Isolde sur les genoux tout du long. »\n« Frère Aldren, c’est vous qui avez dit la messe. Est-ce qu’on a sonné pour elle ? »\n« Voilà une question que sa fille m’a posée, elle aussi. »\nIl reprend sa plume.\n« Et qu’est-ce que vous lui avez répondu ? »\n« Que c’était à son père de lui raconter cette journée. »"
+      ],
+      "next": "i1_prets"
+    },
+    {
+      "id": "i1_prets",
+      "heading": "",
+      "text": "« Je voudrais voir les derniers livres qu’Éléonore Veyr vous a rendus. Son père m’envoie. »\nAldren tourne le registre vers lui.\n« Elle en prenait parfois trois d’un coup. Et elle me les rapportait un par un. »\nSon doigt descend le long de la page.\n« Là. Un traité sur les morts, pour les recherches de son père. »\nIl vous montre deux dates. À gauche, l’emprunt. À droite, le retour. Éléonore a rendu le livre avant de disparaître.\n« C’est la dernière fois que vous l’avez vue ? »\n« Oui. Elle m’a demandé si je croyais qu’on pouvait leur parler. »\n« Aux morts ? »\n« Je lui ai dit qu’on pouvait toujours essayer. Elle voulait savoir s’ils répondaient. »",
+      "choices": [
+        {
+          "text": "Demander à voir la carte de Karn.",
+          "condition": {
+            "var": "soupcon_karn",
+            "op": "eq",
+            "value": 1
+          },
+          "next": "i1_carte_karn",
+          "effects": [
+            {
+              "op": "set",
+              "var": "carte_karn_vue",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Demander à voir le traité.",
+          "next": "i1_signet"
+        }
+      ]
+    },
+    {
+      "id": "i1_carte_karn",
+      "heading": "",
+      "text": "« Éléonore a trouvé une carte de Karn dans un de vos livres. Vous sauriez lequel ? »\n« Elle vous a dit ça ? » demande Aldren.\n« J’aimerais bien lui poser la question moi-même. »\nLe prêtre se lève et tire un gros volume de l’étagère derrière lui. Il déplie une carte collée à l’intérieur de la couverture.\n« Là. Brumeval. Et de l’autre côté, Karn. »\nSur le papier, il y a à peine deux doigts entre les deux noms.\n« Elle vous a demandé comment y aller ? »\n« Non. Elle m’a emprunté une feuille de papier. »\n« Pour recopier la carte ? »\n« Je lui ai donné une feuille, monsieur. Je ne suis pas resté derrière son épaule. »\nAldren remet le volume à sa place.",
+      "next": "i1_signet"
+    },
+    {
+      "id": "i1_signet",
+      "heading": "",
+      "text": [
+        "Aldren va chercher le traité. Un bout de papier dépasse de la tranche.\n« Vous voulez bien me laisser la table ? » demandez-vous.\nLe prêtre emporte son registre. Vous ouvrez le livre au signet. Deux phrases, d’une écriture serrée.\nPère a dépensé une fortune pour retrouver un homme capable de parler aux morts. Il aurait peut-être dû commencer par écouter les vivants.",
+        {
+          "condition": {
+            "var": "barre_des_t",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous reconnaissez le crochet sur le t d’« écouter ». Pour vous en assurer, vous sortez la lettre que Gaspard vous a donnée. Sur « mettant », la barre traverse les deux t et revient à gauche. Exactement comme sur le signet."
+        },
+        {
+          "condition": {
+            "var": "barre_des_t",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous sortez la lettre que Gaspard vous a donnée. Dans le mot « mettant », une seule barre traverse les deux t et revient en crochet sur la gauche. Vous retrouvez le même crochet sur le t d’« écouter »."
+        },
+        "C’est bien elle."
+      ],
+      "choices": [
+        {
+          "text": "Recopier les deux phrases dans le carnet.",
+          "next": "i1_garcon",
+          "effects": [
+            {
+              "op": "set",
+              "var": "signet_lu",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_garcon",
+      "heading": "",
+      "text": [
+        "Vous remettez le signet à sa place. Aldren revient chercher le livre.\n« Il y a quelqu’un d’autre que je cherche. Le fils de la couturière. »\nLe prêtre garde le traité sous le bras.\n« Sa mère vous a montré la convocation ? »\n« Oui. Il devait recevoir une charge honorifique. En quoi ça consiste ? »\n« Le conseil a dû prévenir sa mère. »\n« Le conseil lui a dit que les cloches avaient pris son fils. Moi, je vous demande ce qu’il venait faire ici. »",
+        {
+          "condition": {
+            "var": "date_convocation",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous ouvrez le carnet à la date que vous avez recopiée.\n« Il avait rendez-vous ici le jour où les cloches ont recommencé à sonner. »"
+        },
+        "« Il faudrait lui poser la question », dit Aldren.\n« À qui ? »\n« Au conseil. »"
+      ],
+      "choices": [
+        {
+          "text": "« Vous l’avez vu, oui ou non ? »",
+          "next": "i1_vaisselle",
+          "effects": [
+            {
+              "op": "set",
+              "var": "insiste_garcon",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Ranger le carnet et prendre congé.",
+          "next": "i1_vaisselle"
+        }
+      ]
+    },
+    {
+      "id": "i1_vaisselle",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "insiste_garcon",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Sa mère m’a posé la même question », dit Aldren.\n« Et vous lui répondez quoi ? »\n« Qu’elle peut venir me la poser aussi souvent qu’elle le souhaite. »"
+        },
+        {
+          "condition": {
+            "var": "insiste_garcon",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous rangez le carnet. Aldren se lève, le livre sous le bras.\n« Si vous voyez sa mère, dites-lui qu’elle peut venir me trouver quand elle veut. »\n« Elle préférerait que vous passiez chez elle. Ça lui éviterait de fermer boutique pour rien. »"
+        },
+        "Aldren pousse la porte de la sacristie avec le coude.\n« Excusez-moi. »\nIl disparaît à l’intérieur. Vous entendez le bruit d’assiettes qu’on empile. Puis le prêtre reparaît sur le seuil.\n« Vous êtes encore là ? »\n« J’attendais de savoir ce que je dois dire à sa mère. »\nIl baisse les yeux. Une cuillère dépasse de sa poche.\n« Si vous le retrouvez, venez me prévenir », dit-il.\nCette fois, il ferme la porte."
+      ],
+      "choices": [
+        {
+          "text": "Retourner au marché.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "vu_parvis",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "entretien_aldren",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_annee",
+      "heading": "",
+      "text": [
+        "En redescendant vers le marché, vous vous arrêtez sur les marches du poste. Vous posez le carnet sur votre genou.\nEn face du nom d’Isolde Veyr, vous écrivez ce que vous a dit Aldren. Il y a vingt-sept ans, on a descendu la cloche de Brumeval. La même année, on a enterré Isolde.",
+        {
+          "condition": {
+            "var": "ordre_cloche",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Et c’est Aldren qui a donné l’ordre de décrocher la cloche."
+        },
+        {
+          "condition": {
+            "var": "lest_connu",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "D’après Tobin, il y avait des pierres dans le cercueil quand il l’a ouvert."
+        },
+        "Vous entourez les deux dates. La prochaine fois que vous verrez le prêtre, vous lui demanderez ce qu’il a fait le jour des funérailles."
+      ],
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lien_cloche",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

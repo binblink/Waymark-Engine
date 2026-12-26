@@ -1,0 +1,101 @@
+{
+  "scenes": [
+    {
+      "id": "i1_moulin",
+      "heading": "",
+      "text": "La roue du moulin s’arrête au moment où vous passez le pont. Dans le silence, vous entendez une femme jurer.\n« Vous pouvez tenir la porte ? »\nVous la retenez le temps qu’elle passe avec une bassine de farine. Elle la vide dans un tamis.\n« J’ai déjà retrouvé la bague », dit-elle. « Maintenant je cherche le doigt. »\nVous regardez la farine d’un peu plus près.\n« C’était pour rire », précise la meunière.\nElle sort de son col un cordon de cuir. Deux alliances y sont enfilées.",
+      "choices": [
+        {
+          "text": "« Elles étaient toutes les deux dans la farine ? »",
+          "next": "i1_tasses"
+        },
+        {
+          "text": "« Vous avez eu de la visite ? »",
+          "next": "i1_tasses",
+          "effects": [
+            {
+              "op": "set",
+              "var": "clients_moulin",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_tasses",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "clients_moulin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Des clients, j’en ai toute la journée. Mais ils restent de l’autre côté du comptoir. »"
+        },
+        {
+          "condition": {
+            "var": "clients_moulin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Une seule. La petite, je l’avais déjà au cou. »"
+        },
+        "Elle détache la plus grande.\n« Celle-là, je l’ai trouvée au fond de la trémie. Si vous entendez quelqu’un s’en plaindre, vous me l’envoyez ? »\nElle met de l’eau à chauffer et sort deux tasses du buffet.\n« Je reste pas », dites-vous.\nElle vous regarde, surprise.\n« Je sais. »\nElle s’assoit et vous tend la bague. Il reste un peu de farine dans les lettres gravées à l’intérieur."
+      ],
+      "choices": [
+        {
+          "text": "Examiner les deux alliances.",
+          "next": "i1_anneaux",
+          "effects": [
+            {
+              "op": "set",
+              "var": "initiales_moulin",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Lui rendre la bague.",
+          "next": "i1_marche_moulin"
+        }
+      ]
+    },
+    {
+      "id": "i1_anneaux",
+      "heading": "",
+      "text": "Vous passez le bout de l’ongle dans les creux. Un M, puis un H.\n« Et la vôtre ? »\nLa meunière la fait glisser le long du cordon. À l’intérieur, les mêmes lettres dans l’autre sens.\n« Le M, ça pourrait être moi. Margot. »\nVous lui rendez les anneaux.\n« Et le H ? »\nElle réfléchit un moment.\n« J’ai un client qui s’appelle Henri. Je vais lui demander. »\nVous lui demandez depuis quand elle travaille seule.\n« Depuis toujours. Enfin, depuis que le moulin est à moi. »",
+      "next": "i1_marche_moulin"
+    },
+    {
+      "id": "i1_marche_moulin",
+      "heading": "",
+      "text": [
+        "La meunière renfile les deux anneaux sur le cordon. L’eau commence à bouillir. Elle verse une première tasse, puis remplit la seconde à moitié. Elle la laisse au bout de la table.\n« Vous attendez quelqu’un ? »\nElle se retourne pour regarder derrière elle.\n« Non. Pourquoi ? »",
+        {
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous notez les initiales dans votre carnet. Sur la grande bague, M et H. Sur la petite, H et M."
+        },
+        "En sortant, vous manquez vous tordre la cheville. La marche du seuil est creusée à gauche. À droite, on voit encore les traces du ciseau."
+      ],
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "moulin_visite",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

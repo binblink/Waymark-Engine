@@ -1,0 +1,98 @@
+extends RefCounted
+
+# Read the same milestones as the story. Current-page checks cover the interval
+# between reading a fact and recording the corresponding choice in the save.
+static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not v.has("contrat_relu"):
+		return result
+	var letter: bool = v.get("lettre_eleonore",0) == 1 or scene == "i1_lettre"
+	var morning: bool = v.has("temoignage_anselme") or scene in ["i1_matin","i1_voisine"]
+	var market: bool = v.has("piste_couturiere") or scene == "i1_course"
+	var summons: bool = v.get("convocation_vue",0) == 1 or scene == "i1_convocation"
+	var job := "Ramener Éléonore Veyr à son père, Gaspard, à Brumeval.\n\nCinquante couronnes reçues. Cent cinquante à son retour."
+	var signet: bool = v.get("signet_lu",0) == 1 or scene == "i1_signet"
+	if signet:
+		job += "\n\nJ’ai comparé le mot que m’a donné Gaspard au signet du traité. Même écriture."
+	elif letter:
+		job += "\n\nJ’ai un mot d’Éléonore. Comparer son écriture avec ce qu’elle a laissé dans les livres de l’église."
+	result.append({"title":"Le contrat", "text":job})
+	if v.get("barre_des_t",0) or v.get("soupcon_karn",0):
+		var details := PackedStringArray()
+		if v.get("barre_des_t",0):
+			details.append("Éléonore barre les deux t d’un seul trait qui revient en crochet sur la gauche.")
+		if v.get("soupcon_karn",0):
+			details.append("Éléonore a demandé à son père combien de temps il fallait pour aller à Karn à pied.")
+			if v.get("carte_karn_vue",0):
+				details.append("Aldren m’a montré la carte. Il lui a donné du papier. L’a-t-elle recopiée ?")
+			else:
+				details.append("Elle a trouvé une carte dans un livre de l’église.")
+		result.append({"title":"Les pistes de Gaspard", "text":"\n\n".join(details)})
+	if scene == "i1_berthe" or scene == "i1_prix" or v.has("ragout"):
+		var names := "À mon arrivée, Berthe comptait déjà quatorze nuits de sonneries. Les gens disparaissent."
+		if v.has("mortemer_informe") or scene == "i1_gue":
+			names += "\n\nMathilde. On a retrouvé une de ses chaussures au gué."
+		if v.get("germain_note",0) or scene == "i1_table":
+			names += "\n\nGermain, charpentier. Son client n’arrive plus à dater sa dernière livraison."
+		result.append({"title":"Le Sanglier boiteux", "text":names})
+	if morning:
+		var witness := "L’apothicaire que j’ai croisé sur la route est rentré chez lui. Sa voisine l’a vu. Au matin, sa porte était ouverte. Aucune trace de lui."
+		match v.get("anselme",""):
+			"escorte": witness += "\n\nJe l’ai raccompagné. J’ai entendu tourner la clé."
+			"aide": witness += "\n\nIl m’a donné un médaillon d’étain. Un oiseau, une aile presque effacée."
+			"question": witness += "\n\nAprès la deuxième cloche, il a cru qu’on l’appelait. Je n’ai entendu personne."
+			"passe": witness += "\n\nIl a levé la main. Je ne me suis pas arrêté."
+		result.append({"title":"Anselme", "text":witness})
+	if market:
+		var errands := PackedStringArray(["Perrine, la messagère des fermes, m’a envoyé voir la couturière qui cherche son fils."])
+		if v.get("botte_recousue",0) or scene == "i1_couture":
+			errands.append("Aubin a recousu ma botte. Si elle lâche, il me la reprend, même en pleine nuit.")
+		if v.get("tampon_lise",0) or scene == "i1_epi":
+			errands.append("Sur le pain de Lise, un grain manque au milieu de l’épi. Son tampon est ébréché.")
+		result.append({"title":"La place du marché", "text":"\n\n".join(errands)})
+	if v.has("signalement") or scene in ["i1_marches","i1_couturiere","i1_boutons"]:
+		result.append({"title":"La charrette du sud", "text":"La roue réparée au cuivre. À deux jours de marche de Brumeval, la femme a entendu les cloches. Son mari, rien.\n\nElle est partie pieds nus. Elle lui a dit de laisser ses souliers, qu’elle en avait d’autres à la maison. Il les a gardés."})
+	if summons:
+		var son := "Dix-neuf ans. Disparu depuis près de deux semaines. Chemise bleue, un bouton en moins au col, un autre au poignet gauche.\n\n"
+		if v.get("entretien_aldren",0) or scene in ["i1_garcon","i1_vaisselle"]:
+			son += "Aldren me renvoie au conseil pour la charge honorifique."
+		else:
+			son += "Interroger frère Aldren sur la charge honorifique."
+		son += " La mère garde la convocation."
+		if v.get("date_convocation",0):
+			son += "\n\nRendez-vous le jour de la première sonnerie."
+		result.append({"title":"Le fils de la couturière", "text":son})
+	if v.get("rapprochement_parents",0):
+		result.append({"title":"Deux parents", "text":"Gaspard se souvient qu’Éléonore lui a demandé s’il rentrait dîner. La couturière sait encore où manquaient les boutons de son fils.\n\nPourquoi les voisins sont-ils si sûrs qu’elle va l’oublier ?"})
+	if v.get("dates_tobin",0) or scene == "i1_dates":
+		var graves := "Trois cercueils sans dépouille. Funérailles il y a 81, 54 et 27 ans. Sur la dernière tombe, le nom d’Isolde Veyr. Tobin a porté son cercueil."
+		if v.get("cycle_releve",0):
+			graves += "\n\nVingt-sept ans entre chaque enterrement."
+		if v.get("lest_connu",0):
+			graves += "\n\nD’après Tobin, les trois cercueils contenaient des pierres. Qu’est devenue Isolde ?"
+		result.append({"title":"Le cimetière", "text":graves})
+	if v.get("confidence_marrek",0):
+		result.append({"title":"Le capitaine Marrek", "text":"Je lui ai parlé du cordon de quarantaine. Il m’a demandé ce qu’ils étaient devenus. J’aimerais bien le savoir."})
+	if v.get("cloche_date",0) or scene == "i1_aldren":
+		var bell := "La cloche de Brumeval a été descendue il y a 27 ans. D’où venaient les sonneries sur la route ?"
+		if v.get("ordre_cloche",0):
+			bell += "\n\nAldren a donné l’ordre lui-même."
+		if v.get("lien_cloche",0) or scene == "i1_annee":
+			bell += "\n\nLa même année que les funérailles d’Isolde Veyr."
+		result.append({"title":"Le clocher vide", "text":bell})
+	if signet:
+		result.append({"title":"Le signet d’Éléonore", "text":"Traité sur les morts, rendu à l’église avant son départ. Sur le signet, de sa main :\n\n« Père a dépensé une fortune pour retrouver un homme capable de parler aux morts. Il aurait peut-être dû commencer par écouter les vivants. »"})
+	if v.has("peage"):
+		var report := {"libre":"La route est libre. On a rapporté la charrette à son propriétaire.","patures":"Les familles ont pris le chemin des pâtures. Les hommes du péage sont toujours là.","couple":"Huit couronnes pour faire passer le couple. La file n’a pas bougé.","defaite":"J’ai repris connaissance dans le fossé. La femme aux chaises m’a rendu ce carnet.","bloque":"Le couple est rentré au Sanglier. La route est toujours barrée."}
+		result.append({"title":"Le péage", "text":report[v.peage]})
+	if v.has("fer"):
+		var order := {"deux":"Les deux commandes seront prêtes.","gonds":"L’homme aux gonds aura ses deux pièces. Les muletiers ont repris leur argent.","fers":"L’homme aux gonds a repris son argent. Les mules auront leurs fers.","mensonge":"Cinq couronnes pour faire porter le chapeau à l’apprentie. J’ai pris l’argent.","aucun":"J’ai laissé le maître régler ses comptes."}
+		result.append({"title":"La forge","text":order[v.fer]})
+	if v.get("moulin_visite",0):
+		var rings := "La meunière cherche le propriétaire d’une alliance trouvée dans la farine. Elle a servi deux tasses. Je ne suis pas resté.\n\nLa marche du seuil est usée à gauche."
+		if v.get("initiales_moulin",0):
+			rings += "\n\nMargot. M et H sur la grande alliance, H et M sur la petite."
+		result.append({"title":"Le moulin","text":rings})
+	if scene in ["i1_reveil_cloches","i1_palier"] or v.get("note_perrine",0):
+		result.append({"title":"De ma propre main", "text":"Demain, dormir chez Ysilde.\n\nLes cloches n’y prennent pas les souvenirs.\n\nC’est Perrine qui me l’a dit."})
+	return result

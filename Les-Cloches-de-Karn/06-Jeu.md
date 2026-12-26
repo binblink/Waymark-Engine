@@ -1,0 +1,433 @@
+# Fiche de jeu
+
+[Sommaire](README.md) · [Dialogue témoin](01-Direction.md)
+
+## Intentions retenues
+
+L’aventure propose une difficulté unique, normale, sans sélecteur au lancement. Les seuils des épreuves varient selon l’action tentée. Le joueur dispose de trois points de destin et peut transporter trois potions de soin.
+
+Un chasseur de primes au nom personnalisable. Des combats, du marchandage avec jets de dés et des confrontations que l’on peut résoudre grâce à ses caractéristiques, au dialogue et à la répartie.
+
+## Création du personnage
+
+Le joueur nomme le chasseur puis feuillette les spécialisations dans le grimoire. Chaque page associe une illustration à un court souvenir de sa vie de soldat ou de chasseur de primes. Elle indique les caractéristiques et l’équipement de départ du profil.
+
+Après avoir choisi une spécialisation, le joueur répartit 5 points supplémentaires entre les cinq caractéristiques. Il peut aussi créer un profil entièrement personnalisé en choisissant lui-même la répartition initiale et l’équipement de départ.
+
+Les profils racontent différentes facettes du même protagoniste. La puissance des talents et des équipements reste à équilibrer.
+
+### Spécialisations et talents passifs
+
+Chaque spécialisation donne un seul talent passif. Sur la page du profil, le joueur peut lire son effet avant de choisir.
+
+| Profil | Points forts | Équipement initial | Talent passif | Effet |
+|---|---|---|---|---|
+| Le Vétéran | Force, perception | Épée longue, cotte de mailles | Endurci | Réduit les dégâts reçus. |
+| Le Bretteur | Agilité, force | Rapière, armure légère | Riposte | Accorde une contre-attaque gratuite après chaque esquive réussie. |
+| Le Traqueur | Perception, agilité | Épée courte, nécessaire de crochetage | Instinct | Améliore les jets de discrétion et de détection. |
+| Le Diplomate | Éloquence, intelligence | Épée, vêtements élégants | Marchandage | Réduit le prix des marchandises. |
+| L’Investigateur | Intelligence, perception | Épée, nécessaire d’investigation | Esprit analytique | Améliore les jets de déduction et de connaissance. |
+
+Avec le profil personnalisé, le joueur choisit librement **un seul talent parmi les cinq**, indépendamment de ses caractéristiques et de son équipement.
+
+### Caractéristiques de départ
+
+| Profil | Force | Agilité | Intelligence | Éloquence | Perception |
+|---|---:|---:|---:|---:|---:|
+| Vétéran | 6 | 3 | 2 | 2 | 4 |
+| Bretteur | 4 | 6 | 2 | 3 | 2 |
+| Traqueur | 3 | 4 | 2 | 2 | 6 |
+| Diplomate | 2 | 2 | 4 | 6 | 3 |
+| Investigateur | 2 | 2 | 6 | 3 | 4 |
+
+Chaque spécialisation totalise 17 points avant les 5 points libres. Tous les profils commencent avec **22 points au total**. Le profil personnalisé peut partir de 1 partout, ce qui laisse 17 points à répartir librement.
+
+Chaque caractéristique doit rester entre 1 et 8 à la création. En cours de partie, le plafond passe à 10.
+
+### Progression par chapitre
+
+À la fin de chacun des trois premiers chapitres, le joueur répartit librement 2 points entre ses cinq caractéristiques, dans la limite de 10 par caractéristique. Chaque palier est accordé une seule fois, quel que soit le chemin emprunté. Il ne dépend ni des combats remportés ni des jets réussis.
+
+| Étape | Total après répartition |
+|---|---:|
+| Création | 22 |
+| Fin du chapitre I | 24 |
+| Fin du chapitre II | 26 |
+| Fin du chapitre III | 28 |
+
+Les 6 points supplémentaires sont disponibles dès le début du chapitre IV. Aucun décompte d’expérience n’est nécessaire.
+
+## Base à tester
+
+| Caractéristique | Usages |
+|---|---|
+| Force | Combat, intimidation, obstacles |
+| Agilité | Esquive, discrétion, vol, crochetage |
+| Intelligence | Déduction, connaissances, compréhension |
+| Éloquence | Négociation, persuasion, mensonge, répartie |
+| Perception | Pièges, secrets, détection des mensonges, lecture des intentions en combat |
+
+Suivre aussi les points de vie, les couronnes, l’équipement, les relations et les informations acquises.
+
+### Points de vie et états de santé
+
+**PV maximum = 20 + (Force × 3)**. À la création, le chasseur dispose de 23 à 44 PV maximum. Avec 10 en Force, il atteint 50 PV maximum.
+
+| Part des PV restants | État |
+|---|---|
+| Plus de 75 % | En bonne santé |
+| Plus de 50 % et jusqu’à 75 % inclus | Légèrement blessé |
+| Plus de 25 % et jusqu’à 50 % inclus | Blessé |
+| Plus de 0 % et jusqu’à 25 % inclus | Gravement blessé |
+| 0 PV | Hors de combat |
+
+Comparer les PV restants aux seuils avant tout arrondi d’affichage. Avec 38 PV maximum, le chasseur est gravement blessé de 1 à 9 PV, blessé de 10 à 19, légèrement blessé de 20 à 28 et en bonne santé de 29 à 38.
+
+Ces états dépendent uniquement des PV restants. Ils peuvent modifier les passages du récit, les illustrations et les réactions des personnages. Ils n’appliquent aucun malus aux caractéristiques. La version actuelle ne suit aucune blessure persistante.
+
+### Récupération des points de vie
+
+| Méthode | PV récupérés | Coût |
+|---|---:|---:|
+| Repas à l’auberge | 5 PV | 3 couronnes |
+| Nuit complète à l’auberge | 50 % des PV maximum | 5 couronnes |
+| Potion de soin | 15 PV | 12 couronnes |
+| Soins chez Ysilde | Retour au maximum | Gratuit, une fois par jour du récit |
+
+Les soins ne dépassent jamais les PV maximum. Le repos suit le calendrier du récit. Le joueur ne peut pas ajouter de nuit pour récupérer davantage de PV.
+
+Le chasseur transporte au maximum trois potions de soin. En combat, boire une potion consomme un tour d’action. La fiole destinée aux malades de Karn reste un objet de quête distinct, hors de cette limite.
+
+### Épreuves hors combat au D20
+
+Si le joueur possède une preuve ou un objet qui suffit à résoudre la situation, il réussit automatiquement, sans lancer de dé.
+
+Pour les autres épreuves, calculer **1d20 + caractéristique + bonus d’équipement + bonus de talent applicable**. Un résultat naturel désigne la face du dé avant tout bonus.
+
+| Jet | Issue |
+|---|---|
+| 20 naturel | Réussite critique, même si le total reste sous le seuil. |
+| 2 à 19, total supérieur ou égal au seuil | Réussite. |
+| 2 à 19, total inférieur au seuil | Échec, avec une conséquence narrative éventuelle. |
+| 1 naturel | Échec critique, même si le total atteint le seuil. |
+
+Une scène peut prévoir un avantage supplémentaire sur un 20 naturel ou une conséquence défavorable supplémentaire sur un 1 naturel. Si elle ne prévoit aucune conséquence spécifique, le critique suit la branche ordinaire correspondante. Deux branches suffisent donc pour écrire une épreuve.
+
+| Très facile | Facile | Moyen | Difficile | Très difficile | Exceptionnel |
+|---:|---:|---:|---:|---:|---:|
+| 6 | 9 | 12 | 15 | 18 | 22 |
+
+#### Affichage du jet
+
+Avant le choix, afficher la caractéristique et le niveau de difficulté en toutes lettres. Garder le seuil exact et les bonus pour le lancer. Ne pas afficher de pourcentage de réussite.
+
+> **[Éloquence — Difficile]** Convaincre le garde de vous laisser passer.
+
+Une fois l’action choisie, le dé attend le [lancer du joueur](#lancer-du-d20). L’animation révèle le seuil, la face du D20, la caractéristique et chaque bonus applicable. Afficher ensuite le total et l’issue du jet. Sur un 1 ou un 20 naturel, mettre en évidence la face qui décide du résultat.
+
+> Seuil 15 · Dé 9 + Éloquence 4 + Équipement 2 = **15 · Réussite**
+
+#### Points de destin
+
+Le joueur commence chaque aventure avec **3 points de destin** pour ses épreuves hors combat. Après avoir vu le premier résultat, il peut le conserver ou dépenser 1 point pour « Défier le destin ». Afficher le solde à côté de cette option.
+
+Une animation distincte accompagne la relance du D20. Le seuil et les bonus restent identiques. Le second résultat remplace le premier, même s’il est moins favorable. Il est définitif, y compris sur un résultat critique.
+
+Appliquer les conséquences une seule fois, après acceptation du premier résultat ou dès la fin de la relance. À zéro point, le premier résultat est définitif.
+
+#### Repères d’équilibrage
+
+Pour un seuil de 15, sans bonus ni malus, chaque point de caractéristique ajoute 5 points de pourcentage de réussite.
+
+| Caractéristique | 1 | 3 | 5 | 8 | 10 |
+|---|---:|---:|---:|---:|---:|
+| Réussite | 35 % | 45 % | 55 % | 70 % | 80 % |
+
+### Achat d’une épée · exemple d’équilibrage
+
+Prix affiché de 60 couronnes pour une avance de 50. Une seule tentative par offre. Une relance de destin fait partie de cette tentative. Seul le résultat définitif détermine le prix et la réaction du marchand. La réussite permet un achat autrement inaccessible en début de partie.
+
+| Résultat | Offre |
+|---|---|
+| Réussite critique | 35 couronnes et une confidence |
+| Réussite | 45 couronnes |
+| Échec | 60 couronnes |
+| Échec critique | 70 couronnes, marchand vexé |
+
+Le joueur reste libre de refuser. Les prix et les conséquences propres à cette négociation restent à équilibrer.
+
+### Rencontre témoin · Trois bandits
+
+> — La route est dangereuse, voyageur. Heureusement pour vous, nous assurons votre protection. Vingt pièces devraient suffire.
+
+Rendre possibles le combat, le paiement, la fuite, l’intimidation, la présentation d’un sceau ou une réplique. « Vingt pièces ? Pour cette somme, j’espère que le repas est compris. »
+
+Avec assez de perception, le chasseur remarque une blessure chez le chef. S’il dispose de soins, il peut les proposer. Avec dix couronnes ou plus, employer « Votre blessure a mauvaise mine. Je peux la soigner. » En dessous de dix couronnes, proposer la réplique suivante.
+
+> — Ma bourse contient moins de dix pièces. Mais je possède de quoi soigner cette vilaine blessure.
+
+## Lancer du D20
+
+Le joueur déclenche chacun de ses jets. Les relances de destin sont réservées aux épreuves hors combat. Le dé apparaît quand l’action choisie nécessite un jet. Deux gestes sont disponibles à chaque lancer.
+
+- **Clic** — Cliquer sur le dé pour le lancer.
+- **Lancer gestuel** — Saisir le dé, déplacer la souris puis relâcher. La direction et la vitesse du geste influencent la trajectoire et les rebonds. Le résultat reste aléatoire, indépendant du geste.
+
+Le D20 du joueur est en ivoire ancien à gravures dorées. L’adversaire lance automatiquement un D20 en obsidienne noire à gravures rougeoyantes.
+
+En combat, le dé apparaît au centre de l’arène. À l’arrêt du dé, les bonus s’affichent progressivement autour du résultat, puis l’action se résout à l’écran. Les réussites et échecs critiques ont chacun leurs propres effets visuels et sonores.
+
+## Actions de combat
+
+| Action | Effet |
+|---|---|
+| Attaque normale | Inflige les dégâts standards avec une bonne précision. |
+| Attaque puissante | Inflige davantage de dégâts avec une précision réduite. |
+| Défense | Réduit de 70 % les dégâts de la prochaine attaque adverse, sans jet de défense. |
+| Esquive | Tente d’éviter entièrement une attaque. |
+| Objet | Utilise une potion ou un autre consommable. Boire une potion prend un tour. |
+| Fuite | Tente de quitter le combat si la rencontre le permet. |
+
+### Résolution des attaques
+
+Les mêmes règles s’appliquent au chasseur et à ses adversaires. La **défense passive** vaut **8 + Agilité de la cible**. Une attaque touche si sa précision atteint ou dépasse cette défense, sauf résultat critique.
+
+| Action | Précision | Dégâts avant armure |
+|---|---|---|
+| Attaque normale | 1d20 + Agilité | Dégâts de l’arme + Force |
+| Attaque puissante | 1d20 + Agilité − 4 | (Dégâts de l’arme + Force) × 1,5 |
+
+- **20 naturel** — L’attaque touche automatiquement et ses dégâts sont doublés avant déduction de l’armure.
+- **1 naturel** — L’attaque échoue et la cible contre-attaque.
+- **De 2 à 19** — Comparer la précision à la défense passive. Une attaque manquée n’inflige aucun dégât.
+
+Sur une touche, soustraire l’armure de la cible après les multiplicateurs. Une attaque réussie inflige au minimum 1 dégât.
+
+À Agilité égale, sans autre modificateur, une attaque normale touche sur 8 ou plus (65 %) et une attaque puissante sur 12 ou plus (45 %). Ces probabilités incluent le 20 naturel.
+
+### Défense et esquive
+
+**Défense.** Le personnage réduit de 70 % les dégâts qu’il reçoit lors de la prochaine attaque adverse. Cette réduction est garantie, sans jet de défense. L’armure reste applicable.
+
+**Esquive.** Le joueur lance son D20. Le seuil est atteint si **1d20 + Agilité du joueur ≥ 10 + Agilité adverse**.
+
+| Résultat du jet d’esquive | Conséquence |
+|---|---|
+| 20 naturel | Aucun dégât et une contre-attaque gratuite. |
+| Réussite ordinaire | Aucun dégât. |
+| Échec ordinaire | Dégâts normaux. |
+| 1 naturel | Dégâts reçus augmentés de 50 %. |
+
+À Agilité égale, le joueur réussit sur 10 à 20, soit 55 % des jets, dont 5 % de réussites critiques.
+
+**Riposte.** Le porteur de ce talent contre-attaque gratuitement après chaque esquive réussie. Sur un 20 naturel, le talent et le critique donnent ensemble une seule contre-attaque. Une contre-attaque ne peut jamais en déclencher une autre.
+
+### Contre-attaques
+
+Dans les deux camps, une contre-attaque se déclenche immédiatement après un 1 naturel de l’attaquant, un 20 naturel en esquive ou une esquive réussie avec Riposte. Elle ne coûte aucune action et touche sans jet de précision. Elle ne peut ni produire de coup critique ni déclencher une autre contre-attaque.
+
+Elle inflige 50 % des dégâts d’une attaque normale du personnage qui riposte, arrondis à l’entier supérieur. Pour une attaque normale à 9 dégâts, la contre-attaque en inflige 5.
+
+Enchaîner le mouvement de riposte avec l’esquive ou l’attaque manquée, sans interrompre l’animation pour afficher un dé.
+
+**Réglages provisoires de la démo D20** — L’épée longue vaut 5 dégâts, la rapière et l’épée 4, l’épée courte 3. La cotte de mailles absorbe 2 dégâts, l’armure légère 1 et Endurci 1 de plus. On applique les multiplicateurs offensifs, puis l’armure et enfin la garde. Arrondir les dégâts à l’entier supérieur, avec un minimum de 1. Pour la riposte, arrondir la demi-attaque avant armure.
+
+L’esquive remplace le jet de l’attaque annoncée. Un 1 en fuite donne une attaque supplémentaire avant le prochain choix. Les indices de Perception gagnent en précision à 3 et 6. Le seuil du dialogue baisse de 2 sous 30 % des PV. Dans la démo, une fuite critique rapporte une potion dans la limite de trois. Ces valeurs et récompenses sont à tester avant validation pour le récit.
+
+### Combats de groupe
+
+Plusieurs ennemis apparaissent dans l’arène. Le chasseur cible le groupe entier, qui partage une réserve de PV, annonce une seule intention et effectue une seule action par tour. À mesure que les PV diminuent, les ennemis tombent à l’écran.
+
+| PV restants du groupe de trois bandits | Bandits encore debout |
+|---|---:|
+| Plus des deux tiers | 3 |
+| Plus du tiers et jusqu’aux deux tiers inclus | 2 |
+| Plus de 0 et jusqu’au tiers inclus | 1 |
+| 0 PV | 0 · Groupe vaincu |
+
+Comparer les fractions avant tout arrondi d’affichage. Le dernier bandit peut proposer sa reddition si la scène le prévoit. La règle du dialogue reste distincte. Pour un groupe de 30 PV, le dernier bandit reste seul dès 10 PV. À 9 PV, le groupe est encore à 30 %. Il devient plus facile à convaincre à partir de 8 PV.
+
+### Initiative contextuelle
+
+Au début du combat, la situation narrative détermine qui agit en premier. Aucun jet d’initiative supplémentaire.
+
+| Situation | Premier à agir |
+|---|---|
+| Le chasseur surprend son adversaire | Le chasseur |
+| Le chasseur détecte une embuscade grâce à sa Perception | Le chasseur |
+| Le chasseur tombe dans une embuscade sans la détecter | L’adversaire |
+| Rencontre ordinaire | Le combattant le plus agile. En cas d’égalité, le chasseur commence. |
+
+Si l’adversaire commence, résoudre son action d’ouverture avant de proposer un choix au joueur. Les indices présentés au premier choix du joueur concernent alors la prochaine action adverse.
+
+### Intentions adverses
+
+Avant que le joueur choisisse son action, l’adversaire prépare son prochain geste. Sa posture et son animation donnent un indice visuel. La Perception du chasseur détermine laquelle des trois descriptions prédéfinies accompagne cet indice.
+
+| Perception | Indice pour une même attaque puissante |
+|---|---|
+| Faible | Le bandit change de posture. |
+| Moyenne | Le bandit prépare une attaque. |
+| Élevée | Le bandit prépare une attaque puissante. |
+
+L’intention reste la même aux trois niveaux. Le texte et l’animation doivent rester cohérents avec l’action préparée. Les seuils de Perception restent à équilibrer.
+
+### Défaite à zéro PV
+
+À 0 PV, le chasseur est hors de combat. Chaque rencontre prévoit une issue de défaite. Avant un combat potentiellement mortel, afficher un crâne accompagné de la mention « Risque de mort » pour que le joueur puisse mesurer le danger avant de s’engager.
+
+| Issue | Conséquence |
+|---|---|
+| Défaite non mortelle | Le chasseur se réveille avec quelques PV. Selon la rencontre, il peut avoir perdu de l’or ou de l’équipement. |
+| Capture | Une séquence narrative permet au chasseur de tenter de s’échapper ou de négocier sa libération. |
+| Défaite mortelle | Un texte de fin propre à la rencontre raconte la mort du chasseur. |
+
+Après une mort, proposer trois options.
+
+- **Recommencer le combat** — Rétablir l’état du chasseur au début de la rencontre, y compris ses PV et ses consommables. Cette reprise reste disponible sans sauvegarde de partie.
+- **Charger la dernière sauvegarde** — Reprendre au dernier point enregistré, si une sauvegarde existe.
+- **Recommencer l’aventure** — Repartir du début du jeu.
+
+### Fuite en combat
+
+Chaque rencontre qui autorise la fuite prévoit une destination narrative en cas de réussite. La fuite est impossible si le chasseur est enfermé, si l’issue est physiquement bloquée ou si le duel contre le Sonneur est engagé. Le retour à Brumeval avec Éléonore reste possible avant le duel et après une victoire.
+
+Le joueur lance son D20. La fuite réussit si **1d20 + Agilité du chasseur ≥ 10 + Agilité adverse**. Les résultats naturels de 1 et de 20 priment sur le total.
+
+| Résultat | Conséquence |
+|---|---|
+| 20 naturel | Le chasseur rejoint la destination prévue et bénéficie d’une occasion favorable liée à la scène. |
+| Réussite ordinaire | Le chasseur quitte le combat et rejoint la destination prévue. |
+| Échec ordinaire | Le chasseur perd son tour et reste en combat. |
+| 1 naturel | Le chasseur reste en combat et l’adversaire bénéficie d’une attaque gratuite. |
+
+### Dialogue contextuel
+
+Le dialogue est une septième action réservée aux adversaires capables de comprendre le chasseur. Chaque rencontre détermine quelles options sont disponibles et les conséquences narratives de chaque issue.
+
+| Option | Condition | En cas de réussite |
+|---|---|---|
+| Intimidation | Jet de Force | L’adversaire prend la fuite. |
+| Persuasion | Jet d’Éloquence | L’adversaire accepte une trêve. |
+| Corruption | Payer la somme d’or demandée | L’adversaire laisse partir le chasseur. |
+| Reddition | Adversaire affaibli et jet d’Éloquence | L’adversaire dépose les armes. |
+
+Chaque option peut être tentée une seule fois par combat. Un échec consomme le tour et laisse les autres options disponibles si leurs conditions sont remplies. Certaines informations obtenues pendant l’enquête permettent de réussir sans jet.
+
+Un adversaire qui possède strictement moins de 30 % de ses PV maximum est plus facile à convaincre. Par exemple, un bandit à 5 PV sur 20 bénéficie de cet assouplissement, mais à 6 PV sur 20 le seuil n’est pas franchi. L’apaisement du Sonneur reste un choix avant le duel.
+
+## Le registre du manoir Veyr
+
+| Approche | Condition pour obtenir le registre |
+|---|---|
+| Persuasion | Réussir un jet d’éloquence. |
+| Intimidation | Réussir un jet de force. |
+| Infiltration | Réussir un jet d’agilité. |
+| Négociation | Renoncer aux 150 couronnes encore dues en échange du registre. |
+| Confrontation | Présenter les preuves obtenues auprès du prisonnier. |
+| Confiance | Avoir gagné la confiance de Gaspard. |
+
+Les six voies donnent le même document. Retenir la manière dont le chasseur l’a obtenu pour adapter les réactions ultérieures de Gaspard. La négociation, les preuves et la confiance suffisent sans jet supplémentaire.
+
+Le joueur peut quitter le manoir sans le registre et poursuivre l’aventure. Dans ce cas, il ne pourra pas restituer les 1 842 noms et la fin « Le poids de la vérité » sera inaccessible.
+
+## Les objets personnels comme ancrages mémoriels
+
+Un objet lié à un souvenir personnel peut permettre à un disparu de retrouver brièvement son identité. Cette reconnaissance ne guérit pas la substitution.
+
+Sur la route du sud, aider le vieil homme à se relever ou le raccompagner permet d’obtenir son médaillon. À Karn, la rencontre a lieu dans tous les cas. Si le chasseur possède le médaillon, proposer « Lui montrer le médaillon » après la réplique sur les remèdes.
+
+### Conséquence dans l’épilogue
+
+Le choix de montrer le médaillon active le marqueur `souvenir_vieil_homme`. Posséder l’objet seul ne suffit pas. Si la fin permet le retour du vieil homme, une page du grimoire précédant l’écran de fin affiche l’un de deux paragraphes, selon la présence ou l’absence du marqueur. Si le vieil homme ne revient pas, omettre ces deux paragraphes.
+
+Chaque rencontre de ce type reste indépendante. Aucun compteur de mémoire, jet de dés ou embranchement supplémentaire de la fin principale.
+
+### Perrine
+
+Au [matin du jour 3](09-Refuge.md#matin-du-jour-3--la-sacoche), prendre la sacoche active `sacoche_perrine`. La laisser ou examiner le courrier seul ne donne rien. À [Karn](05-Chapitres.md#la-lettre-de-perrine), seule la restitution retire l’objet et active `souvenir_perrine`. Le garder ne procure aucun avantage.
+
+Dans les deux relèves et la fin de vérité, ce dernier marqueur sélectionne [la scène de la bière](05-Chapitres.md#le-retour-de-perrine). Sinon, employer le paragraphe sans sacoche. Berthe a oublié Perrine dans les deux cas.
+
+### Isolde
+
+Au manoir, pendant la conversation sur Isolde, proposer « Laisser les questions de côté et écouter Gaspard ». Ce choix donne la [boîte à musique](Personnages/Gaspard.md#la-boîte-à-musique) sans jet de dés, condition de caractéristique ni seuil de confiance. L’obtention de la boîte est indépendante de celle du registre.
+
+Posséder la boîte reçue de Gaspard débloque le choix « Ouvrir la boîte à musique » au clocher. Faire entendre la berceuse à Isolde active le marqueur `souvenir_isolde`. Dans les deux relèves, Isolde survit avec de graves séquelles. Le marqueur lui rend le deuxième refrain. Dans la fin de vérité, il préserve aussi des bribes de vie familiale. Aucun jet de survie.
+
+## Le jugement d’Aldren
+
+Dans « Le poids de la vérité », proposer deux réponses sans jet de dés. « Dénoncer Aldren » active `aldren_denonce`. « Lui laisser une chance de réparer ses fautes » laisse ce marqueur inactif. Après le choix, seul le paragraphe d’Aldren varie. Le départ de la couturière et de son fils reste inchangé.
+
+## Éléonore aux côtés du chasseur
+
+Des catacombes aux retrouvailles avec Isolde, Éléonore intervient dans les dialogues et les scènes de récit. Sa présence ne demande aucune gestion de compagnon. Si le joueur affronte le Sonneur, le duel conserve ses règles habituelles.
+
+## Rencontres liées à l’enquête
+
+Chaque ligne décrit une situation possible. Les chemins se rejoignent après la rencontre. Aucun nombre de combats n’est imposé. Les rencontres du gué et du poste se jouent sur la trame commune dès que le chasseur reste au jour 3.
+
+| Moment et lieu | Enjeu | Résolution et conséquence |
+|---|---|---|
+| Jour 2 · Charrette sur la route du sud, détour facultatif | Des bandits font payer le passage aux familles qui fuient. | Combattre, payer, intimider ou négocier. Le survivant peut témoigner au village même si le chasseur évite la route. Garder intact le premier choix du prologue. |
+| Jour 3 · Maison de Lise, facultatif | Des pillards comptent sur l’oubli des voisins pour vider la maison. | Les affronter, les faire fuir en appelant la garde ou citer Lise et ce qu’elle a laissé dans la maison. S’ils partent, rendre ses affaires à Lise. Elle pourra les emporter en quittant le village. |
+| Nuit 3 · Gué | Un appelé risque de se noyer. | [Secourir Aubin](08-Memoire.md#au-gué) par une intervention ou une preuve. La scène utilise les choix narratifs. Aucun tour de combat contre un civil. Aider Colin est consigné dans son rapport. |
+| Jour 4 · Manoir, voie de l’infiltration | Un garde surprend le chasseur dans les archives. | Se rendre, parlementer ou combattre pour s’échapper. En cas d’arrestation, revenir devant Gaspard avec les autres approches encore disponibles. Aucune septième méthode d’obtention du registre. |
+| Jour 4 · Sortie du domaine | Les hommes du doyen cherchent à retrouver Éléonore avant le chasseur. | Les égarer en invoquant les voitures de la route du sud, les soudoyer ou les affronter. Mortemer soupçonne déjà Karn. Un revers donne de l’avance aux hommes du doyen. Même retardés, ils sont devant les grandes portes à la nuit 17. Ils surveillent les sorties avec interdiction d’entrer. Les empreintes des appelés mènent à la brèche dans tous les cas. |
+| Jour 5 · Poste ou lisière | Marrek doit décider ce que vaut un ordre qui met ses soldats en danger. | [Confrontation avec Marrek](Personnages/Marrek.md#le-poste-de-garde--jour-5). Preuves, confiance, persuasion ou combat. Une capture offre une sortie narrative. |
+| Jour 6 · Seuil du clocher | Comprendre qui appelle à l’aide. | Apaiser le Sonneur avant le duel ou le vaincre. Les deux réponses sont développées ci-dessous. |
+
+**Suivi minimal.** Mémoriser le secours au gué, la confidence militaire et la découverte de l’ordre de détention. Dans le tiroir de l’antichambre sous l’église, accessible par le dialogue ou l’infiltration, le chasseur peut lire sur le billet signé du doyen « Ne pas laisser sortir le garçon. Le porter au relevé des disparus. » Il peut en recopier les mots dans son carnet. Au poste, la feuille de service se lit sur place. Conserver une seule issue pour Marrek, parmi refus public, délai, retrait et affrontement. Seul le refus public de Marrek fait de lui un témoin à l’audience. Les hommes de la patrouille privée témoignent séparément. Aucun compteur de loyauté ni pilote de compagnon.
+
+**Parcours sans combat.** Éviter les détours, obtenir le registre par la confiance ou le troquer contre le solde, égarer la patrouille, revoir Ysilde, utiliser le rapport du gué auprès de Marrek et présenter le remède au Sonneur. Avoir décliné une quête annexe ne ferme jamais cette voie.
+
+## Un combat final évitable
+
+Au seuil du clocher, proposer le combat. Si le chasseur possède le remède d’Ysilde et sait que les fondateurs ont abandonné les malades de Karn en emportant les réserves, proposer aussi « Présenter la fiole et répondre à l’appel ». Ce choix apaise le Sonneur sans jet de dés. Le chasseur récupère la fiole.
+
+La victoire et l’apaisement conduisent à la même scène. Les conditions propres à chaque fin restent inchangées. Un joueur qui possède le registre et le remède peut encore libérer les morts après avoir gagné le combat.
+
+## Le retour avec Éléonore
+
+Proposer « Rentrer à Brumeval avec Éléonore » dès les retrouvailles, avant le Sonneur, puis parmi les choix du clocher, y compris après un refus du successeur ou un retrait devant les chaînes. Aucun jet, objet, allié ou niveau de confiance requis. Ce choix mène à « Le mercenaire ». La renonciation au solde modifie uniquement le paiement.
+
+## Le consentement du successeur
+
+Parmi les [trois choix sous l’église](Personnages/Successeur.md#les-trois-choix-sous-léglise), seul l’encouragement à accepter la charge conduit le jeune homme à Karn. Distinguer dans les épilogues le garçon jamais rencontré, celui qui attend en cellule après la promesse, celui qui a retrouvé sa mère et celui qui a accepté le voyage. Sans sa venue, masquer la demande de relève. Sa présence débloque la demande. Seul son accord explicite devant Isolde déclenche « Le gardien du pacte ». En cas de refus, conserver les autres choix disponibles.
+
+## Le rituel de libération
+
+Le registre complet et la fiole ouvrent [le pari du clocher](05-Chapitres.md#au-clocher--le-pari). L’accès aux portes est établi sur le chemin commun. Avant confirmation, annoncer la perte de la possibilité d’une relève dès la première réponse. Garder le retour, le volontariat, le choix des chaînes et, s’il est présent, la demande au jeune homme. Une fois le rite choisi, enchaîner la lecture des noms, l’ouverture des portes et la remise du remède. Le joueur tourne les pages à son rythme. Aucun jet, aucune dépense de destin, aucun changement de gardien entre les étapes. Les choix d’épilogue restent disponibles après la libération.
+
+## Les chaînes au clocher
+
+Pendant l’enquête, les archives et les dialogues indiquent que les chaînes retiennent les souvenirs des morts. Même si le joueur manque tous ces indices, le premier contact déclenche la vision complète, sans jet de dés. Le contact ne brise rien.
+
+Après la vision, nommer les personnes menacées, y compris le chasseur, Isolde, Éléonore et les membres absents de la communauté avant de proposer les deux choix. Laisser les chaînes intactes ramène aux autres actions du clocher. Seul le choix explicite de les briser déclenche « Le Silence de Brumeval ». Si le joueur revient sur sa décision plus tard, conserver l’avertissement avant toute rupture.
+
+## Conséquences à explorer
+
+- Une preuve convaincante peut dispenser d’un jet. Une promesse tenue peut changer le prix demandé.
+- Un crochetage raté attire un garde. Une défaite peut entraîner une capture ou la perte d’un objet. Réserver la mort aux risques que le joueur peut comprendre.
+
+L’aventure vise 3 à 5 heures selon les détours. Le [découpage des dix détours](12-Quetes-annexes.md) propose quatre rencontres où le combat est évitable, dont la charrette et la maison de Lise déjà comptées ci-dessus. Prévoir un entraînement facultatif avant le péage, hors progression et sans dépense. Les [simulations de combat et de budget](13-Equilibrage.md) servent à choisir les ennemis et les occasions de se soigner. Les règles de dégâts restent inchangées.
+
+## Appartenance et carnet
+
+Suivre l’intégration du héros par des signes narratifs, sans jauge visible. Le carnet reste fiable et consultable. Dans l’extrait jouable, l’onglet Carnet de la fiche (I) reconstitue les notes à partir de la scène et des variables de partie. Le contrat, les témoignages et les pistes déjà découvertes s’y feuillettent sans défilement. Les variantes incluent notamment le tracé des t, la piste de Karn, le témoignage sur Anselme, l’épi de Lise, la date recopiée et le rapprochement entre les parents. Les scènes au-delà du marché restent à intégrer. Ne conditionner aucun choix déjà acquis à une relecture des notes. Voir [les règles de mémoire](08-Memoire.md).
+
+## Option reportée · Blessures persistantes
+
+**Hors de la version actuelle.** Proposition conservée pour une éventuelle réévaluation. Ces effets sont exclus des calculs et de l’équilibrage actuels.
+
+Un événement narratif, une défaite ou un échec critique pourrait entraîner une blessure indépendante des PV.
+
+| Blessure | Effet envisagé |
+|---|---|
+| Bras blessé | −2 en Force |
+| Jambe blessée | −2 en Agilité |
+| Commotion | −2 en Intelligence |
+| Œil blessé | −2 en Perception |
+| Cicatrice impressionnante | +2 aux tentatives d’intimidation, de façon permanente |
+
+Une variable identifierait l’unique blessure pénalisante active. La caractéristique effective resterait au minimum à 1. Les potions restaureraient les PV sans guérir la blessure. Ysilde pourrait la soigner. Certains paragraphes et dialogues pourraient en tenir compte. La cicatrice constituerait un bonus narratif distinct.

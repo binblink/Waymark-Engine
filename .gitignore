@@ -1,4 +1,4 @@
-# Godot 4+ specific ignores
+# Copie de travail locale du moteur et ancienne démo compilée
+/Waymark-Git/
+/Demo-Windows/
 .godot/
-/android/
-*.uid

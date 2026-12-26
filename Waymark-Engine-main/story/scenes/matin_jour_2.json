@@ -1,0 +1,191 @@
+{
+  "scenes": [
+    {
+      "id": "i1_matin",
+      "heading": "",
+      "text": "Quelqu’un gratte à votre porte.\nVous pensez au chat.\n« Tu pouvais pas te décider hier soir ? »\nVous ouvrez. C’est Berthe, vos gants au bout des doigts. Une goutte tombe sur le plancher entre vous.\n« Vous avez vu un vieux sur la route hier ? Barbe blanche, des petites fioles à la ceinture ? »\nVous passez la tête dans le couloir.\n« Il lui est arrivé quelque chose ? »\n« Sa voisine est en bas. Venez lui demander. »\nLe temps d’enfiler vos bottes, Berthe est déjà descendue. Vous retrouvez vos gants sur la rampe et les accrochez à votre ceinture.\nEn bas, une femme en chemise de nuit tremble tellement qu’elle verse le lait à côté de la tasse. Berthe lui prend la casserole des mains.\n« Je suis venue pour Anselme, dit la voisine. L’apothicaire. J’habite à côté. Hier soir, de ma fenêtre, je l’ai vu rentrer. Ce matin sa porte battait dans le vent. J’ai fait le tour de la maison. Il n’est nulle part. »",
+      "next": "i1_voisine"
+    },
+    {
+      "id": "i1_voisine",
+      "heading": "",
+      "text": [
+        "« Vous l’attendiez ? » demandez-vous.\nLa voisine pose sa tasse.\n« Je lui laisse toujours une lampe à la fenêtre quand il rentre tard. Il y a trois marches devant chez lui. L’an dernier, il en a raté une. Six semaines à faire ses visites avec des béquilles. »",
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "escorte"
+          },
+          "text": "Vous tirez une chaise pour vous asseoir.\n« C’était vous, hier soir ! s’écrie la voisine. Vous lui teniez le bras. J’ai failli ouvrir la fenêtre pour vous dire de le faire asseoir un peu. Et puis il a sorti sa clé. Je me suis dit que ça irait. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "anselme",
+              "op": "eq",
+              "value": "escorte"
+            }
+          },
+          "text": "« Il a pris son manteau brun, ajoute-t-elle. Si vous le voyez de dos, vous le reconnaîtrez quand même. J’ai eu le temps de lui reprendre une manche avant qu’il vienne me le réclamer. L’autre, il marche presque dessus. »\nVous revoyez le poignet nu au ras de la boue."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Lui montrer le médaillon.",
+          "next": "i1_temoin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "temoignage_anselme",
+              "value": "aide"
+            }
+          ],
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "aide"
+          }
+        },
+        {
+          "text": "Raconter comment vous l’avez raccompagné.",
+          "next": "i1_temoin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "temoignage_anselme",
+              "value": "escorte"
+            }
+          ],
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "escorte"
+          }
+        },
+        {
+          "text": "Lui parler de la voix.",
+          "next": "i1_temoin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "temoignage_anselme",
+              "value": "question"
+            }
+          ],
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "question"
+          }
+        },
+        {
+          "text": "Signaler la rencontre.",
+          "next": "i1_temoin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "temoignage_anselme",
+              "value": "passe"
+            }
+          ],
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "passe"
+          }
+        },
+        {
+          "text": "Demander qui le cherche déjà.",
+          "next": "i1_temoin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "temoignage_anselme",
+              "value": "reserve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_temoin",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "temoignage_anselme",
+            "op": "eq",
+            "value": "aide"
+          },
+          "text": "Vous sortez le médaillon.\n« Il me l’a donné hier, quand je l’ai aidé à se relever. »\nElle passe le doigt sur l’aile usée.\n« Et moi qui allais vous dire de chercher un homme avec un oiseau autour du cou. »\nElle vous le rend."
+        },
+        {
+          "condition": {
+            "var": "temoignage_anselme",
+            "op": "eq",
+            "value": "escorte"
+          },
+          "text": "« Je l’ai accompagné jusqu’à sa porte. Je suis resté jusqu’à ce qu’il tourne la clé. »\n« Alors il a bien fermé ? » demande la voisine.\n« Je l’ai entendu. »\n« Merci. Ça fait une heure que je me demande si j’aurais dû aller vérifier. »"
+        },
+        {
+          "condition": {
+            "var": "temoignage_anselme",
+            "op": "eq",
+            "value": "question"
+          },
+          "text": "« Il était terrifié. Il croyait que quelqu’un l’avait appelé après la deuxième cloche. »\n« Qui ? » demande la voisine.\n« Je ne sais pas. J’étais juste à côté et je n’ai entendu personne. »\nElle tourne lentement sa tasse entre ses mains."
+        },
+        {
+          "condition": {
+            "var": "temoignage_anselme",
+            "op": "eq",
+            "value": "passe"
+          },
+          "text": "« Je l’ai croisé entre les deux murs, juste avant le village. Il était à genoux sur le bord de la route. »\n« Il vous a dit quelque chose ? » demande la voisine.\n« Je suis passé sans lui parler. »\nVous vous souvenez de sa main levée."
+        },
+        {
+          "condition": {
+            "var": "temoignage_anselme",
+            "op": "eq",
+            "value": "reserve"
+          },
+          "text": "« Qui est parti le chercher ? » demandez-vous.\n« Trois voisins. Ils ont fait le tour de ses malades. On a pensé que quelqu’un avait pu le faire venir dans la nuit. »\n« Et alors ? »\nElle secoue la tête."
+        },
+        "« J’ai laissé la porte ouverte, reprend la voisine. Des fois qu’il aurait oublié sa clé. »\nElle se lève d’un coup.\n« Le lait. J’ai laissé le lait sur le feu. »\nElle est déjà dehors quand Berthe vous montre la casserole qui refroidit sur le comptoir.\n« Elle est venue avec, dit Berthe. Je vais lui rapporter. »\nVous empruntez la table près de la fenêtre pour noter le nom d’Anselme. Une sacoche en cuir glisse sur le bois jusqu’au bord de votre carnet."
+      ],
+      "next": "i1_perrine"
+    },
+    {
+      "id": "i1_perrine",
+      "heading": "",
+      "text": "« Vous me gardez ça deux minutes ? demande la jeune femme en face de vous. Si je la laisse par terre, quelqu’un va encore me renverser de la bière sur le courrier. »\n« Vous confiez vos lettres à n’importe qui ? » demandez-vous.\n« Ah, pardon ! Perrine. Je porte le courrier des fermes. Et vous ? »\n« {nom}. »\n« Merci, {nom}. Je monte juste au premier. »\nElle tire deux lettres de la sacoche et la referme.",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/perrine.png",
+      "next": "i1_course"
+    },
+    {
+      "id": "i1_course",
+      "heading": "",
+      "text": "Quand Perrine redescend, vous lui montrez votre botte.\n« Vous sauriez où trouver une couturière ? »\n« Pour ça, allez voir Aubin au marché, il travaille le cuir. La couturière a d’autres soucis depuis que son fils a disparu. »\nPerrine aperçoit le nom que vous venez d’écrire dans votre carnet.\n« Anselme aussi ? »\nVous hochez la tête.\n« Vous cherchez tous ces gens ? Alors il faut que vous parliez à la couturière. Elle va voir les gardes à chaque relève. Si vous y allez maintenant, vous la trouverez sur la place. »\n« Elle attend quoi des gardes ? » demandez-vous.\n« Qu’ils cherchent son garçon. »\n« Et eux, ils font quoi ? »\nPerrine reprend la courroie de sa sacoche.\n« Ils attendent la relève. »",
+      "choices": [
+        {
+          "text": "Rendre sa sacoche à Perrine.",
+          "next": "i1_marche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "perrine_rencontree",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "piste_couturiere",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

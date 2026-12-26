@@ -1,0 +1,653 @@
+{
+  "scenes": [
+    {
+      "id": "i1_forge",
+      "heading": "",
+      "text": "« Si vous venez pour vos gonds, c’est elle », dit le forgeron.\nL’apprentie ne lève même pas la tête.\n« Et si c’est pour les fers des mules, c’est moi aussi. »\nDeux clients attendent devant l’enclume. L’un tient un gond cassé dans chaque main. L’autre, un muletier, porte un sac de vieux clous.\n« Le fer devait arriver hier, explique l’apprentie. On a de quoi faire une commande. »\n« Alors faites la mienne », dit le muletier. « J’ai payé d’avance. »\n« Moi aussi », répond l’homme aux gonds.\nLe forgeron vous prend à part.",
+      "choices": [
+        {
+          "text": "Écouter sa proposition.",
+          "next": "i1_acompte"
+        },
+        {
+          "text": "Demander à voir le stock.",
+          "next": "i1_chutes"
+        },
+        {
+          "text": "Ne pas s’en mêler.",
+          "next": "i1_etabli",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fer",
+              "value": "aucun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_acompte",
+      "heading": "",
+      "text": "« J’ai cinq couronnes pour vous, dit le maître. Vous avez pris la route du sud hier ? »\n« Oui. »\n« Dites-leur que vous avez vu passer la livraison. Que la petite a oublié de décharger. »\nPar la porte ouverte, vous voyez l’apprentie tracer à la craie deux colonnes de chiffres.\n« Et les acomptes ? »\n« On les prendra sur sa paie. »\nIl a déjà compté les pièces. Vous les voyez toutes les cinq dans le creux de sa main.",
+      "choices": [
+        {
+          "text": "Accepter les cinq couronnes et mentir.",
+          "next": "i1_forge_issue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fer",
+              "value": "mensonge"
+            },
+            {
+              "op": "add",
+              "var": "couronnes",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "text": "« Montrez-moi ce qu’il vous reste. »",
+          "next": "i1_chutes"
+        },
+        {
+          "text": "Exiger un remboursement.",
+          "next": "i1_rembourser"
+        }
+      ]
+    },
+    {
+      "id": "i1_chutes",
+      "heading": "",
+      "text": [
+        "Dans le coffre à rebuts, vous trouvez deux bandes de fer tordues. Sur le mur, un gabarit pour les gonds et un bon de livraison cloué juste au-dessus.\n« Les bandes sont trop courtes, dit le maître. J’ai mesuré. »\nL’apprentie tend la main vers le gabarit. Il l’arrête.\n« On a déjà perdu assez de temps. »",
+        {
+          "condition": {
+            "var": "clous_tentes",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Le muletier garde ses clous."
+        },
+        {
+          "condition": {
+            "var": "coupe_tentee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous avez rayé votre premier calcul."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Racheter les vieux clous.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "eloquence",
+            "difficulty": 12,
+            "success_next": "i1_forge_issue",
+            "failure_next": "i1_clous_rates",
+            "bonuses": {
+              "Marchandage": 2,
+              "Vêtements élégants": 2
+            },
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "fer",
+                "value": "deux"
+              },
+              {
+                "op": "set",
+                "var": "solution_fer",
+                "value": "eloquence"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "clous_tentes",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "clous_tentes",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Calculer la découpe.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "intelligence",
+            "difficulty": 12,
+            "success_next": "i1_forge_issue",
+            "failure_next": "i1_coupe_ratee",
+            "bonuses": {
+              "Esprit analytique": 2,
+              "Nécessaire d’investigation": 2
+            },
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "fer",
+                "value": "deux"
+              },
+              {
+                "op": "set",
+                "var": "solution_fer",
+                "value": "intelligence"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "coupe_tentee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "coupe_tentee",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Comparer le gabarit au bon de livraison.",
+          "next": "i1_gabarit"
+        },
+        {
+          "text": "Faire rendre un acompte.",
+          "next": "i1_rembourser"
+        }
+      ]
+    },
+    {
+      "id": "i1_clous_rates",
+      "heading": "",
+      "text": "« Vous pourriez lui revendre vos clous, proposez-vous au muletier. Avec ça, il y aurait de quoi forger les gonds. »\n« C’est justement ce qu’il m’a dit hier. »\n« Et combien il vous en donne ? »\n« Une remise sur ma prochaine commande. »\nVous regardez le forgeron. Il écarte les mains.\n« C’est une bonne remise. »\nLe muletier resserre la ficelle autour du sac et s’assoit dessus.",
+      "choices": [
+        {
+          "text": "Retourner au coffre.",
+          "next": "i1_chutes"
+        }
+      ]
+    },
+    {
+      "id": "i1_coupe_ratee",
+      "heading": "",
+      "text": "Vous prenez la craie et dessinez un gond sur la première bande.\n« Ça tient tout juste », dites-vous.\nL’apprentie vous tend une chute déjà pliée. Vous la posez sur votre dessin. Le bout dépasse.\n« Il faut encore enrouler le fer autour de l’axe », dit-elle.\nVous effacez votre trait avec le pouce.\n« On va éviter de couper tout de suite. »",
+      "choices": [
+        {
+          "text": "Reprendre les mesures.",
+          "next": "i1_chutes"
+        }
+      ]
+    },
+    {
+      "id": "i1_gabarit",
+      "heading": "",
+      "text": "D’après le gabarit, il faut neuf pouces de fer pour un gond, boucle comprise. D’après le bon de livraison, chaque bande en faisait dix.\nVous posez la première contre le gabarit. Trop courte. Le bout est replié.\n« Vous les avez redressées avant de mesurer ? » demandez-vous au maître.\nIl regarde la règle posée sur l’enclume.",
+      "choices": [
+        {
+          "text": "Redresser les deux bandes. Un gond par bande.",
+          "next": "i1_forge_issue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fer",
+              "value": "deux"
+            },
+            {
+              "op": "set",
+              "var": "solution_fer",
+              "value": "gabarit"
+            }
+          ]
+        },
+        {
+          "text": "Faire rembourser un client.",
+          "next": "i1_rembourser"
+        }
+      ]
+    },
+    {
+      "id": "i1_rembourser",
+      "heading": "",
+      "text": "Le forgeron sort les deux reçus de son tablier.\n« Si je rends un acompte, il reste assez de fer pour honorer l’autre commande. »\n« Je pars demain à l’aube, dit le muletier. Si je livre pas à temps, je suis pas payé. Vous leur expliquerez ça, à mes gars ? »\nL’homme aux gonds pose les deux morceaux de fer sur l’enclume.\n« Ma sœur vit seule. Ça fait trois nuits qu’elle dort avec sa commode contre la porte. Vous voulez que je lui dise quoi, ce soir ? »\nL’apprentie pousse les reçus de votre côté de l’enclume.",
+      "choices": [
+        {
+          "text": "Rembourser les muletiers et livrer les gonds.",
+          "next": "i1_forge_issue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fer",
+              "value": "gonds"
+            }
+          ]
+        },
+        {
+          "text": "Rembourser l’homme aux gonds et ferrer les mules.",
+          "next": "i1_forge_issue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fer",
+              "value": "fers"
+            }
+          ]
+        },
+        {
+          "text": "Chercher une autre solution.",
+          "next": "i1_chutes"
+        }
+      ]
+    },
+    {
+      "id": "i1_forge_issue",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "solution_fer",
+            "op": "eq",
+            "value": "eloquence"
+          },
+          "text": "Le muletier accepte le prix que vous proposez pour ses vieux clous. Le forgeron le paie devant vous. L’apprentie en fait deux paquets à souder au feu pour les gonds."
+        },
+        {
+          "condition": {
+            "var": "solution_fer",
+            "op": "eq",
+            "value": "intelligence"
+          },
+          "text": "Vous tracez à la craie la longueur de chaque gond, boucle comprise. En redressant les deux chutes au marteau, il reste même assez de fer pour les rondelles."
+        },
+        {
+          "condition": {
+            "var": "solution_fer",
+            "op": "eq",
+            "value": "gabarit"
+          },
+          "text": "L’apprentie passe la première bande au feu, la redresse et l’aligne sur le gabarit. Un pouce de trop. Elle vous montre la seconde. Même chose."
+        },
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "deux"
+          },
+          "text": "« Les fers dans une heure, les gonds avant ce soir », annonce l’apprentie. Le maître ouvre la bouche. Elle lui tend le marteau.\n« Si vous m’aidez. »"
+        },
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "gonds"
+          },
+          "text": "Le muletier recompte ses pièces et sort avec son sac de clous. L’apprentie pose le gabarit sur l’enclume.\n« Vous pourriez venir les poser chez ma sœur ? » lui demande l’homme aux gonds. La maison est à deux pas."
+        },
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "fers"
+          },
+          "text": "L’homme aux gonds range l’argent dans sa poche. Il a décidé de dormir chez sa sœur, sur une chaise derrière la porte. L’apprentie appelle les muletiers dans la cour. Le premier animal refuse d’entrer."
+        },
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "mensonge"
+          },
+          "text": "Vous racontez avoir croisé la livraison. L’apprentie vous écoute jusqu’au bout.\n« Elle était de quelle couleur, la mule ? »\nLe maître vous coupe la parole.\n« Ça suffit. Retourne au travail. »\nElle décroche son tablier et le pose sur le comptoir."
+        },
+        "Un client vous cède sa place devant le comptoir. Il reste quelques articles à vendre."
+      ],
+      "choices": [
+        {
+          "text": "Voir les prix.",
+          "next": "i1_etabli"
+        }
+      ]
+    },
+    {
+      "id": "i1_etabli",
+      "heading": "",
+      "text": [
+        "Sur le comptoir, une épée longue et trois emplacements pour des fioles. La marque de l’herboriste est gravée sur le bois.\n« Douze couronnes la potion, dit le maître. Soixante l’épée. »\nBourse : {couronnes} couronnes. Potions : {potions} sur 3. La nuit au Sanglier est déjà payée.",
+        {
+          "condition": {
+            "var": "prix_fer",
+            "op": "eq",
+            "value": "fixe"
+          },
+          "text": "Vous avez déjà discuté du prix de l’épée."
+        },
+        {
+          "condition": {
+            "var": "epee_achetee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "L’épée longue est à votre ceinture."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Une potion (12 couronnes).",
+          "next": "i1_etabli",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 12
+            },
+            {
+              "op": "add",
+              "var": "potions",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "potions",
+                "op": "lt",
+                "value": 3
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 12
+              }
+            ]
+          }
+        },
+        {
+          "text": "Négocier le prix de l’épée.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "eloquence",
+            "difficulty": 12,
+            "success_next": "i1_offre",
+            "failure_next": "i1_offre",
+            "bonuses": {
+              "Marchandage": 2,
+              "Vêtements élégants": 2
+            },
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "tarif",
+                "value": 45
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "tarif",
+                "value": 60
+              }
+            ],
+            "critical_success_effects": [
+              {
+                "op": "set",
+                "var": "tarif",
+                "value": 35
+              }
+            ],
+            "critical_failure_effects": [
+              {
+                "op": "set",
+                "var": "tarif",
+                "value": 70
+              }
+            ]
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "prix_fer",
+              "value": "fixe"
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "arme",
+                "op": "neq",
+                "value": "Épée longue"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Revoir l’offre à {tarif} couronnes.",
+          "next": "i1_offre",
+          "condition": {
+            "and": [
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": "fixe"
+              },
+              {
+                "var": "epee_achetee",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "forge_finie",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_offre",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "tarif",
+            "op": "eq",
+            "value": 35
+          },
+          "text": "« Trente-cinq, dit le maître. Et si quelqu’un vous demande, vous l’avez achetée ailleurs. Le dernier qui m’en a pris une à soixante est encore dans la cour. »"
+        },
+        {
+          "condition": {
+            "var": "tarif",
+            "op": "eq",
+            "value": 45
+          },
+          "text": "Le forgeron fait courir l’ongle sur une rayure du pommeau. « Pour ça, je vous la laisse à quarante-cinq. La lame, elle, est impeccable. »"
+        },
+        {
+          "condition": {
+            "var": "tarif",
+            "op": "eq",
+            "value": 60
+          },
+          "text": "Le maître secoue la tête. « Soixante. Si vous voulez moins cher, il y a un bâton derrière la porte. »"
+        },
+        {
+          "condition": {
+            "var": "tarif",
+            "op": "eq",
+            "value": 70
+          },
+          "text": "« Soixante-dix, maintenant. Et je vous déconseille de continuer à discuter. » Le maître décroche l’étiquette et la retourne."
+        },
+        "Vous soupesez l’épée longue. L’équilibre est bon. Vous avez {couronnes} couronnes. Votre chambre est déjà payée."
+      ],
+      "choices": [
+        {
+          "text": "Acheter et équiper (35 couronnes).",
+          "next": "i1_etabli",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 35
+            },
+            {
+              "op": "set",
+              "var": "arme",
+              "value": "Épée longue"
+            },
+            {
+              "op": "set",
+              "var": "epee_achetee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "tarif",
+                "op": "eq",
+                "value": 35
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 35
+              }
+            ]
+          }
+        },
+        {
+          "text": "Acheter et équiper (45 couronnes).",
+          "next": "i1_etabli",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 45
+            },
+            {
+              "op": "set",
+              "var": "arme",
+              "value": "Épée longue"
+            },
+            {
+              "op": "set",
+              "var": "epee_achetee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "tarif",
+                "op": "eq",
+                "value": 45
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 45
+              }
+            ]
+          }
+        },
+        {
+          "text": "Acheter et équiper (60 couronnes).",
+          "next": "i1_etabli",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 60
+            },
+            {
+              "op": "set",
+              "var": "arme",
+              "value": "Épée longue"
+            },
+            {
+              "op": "set",
+              "var": "epee_achetee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "tarif",
+                "op": "eq",
+                "value": 60
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 60
+              }
+            ]
+          }
+        },
+        {
+          "text": "Acheter et équiper (70 couronnes).",
+          "next": "i1_etabli",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 70
+            },
+            {
+              "op": "set",
+              "var": "arme",
+              "value": "Épée longue"
+            },
+            {
+              "op": "set",
+              "var": "epee_achetee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "tarif",
+                "op": "eq",
+                "value": 70
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 70
+              }
+            ]
+          }
+        },
+        {
+          "text": "Reposer l’épée.",
+          "next": "i1_etabli"
+        }
+      ]
+    }
+  ]
+}

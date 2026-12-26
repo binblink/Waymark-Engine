@@ -1,0 +1,458 @@
+{
+  "scenes": [
+    {
+      "id": "i1_peage",
+      "heading": "",
+      "text": "Sur la route du sud, vous retrouvez la charrette enfoncée dans l’ornière. La roue de gauche est toujours là, avec sa bande de cuivre. Le cheval a disparu, comme prévu. Les deux ridelles aussi.\nVous les retrouvez un peu plus bas, plantées de chaque côté de la route. Une perche les relie. Devant, une file de voitures attend.\n« Vous pouvez m’aider à descendre ça ? »\nUne femme vous tend une chaise par-dessus un tas de bagages.\n« Hier soir, vous vouliez pas que je m’assoie », dites-vous.\nLa femme aux chaises vous reconnaît.\n« Aujourd’hui, je vous donne les quatre si vous nous faites passer. »",
+      "choices": [
+        {
+          "text": "« Vous avez toujours le reçu ? »",
+          "next": "i1_recu"
+        },
+        {
+          "text": "Observer le fossé.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "perception",
+            "difficulty": 12,
+            "success_next": "i1_patures",
+            "failure_next": "i1_sifflet",
+            "bonuses": {
+              "Instinct": 2,
+              "Nécessaire d’investigation": 2
+            }
+          }
+        },
+        {
+          "text": "Aller voir le chef.",
+          "next": "i1_barriere"
+        },
+        {
+          "text": "Renoncer et rentrer.",
+          "next": "i1_repli"
+        }
+      ]
+    },
+    {
+      "id": "i1_recu",
+      "heading": "",
+      "text": "Le mari sort le reçu de sa botte.\n« Le doyen vous l’a rendu ? »\n« Il m’a dit de le garder précieusement. Qu’avec ça on n’aurait aucun mal à se faire rembourser. »\nLe papier porte une croix, le dessin d’une roue et huit petits traits.\n« Lisez en dessous », dit sa femme.\nPour la protection des voyageurs jusqu’à la sortie de la vallée.\n« Le premier nous laisse repasser. Au tournant, l’autre en veut huit de plus. »\nVous rendez le reçu au mari. Un talus longe la route. De là-haut, vous pourriez rejoindre le second sans passer sous la perche.",
+      "choices": [
+        {
+          "text": "Contourner la barrière par le talus.",
+          "next": "i1_collecteur"
+        },
+        {
+          "text": "Parler au chef.",
+          "next": "i1_barriere"
+        },
+        {
+          "text": "Renoncer et rentrer.",
+          "next": "i1_repli"
+        }
+      ]
+    },
+    {
+      "id": "i1_collecteur",
+      "heading": "",
+      "text": "Vous empruntez le reçu. Au tournant, un homme est assis sur une souche. Il taille une encoche dans un bout de bois.\n« Ça coûte combien pour une voiture ? » demandez-vous.\n« Huit. »\n« Pour aller jusqu’où ? »\n« Jusqu’à la sortie de la vallée. »\nC’est mot pour mot ce qu’il y a sur le reçu. Vous le dépliez. L’homme reconnaît le dessin de la roue.\n« C’est mon frère qui vous a fait ça ? »\n« Le grand, avec le bonnet jaune ? Oui. »\nVous repliez le reçu avant qu’il puisse vous le prendre.",
+      "choices": [
+        {
+          "text": "« Il m’a dit que vos quatre couronnes étaient dans sa poche. »",
+          "next": "i1_dispute"
+        },
+        {
+          "text": "Rapporter le reçu et rentrer.",
+          "next": "i1_repli",
+          "effects": [
+            {
+              "op": "set",
+              "var": "recu_emprunte",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_dispute",
+      "heading": "",
+      "text": "« Mes quatre couronnes ? Il m’a dit que personne était passé hier ! »\nIl dévale le talus avant vous. Vous le retrouvez au pied de la barrière, une main dans la poche de son frère et l’autre sur sa gorge. Le troisième homme essaie de les séparer.\nVous rendez le reçu à la femme aux chaises.\n« C’était vrai ? » demande-t-elle.\n« Pour les quatre couronnes ? J’en sais rien. »\nSon mari a déjà défait le premier nœud. Les autres voyageurs s’occupent du reste.",
+      "next": "i1_route_libre"
+    },
+    {
+      "id": "i1_patures",
+      "heading": "",
+      "text": "Au fond du fossé, un bout de ficelle se tend, puis se relâche. Vous le suivez des yeux jusqu’à un homme couché dans les fougères. L’autre bout est attaché à une clochette sous la barrière.\nIl surveille un chemin qui coupe à travers les pâtures.\nVous remontez vers la dernière voiture. Derrière elle, le muret s’est écroulé sur une dizaine de pas. On pourrait entrer dans le pré par là et rejoindre le chemin dans le dos du guetteur.\n« En marche arrière ? » demande le dernier cocher.\nIl regarde ses deux bœufs.\n« Va falloir être patient. »",
+      "choices": [
+        {
+          "text": "Faire passer les familles par le pré.",
+          "next": "i1_pre_libre"
+        },
+        {
+          "text": "Tenter de faire lever la barrière.",
+          "next": "i1_barriere"
+        },
+        {
+          "text": "Renoncer et rentrer.",
+          "next": "i1_repli"
+        }
+      ]
+    },
+    {
+      "id": "i1_pre_libre",
+      "heading": "",
+      "text": "Le premier bœuf refuse de reculer. Le deuxième veut bien, mais tout seul. Le cocher finit par les dételer.\nLe temps que les hommes du péage réagissent, six voitures ont déjà traversé le pré. Le guetteur arrive juste à temps pour refermer la clôture derrière la septième.\nLes familles rejoignent la route loin derrière le deuxième poste.\nLa femme aux chaises vous fait signe du haut de sa voiture.\n« Et mes chaises ? » criez-vous.\n« Venez les chercher ! »\nVous la regardez filer. Vous auriez eu l’air malin sur la place avec quatre chaises.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "peage",
+              "value": "patures"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_sifflet",
+      "heading": "",
+      "text": "Vous descendez dans le fossé. Votre botte accroche une ficelle. Une clochette tinte sous la barrière.\nÀ trois pas de vous, un homme se redresse dans les fougères.\n« C’est pour les lapins ? » demandez-vous.\n« Pour les petits malins qui passent par les pâtures. »\nIl appelle un garçon qui traîne près des bœufs et lui ordonne de ramener les bêtes sur le chemin. Lui-même va fermer la clôture à clé.\nLa femme aux chaises vous attend toujours, assise sur sa chaise.",
+      "choices": [
+        {
+          "text": "« Faites voir ce reçu. »",
+          "next": "i1_recu"
+        },
+        {
+          "text": "Parler au chef.",
+          "next": "i1_barriere"
+        },
+        {
+          "text": "Renoncer et rentrer.",
+          "next": "i1_repli"
+        }
+      ]
+    },
+    {
+      "id": "i1_barriere",
+      "heading": "",
+      "text": "L’homme au bonnet jaune empoche l’argent d’une famille. Au tournant, un autre homme fait les cent pas. Un troisième surveille les pâtures.\n« Pour les deux avec les chaises, c’est huit de plus », dit le chef.\n« Ils ont déjà payé. »\n« Jusqu’ici. Après, c’est mon frère. »\n« Et vous vous parlez, des fois ? »\nIl siffle. Les deux autres le rejoignent.\n« On peut régler ça entre nous. Donnez-moi les huit et je leur fais passer les deux postes. »",
+      "choices": [
+        {
+          "text": "Lui faire lever la barrière.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "force",
+            "difficulty": 12,
+            "success_next": "i1_menace_route",
+            "failure_next": "i1_refus_route",
+            "bonuses": {}
+          }
+        },
+        {
+          "text": "Payer pour le couple (8 couronnes).",
+          "next": "i1_passage_paye",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 8
+            }
+          ],
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 8
+          }
+        },
+        {
+          "text": "Dégainer. Défaite non mortelle.",
+          "next": "i1_bandits"
+        },
+        {
+          "text": "Renoncer et rentrer.",
+          "next": "i1_repli"
+        }
+      ]
+    },
+    {
+      "id": "i1_refus_route",
+      "heading": "",
+      "text": [
+        "« Si cette perche est encore là quand j’aurai fini de compter, je vous la fais manger. »\nLe chef appuie ses coudes sur la perche. Ses deux hommes viennent se placer à vos côtés.\n« Allez-y, dit le chef. On vous écoute. »\nLes voyageurs s’écartent. La femme aux chaises fait grimper son mari sur la voiture. Il veut protester. Elle lui fourre les rênes dans les mains.\n« Vous en êtes à combien ? » demande le chef.",
+        {
+          "condition": {
+            "var": "perception",
+            "op": "gte",
+            "value": 5
+          },
+          "text": "Son poignet est bandé. Une tache de sang s’élargit sous son pouce."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Proposer une potion pour faire passer tout le monde.",
+          "next": "i1_soin_route",
+          "condition": {
+            "and": [
+              {
+                "var": "perception",
+                "op": "gte",
+                "value": 5
+              },
+              {
+                "var": "potions",
+                "op": "gte",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "Payer pour le couple (8 couronnes).",
+          "next": "i1_passage_paye",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 8
+            }
+          ],
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 8
+          }
+        },
+        {
+          "text": "Dégainer. Défaite non mortelle.",
+          "next": "i1_bandits"
+        },
+        {
+          "text": "Renoncer et rentrer.",
+          "next": "i1_repli"
+        }
+      ]
+    },
+    {
+      "id": "i1_menace_route",
+      "heading": "",
+      "text": "« Vous allez démonter cette barrière. »\nLe chef rit. Vous empoignez la perche à deux mains et tirez d’un coup sec. Le tréteau de gauche lui tombe sur le pied.\nLe rire s’arrête.\n« Je vous laisse faire le côté droit ? » proposez-vous.\nIl se tourne vers son frère. Vous prenez le temps de leur faire défaire les nœuds, poser les ridelles sur le bas-côté et rouler les cordes.\n« Et maintenant ? » demande le plus jeune.\n« Maintenant, vous rentrez chez vous. »",
+      "next": "i1_route_libre"
+    },
+    {
+      "id": "i1_route_libre",
+      "heading": "",
+      "text": "La route est dégagée. Dans l’autre sens, un marchand de sel peut enfin monter au village.\nVous retenez les deux derniers cochers. L’un a une chaîne, l’autre une paire de mules. Ensemble, vous tirez la charrette au cuivre de son trou et vous la ramenez à Brumeval, ridelles comprises.\nSon propriétaire vient la chercher à la porte du bourg. Il passe la main sur le siège, du côté où sa femme s’asseyait.\n« Je vais pouvoir la ramener à la maison », dit-il.\nIl reste là, la main sur la planche.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "peage",
+              "value": "libre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_passage_paye",
+      "heading": "",
+      "text": "Vous rejoignez la voiture. Huit couronnes changent de main. Au tournant, le mari vous regarde encore une fois, pour être sûr. Vous lui faites signe d’y aller.\nLes quatre chaises disparaissent derrière les arbres.\nUne petite fille a suivi toute la scène, le menton posé sur le rebord de la voiture suivante.\n« Et nous ? »\nSa mère lui dit de se taire.\nVous remontez vers le village à pied. Derrière vous, une autre famille a déjà pris leur place.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "peage",
+              "value": "couple"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_repli",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "recu_emprunte",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous rapportez son reçu au mari."
+        },
+        "Le couple s’est installé à l’arrière de la voiture. La femme a déplié un torchon sur ses genoux. Elle partage une pomme en deux avec son mari.\n« On va rentrer au Sanglier », dit-elle.\nIl range le reçu dans sa botte. À force de le plier, il l’a presque coupé en deux.\n« Vous voulez monter ? » vous demande-t-il.\nVous faites la route sur une chaise, entre une cage vide et un coffre à linge."
+      ],
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "peage",
+              "value": "bloque"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_revers",
+      "heading": "",
+      "text": "Vous reprenez connaissance au fond du fossé. Vous avez de la boue jusque dans les oreilles. La poche où vous gardez votre monnaie a été retournée.\n« Vous cherchez ça ? » demande une voix au-dessus de vous.\nLa femme aux chaises vous tend votre carnet. Elle l’a ramassé sous sa voiture.\n« L’argent, ils ont pris ce qu’ils ont trouvé. Pour le reste, mon mari leur a dit que vous étiez de la garde. »\n« Ils l’ont cru ? »\n« Non. Mais ils ont pas eu envie de vérifier. »\nElle vous aide à remonter dans la voiture. Son mari a déjà fait demi-tour.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "peage",
+              "value": "defaite"
+            },
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 5
+            }
+          ],
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 5
+          }
+        },
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "peage",
+              "value": "defaite"
+            },
+            {
+              "op": "set",
+              "var": "couronnes",
+              "value": 0
+            }
+          ],
+          "condition": {
+            "var": "couronnes",
+            "op": "lt",
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "i1_debande",
+      "heading": "",
+      "text": "Les hommes du péage ont lâché la route. Les voyageurs restent à leur place, comme s’ils attendaient que quelqu’un leur donne la permission.\nLe premier à bouger, c’est le mari de la femme aux chaises. Il pose le pied sur une des ridelles, tire son couteau et coupe la corde. Le bois tombe à plat.\n« Vous savez à qui c’est ? » vous demande-t-il.\n« Oui. Et j’aimerais bien lui rapporter les deux. »\nIl vous aide à dégager la deuxième. Derrière vous, un cocher claque de la langue. La file s’ébranle.",
+      "next": "i1_route_libre"
+    },
+    {
+      "id": "i1_bandits",
+      "combat": {
+        "background": "res://assets/karn/sud.png",
+        "player_portrait": "res://assets/karn/chasseur_duel.png",
+        "enemy_portrait": "res://assets/karn/peager.png",
+        "enemy_name": "Les hommes du péage",
+        "player_name": "{nom}",
+        "enemy_skill": 4,
+        "enemy_stamina": 30,
+        "player_skill_var": "agilite",
+        "player_stamina_var": "pv",
+        "player_luck_var": "destin",
+        "victory_next": "i1_debande",
+        "defeat_next": "i1_revers",
+        "d20": {
+          "enemy": {
+            "pv": 30,
+            "force": 3,
+            "agilite": 4,
+            "armor": 1,
+            "weapon": 3
+          },
+          "group": 3,
+          "leader_portrait": true,
+          "recovery": 5,
+          "flee": "i1_repli",
+          "flee_critical": "i1_echappee",
+          "dialogue": {
+            "*": {
+              "Intimider": {
+                "dc": 15,
+                "next": "i1_debande",
+                "success": "Les trois hommes reculent."
+              },
+              "Persuader": {
+                "dc": 12,
+                "next": "i1_debande",
+                "success": "Ils acceptent de lever le barrage."
+              },
+              "Reddition": {
+                "dc": 9,
+                "next": "i1_debande",
+                "success": "Le dernier jette son arme."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "i1_echappee",
+      "heading": "",
+      "text": "Vous sautez le muret. Le guetteur essaie de vous suivre, rate son appui et plonge dans les orties. De l’autre côté du pré, le chemin rejoint la route loin après le tournant.\nVous regagnez la dernière voiture par le champ. Les hommes du péage vous cherchent encore dans le fossé.\n« Vous voyez le trou dans le mur ? demandez-vous au cocher. Vos bœufs passent par là ? »\nIl se penche pour juger de la largeur.\n« De face, oui. En marche arrière, ça va se discuter. »",
+      "next": "i1_pre_libre"
+    },
+    {
+      "id": "i1_soin_route",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "couronnes",
+            "op": "lt",
+            "value": 10
+          },
+          "text": "« J’ai même pas dix couronnes sur moi. Mais j’ai de quoi soigner votre poignet. »"
+        },
+        {
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 10
+          },
+          "text": "« Votre blessure a mauvaise mine. Je peux la soigner. »"
+        },
+        "Le chef regarde sa main. Il essaie de fermer le poing, sans succès.\n« Vous voulez faire passer les deux avec les chaises ? »\n« Je veux que vous enleviez la barrière. »\nSon frère proteste. L’homme au bonnet jaune lui montre le bandage.\n« Tu veux faire ma part du boulot demain ? »\nIl se tourne vers vous.\n« Marché conclu. »"
+      ],
+      "choices": [
+        {
+          "text": "Lui donner la potion et faire lever le barrage.",
+          "next": "i1_route_libre",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "potions",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "scenes": [
+    {
+      "id": "i1_derniere",
+      "heading": "",
+      "text": [
+        "Les muletiers rentrent leurs bêtes à l’écurie. L’un d’eux vous frôle avec une brassée de foin.\n« Laissez-moi passer, je voudrais dormir un peu. On part à l’aube. »\nVous avez passé une partie de l’après-midi à interroger les cochers. Aucun n’a pris de jeune femme seule à Brumeval ces derniers jours.\nBerthe ouvre les volets de la salle pour secouer une nappe. Elle vous aperçoit.\n« {nom} ! Vous venez ? On vous garde une place. »",
+        {
+          "condition": {
+            "var": "exercice_colin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Si vous rentrez maintenant, il sera trop tard pour la leçon avec Colin."
+        },
+        {
+          "condition": {
+            "var": "peage",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Les hommes du péage vont quitter la route."
+        },
+        {
+          "condition": {
+            "var": "forge_finie",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "La forge ferme ce soir."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Rentrer au Sanglier pour la soirée.",
+          "next": "i1_souper"
+        },
+        {
+          "text": "Rester sur la place.",
+          "next": "i1_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "soir_annonce",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_souper",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "peage",
+            "op": "eq",
+            "value": "libre"
+          },
+          "text": "Un tonneau de sel encombre l’entrée du Sanglier. Berthe le fait rouler contre le mur.\n« Le marchand m’a dit à qui je le devais. Merci. »"
+        },
+        {
+          "condition": {
+            "var": "peage",
+            "op": "eq",
+            "value": "couple"
+          },
+          "text": "À la place du couple, près du feu, il ne reste qu’une ficelle de chanvre et les miettes du dernier repas. Les autres voitures attendent encore."
+        },
+        {
+          "condition": {
+            "var": "peage",
+            "op": "eq",
+            "value": "patures"
+          },
+          "text": "Près du feu, Berthe balaie la place du couple.\n« Un pré entier labouré en une journée, dit-elle. Vous auriez dû demander un salaire au fermier. »"
+        },
+        {
+          "condition": {
+            "or": [
+              {
+                "var": "peage",
+                "op": "eq",
+                "value": "bloque"
+              },
+              {
+                "var": "peage",
+                "op": "eq",
+                "value": "defaite"
+              }
+            ]
+          },
+          "text": "Le couple est rentré. La femme vous voit chercher une place et pousse vers vous la chaise qu’elle vous refusait hier."
+        },
+        "Berthe tire un tabouret à la table des habitués. Le même qu’hier, au même endroit.\nVous n’avez pas encore eu le temps de vous asseoir qu’une femme vous met un paquet dans les mains.\n« C’est pour Germain. »\n« Je l’ai pas retrouvé, madame. »\n« Je sais. C’est ses lunettes. Il les a laissées sur le rebord de la fenêtre. Il voit rien de près sans elles. »\nVous jetez un coup d’œil à Berthe.\n« C’est sa femme », vous dit-elle.\nLa femme du charpentier reprend le paquet. Elle défait le nœud, vérifie que les lunettes sont bien dedans et le refait.\n« Si vous le voyez, dites-lui que je les ai. »\n« Je lui dirai. »\nElle s’éloigne. Un homme attend déjà derrière elle, son bonnet à la main."
+      ],
+      "next": "i1_tournee"
+    },
+    {
+      "id": "i1_tournee",
+      "heading": "",
+      "text": "Quand le dernier s’en va, votre voisin a fini votre pain.\n« Vous en vouliez encore ? » demande-t-il.\nPerrine, qui vient d’arriver, prend un morceau dans la corbeille du voisin et vous le tend.\n« Vous avez trouvé la couturière ? » vous demande Perrine.\n« Oui. Et j’ai parlé au prêtre. »\n« Ah. »\nElle tire sa chaise près de la fenêtre.\n« Vous devinez ce qu’il m’a dit ? » demandez-vous.\n« Sur le garçon ? Rien. À sa mère non plus. »\nPerrine pose sa sacoche sur la table. Une feuille de sauge est restée prise dans la boucle.\n« Je reviens de chez Ysilde. La couturière y est passée avant moi. »",
+      "choices": [
+        {
+          "text": "« C’est qui, Ysilde ? »",
+          "next": "i1_ysilde"
+        },
+        {
+          "text": "« Vous portiez aussi le courrier d’Éléonore ? »",
+          "next": "i1_ysilde",
+          "effects": [
+            {
+              "op": "set",
+              "var": "question_courrier",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_ysilde",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "question_courrier",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Si quelqu’un me demandait à voir votre contrat, vous voudriez que je lui montre ? » demande Perrine.\n« Ça dépend. Vous l’avez ? »\nElle vous laisse vérifier la poche de votre manteau avant de reprendre.\n« Ysilde, c’est l’herboriste. Si vous voulez lui parler, je peux vous dire où elle habite. »"
+        },
+        {
+          "condition": {
+            "var": "question_courrier",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« C’est elle qui soigne les gens d’ici, dit Perrine. Quand mon père s’est coupé la main, elle l’a recousu sur la table de la cuisine. J’ai tenu la lampe. »"
+        },
+        "« Elle soigne aussi les gens qui perdent la mémoire ? » demandez-vous.\n« Faudra lui demander. Vous passez le gué, vous suivez le chemin jusqu’à la lisière. C’est la seule cabane. »\nVous tirez le carnet de votre poche. Pour faire de la place, vous déplacez votre chope.\nPerrine vous la prend des mains juste avant que le fond touche le cuir.\n« Promettez-moi une chose, {nom}. Jamais votre verre sur ma sacoche. »"
+      ],
+      "choices": [
+        {
+          "text": "« Promis. J’ai pas fait attention. »",
+          "next": "i1_verre",
+          "effects": [
+            {
+              "op": "set",
+              "var": "ton_perrine",
+              "value": "franc"
+            }
+          ]
+        },
+        {
+          "text": "« Promis. Sur les lettres, je peux ? »",
+          "next": "i1_verre",
+          "effects": [
+            {
+              "op": "set",
+              "var": "ton_perrine",
+              "value": "moqueur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_verre",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "ton_perrine",
+            "op": "eq",
+            "value": "franc"
+          },
+          "text": "« C’est ce qu’on me dit chaque fois que je dois faire sécher une lettre », répond Perrine."
+        },
+        {
+          "condition": {
+            "var": "ton_perrine",
+            "op": "eq",
+            "value": "moqueur"
+          },
+          "text": "« Allez-y, répond Perrine. La prochaine qui arrive pour vous, je vous la sers à la louche. »"
+        },
+        "Elle lève la chope pour vous montrer le fond mouillé.\n« Regardez. Ça traverse la couture. La dernière fois, j’ai dû retourner dans trois fermes pour faire réécrire trois lettres. »\n« L’encre avait coulé ? »\n« Il restait un mot sur la première. Regrets. J’ai fait les six lieues du retour en me demandant si le type avait perdu son père ou raté une vente. »\n« Alors ? »\n« On lui refusait la main de la fille. »\nElle essuie le fond de la chope avec sa manche.\n« Alors je compte sur vous. »\n« Vous avez ma parole, Perrine. »\nPerrine vous rend votre chope. Vous la posez sur la table. Elle attend que vous ayez retiré la main pour rapprocher sa sacoche."
+      ],
+      "next": "i1_reveil_cloches"
+    },
+    {
+      "id": "i1_reveil_cloches",
+      "heading": "",
+      "text": [
+        "Vous ouvrez les yeux.\nIl fait noir.\nQuelque chose vous a réveillé.\nLes cloches.\nVous vous redressez et attendez que la dernière vibration s’éteigne.\nVous rallumez la bougie.\nSur la table, à côté du lit, votre carnet est ouvert à la dernière page.\nVous approchez la bougie.\nVotre écriture.\nVous en êtes certain.\nPourtant, vous n’avez aucun souvenir d’avoir écrit ces quelques lignes.",
+        "Demain, dormir chez Ysilde.\nLes cloches n’y prennent pas les souvenirs.\nC’est Perrine qui me l’a dit.",
+        "Vous relisez la dernière phrase.\nPuis une troisième fois.\nVous refermez lentement le carnet.\n« Merde. »"
+      ],
+      "next": "i1_palier",
+      "handwritten": 1
+    },
+    {
+      "id": "i1_palier",
+      "heading": "",
+      "text": "Fin du chapitre I.",
+      "choices": [
+        {
+          "text": "Continuer.",
+          "next": "i2_matin_trois",
+          "effects": [
+            {
+              "op": "set",
+              "var": "jour",
+              "value": 3
+            },
+            {
+              "op": "sub",
+              "var": "nuits_payees",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "pv",
+              "value": 0.5,
+              "max_var": "pv_max",
+              "fraction_of_max": true
+            },
+            {
+              "op": "set",
+              "var": "note_perrine",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "advancement": 1
+    },
+    {
+      "id": "i2_matin_trois",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "gonds"
+          },
+          "text": "Dans la maison d’à côté, une porte s’ouvre, se ferme, se rouvre. Les gonds neufs ne grincent pas."
+        },
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "fers"
+          },
+          "text": "Dans la rue, les fers neufs des mules claquent sur les pavés."
+        },
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "deux"
+          },
+          "text": "Dans la rue, les fers neufs des mules claquent sur les pavés. Dans la maison d’à côté, une porte s’ouvre, se ferme, se rouvre. Les gonds neufs ne grincent pas."
+        },
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "mensonge"
+          },
+          "text": "Sous votre fenêtre, l’apprentie réclame sa paie devant les clients. Puis elle pose son tablier sur le seuil de la forge et s’en va."
+        },
+        "En bas, Berthe met le couvert.\nDeux bols, deux cuillères. Elle écarte la corbeille de pain pour vous faire de la place et pose sa chope sur la sacoche de Perrine.\nVous reconnaissez la boucle, la couture de travers et la petite feuille de sauge, toujours coincée sous la lanière.\nVous revoyez très bien Perrine, sa manche autour de votre chope. Vous pourriez répéter votre promesse mot pour mot. Mais quand est-ce qu’elle vous a dit de dormir chez Ysilde ?\nBerthe va chercher du pain. Une goutte descend le long de la chope."
+      ],
+      "choices": [
+        {
+          "text": "Retirer la chope vous-même.",
+          "next": "i2_couvert"
+        },
+        {
+          "text": "« Berthe, enlevez votre chope, s’il vous plaît. »",
+          "next": "i2_couvert",
+          "effects": [
+            {
+              "op": "set",
+              "var": "bert_retire_chope",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_couvert",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "bert_retire_chope",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Pardon », dit Berthe.\nElle prend la chope. Un rond humide marque déjà le cuir. Elle l’essuie du bout de son tablier."
+        },
+        {
+          "condition": {
+            "var": "bert_retire_chope",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous enlevez la chope. Un rond humide marque déjà le cuir. Vous l’essuyez avec votre manche, comme Perrine hier soir."
+        },
+        "« Perrine va vous tuer », dites-vous.\n« C’est bien pour elle que j’ai mis le deuxième bol », répond Berthe.\nElle regarde la chaise vide.\n« Dites, {nom}… Elle ressemble à quoi, Perrine ? »\nVous attendez la suite. Berthe a toujours la main posée sur le dossier.\n« Vous l’avez servie hier soir. Elle était assise là, juste en face de moi. »\n« Je sais où elle s’assoit. »\nBerthe tire la chaise.\n« Je sais même de quel côté elle pose sa sacoche. »"
+      ],
+      "choices": [
+        {
+          "text": "Terminer l’extrait.",
+          "next": "i1_suite_marche"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,991 @@
+{
+  "scenes": [
+    {
+      "id": "i1_marche",
+      "heading": "",
+      "text": "Les livres d’Éléonore attendront. Vous voulez d’abord savoir ce que les gardes ont fait pour retrouver le fils de la couturière.\nSur la place, une carriole vous frôle. Vous faites un pas de côté, droit dans une flaque.\nSous une toile rouge, un cordonnier enfonce des clous dans un talon. Il s’interrompt, le marteau en l’air.\n« Vous avez fait combien de lieues comme ça ? »\nVous baissez les yeux. Une bulle vient de crever sur le bout de votre botte gauche. Puis une deuxième.\n« Venez donc voir », dit le cordonnier.",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/marche.png",
+      "next": "i1_aubin"
+    },
+    {
+      "id": "i1_aubin",
+      "heading": "",
+      "text": "« Vous êtes Aubin ? »\nLe cordonnier retire les deux clous qu’il tient entre ses lèvres.\n« Oui. Asseyez-vous, que je voie ça. »\nVous posez le pied sur son banc. Il soulève le cuir avec l’ongle. Trois points sautent.\n« C’est le fil qui est pourri. Le cuir, lui, il est bon. Laissez-moi vous faire ça. »\n« Combien ? » demandez-vous.\nAubin vous montre le bout de fil qui lui est resté entre les doigts.\n« Rien. C’est moi qui ai fait sauter les points. »",
+      "choices": [
+        {
+          "text": "Lui confier la botte.",
+          "next": "i1_couture",
+          "effects": [
+            {
+              "op": "set",
+              "var": "botte_recousue",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Le remercier et repartir.",
+          "next": "i1_lise",
+          "effects": [
+            {
+              "op": "set",
+              "var": "botte_recousue",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_couture",
+      "heading": "",
+      "text": "Vous retirez la botte et la tendez à Aubin.\n« Je suis bien placé pour voir la relève ? »\n« Si vous cherchez les gardes, ils sont en haut des marches », dit-il.\n« C’est la couturière que je cherche. »\nAubin lève les yeux de sa couture.\n« Pour son garçon ? »\nVous hochez la tête.\n« Elle passe ici tous les matins. Je l’ai pas encore vue aujourd’hui. »\nDe l’autre côté de l’allée, une boulangère aligne des miches encore chaudes.\n« Si vous logez chez Berthe, Lise vous en garde une », dit Aubin.\nIl coupe le fil et vous rend la botte.\n« Essayez. »\nVous faites quelques pas dans la flaque. Cette fois, rien ne passe.\n« Si ça lâche, vous me la rapportez. Même en pleine nuit. »\n« Je m’en souviendrai. »\n« Vous avez ma parole », dit Aubin.",
+      "next": "i1_lise"
+    },
+    {
+      "id": "i1_lise",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "botte_recousue",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous traversez l’allée. La boulangère vous tend un linge pour essuyer vos mains mouillées."
+        },
+        {
+          "condition": {
+            "var": "botte_recousue",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous retirez votre pied du banc.\n« Une autre fois, Aubin. Je cherche les gardes. »\n« Tout droit. Et si Lise vous propose du pain, prenez-le. »\nÀ peine avez-vous traversé l’allée que la boulangère vous fait signe d’approcher."
+        },
+        "« Vous logez chez Berthe ? » demande Lise.\n« Oui. »\n« Alors tenez, le pain est compris dans la chambre. »\nElle vous tend une miche. Vous la faites passer d’une main à l’autre tant elle est chaude.\n« Pour monter à l’église, je prends par où ? » demandez-vous.\n« Derrière les étals, ça grimpe moins. Et attendez un peu avant de mettre ça dans votre sac. Vous allez écraser la croûte. »\nUn épi de blé court tout le long du pain. Il lui manque un grain, juste au milieu."
+      ],
+      "choices": [
+        {
+          "text": "Lui demander comment elle fait l’épi.",
+          "next": "i1_epi",
+          "effects": [
+            {
+              "op": "set",
+              "var": "tampon_lise",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Remercier Lise et continuer.",
+          "next": "i1_colin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "tampon_lise",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_epi",
+      "heading": "",
+      "text": "Lise farfouille dans la poche de son tablier et en sort un petit tampon en bois blanc. Elle vous le pose dans la main. Au beau milieu de l’épi, une dent a sauté.\n« Ma sœur l’a taillé le jour où on a ouvert le fournil. Elle avait douze ans. Elle me demande encore si je m’en sers. »\nDu pouce, Lise déloge la farine prise dans le creux d’un grain.\n« Je le range ce soir avec mes affaires. Après-demain, je vais le lui montrer. »\nVous lui rendez le tampon et ouvrez votre carnet.\n« Vous allez dessiner mon pain ? »\n« J’essaie. »\nElle se penche par-dessus votre épaule, prend votre main et décale la pointe de la plume d’un bon pouce.\n« Le grain qui manque, c’est là. »",
+      "next": "i1_colin"
+    },
+    {
+      "id": "i1_colin",
+      "heading": "",
+      "text": "« Baissez-vous ! »\nUn garde vous tire par le bras.\nLe bout d’une échelle vous passe au ras du crâne. Les deux hommes qui la portent continuent leur chemin sans même se retourner.\nLe garde vous lâche le bras.\n« Pardon. J’aurais dû les faire passer de l’autre côté. »\nIl a une tresse de laine jaune au poignet. Il suit votre regard.\n« C’est ma fille qui l’a faite. Elle voulait que je la porte sur le casque. »\n« Vous êtes de la relève ? » demandez-vous.\n« Oui. Moi, c’est Colin. Je prends la grille du cimetière dans un instant. »\n« Je cherche la couturière. »\nColin regarde vers les marches, au bout de la place.\n« Elle devrait arriver d’une minute à l’autre. »",
+      "next": "i1_exercice"
+    },
+    {
+      "id": "i1_exercice",
+      "heading": "",
+      "text": "« En attendant, vous voulez bien me rendre un service ? » demande Colin.\nSous le porche, deux recrues se disputent à voix basse. L’une tient un bâton, l’autre se masse la main.\n« Je cherche quelqu’un pour leur montrer comment on tombe sans se casser le poignet. »\n« Pourquoi vous leur montrez pas vous-même ? »\n« C’est prévu. Il me faut quelqu’un pour me faire tomber. »\nColin désigne le porche du menton.\n« Trois passes dans la cour du poste. On s’arrête quand vous voulez. »",
+      "choices": [
+        {
+          "text": "S’entraîner avec Colin.",
+          "next": "i1_essai"
+        },
+        {
+          "text": "Attendre la couturière sur la place.",
+          "next": "i1_survivant"
+        }
+      ]
+    },
+    {
+      "id": "i1_survivant",
+      "heading": "",
+      "text": "Colin monte vers le cimetière. Toujours pas de couturière. Au pied des marches, un homme aux cheveux gris supplie un marchand de lui prêter un cheval.\n« Je vous le rends avant la nuit. J’ai juste besoin de sortir ma charrette du fossé. »\nLe marchand lève les mains.\n« Tu veux que je te le dise comment ? J’en ai plus. »\nIl retourne à ses cageots. L’homme reste planté là, une longe enroulée autour du bras.\n« Votre charrette, elle est sur la route du sud ? » demandez-vous.",
+      "choices": [
+        {
+          "text": "Décrire la réparation de la roue.",
+          "next": "i1_roue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "cuivre_decrit",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "charrette_examinee",
+            "op": "eq",
+            "value": true
+          }
+        },
+        {
+          "text": "Le laisser raconter.",
+          "next": "i1_roue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "cuivre_decrit",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_roue",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "cuivre_decrit",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« La roue de gauche, vous l’avez raccommodée avec du cuivre ? »\n« Oui. Vous avez vu dans quoi elle s’est enfoncée ? À deux, on n’a jamais pu l’en sortir. »"
+        },
+        {
+          "condition": {
+            "var": "cuivre_decrit",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« On a dû laisser la charrette sur la route du sud, répond l’homme. Si vous passez par là, vous la reconnaîtrez. Il y a du cuivre autour de la roue de gauche. C’est moi qui l’ai posé. »"
+        },
+        "« Et le cheval ? » demandez-vous.\n« Je l’ai récupéré ce matin. Il a besoin de repos. Les gars du péage le mettaient au pré le jour et le rattachaient à la charrette le soir, avant de rentrer. Ils m’ont fait payer chaque brassée de foin. »\n« Pourquoi l’avoir laissé là ? »\n« On pensait en avoir pour une heure, le temps de trouver de l’aide à la première ferme. Elle était vide. »\n« Et vous n’êtes pas rentrés ? »\n« Moi, je voulais bien. Ma femme, elle, aurait fait n’importe quoi pour ne pas passer une nuit de plus à Brumeval. »"
+      ],
+      "next": "i1_cloches_sud"
+    },
+    {
+      "id": "i1_cloches_sud",
+      "heading": "",
+      "text": "« On était à deux jours de marche de Brumeval, reprend l’homme. Deux jours entiers. On dormait dans une grange. En pleine nuit, ma femme me secoue. Elle me dit que les cloches sonnent encore. »\n« Vous les avez entendues, vous ? »\n« Non. »\nIl replie la longe, boucle après boucle.\n« Elle est sortie pieds nus. J’ai voulu lui passer ses souliers. Elle m’a dit de les laisser, qu’elle en avait une autre paire à la maison. »\n« Vous l’avez suivie ? » demandez-vous.\n« Le temps de prendre la lanterne, elle avait disparu. »\nIl regarde les fenêtres du Sanglier.\n« Je suis resté à l’appeler jusqu’au matin. Puis je suis rentré seul. J’espérais qu’elle serait arrivée avant moi. »",
+      "next": "i1_marches"
+    },
+    {
+      "id": "i1_marches",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "question"
+          },
+          "text": "Hier, vous étiez à quelques pas d’Anselme. Vous avez entendu les mêmes cloches. La voix, en revanche, vous ne l’avez jamais entendue.\nEt cet homme, à deux jours de marche d’ici, n’a rien entendu du tout. Sa femme, si."
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "anselme",
+              "op": "eq",
+              "value": "question"
+            }
+          },
+          "text": "Hier, les cloches couvraient la pluie et votre cheval s’est cabré. Dans la grange, cet homme a eu beau tendre l’oreille, il n’a rien entendu."
+        },
+        "Vous notez ce qu’elle lui a dit en partant. Le mari tient à ce que vous précisiez qu’elle était pieds nus.\n« Vous avez encore ses souliers ? » demandez-vous.\nIl entrouvre sa besace. Deux petites semelles usées dépassent d’une chemise roulée en boule.\n« Si vous la trouvez avant moi, dites-lui que je les ai pris. »\nAu pied des marches, une femme en tablier barre le passage à un garde.\n« C’est la couturière ? »\nL’homme acquiesce.\n« Tous les matins, elle est là. »"
+      ],
+      "next": "i1_couturiere"
+    },
+    {
+      "id": "i1_couturiere",
+      "heading": "",
+      "text": "« Et demain, vous chercherez où ? » insiste la couturière.\nLe garde baisse la voix. Vous n’entendez que les derniers mots.\n« … plus facile avec le temps. »\nElle le laisse passer.\n« Perrine m’a dit que je vous trouverais ici, dites-vous. Je cherche des gens qui ont disparu. »\nLa femme se tourne vers vous. Elle serre un papier plié contre son tablier.\n« Vous aussi, vous allez me dire que je finirai par oublier ? »",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/couturiere.png",
+      "next": "i1_boutons"
+    },
+    {
+      "id": "i1_boutons",
+      "heading": "",
+      "text": "« Qui vous dit ça ? » demandez-vous.\n« Le garde que vous venez de voir. Celui d’hier aussi. Les voisins. Même une de mes clientes. Elle a perdu son frère. Maintenant, il lui faut un portrait pour se rappeler sa tête. »\nLa couturière lisse du pouce le bord du papier.\n« Elle m’a dit ça en souriant. Vous vous rendez compte ? Elle croyait vraiment que ça allait me faire du bien. »\nUne goutte tombe sur le pli. Vous lui faites signe de venir sous l’auvent. Elle s’y glisse à côté de vous, sans quitter les marches des yeux.",
+      "choices": [
+        {
+          "text": "« Décrivez-moi votre fils. »",
+          "next": "i1_chemise",
+          "effects": [
+            {
+              "op": "set",
+              "var": "signalement",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "« Ça fait longtemps qu’on vous le répète ? »",
+          "next": "i1_chemise",
+          "effects": [
+            {
+              "op": "set",
+              "var": "signalement",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_chemise",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "signalement",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Il a dix-neuf ans. Brun, un peu plus grand que vous. Quand il est gêné, il rentre la tête dans les épaules. »\n« Il portait quoi ? » demandez-vous.\n« Sa chemise bleue. Ça fait près de deux semaines qu’il a disparu et je m’en veux encore de ne pas lui avoir remis ses deux boutons. »"
+        },
+        {
+          "condition": {
+            "var": "signalement",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Depuis qu’il a disparu, il y a près de deux semaines. Je pourrais encore vous dire combien de boutons il manquait à sa chemise lorsqu’il est parti. »\n« Combien ? »\n« Deux. C’était sa bleue. Il l’avait repassée lui-même. À dix-neuf ans, c’était bien la première fois. »"
+        },
+        "Elle touche son col, puis son poignet gauche.\n« Un ici, l’autre là. Je lui ai dit qu’on n’allait pas à l’église dans cet état. Vous savez ce qu’il m’a répondu ? »\nElle sourit.\n« Qu’ils avaient qu’à choisir le fils du drapier. »\nElle vous tend le papier.\n« Il était si fier. Il l’a lu à tout le monde dans la rue. »"
+      ],
+      "next": "i1_convocation"
+    },
+    {
+      "id": "i1_convocation",
+      "heading": "",
+      "text": "Son fils était attendu à l’église pour y recevoir une charge honorifique. Vous relisez le feuillet. Pas un mot sur ce qu’il devait faire.\n« Il y est allé ? » demandez-vous.\n« Je l’ai vu partir, dit la couturière. Après, le conseil m’a dit que les cloches l’avaient pris avant qu’il puisse entrer en fonction. »\n« Je peux garder la convocation ? »\n« Non. C’est ma seule preuve qu’ils l’ont fait venir. »\n« Et si le prêtre me demande à la voir ? »\n« Dites au frère Aldren que je vous l’ai montrée. »\nVous lui montrez la date.\n« Ce soir-là, reprend-elle, les cloches se sont remises à sonner. »",
+      "choices": [
+        {
+          "text": "Recopier la date et rendre le papier.",
+          "next": "i1_memoire",
+          "effects": [
+            {
+              "op": "set",
+              "var": "date_convocation",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "convocation_vue",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Lui rendre le papier.",
+          "next": "i1_memoire",
+          "effects": [
+            {
+              "op": "set",
+              "var": "date_convocation",
+              "value": 0
+            },
+            {
+              "op": "set",
+              "var": "convocation_vue",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_memoire",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "date_convocation",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous reportez la date dans votre carnet. La couturière suit la plume des yeux, puis reprend la convocation."
+        },
+        {
+          "condition": {
+            "var": "date_convocation",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous rendez la convocation à la couturière. Elle la replie le long des marques que le papier a gardées."
+        },
+        "« Si Aldren vous dit de revenir demain, demandez-lui à quelle heure, conseille la couturière. Sinon vous allez y passer la matinée. »\nUn autre garde arrive. Elle retourne au pied des marches.\nLa couturière sait encore quels boutons manquaient à la chemise de son fils.\nGaspard se souvient qu’Éléonore lui a demandé s’il rentrait dîner.\nEt cette cliente qui aurait besoin d’un portrait pour reconnaître son propre frère…"
+      ],
+      "choices": [
+        {
+          "text": "Noter que les deux parents se souviennent de tout.",
+          "next": "i1_place",
+          "effects": [
+            {
+              "op": "set",
+              "var": "rapprochement_parents",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Attendre d’en savoir plus.",
+          "next": "i1_place",
+          "effects": [
+            {
+              "op": "set",
+              "var": "rapprochement_parents",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1_essai",
+      "heading": "",
+      "text": "Dans la cour du poste, Colin rassemble les recrues sur le côté. Vous prenez un bâton. Il y a de la paille sous vos pieds.\n« On commence doucement, dit-il. Pour me toucher, un petit coup sec au bras suffit. Si vous voulez frapper plus fort, il faut armer. Et pendant ce temps, moi, je vous vois venir. »\nIl se met de profil, le bâton en travers de la poitrine.\n« Allez. Montrez-leur. »\nIci, vous ne risquez ni blessure ni perte de destin.",
+      "choices": [
+        {
+          "text": "Coup sec",
+          "effects": [
+            {
+              "op": "set",
+              "var": "passe_colin",
+              "value": "normale"
+            }
+          ],
+          "roll": {
+            "dice": "1d20",
+            "practice": true,
+            "stat": "agilite",
+            "difficulty": 12,
+            "success_next": "i1_parade",
+            "failure_next": "i1_parade",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "reussi"
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "rate"
+              }
+            ],
+            "critical_success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "vingt"
+              }
+            ],
+            "critical_failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "un"
+              }
+            ]
+          },
+          "hint": "Attaque"
+        },
+        {
+          "text": "Frapper fort",
+          "effects": [
+            {
+              "op": "set",
+              "var": "passe_colin",
+              "value": "puissante"
+            }
+          ],
+          "roll": {
+            "dice": "1d20",
+            "practice": true,
+            "stat": "agilite",
+            "difficulty": 12,
+            "modifier": -4,
+            "success_next": "i1_parade",
+            "failure_next": "i1_parade",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "reussi"
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "rate"
+              }
+            ],
+            "critical_success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "vingt"
+              }
+            ],
+            "critical_failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "un"
+              }
+            ]
+          },
+          "hint": "Puissante · dégâts × 1,5"
+        },
+        {
+          "text": "Poser le bâton.",
+          "next": "i1_fin_exercice"
+        }
+      ]
+    },
+    {
+      "id": "i1_parade",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "reussi"
+          },
+          "text": "Votre bâton claque sur la manche de Colin.\n« Touché, dit-il. Retenez ça, les gars. Gardez les coudes près du corps. »"
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "rate"
+          },
+          "text": "Colin écarte votre bâton du bout du sien.\n« Vous regardez mon bras depuis tout à l’heure. J’ai eu le temps de me préparer. »"
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "un"
+          },
+          "text": "Votre bâton vous échappe. Une recrue le rattrape au vol.\n« Bien, dit Colin. Maintenant qu’on sait qui a les meilleurs réflexes, on reprend. »\nLa recrue vous rend le bâton."
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "vingt"
+          },
+          "text": "Vous touchez Colin avant même qu’il ait fini de lever le bras.\n« Ça, dit-il aux recrues, c’est le coup que vous ne verrez pas venir. Moi non plus, d’ailleurs. »"
+        },
+        "Colin recule d’un pas et lève son bâton à deux mains.\n« Attention, celui-là va cogner. »"
+      ],
+      "choices": [
+        {
+          "text": "Lever la garde.",
+          "next": "i1_ouverture",
+          "effects": [
+            {
+              "op": "set",
+              "var": "passe_colin",
+              "value": "garde"
+            },
+            {
+              "op": "set",
+              "var": "jet_colin",
+              "value": "garde"
+            }
+          ],
+          "hint": "Défense · 70 % de dégâts en moins"
+        },
+        {
+          "text": "Esquiver",
+          "effects": [
+            {
+              "op": "set",
+              "var": "passe_colin",
+              "value": "esquive"
+            }
+          ],
+          "roll": {
+            "dice": "1d20",
+            "practice": true,
+            "stat": "agilite",
+            "difficulty": 14,
+            "success_next": "i1_ouverture",
+            "failure_next": "i1_ouverture",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "reussi"
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "rate"
+              }
+            ],
+            "critical_success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "vingt"
+              }
+            ],
+            "critical_failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "un"
+              }
+            ]
+          },
+          "hint": "Esquive · aucun dégât si le jet réussit"
+        },
+        {
+          "text": "Poser le bâton.",
+          "next": "i1_fin_exercice"
+        }
+      ]
+    },
+    {
+      "id": "i1_ouverture",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "garde"
+          },
+          "text": "Vous levez votre bâton en travers. Le choc vous secoue les bras.\n« Au moins, dit Colin, c’est pas votre tête qui a pris. »"
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "reussi"
+          },
+          "text": "Vous pivotez sur un talon. Le bâton passe à un doigt de votre nez.\n« Bien, dit Colin. Et maintenant ? »"
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "rate"
+          },
+          "text": "Vous reculez trop tard. Colin retient son coup contre votre épaule.\n« Sur le côté, conseille-t-il. En arrière, je vous suis. »"
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "un"
+          },
+          "text": "Votre pied glisse. Vous roulez dans la paille.\n« Vous avez vu ? dit Colin aux recrues. Le menton rentré, les bras contre soi. Exactement comme ça. »\nIl vous aide à vous relever."
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "vingt"
+          },
+          "text": "Vous vous retrouvez dans le dos de Colin. Il doit faire un demi-tour complet pour vous retrouver.\n« Vous voulez bien rester devant, qu’ils voient un peu ? »"
+        },
+        "Pour la dernière passe, Colin avance le pied droit. Il laisse tout un côté à découvert. Un petit crochet derrière le genou suffirait à le faire tomber.\nÀ moins de le convaincre de faire la démonstration lui-même."
+      ],
+      "choices": [
+        {
+          "text": "Le déséquilibrer",
+          "effects": [
+            {
+              "op": "set",
+              "var": "passe_colin",
+              "value": "crochet"
+            }
+          ],
+          "roll": {
+            "dice": "1d20",
+            "practice": true,
+            "stat": "agilite",
+            "difficulty": 12,
+            "success_next": "i1_chute",
+            "failure_next": "i1_chute",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "reussi"
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "rate"
+              }
+            ],
+            "critical_success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "vingt"
+              }
+            ],
+            "critical_failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "un"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Parlementer",
+          "effects": [
+            {
+              "op": "set",
+              "var": "passe_colin",
+              "value": "parole"
+            }
+          ],
+          "roll": {
+            "dice": "1d20",
+            "practice": true,
+            "stat": "eloquence",
+            "difficulty": 12,
+            "success_next": "i1_chute",
+            "failure_next": "i1_chute",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "reussi"
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "rate"
+              }
+            ],
+            "critical_success_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "vingt"
+              }
+            ],
+            "critical_failure_effects": [
+              {
+                "op": "set",
+                "var": "jet_colin",
+                "value": "un"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Poser le bâton.",
+          "next": "i1_fin_exercice"
+        }
+      ]
+    },
+    {
+      "id": "i1_chute",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "passe_colin",
+            "op": "eq",
+            "value": "parole"
+          },
+          "text": "« Ils regardent tous vos pieds, dites-vous. Si je vous fais tomber, ils verront jamais comment vous placez les mains. »"
+        },
+        {
+          "condition": {
+            "var": "passe_colin",
+            "op": "eq",
+            "value": "crochet"
+          },
+          "text": "Vous engagez votre bâton derrière son genou et tirez vers vous."
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "reussi"
+          },
+          "text": "Colin bascule en arrière. Son épaule touche la paille en premier. Il termine sur le côté.\n« Les mains, vous avez vu ? »"
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "rate"
+          },
+          "text": "Colin reste debout.\n« Pas cette fois. Regardez bien les mains, je vais vous le faire au ralenti. »\nIl plie les genoux et se laisse rouler dans la paille."
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "un"
+          },
+          "text": "Colin ne bouge pas. Une recrue applaudit toute seule.\n« Gardez ça pour après, lui conseille le garde. Je suis encore debout. »\nIl rentre le menton et se laisse tomber en arrière."
+        },
+        {
+          "condition": {
+            "var": "jet_colin",
+            "op": "eq",
+            "value": "vingt"
+          },
+          "text": "Colin disparaît dans la paille avec un tel fracas que les deux recrues se précipitent à son secours.\n« Mes poignets vont très bien, merci ! »"
+        },
+        "Colin se remet sur ses pieds, une poignée de paille dans le col. Il désigne la plus grande des deux recrues.\n« À vous. »\nL’autre s’avance à son tour."
+      ],
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i1_fin_exercice"
+        }
+      ]
+    },
+    {
+      "id": "i1_fin_exercice",
+      "heading": "",
+      "text": "Vous laissez les bâtons aux recrues. En sortant de la cour, Colin s’arrête pour resserrer le nœud de laine jaune autour de son poignet.\n« Vous avez des enfants ? » demande-t-il.\nAvant que vous ayez le temps de répondre, un garde l’interpelle depuis les marches.\n« Colin ! La grille ! »\n« J’arrive ! »\nIl tire sur le nœud avec les dents. Vous lui tenez un bout de la tresse le temps qu’il serre l’autre.\n« Merci. Si je rentre sans, j’en ai pour la soirée. »",
+      "choices": [
+        {
+          "text": "Retourner au marché.",
+          "next": "i1_survivant",
+          "effects": [
+            {
+              "op": "set",
+              "var": "exercice_colin",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "convocation_vue",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Retourner au marché.",
+          "next": "i1_retour_place",
+          "effects": [
+            {
+              "op": "set",
+              "var": "exercice_colin",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "convocation_vue",
+            "op": "eq",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "i1_place",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "rapprochement_parents",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous notez deux choses côte à côte dans votre carnet.\nLes boutons de la chemise. La question du dîner.\nPour des gens censés oublier, ces deux-là ont plutôt bonne mémoire."
+        },
+        {
+          "condition": {
+            "var": "rapprochement_parents",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous refermez votre carnet.\nÉléonore n’est partie que depuis quatre jours. Dans une semaine, vous demanderez à Gaspard de vous la décrire."
+        },
+        "Une trouée dans les nuages éclaire les ardoises du clocher. À l’église, il faudra demander à Aldren les livres d’Éléonore. Et lui parler de la convocation.\nColin doit déjà être à la grille du cimetière.\nAu bout des étals rouges, la forge résonne. Un homme pose son sac de grain.\n« C’est par où, le moulin ? »\n« Passez au pied du poste, lui dit une marchande. Suivez la rue jusqu’au pont. Vous traversez, vous y êtes. »"
+      ],
+      "choices": [
+        {
+          "text": "Ouvrir le carnet à la page de Brumeval.",
+          "next": "i1_carte"
+        }
+      ]
+    },
+    {
+      "id": "i1_relais",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "or": [
+              {
+                "var": "acces_tobin",
+                "op": "eq",
+                "value": "menace"
+              },
+              {
+                "var": "menace_colin",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "« Vous prenez toujours des élèves ? » demandez-vous.\nColin regarde votre épée.\n« Vous, je préfère vous voir avec un bâton. L’épée reste au fourreau. »\n« D’accord. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "acces_tobin",
+                "op": "neq",
+                "value": "menace"
+              },
+              {
+                "var": "menace_colin",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "Colin vous reconnaît au premier coup d’œil.\n« Vous avez changé d’avis pour la leçon ? »\n« J’ai réfléchi. C’est vous qui tombez, après tout. »"
+        },
+        "Il appelle un collègue qui prend sa place devant la grille. Vous redescendez ensemble jusqu’au poste.\nLes recrues sont toujours là, à se renvoyer le même bâton. L’une d’elles a eu la bonne idée de ramener de la paille.\n« Enlevez-moi cette boucle de ceinture, ordonne Colin au plus grand. Vous allez vous l’imprimer dans le ventre. »\nIl vous laisse choisir un bâton.\n« Trois passes. Si vous en avez assez, vous le posez. »"
+      ],
+      "choices": [
+        {
+          "text": "Entrer dans la cour.",
+          "next": "i1_essai"
+        }
+      ]
+    },
+    {
+      "id": "i1_retour_place",
+      "heading": "",
+      "text": "Vous raccompagnez Colin jusqu’à la grille. Son collègue vous regarde épousseter vos manches.\n« Alors ? Ils savent tomber ? »\n« On verra demain, répond Colin. S’ils arrivent à lacer leurs bottes, c’est qu’on a fait du bon travail. »\nIl reprend son poste. En contrebas, les étals du marché disparaissent sous les toiles que les marchands ont rabattues pour se protéger de la pluie.\nVous redescendez sur la place.",
+      "choices": [
+        {
+          "text": "Ouvrir le carnet à la page de Brumeval.",
+          "next": "i1_carte"
+        }
+      ]
+    },
+    {
+      "id": "i1_carte",
+      "atlas": "brumeval",
+      "heading": "",
+      "text": "Depuis la place du marché, vous pouvez monter à l’église ou rejoindre la grille du cimetière. Le temps de faire un tour avant de poursuivre l’enquête.",
+      "choices": [
+        {
+          "text": "Monter au parvis",
+          "next": "i1_parvis",
+          "condition": {
+            "var": "entretien_aldren",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Rejoindre la grille",
+          "next": "i1_grille",
+          "condition": {
+            "var": "vu_grille",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Retrouver Colin pour l’exercice",
+          "next": "i1_relais",
+          "condition": {
+            "var": "exercice_colin",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Descendre au péage",
+          "next": "i1_peage",
+          "condition": {"var": "peage", "op": "eq", "value": 0}
+        },
+        {
+          "text": "Entrer à la forge",
+          "next": "i1_forge",
+          "condition": {"var": "forge_finie", "op": "eq", "value": 0}
+        },
+        {
+          "text": "Rejoindre le moulin",
+          "next": "i1_moulin",
+          "condition": {"var": "moulin_visite", "op": "eq", "value": 0}
+        },
+        {
+          "text": "Rentrer au Sanglier",
+          "next": "i1_derniere",
+          "condition": {
+            "and": [
+              {"var": "vu_grille", "op": "eq", "value": 1},
+              {"var": "entretien_aldren", "op": "eq", "value": 1}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i1_parvis",
+      "heading": "",
+      "text": "En haut des marches, vous levez les yeux. À travers les deux grandes ouvertures du clocher, on voit les montagnes. Aucune trace de cloche.\nUn homme sort de l’église avec une pile de livres sous le menton. Vous lui retenez la porte.\n« C’est ici qu’on rend les livres ? » demandez-vous.\n« Oui. Pour les emprunter, il faut voir frère Aldren. »\n« Et pour savoir qui les a lus ? »\nIl cale les livres contre sa poitrine.\n« Il tient un registre. Qu’il vous laisse le consulter, c’est une autre histoire. »",
+      "choices": [
+        {
+          "text": "Entrer dans l’église.",
+          "next": "i1_aldren"
+        }
+      ]
+    },
+    {
+      "id": "i1_grille",
+      "heading": "",
+      "text": "Juste avant le pont du moulin, vous prenez à gauche. Le chemin monte jusqu’à la grille du cimetière, où Colin fait le guet.\nUne femme arrive avec un bouquet de bruyère.\n« Toujours pas ? » demande-t-elle.\nColin secoue la tête.\n« Je peux les confier au fossoyeur quand il sortira. »\n« Il saura où les mettre ? »\n« La deuxième tombe en entrant, c’est ça ? »\nLa femme lui tend les fleurs.\n« Vous vous en souvenez », dit-elle tout bas.\n« Vous m’avez montré la tombe la semaine dernière, dit Colin. C’est pas si vieux. »\nElle fait quelques pas, puis se retourne.\n« Le papier. Vous lui direz de l’enlever ? La dernière fois, avec la pluie, il a collé à la pierre. J’ai dû gratter avec mes ongles. »\nColin baisse les yeux sur le bouquet.\n« Vous savez quoi ? Je vais les mettre moi-même, vos fleurs. »\nLa femme le remercie et reprend le chemin du marché.",
+      "next": "i1_consigne"
+    },
+    {
+      "id": "i1_suite_marche",
+      "text": "",
+      "end": {
+        "type": "chapter",
+        "title": "Les mensonges des vivants",
+        "eyebrow": "Fin de l’extrait"
+      }
+    }
+  ]
+}

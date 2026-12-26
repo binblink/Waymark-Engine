@@ -1,0 +1,166 @@
+extends Node
+
+const GAME := preload("res://scenes/story/game_demo.tscn")
+const LABELS := {
+	"i1_carte":"Marché · les trois détours",
+	"forge_marche":"Forge · négocier une épée",
+	"i1_peage":"Route du sud · le péage",
+	"i1_bandits":"Péage · combat",
+	"i1_forge":"Forge · les deux commandes",
+	"i1_gabarit":"Forge · mesurer les bandes",
+	"i1_rembourser":"Forge · choisir le remboursement",
+	"i1_essai":"Colin · attaque",
+	"i1_parade":"Colin · défense",
+	"i1_moulin":"Moulin · les alliances",
+	"carte_souper":"Carte · avant le souper",
+	"i1_souper":"Le Sanglier · deuxième soir",
+	"i1_reveil_cloches":"Le réveil · les cloches",
+	"i1_palier":"Fin du chapitre I · progression",
+	"i2_matin_trois":"Matin du jour 3",
+	"i1_parvis":"Église · avant le cimetière",
+	"parvis_apres_tobin":"Église · après le cimetière",
+	"i1_signet":"Le signet d’Éléonore",
+	"i1_carte_karn":"Aldren · la carte de Karn",
+	"i1_corde":"Tobin · après le clocher",
+	"relais_menace":"Colin · après la menace",
+	"i1_garcon":"La convocation",
+	"i1_grille":"Cimetière · grille",
+	"i1_dates":"Tobin · entre les tombes",
+	"dates_dehors":"Tobin · hors du cimetière",
+	"i1_marrek":"Capitaine Marrek",
+	"carte_apres_colin":"Carte · exercice terminé",
+	"i1_relais":"Colin · retour à la grille",
+	"i1_place":"Marché · avant la carte",
+	"i1_couturiere":"Marché · couturière",
+	"i1_exercice":"Colin · entraînement",
+	"i1_marche":"Marché · arrivée",
+	"i1_matin":"Réveil",
+	"i1_gaspard":"Gaspard",
+	"i1_arrivee":"Auberge",
+	"p_route":"Prologue"
+}
+var states: Dictionary
+var game
+var selector := OptionButton.new()
+var bar := HBoxContainer.new()
+
+func _ready() -> void:
+	if not OS.has_feature("editor"):
+		return
+	states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	for id in ["i1_peage","i1_bandits","i1_forge","i1_gabarit","i1_rembourser","i1_moulin"]:
+		var start_state: Dictionary = states.i1_carte.duplicate(true)
+		start_state.scene = id
+		states[id] = start_state
+	var negotiation: Dictionary = states.i1_forge.duplicate(true)
+	negotiation.scene = "i1_etabli"
+	negotiation.vars.fer = "aucun"
+	var build = preload("res://scripts/modules/hunter_build.gd").new()
+	build.index = 1
+	for i in build.KEYS.size():
+		build.change(i,1)
+	var hero: Dictionary = build.character(negotiation.vars.nom)
+	hero.couronnes = negotiation.vars.couronnes
+	negotiation.vars.merge(hero,true)
+	states.forge_marche = negotiation
+	var overlay := CanvasLayer.new()
+	overlay.layer = 120
+	add_child(overlay)
+	overlay.add_child(bar)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	bar.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	bar.add_child(selector)
+	selector.get_popup().max_size = Vector2i(440,520)
+	var ordered := LABELS.duplicate()
+	ordered.merge(states)
+	for id in ordered:
+		if not states.has(id) or not StoryLoader.has_scene(states[id].scene):
+			continue
+		selector.add_item(LABELS.get(id,id))
+		selector.set_item_metadata(selector.item_count-1,id)
+	selector.item_selected.connect(_launch)
+	var again := Button.new()
+	again.text = "Rejouer · F3"
+	again.pressed.connect(func(): _launch(selector.selected))
+	bar.add_child(again)
+	var hide_bar := Button.new()
+	hide_bar.text = "Masquer · F2"
+	hide_bar.pressed.connect(bar.hide)
+	bar.add_child(hide_bar)
+	var args := OS.get_cmdline_user_args()
+	var start := "i1_carte"
+	for arg in args:
+		if arg.begins_with("--scene="):
+			start = arg.trim_prefix("--scene=")
+	for i in selector.item_count:
+		if selector.get_item_metadata(i) == start:
+			selector.select(i)
+			_launch(i)
+			if "--verify" in args:
+				_verify(start)
+			return
+	push_error("Point de départ inconnu " + start)
+	get_tree().quit(1)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_F2: bar.visible = not bar.visible
+			KEY_F3: _launch(selector.selected)
+			_: return
+		get_viewport().set_input_as_handled()
+
+func _launch(index: int) -> void:
+	if game:
+		remove_child(game)
+		game.queue_free()
+	var state: Dictionary = states[selector.get_item_metadata(index)]
+	game = GAME.instantiate()
+	var story = game.get_node("NarrativeController")
+	story.preview_id = state.scene
+	story.preview_state = state.duplicate(true)
+	add_child(game)
+	game._narrative.session.file_path = "user://karn_test.json"
+
+func _verify(start: String) -> void:
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("res://.godot/test_"+start+".png")
+	bar.hide()
+	await get_tree().process_frame
+	if DisplayServer.get_name() != "headless":
+		await get_tree().create_timer(5.5 if start == "i1_bandits" else 1.0).timeout
+		if start == "i1_bandits" and "--rules" in OS.get_cmdline_user_args():
+			game._combat_panel._open_page(true)
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var capture := get_viewport().get_texture().get_image()
+		capture.resize(1200,675,Image.INTERPOLATE_LANCZOS)
+		var title := "regles" if start == "i1_bandits" and "--rules" in OS.get_cmdline_user_args() else start
+		capture.save_png("res://.godot/lecture_"+title+".png")
+	var errors := 0
+	for pass_index in 2:
+		var story = game._narrative
+		for key in states[start].vars:
+			if story.vars.get(key) != states[start].vars[key]:
+				errors += 1
+		if not story.session.preview or story.get_current_scene_id() != states[start].scene or story.flags != states[start].flags:
+			errors += 1
+		if pass_index == 0:
+			story.vars.couronnes = -1
+			_launch(selector.selected)
+			await get_tree().process_frame
+	if start in ["i1_carte","carte_apres_colin","carte_souper"]:
+		var atlas = game._book._layout._atlas
+		if atlas.actions.has("i1_relais") != (start != "carte_apres_colin"):
+			errors += 1
+		if atlas.actions.has("i1_derniere") != (start == "carte_souper"):
+			errors += 1
+		for key in atlas.pins:
+			atlas.pins[key].pressed.emit()
+			await atlas.anim.finished
+			if DisplayServer.get_name() != "headless":
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_png("res://.godot/trajet_"+key+".png")
+	print("Test direct ",start," erreurs ",errors)
+	get_tree().quit(int(errors > 0))

@@ -1,0 +1,309 @@
+{
+  "scenes": [
+    {
+      "id": "p_route",
+      "chapter": "Prologue",
+      "heading": "Cinquante couronnes d’avance",
+      "text": "Il existe trois bonnes raisons de se rendre à Brumeval.\nLa première est d’y être né.\nLa deuxième est de s’être perdu.\nLa troisième est d’être suffisamment bien payé pour ignorer les deux précédentes.\nDans votre cas, cinquante couronnes d’or. Rien que pour l’avance.",
+      "next": "p_avance",
+      "ink_on_paper": true,
+      "flip_illustration": true,
+      "illustration": "res://assets/karn/livre/route.png",
+      "caption": "La route du sud"
+    },
+    {
+      "id": "p_avance",
+      "heading": "",
+      "text": "Vous passez la main sous votre chemise. La bourse est toujours là.\nÇa fait quatre fois que vous vérifiez depuis ce matin.\nIl pleut toujours.\nVotre manteau prend l’eau. Vos bottes la gardent.\nEn retirant la main, vous accrochez le coin du contrat signé hier. Il serait quand même plus au sec dans la bourse.\nVous revoyez l’intermédiaire se lever pour fermer la porte à clé avant de prononcer le nom de la fille. Pour le prix, il avait préféré l’écrire.",
+      "choices": [
+        {
+          "text": "Relire le contrat.",
+          "next": "p_pli",
+          "effects": [
+            {
+              "op": "set",
+              "var": "contrat_relu",
+              "value": true
+            }
+          ]
+        },
+        {
+          "text": "Glisser le papier au fond de la bourse.",
+          "next": "p_memoire",
+          "effects": [
+            {
+              "op": "set",
+              "var": "contrat_relu",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p_pli",
+      "illustration": "res://assets/karn/livre/contrat.png",
+      "heading": "",
+      "text": "Vous étalez le contrat sur le pommeau de la selle. La pluie a fait baver votre signature. Le reste est encore lisible.\nEn dépliant le bas de la feuille, vous détachez une écaille de cire rouge du V de Gaspard Veyr.\nL’intermédiaire avait attendu la fin du compte pour vous tendre la plume. Vous aviez encore une question.\n« Et si elle rentre toute seule pendant que je suis en route ? »\nIl avait pris le temps de réfléchir.\n« Il serait prudent de partir de bonne heure. »",
+      "next": "p_virage",
+      "inscription": "Pour retrouver Éléonore Veyr\net la ramener à son père,\nGaspard Veyr, à Brumeval.\n\nSomme convenue\nDeux cents couronnes d’or\n\nReçu ce jour\nCinquante couronnes d’or\n\nÀ son retour\nCent cinquante couronnes d’or",
+      "signature": "{nom}",
+      "caption": "Gaspard Veyr"
+    },
+    {
+      "id": "p_memoire",
+      "heading": "",
+      "text": "Vous glissez le contrat sous les pièces. Vous le connaissez par cœur.\nHier, l’intermédiaire avait gardé la main sur la bourse.\n« Répétez-moi ce qu’on vient de convenir. »\n« Éléonore Veyr. Je la ramène à son père, Gaspard, à Brumeval. Il me verse les cent cinquante couronnes qui restent. »\n« Et l’avance ? » avait-il insisté.\n« J’attends que vous la lâchiez. »\nIl avait desserré les doigts.\nVoilà trois jours qu’Éléonore Veyr a disparu.\nSi elle est partie à pied, elle peut déjà être loin.\nAvec un bon cheval et un peu d’argent, elle peut être à peu près où elle veut.\nPour l’instant, tout ce que vous savez de ses moyens, c’est que son père en a.",
+      "next": "p_virage"
+    },
+    {
+      "id": "p_virage",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "contrat_relu",
+            "op": "eq",
+            "value": true
+          },
+          "text": "Voilà trois jours qu’Éléonore Veyr a disparu.\nSi elle est partie à pied, elle peut déjà être loin.\nAvec un bon cheval et un peu d’argent, elle peut être à peu près où elle veut.\nPour l’instant, tout ce que vous savez de ses moyens, c’est que son père en a."
+        },
+        "Un cheval hennit de l’autre côté du virage. Le vôtre dresse les oreilles.\nUn peu plus loin, vous apercevez une charrette de travers sur le bas-côté. Le cheval tire sur sa longe. Chaque fois qu’il tend le cou, une branche basse s’incline avec lui.\nVous vous arrêtez.\nIl y a juste assez de place entre la charrette et le talus pour laisser passer un cavalier. Depuis le haut du talus, un homme muni d’un bon gourdin pourrait lui ôter son chapeau.\nEt une bonne partie de ce qu’il y a dessous."
+      ],
+      "choices": [
+        {
+          "text": "Faire le tour par le haut et examiner la charrette.",
+          "next": "p_roue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "charrette_examinee",
+              "value": true
+            }
+          ]
+        },
+        {
+          "text": "Garder vos distances et passer par le pré.",
+          "next": "p_pre",
+          "effects": [
+            {
+              "op": "set",
+              "var": "charrette_examinee",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p_roue",
+      "heading": "",
+      "text": "Vous mettez pied à terre et remontez le talus en tenant votre cheval par la bride.\nDes ronces, deux lapins qui détalent à votre approche et, tout en haut, une belle vue sur la nuque d’un cavalier qui aurait pris la route.\nVous redescendez de l’autre côté.\nLa roue de gauche s’est enfoncée jusqu’au moyeu. Quelqu’un a consolidé la jante avec une bande de cuivre martelée à la main. Le dernier clou est de travers. Il a fallu le rabattre à coups de marteau.",
+      "next": "p_traces",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/charrette.png",
+      "caption": "La charrette abandonnée"
+    },
+    {
+      "id": "p_traces",
+      "heading": "",
+      "text": "Sous la toile huilée, deux chemises pliées, une poêle et une paire de souliers presque neufs.\nVous rabattez la toile.\nSous la caisse, à l’abri de la pluie, deux personnes ont laissé leurs empreintes. Derrière la roue, la plus lourde a creusé deux sillons avec les talons.\nVous connaissez l’exercice. On cale une épaule sous la ridelle, on pousse de toutes ses forces et on se retrouve assis dans la boue.\nLes deux pistes repartent vers le sud. Ces gens s’éloignaient de Brumeval.\nÀ pied. En laissant là une bonne paire de souliers et un cheval.\nIl reste du foin frais sous l’arbre.\nVous dégagez la longe, enroulée trois fois autour d’une branche. Le cheval va boire dans l’ornière.\nVous l’avez bien regardé marcher. Il ne boite même pas.",
+      "next": "p_cloches"
+    },
+    {
+      "id": "p_pre",
+      "heading": "",
+      "text": "Vous quittez la route. Dès les premiers pas dans le pré, votre cheval s’enfonce dans la boue jusqu’aux boulets.\nSi quelqu’un vous attend sur le talus, il va devoir se mouiller les pieds.\nVous gardez les yeux sur la crête.\nPersonne.\nVous rejoignez la route. Derrière vous, le cheval de la charrette hennit. Le vôtre lui répond et s’arrête.\n« On va pas y retourner tous les deux », lui soufflez-vous.\nIl faut deux coups de talon pour le décider. Il repart, les oreilles tournées vers la charrette.\nAu tournant, vous vous retournez une dernière fois. De la charrette, vous ne voyez plus que le haut d’une roue.\nLe cheval, lui, vous l’entendez encore.",
+      "next": "p_cloches"
+    },
+    {
+      "id": "p_cloches",
+      "heading": "",
+      "text": "La route descend entre deux murs de pierres sèches. Dans le ruisseau qui s’est formé au milieu du chemin, un petit sabot d’enfant fait la course avec vous.\nIl gagne.\nEnfin, les lumières de Brumeval. Encore quelques minutes et vous pourrez enlever ces foutues bottes.\nUne cloche couvre le bruit de la pluie.\nPuis une deuxième.\nVotre cheval se cabre. Vous vous couchez sur son encolure. En retombant, un de ses sabots projette un éclat de pierre contre le mur.\nAu bord du chemin, un vieil homme tombe à genoux dans la boue et se met à prier.\nVous retenez votre cheval à quelques pas de lui. L’eau dégoutte de sa barbe blanche. Deux fioles s’entrechoquent à sa ceinture. Une manche de son manteau brun lui couvre la main. L’autre lui laisse le poignet à l’air.",
+      "next": "p_choix"
+    },
+    {
+      "id": "p_choix",
+      "heading": "",
+      "text": "Peu à peu, vous entendez de nouveau la pluie.\nLes lèvres du vieil homme cessent de bouger.\nIl a les deux mains enfoncées dans la boue jusqu’aux jointures.",
+      "choices": [
+        {
+          "text": "Descendre de cheval et l’aider à se relever.",
+          "next": "p_manche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "anselme",
+              "value": "aide"
+            }
+          ]
+        },
+        {
+          "text": "Lui proposer de le raccompagner à Brumeval.",
+          "next": "p_escorte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "anselme",
+              "value": "escorte"
+            }
+          ]
+        },
+        {
+          "text": "« Ces cloches… Pourquoi vous font-elles si peur ? »",
+          "next": "p_voix",
+          "effects": [
+            {
+              "op": "set",
+              "var": "anselme",
+              "value": "question"
+            }
+          ]
+        },
+        {
+          "text": "Poursuivre votre chemin.",
+          "next": "p_porte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "anselme",
+              "value": "passe"
+            }
+          ]
+        }
+      ],
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/anselme.png"
+    },
+    {
+      "id": "p_manche",
+      "heading": "",
+      "text": "Vous descendez de cheval et lui tendez la main. Il s’agrippe à votre manche. Même debout, il s’accroche encore de toutes ses forces.\n« Vous pouvez lâcher, maintenant. »\n« Je sais. »\nSes doigts se desserrent un à un.\n« Excusez-moi. Si vous pouviez rester là un instant. »\nVous restez.\nIl a laissé sur votre manche deux belles empreintes brunes. Il frotte avec le pouce. La tache s’étale jusqu’au coude.\n« Gardez-moi un peu de place pour demain », dites-vous en retirant votre bras.\nUn petit rire lui échappe. Il fouille sous son col, passe un cordon par-dessus sa tête et vous glisse une chose froide dans la paume.",
+      "choices": [
+        {
+          "text": "Regarder ce qu’il vous a donné.",
+          "next": "p_porte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "medaillon",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p_escorte",
+      "heading": "",
+      "text": "« Vous allez au village ? Je peux vous raccompagner. »\nLe vieil homme relève la tête.\n« Jusqu’à ma porte ? »\n« Jusqu’à votre porte. »\nIl s’aide du mur pour se remettre debout. Vous dégagez un pied de l’étrier pour lui faire de la place.\n« Oh, non. Si je monte là-dessus, vous serez obligé de venir me chercher demain avec une échelle. »\nVous descendez. Il vous prend le bras.\nPendant un moment, vous marchez tous les trois au pas du plus vieux. Votre cheval s’en accommode très bien.\n« C’est encore loin, chez vous ? » demandez-vous.\nDu menton, il vous montre les toits.\n« Vous voyez la fenêtre jaune, tout au bout ? »\n« Oui. »\n« Chez moi, c’est juste à côté. »\nAu tournant, la fenêtre disparaît derrière un toit. Le vieillard resserre sa prise.\n« Vous avez dit jusqu’à ma porte. »\n« Je sais ce que j’ai dit. »",
+      "next": "p_porte"
+    },
+    {
+      "id": "p_voix",
+      "heading": "",
+      "text": "« Ces cloches… Pourquoi vous font-elles si peur ? »\nLe vieil homme se tourne brusquement vers vous.\n« C’était vous ? »\n« Moi ? »\n« C’est vous qui m’avez appelé ? »\nVous secouez la tête. Toujours à genoux, il se redresse, une main contre le mur. Il regarde dans le pré, puis derrière vous, sur la route.\n« Vous avez entendu quelqu’un ? » demandez-vous.\n« Vous étiez là. Vous avez bien entendu. »\n« Les cloches, oui. »\nIl vous regarde enfin.\n« Et après la deuxième ? »\nVous repassez les dernières secondes dans votre tête. Le choc des sabots. L’éclat de pierre contre le mur.\n« Après la deuxième, j’ai surtout entendu mon cheval. »\nIl se rassoit sur ses talons.\n« Il y a bien longtemps qu’on ne m’avait plus appelé comme ça. »\nVous attendez la suite. Lui, il écoute encore.",
+      "next": "p_porte"
+    },
+    {
+      "id": "p_porte",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "passe"
+          },
+          "text": "Vous amenez votre cheval au pas, le long du mur opposé. Il reste assez de place pour passer sans éclabousser le vieil homme.\nQuand vous arrivez à sa hauteur, il lève une main.\nVous voyez ce geste du coin de l’œil. Quand vous vous retournez, il a déjà baissé le bras.\nAu tournant, vous jetez un dernier coup d’œil derrière vous. Il pleut trop fort pour distinguer quoi que ce soit."
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "aide"
+          },
+          "text": "Un médaillon d’étain. Vous devinez un oiseau, usé à force de passer sous les doigts. Seul le bout d’une aile accroche encore le pouce.\nVous lui montrez les traces de boue.\n« Pour la manche ? »\n« Pour avoir attendu. »\nIl s’essuie les mains dans l’herbe du talus. Quand vous vous remettez en selle, il a déjà repris le chemin du village, à petits pas prudents.\nVous le dépassez au premier tournant."
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "question"
+          },
+          "text": "« Vous voulez que j’aille voir de l’autre côté du mur ? » lui proposez-vous.\nIl vous fait signe de vous taire. Le vent remue l’herbe du pré. La pluie tambourine sur le cuir de votre selle.\n« Allez-y, dit-il enfin. C’est fini. »\nVous le laissez au bord du chemin. Quand vous vous retournez, il est debout et reprend la route derrière vous."
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "escorte"
+          },
+          "text": "À l’approche de la porte, votre compagnon retire sa main de votre bras. Il prend soin de lisser le pli qu’il a fait dans votre manche.\n« Je préfère qu’ils me voient arriver tout seul. »\nIl fait trois pas. Au quatrième, il vous reprend le bras.\n« Vous avez vu quelqu’un, là-haut ? » murmure-t-il.\nVous levez les yeux vers les créneaux. Une lanterne disparaît derrière le parapet.\n« Personne. »\n« Merci. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "anselme",
+              "op": "eq",
+              "value": "escorte"
+            }
+          },
+          "text": "Au-dessus de la porte, une lanterne se déplace derrière les créneaux. Vous levez la main. La lanterne s’arrête."
+        },
+        "De l’autre côté, du bois racle contre du fer. Un battant s’entrouvre, juste assez pour laisser passer votre cheval.\nDerrière vous, la pluie efface vos traces.",
+        "Vous ignorez encore deux choses.\nLa première, c’est que l’église de Brumeval ne possède plus de cloche depuis vingt-sept ans.\nLa seconde, c’est que le vieil homme sera porté disparu demain matin."
+      ],
+      "next": "p_titre"
+    },
+    {
+      "id": "p_titre",
+      "chapter": "Chapitre premier",
+      "heading": "Le village qui ne dort plus",
+      "text": "Sous la porte, un garde attend que votre cheval soit passé pour rabattre la barre. Vous la suivez des yeux jusqu’à ce qu’elle retombe dans son étrier. Côté village.\n« Votre nom ? » demande le garde.\n« {nom}. »\nIl le répète à mi-voix.",
+      "choices": [
+        {
+          "text": "Tenir votre promesse.",
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "escorte"
+          },
+          "next": "p_seuil"
+        },
+        {
+          "text": "Chercher une auberge.",
+          "condition": {
+            "not": {
+              "var": "anselme",
+              "op": "eq",
+              "value": "escorte"
+            }
+          },
+          "next": "i1_arrivee"
+        }
+      ],
+      "title_plate": "Les Cloches de Karn",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/village.png"
+    },
+    {
+      "id": "p_seuil",
+      "heading": "",
+      "text": "Vous retrouvez la fenêtre jaune au bout de la rue. Votre compagnon s’arrête à la porte voisine. Sa clé trouve la serrure du premier coup.\n« Voilà, dites-vous. Jusqu’à votre porte. »\n« J’avais entendu. »\nIl passe un cordon par-dessus sa tête et vous tend un médaillon d’étain. Un oiseau y déploie une aile presque effacée. Le bout de l’autre vous accroche le pouce.\n« Prenez. J’ai eu peur tout le long du chemin que vous me laissiez à la porte du village. »\n« Je vous avais donné ma parole. »\n« On me l’a déjà donnée. »\nIl vous referme les doigts sur le médaillon et rentre chez lui.\nVous attendez d’entendre tourner la clé avant de repartir.",
+      "choices": [
+        {
+          "text": "Ranger le médaillon.",
+          "next": "i1_arrivee",
+          "effects": [
+            {
+              "op": "set",
+              "var": "medaillon",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+# Découpage de l’aventure
+
+[Sommaire](README.md) · [Calendrier et fins](05-Chapitres.md) · [Les dix détours](12-Quetes-annexes.md) · [Règles de mémoire](08-Memoire.md)
+
+**Proposition de mise en scène.** Les repères P, I, II, III et IV permettent de retrouver une scène pendant l’écriture. Une scène peut tenir sur plusieurs pages. Les durées visent une première lecture du chemin commun. Chronométrer à part les détours, le tutoriel, la création du personnage et les reprises.
+
+| Séquence | Moment | Question posée au joueur | Dernière image | Temps indicatif |
+|---|---|---|---|---:|
+| Prologue | J1, tombée de la nuit | Vais-je m’arrêter pour cet homme ? | Le chasseur laisse derrière lui des traces que la pluie efface. | 10 min |
+| I · Le village qui ne dort plus | J1 au soir, J2, réveil de J3 | Pourquoi certains absents restent-ils si présents ? | Une note de ma main que je ne me rappelle pas avoir écrite. | 30 min |
+| II · Les mensonges des vivants | J3 et J4 | Qui a intérêt à ce que je ramène Éléonore en silence ? | Chez Ysilde, une ligne attend encore un nom. | 30 min |
+| III · Là où les morts attendent | J5 et nuit 18 | Que trouverai-je à Karn si les disparus vivent encore ? | Éléonore et le chasseur écoutent la même sonnerie sans savoir qui vient de partir. | 30 min |
+| IV · La dernière sonnerie | J6 | Qu’est-ce que je suis prêt à risquer pour mettre fin aux appels ? | L’issue dépend du geste choisi au clocher. | 30 min |
+| Épilogue | Selon la fin | Qu’est-il resté de mes choix ? | Une image propre au parcours. | 10 min |
+
+La répartition des deux points a lieu **après** I.12, II.12 et III.09, uniquement si l’aventure continue. Le total passe de 22 à 24, puis 26 et 28. Aucune rencontre facultative ne rapporte de points. Les décisions de mise en scène à essayer en premier sont le rendez-vous privé avec Gaspard au premier soir, la visite des deux quartiers dans l’ordre choisi et la coupure de chapitre sur le carnet.
+
+## Prologue · Cinquante couronnes d’avance
+
+Utiliser [l’ouverture existante](02-Ouverture.md). Le contrat est signé et les 50 couronnes sont déjà dans la bourse. Le joueur vient de choisir le nom du chasseur. Aucun rappel de sa fiche sur la première page.
+
+### P.01 · La quatrième vérification — 2 min
+
+Laisser le joueur découvrir la pluie, le cheval et les trois raisons de venir à Brumeval. Quand il vérifie sa bourse, faire apparaître sur la page en regard le pli de l’intermédiaire. Le joueur peut le déplier ou le ranger. Faire entendre dans les deux cas le nom d’Éléonore Veyr, disparue depuis trois jours, et le solde de 150 couronnes pour son retour. Réserver la voix de Gaspard à l’auberge.
+
+### P.02 · La roue de cuivre — 2 min
+
+Un cheval tire sur sa longe près d’une charrette abandonnée. La roue a été rafistolée avec une bande de cuivre. Proposer de vérifier les alentours ou de garder ses distances. De près, les traces de deux adultes continuent à pied. De loin, retenir seulement la silhouette de la charrette. Au jour 2, le mari pourra reconnaître la description ou fournir le détail manquant. Les bandits récupèrent les ridelles entre les deux passages. Ne proposer aucun combat ici.
+
+### P.03 · L’homme à genoux — 4 min
+
+Reprendre le texte aux lumières de Brumeval. Première cloche, puis la deuxième. Le cheval se cabre. C’est l’appel 14. Garder le son des cloches commun aux deux hommes. Seul Anselme entend son nom. Laisser le temps de voir ses mains dans la boue avant les quatre choix.
+
+| Choix de l’ouverture | Ce que le chasseur vit | Ce que la suite conserve |
+|---|---|---|
+| Aider le vieil homme à se relever | Il s’accroche à la manche du chasseur. En retirant sa main il y laisse le médaillon. | Le médaillon peut être montré au médecin. |
+| Le raccompagner | Il accepte. Le chasseur le garde auprès de lui sous la porte et l’accompagne jusqu’à son seuil en I.01. | Recevoir le médaillon au seuil. Anselme ressort seul après leur séparation. |
+| Lui demander ce qui lui fait peur | Il cherche du regard celui qui vient de l’appeler. Le chasseur n’a entendu que les cloches. | Au marché, rappeler la différence avec le récit du mari. Aucun médaillon. |
+| Continuer | Le vieil homme disparaît dans la pluie derrière le cavalier. | La voisine donne le nom d’Anselme en I.05. Sa fiche le confirme au refuge. Aucun échange inventé à Karn. |
+
+### P.04 · Deux choses que vous ignorez — 2 min
+
+Reprendre les deux dernières révélations du narrateur et le titre. Elles annoncent au lecteur la cloche absente et la disparition du lendemain. Le chasseur ne peut s’en prévaloir auprès de personne. Si Anselme est encore en selle ou à ses côtés, conserver sa présence jusqu’au seuil. La sonnerie ne recommence pas au village.
+
+## I · Le village qui ne dort plus
+
+### I.01 · La barre — 2 min
+
+Sous la porte, un homme attend que le cheval soit passé pour rabattre la barre. Le chasseur suit des yeux la main qui la guide dans l’étrier, côté village. Un garde lui demande son nom. C’est la première fois qu’un habitant le répète. Garder pour Karn le souvenir de l’enfant et de la lance. Terminer l’escorte éventuelle avant le Sanglier boiteux.
+
+### I.02 · Le prix du sec — 3 min
+
+Chez [Berthe](Personnages/Berthe.md), le chasseur interroge l’aubergiste sur les cloches. Quatorze nuits en comptant celle de l’arrivée. Berthe ne révèle pas l’origine du son. Montrer la bourse avant de payer et l’offre de repas. Mortemer cède sa place près du feu, offre ses gants et s’inquiète des familles. Le chasseur choisit de nommer Éléonore ou de présenter son déplacement comme une affaire privée. Le doyen recommande les voitures du sud dans le premier cas. Dans le second, c’est le couple à la table voisine qui évoque la route et le péage. Le couple est présent dans les deux cas.
+
+**À retenir.** Mortemer a l’air d’un homme capable de protéger les siens. Il ne sait pas encore qui a averti le garçon. Sa conduite au jour 4 dépend de la découverte du clerc.
+
+### I.03 · Celui qui paie — 3 min
+
+Une fois le doyen parti, Gaspard demande un entretien à l’écart. Faire reconnaître au joueur le sceau du contrat. Le père connaît la date du départ et peut encore décrire sa fille dans le moindre détail. Gaspard annonce qu’il a le temps pour deux questions. Proposer jusqu’à deux des trois sujets dans l’ordre voulu. Si le chasseur a nommé Éléonore à Mortemer, il y repense en apprenant pourquoi Gaspard paie si cher sa discrétion. Le joueur peut abréger l’entretien.
+
+- **« Comment la reconnaîtrai-je ? »** Il ouvre une lettre ordinaire de sa fille. Le chasseur peut remarquer sa manière de barrer les t. Le détail permettra de reconnaître le signet.
+- **« Deux cents couronnes pour trois jours d’absence ? »** Gaspard paie la discrétion et veut que sa fille lui soit ramenée directement. Le joueur peut rappeler qu’il n’a vendu que ses services.
+- **« Où chercheriez-vous à ma place ? »** Si le joueur insiste, Gaspard reconnaît qu’il soupçonne Karn. Son soupçon ne donne ni accès sûr ni raison d’y entraîner les hommes du conseil. Le chasseur demande d’abord sur quoi il repose. Gaspard l’oriente vers les livres qu’Éléonore rapportait à l’église.
+
+Avant de sortir, quelles que soient les questions posées, Gaspard laisse la lettre et indique l’église. Le chasseur peut ensuite confronter l’écriture au signet même sans avoir examiné la lettre sur place. L’entretien ne donne ni boîte à musique ni accès aux archives. Réserver l’aveu sur la relève au jour 4.
+
+### I.04 · Une place à table — 2 min
+
+Berthe apporte un tabouret à la table des habitués. Un client parle d’un disparu et demande au chasseur de noter son nom. Montrer le carnet ouvert, puis laisser choisir entre compatir et demander à être payé pour une deuxième affaire. Dans les deux cas, d’autres clients s’approchent. Le village commence à compter sur lui. L’appel d’Anselme a déjà eu lieu sur la route. Le chasseur ne perd rien de cette soirée.
+
+### I.05 · Une chambre de moins — 2 min
+
+Au matin du jour 2, une voisine de l’apothicaire annonce son absence. La voisine a vu Anselme rentrer, puis sa porte ouverte au petit matin. Après une escorte, elle reconnaît le chasseur. S’il l’a relevé, il peut montrer le médaillon. S’il l’a questionné, il peut rapporter sa peur. S’il a passé son chemin, le manteau décrit par la voisine lui rappelle l’homme à genoux. La voisine apporte le nom dans les quatre cas. Aucun choix n’en fait un mort confirmé.
+
+Perrine confie sa sacoche au chasseur le temps d’une course et lui indique où trouver la couturière. Elle revient la chercher avant la sortie. C’est un service de quelques instants. Le choix de l’emporter pour de bon vient au matin du jour 3.
+
+### I.06 · La place du marché — 3 min
+
+Faire traverser les étals au joueur. Aubin propose de recoudre sa botte. **Accepter** donne accès à la couture au gué. **Refuser** laisse les autres secours disponibles. Lise lui tend le pain. Si le joueur s’attarde, ouvrir [la marque du pain](12-Quetes-annexes.md#jour-2--la-marque-du-pain). Colin parle de sa fille, propose l’exercice facultatif puis rejoint la grille. Ne pas répéter ces présentations quand le joueur revient sur la place.
+
+Le mari de la charrette raconte le départ de sa femme à deux jours de marche. Dans la version jouable, les hommes du péage mettaient le cheval au pré le jour et le ramenaient près de la charrette le soir. Ils rentrent à la nuit tombée, avant le passage du chasseur. Ils ont facturé le foin au mari le matin de son retour. Il se rappelle leurs derniers mots. Rappeler son absence de perception des cloches, sans encore expliquer le périmètre du pacte. Le dialogue a lieu même si le joueur ne visite jamais le péage.
+
+### I.07 · Les boutons manquants — 3 min
+
+La couturière intercepte un garde. Le chasseur peut lui demander le signalement de son fils ou lui demander depuis quand on lui répète qu’elle oubliera. Elle décrit les boutons manquants. Elle montre la convocation à une charge honorifique auprès de l’Église. Elle nomme le prêtre, frère Aldren, et précise que les cloches ont repris le soir du rendez-vous. Elle garde le papier. Laisser le joueur recopier la date. Même sans copie, la couturière l’autorise à citer la convocation auprès d’Aldren.
+
+**Première déduction possible.** Gaspard et cette femme se souviennent trop bien. Le chasseur peut le remarquer ou rester sceptique. L’absence de perte n’est probante que si la personne était exposée. Ne pas assimiler le mari parti au loin à ces deux parents.
+
+### I.08 · La place comme point de retour — 1 min hors détours
+
+Depuis le marché, on entend le marteau au bout des étals rouges. Une marchande indique le pont du moulin à un homme chargé de grain. Le conflit des commandes se découvre à la forge.
+
+Proposer deux visites principales, **le cimetière** et **l’église**, dans l’ordre choisi. Après la première, replacer l’autre en tête des choix. La place donne aussi accès aux détours ouverts. Une visite terminée disparaît, sauf si un nouveau dialogue est disponible. Les deux visites principales suffisent pour rentrer souper. La grille peut rester fermée.
+
+| Détour | Ce qu’on peut gagner ou découvrir | Quand on revient |
+|---|---|---|
+| Exercice de Colin | Apprendre à lancer, se défendre ou parler. | À la place, sans perte de PV ni gain. Si Colin est déjà de service, un collègue le relaie le temps de l’exercice. Après une menace, même ratée, Colin exige que l’épée reste au fourreau. |
+| 1 · Charrette | Aider un couple ou plusieurs familles, affronter les bandits. | À la place, avec les dépenses réellement engagées. |
+| 2 · Forge | Négocier les commandes, acheter ou garder son avance. | À la place. Afficher le coût de la nuit avant un achat. |
+| 3 · Moulin | Remarquer les deux alliances et les tasses. | À la place. Le rapprochement avec Hugues attend le mur d’Ysilde. |
+
+### I.09 · La grille et les trois pierres — 4 min
+
+Reprendre [les six réponses de la grille](01-Direction.md#scène-témoin--la-grille-du-cimetière) avec Colin. Garder sa réaction au trait sur les entrées et les sorties. Après un refus ou un départ volontaire, Tobin ressort avec sa brouette par le chemin public. Si la grille s’ouvre, il reçoit le chasseur entre les tombes. Jouer une seule rencontre.
+
+À l’intérieur, le joueur lit les trois dates sur les pierres. À l’extérieur, Tobin montre le relevé des sépultures qu’il vient de dresser. Le chasseur peut calculer l’intervalle de vingt-sept ans. S’il ne le fait pas, garder les dates pour une comparaison ultérieure. Le nom d’Isolde Veyr prouve seulement que des funérailles ont eu lieu. Interroger Tobin sur le poids du cercueil révèle les pierres de lest. Les trois questions sont indépendantes et ne se répètent pas. La corde reste réservée au passage après l’église. Seul un congé explicite termine l’échange.
+
+Marrek vient relever Colin. Il peut entendre la confidence du chasseur sur son ancien service au cordon ou se heurter à son silence. Le joueur garde le choix du jugement qu’il porte sur cette période jusqu’à Karn. Cette confidence pourra lui gagner une demi-heure au poste.
+
+### I.10 · Un livre rendu — 3 min
+
+L’église tient encore debout, la cloche a été démontée. Aldren en donne la date. Laisser examiner l’attache vide ou demander qui a ordonné le démontage. Sur le registre de prêt, la dernière visite attestée d’Éléonore est le retour d’un traité. La date de restitution précède son départ. L’emprunt et le signet suffisent à établir qu’elle enquêtait, sans prouver sa destination.
+
+Si Gaspard a parlé de Karn, le joueur peut demander la carte à Aldren. Il la montre dans un autre volume et se souvient avoir donné du papier à Éléonore. A-t-elle recopié la carte ? Le chasseur l’ignore.
+
+Ouvrir le livre sur [le signet d’Éléonore](Personnages/Eleonore.md#sa-voix-avant-les-retrouvailles). Comparer son écriture à celle du mot d’Éléonore remis par Gaspard. Si les tombes ont déjà été vues, demander pourquoi la date du démontage correspond aux funérailles d’Isolde. Sinon, proposer le rapprochement en sortant du cimetière. Aldren esquive la question de la convocation. De sa pièce de service vient le bruit de vaisselle que l’on empile. Garder la descente sous l’église pour le jour 3.
+
+### I.11 · La dernière tournée — 2 min
+
+Les muletiers rentrent les bêtes à l’écurie et annoncent leur départ à l’aube du jour 3. Prévenir de la fermeture de la forge si elle reste accessible. Le chasseur a interrogé les cochers sur les jeunes femmes voyageant seules sans donner le nom de Veyr. Le joueur peut rester sur la place. Après confirmation, Berthe replace le tabouret au même endroit sans demander. Les familles viennent prendre des nouvelles. Faire citer Ysilde, qui soigne au-delà du gué.
+
+Perrine récupère une chope au bord de sa sacoche et fait promettre au chasseur de ne jamais y poser son verre. Laisser une réponse sérieuse et une réponse moqueuse, toutes deux compatibles avec la promesse. Finir la page sur la table et la sacoche. Le dernier échange sur la protection du refuge et la rédaction du billet ont lieu hors scène.
+
+### I.12 · De ma propre main — 2 min
+
+L’appel 15 réveille le chasseur dans sa chambre. Reprendre [le réveil et la note](09-Refuge.md#le-réveil) sans ajouter de voix ni de flash-back. Le joueur et le héros disposent des mêmes souvenirs joués. Il se souvient du marché, du verre, du nom et du visage de Perrine. Il ne peut pas se rappeler le conseil qu’il vient de consigner.
+
+Laisser le joueur relire la note. Couper avant de descendre à l’auberge. Au changement de chapitre, proposer la répartition des deux points. Ouvrir la page suivante sur la chope de Berthe posée exactement là où elle ne devrait pas être.
+
+## II · Les mensonges des vivants
+
+**Jour 3.** Le joueur vient de perdre un souvenir. Il peut maintenant tester ce qui survit à la sonnerie. La lettre, le rapport et les preuves ont chacun un destinataire. Laisser le joueur choisir ce qu’il veut montrer.
+
+| Scène | Action et information | Sortie |
+|---|---|---|
+| II.01 · Le rond de bière | Berthe garde le couvert de Perrine. Elle connaît son prénom mais cherche son visage. Retirer la chope, examiner le courrier, prendre ou laisser la sacoche. Lire seul ne donne pas l’objet. | Détour 8 amorcé ou décliné. Dans les deux cas, la note mène chez Ysilde. |
+| II.02 · Au-delà du gué | Montrer le carnet ou raconter le réveil. Ysilde explique la protection du refuge. Rapprocher la fuite du couple et la perte d’un souvenir. La distance protège les témoins, un absent lié au village peut encore être appelé. | Elle offre l’hospitalité même au chasseur qui ne pense qu’au solde. |
+| II.03 · Quinze fiches | Compter quatorze fiches récentes. Le récit du chasseur et les trous de mémoire de Berthe permettent à Ysilde d’ajouter Perrine sous ses yeux. Lire les habitudes d’Hugues, Mathilde et Germain. Relever les absences du fils de la couturière et d’Éléonore sur ce mur. Ysilde montre la lettre des trois disparitions. Le joueur peut demander de qui Éléonore croyait avoir sauvé la vie. | La convocation et la lettre donnent une raison de retourner à l’église. La destination d’Éléonore reste à établir. |
+| II.04 · L’avance | Offrir explicitement d’abandonner le contrat, puis confirmer la perte du solde. Si le chasseur reste, lui faire choisir comment parler d’Éléonore à Ysilde. | Départ définitif vers **Cinquante couronnes** ou retour au village. Aucun détour ultérieur dans cette fin. |
+| II.05 · Les portes du village | Libre ordre entre moulin (3), lavoir (4), maison de Lise (5), atelier d’Aubin (amorce de 6) et église. Le joueur peut aussi regagner le refuge directement. | Au départ, rappeler les affaires ouvertes. Une visite sous l’église reste facultative. |
+| II.06 · La clé et le repas | Si le joueur enquête, suivre Aldren avec son plateau ou lui parler de la convocation. En cas d’échec de discrétion, il peut encore lui parler. Dans l’antichambre, voir la clé et copier l’ordre de détention. Mathilde relève du souvenir du garçon. Pour cette matinée, Aldren a lu le nom de Perrine. | Continuer en II.07 en cas de rencontre, revenir en II.05 en cas de retrait. La preuve copiée est indépendante de la rencontre. |
+| II.07 · Le droit de refuser | Écouter le garçon. Le libérer, promettre de chercher une autre solution ou l’encourager à se rendre à Karn. Lui laisser dire ce que chacun de ces gestes implique. | Retour en II.05. Chacune des trois réponses clôt la visite. Seul l’accord de voyager autorise une demande au clocher. |
+| II.08 · Après la dernière vibration | Nuit 16. À l’abri chez Ysilde, entendre le cri de Colin une fois le son éteint. Au gué, corde, intervention dans l’eau, botte recousue si disponible ou retrait. Colin sauve Aubin seul si nécessaire. | Aubin poursuit sa marche. Retenir la participation réelle dans le rapport. Pas de combat ni de nouvelle perte de mémoire. |
+
+**Jour 4.** Le chasseur doit décider du prix qu’il accepte de payer pour la vérité. Ne pas révéler le travail du clerc par une scène omnisciente.
+
+| Scène | Action et information | Sortie |
+|---|---|---|
+| II.09 · Avant les grilles | Au matin, le chasseur reprend le compte des disparus avec Ysilde. « Et à Karn, qui tenait les comptes ? » Elle lui conseille de chercher dans les vieux registres du manoir Veyr. Le chasseur note cette piste avant de repartir. Lise part chez sa sœur, avec la variante de la malle. Le mot laissé à l’atelier permet de suivre les loups (6). Le marchand du marché propose son reçu (7). Au même moment, le clerc trouve la note privée de J−14 chez Gaspard. | Jouer les deux détours dans l’ordre voulu ou aucun. Clore les deux avant le manoir. |
+| II.10 · Les comptes des Veyr | Proposer l’entretien ou l’infiltration. Dans l’entretien, écouter Gaspard parler d’Isolde donne la boîte. Questionner sa peur et la seconde fraude selon ce que sait le chasseur. Pour le grand livre, appliquer les six voies du [manoir](06-Jeu.md#le-registre-du-manoir-veyr). | Une capture ramène devant Gaspard. Après un vol réussi, aucune confidence supposée. Confirmer tout échange contre le solde. Sortir les mains vides reste possible. |
+| II.11 · Les mêmes égards | Mortemer propose de lui livrer Éléonore. La connaissance de la seconde fraude autorise l’accusation. Sinon, demander un ordre écrit. Devant sa patrouille privée, mentir sur la route du sud, soudoyer ou combattre. | Un revers donne de l’avance aux hommes du doyen. Le joueur conserve ses preuves. Rejoindre Ysilde dans tous les cas. |
+| II.12 · Le fond du flacon | Avec le grand livre, comparer le recensement et les réserves soustraites aux malades. Ysilde reconnaît la recette. Proposer de prendre la fiole et confirmer si le joueur la laisse. Si elle a confiance, Ysilde précise la destination d’Éléonore et montre le dernier message. | Même sans confidence, le chasseur a vu la patrouille prendre la direction des ruines et peut suivre les traces d’Aubin depuis le gué. Le chasseur a reconnu Aubin au gué et en a rendu compte à Ysilde. Elle ajoute sa fiche. Il recopie les appels 11 à 16 avec elle. Nuit 17 au refuge. Laisser la ligne suivante vide. |
+
+**Deux conditions de confiance proposées pour l’écriture.** En II.04, promettre de demander à Éléonore ce qu’elle veut avant de la ramener permet à Ysilde de se confier au retour du manoir. En II.10, si le chasseur a gardé le nom d’Éléonore pour lui devant Mortemer et explique à Gaspard pourquoi il a choisi la discrétion, Gaspard lui confie le livre. À cette étape, le joueur peut invoquer le sort du garçon s’il le connaît ou le risque de révéler la piste à un tiers. Aucun de ces choix ne vaut promesse de livrer quelqu’un de force. À vérifier en dialogue. L’écoute qui donne la boîte reste indépendante.
+
+## III · Là où les morts attendent
+
+| Scène | Action et information | Sortie |
+|---|---|---|
+| III.01 · Deux chemins | À l’aube, compter seize noms déjà relevés depuis le début des appels, dont six recopiés pour Éléonore. Choisir la forêt ou l’ancienne route. | Au poste, voir les deux bols. À la lisière, Marrek en parle et a la feuille avec lui. Même rencontre, un seul lieu joué. |
+| III.02 · Les oignons | Marrek sait encore ce que déteste Colin. Son visage lui échappe. Le chasseur reconnaît son nom sur la feuille de service et l’ajoute au carnet. | Le septième nom est acquis avant tout jet. Proposer de chercher Colin, même si on ne l’a pas aidé au gué. |
+| III.03 · L’ordre du capitaine | [Ordre de détention, rapport, confidence, éloquence ou affrontement](Personnages/Marrek.md#le-poste-de-garde--jour-5). Une capture ramène à la cour des écuries, où le chasseur reprend ses effets. | Refus public, délai, retrait ou confrontation. Tous les chemins rejoignent le ravin. |
+| III.04 · Le coin de l’affiche | Détour 9. Faire choisir d’examiner l’avis avant de descendre, ou de passer au large. Montrer la conséquence immédiate du choix. | Les empreintes des appelés mènent à la brèche. Les soldats du parvis ont interdiction d’entrer. |
+| III.05 · Une ville en plein jour | À travers la brèche, laisser la première vision s’effacer sur les squelettes. Distinguer les habitants de la vision des appelés bien vivants dans les ruines. | Le chasseur conserve ses souvenirs. Il peut comparer les noms de l’ordonnance aux confiscations s’il détient le livre. |
+| III.06 · Les mains sur la lance | Au rempart, jouer [le souvenir du cordon](Personnages/Chasseur.md#au-pied-des-remparts). Laisser choisir l’une des trois pensées. Dans la cour, vérifier la chaîne et le treuil. | Cette autre ville, quinze ans auparavant, explique son geste à venir. Les grandes portes restent fermées. |
+| III.07 · Le médecin | Anselme demande les remèdes. Le chasseur peut lui montrer le médaillon dès maintenant. Il garde la fiole pour le geste final. À proximité, ouvrir le détour des pommes rouges (10). | Rejoindre les catacombes sans exiger d’objet. Après ce départ, ne plus proposer l’étal. |
+| III.08 · Sept noms | Retrouver Éléonore. Lire ou lui tendre le carnet. Si Ysilde s’est tue, Éléonore explique qu’elle avait des raisons de croire les appelés vivants. Elle lit les quatre vers. Comparer les pièces disponibles. | Offrir dès ces retrouvailles **Le mercenaire**. En cas de retour immédiat, ne jouer ni Perrine à Karn ni la nuit 18. Le contrat suit les conditions convenues au manoir. |
+| III.09 · Le courrier en souffrance | Si le joueur reste, Perrine écrit une nouvelle demande de secours. Restituer la sacoche si elle est disponible. La nuit tombe. Les cloches retentissent. | Lise part chez sa sœur au jour 4 et se lève chez elle cette nuit-là. Le chasseur et Éléonore ignorent encore le nom de la victime. Dans les ruines, les deux enquêteurs savent seulement qu’un nouvel appel a eu lieu. |
+
+## IV · La dernière sonnerie
+
+### Avant la décision
+
+| Scène | Question du joueur | Ce que la réponse change |
+|---|---|---|
+| IV.01 · Au seuil | Puis-je encore repartir ? | Rentrer avec Éléonore reste possible avant le duel. Sinon, combattre ou présenter la fiole en reconnaissant l’abandon des malades. Annoncer la mort possible avant de s’engager. |
+| IV.02 · À l’aide | Qu’est-ce que cet être demandait ? | Après la victoire, entendre la dernière supplication. Après l’apaisement, reprendre la fiole. Le duel engagé interdit la fuite. En cas de mort, ouvrir les choix de reprise. |
+| IV.03 · Sans cloches | Qui reste-t-il d’Isolde ? | Jouer la berceuse si la boîte a été obtenue et ouverte. Le second refrain peut revenir au milieu des voix. Le silence intérieur vient plus tard. |
+| IV.04 · Dix-neuf ans | Le garçon a-t-il choisi ? | Seulement s’il a accepté le voyage, le faire arriver avec Aldren par le passage des fondateurs. Isolde revit le tirage ancien. Expliquer le second tirage sur demande. Ne jamais interpréter ses paroles comme un consentement. |
+| IV.05 · Ce qui manque | Quels choix me restent-ils ? | Comparer le frottis, le registre et la fiole. Éléonore peut lire la consigne même si le joueur n’a jamais interrogé Aldren. Nommer chaque pièce manquante. Avant tout sacrifice, exposer les options accessibles et le coût de vingt-sept ans de garde. |
+
+### IV.06 · Les gestes irréversibles
+
+Les actions encore possibles restent visibles tant qu’aucun engagement n’a été confirmé. Une consultation de la boîte, des chaînes ou de la consigne ne déclenche jamais une fin.
+
+| Action proposée | Avant de s’engager | Si le joueur poursuit |
+|---|---|---|
+| Ramener Éléonore | Elle explique le coût de chaque nuit supplémentaire. | **Le mercenaire**. Retour par la brèche. La nuit 18 a eu lieu si la décision est prise au jour 6. |
+| Demander au garçon | Il doit être là et connaître les autres possibilités. Il demande à rester seul un instant avec Isolde. | **Le gardien du pacte** seulement après son accord explicite. S’il refuse, fermer cette seule demande et revenir aux autres options. |
+| Offrir ses propres années | Raconter la nuit du carnet. Éléonore rappelle les sept décès et les trois survivants. En cas de promesse au garçon, confier le message avant le transfert. | **Le dernier sonneur**. Le chasseur demeure au clocher. |
+| Toucher les chaînes | La vision montre la perte du nom du chasseur et le sort de tous les membres, même absents. Se retirer laisse les chaînes intactes. Répéter l’avertissement si le joueur revient. | **Le Silence de Brumeval** seulement après confirmation de la rupture. Montrer le départ de Lise avant la cassure, puis laisser passer du temps avant la scène aux portes. |
+| Répondre aux morts | Exiger le registre et la fiole. Prévenir que la première réponse au recensement interdira la relève. Laisser une dernière possibilité de renoncer. | **Le poids de la vérité**. Après confirmation, engager IV.07 sans nouveau jet. |
+
+### IV.07 · Les trois gestes
+
+Faire tourner trois pages distinctes. Sur la première, reconnaître l’abandon puis rendre leurs noms aux morts. Les voix prennent le relais, Isolde entend le silence. Sur la deuxième, les mains quittent la lance du souvenir et tirent la chaîne du treuil. La patrouille voit les portes s’ouvrir. Sur la troisième, confier la fiole au médecin. Alors seulement les cloches cessent et les chaînes tombent. Le frère de Colin le reconnaît sur le parvis. Aucun arrêt intermédiaire ne permet de changer de gardien.
+
+## Montage des six fins
+
+Reprendre les [scènes d’épilogue écrites](05-Chapitres.md). Afficher uniquement les rappels dont la cause s’est produite. Le joueur qui fuit tôt ne reçoit pas de nouvelles du futur par son carnet.
+
+| Fin | Ordre de lecture |
+|---|---|
+| Cinquante couronnes | Départ en II.04. Solde perdu. Quelques mois plus tard, relevé du doyen et geste de la couturière. Ne pas raconter le sort des appelés futurs. |
+| Le mercenaire | Mise à l’abri d’Éléonore et paiement selon l’accord. Conséquence pour le garçon et, si nécessaire, ordre remis par Marrek. Les appels se poursuivent. |
+| Le gardien du pacte | Transfert brutal, Isolde respire. La couturière rectifie le registre. Visites de Gaspard, retours des appelés. |
+| Le dernier sonneur | Transfert, carnet du chasseur sur la dernière marche. Éléonore rapporte les nouvelles du garçon à sa visite suivante. Visites de Gaspard, retours des appelés. |
+| Le Silence de Brumeval | Substitution générale, ellipse, garde intérieur à la porte, place du village. Terminer sur le panneau KARN. Aucun courrier postérieur à la rupture. |
+| Le poids de la vérité | Parvis et retours, départ de la couturière, jugement d’Aldren, dette des Veyr et audience du doyen, dispensaire, puis choix de vie du chasseur. |
+
+Dans les deux relèves et la vérité, jouer le retour de Perrine avec ou sans sacoche, puis la pierre de Mathilde uniquement si l’étal a été refermé ensemble. Garder les variations du médaillon et de la berceuse indépendantes. Insérer la lettre de la sœur de Lise avant l’image finale uniquement pour les retours après l’appel 18. Ne pas donner à Isolde la même autonomie dans les relèves et dans la vérité.
+
+## Parcours à relire avant la rédaction
+
+| Essai | Point de contrôle |
+|---|---|
+| Continuer devant Anselme, refuser les détours et rester dehors au cimetière | Le chasseur rencontre Tobin, retrouve la trace d’Éléonore et conserve les informations du mur. Il ne peut pas montrer de médaillon. |
+| Escorter Anselme, visiter l’église avant la grille | Le médaillon est remis une fois. Le rapprochement des dates se fait au cimetière. L’apothicaire a pu repartir après l’escorte. |
+| Épuiser l’avance puis rentrer à l’auberge | Prévoir la [solution de repli de Berthe](13-Equilibrage.md#budget-avant-le-manoir). La scène du carnet a toujours lieu dans la chambre. |
+| Ignorer la cellule et échouer face à Marrek | La feuille a été lue avant la capture. L’évasion conserve les objets. Éléonore reçoit sept noms même dans cette branche. |
+| Ne faire aucun jet de combat jusqu’à la vérité | Aider Colin, obtenir le livre par échange, détourner la patrouille, prendre la fiole, demander du temps à Marrek, apaiser le Sonneur. Le joueur garde la fiole. |
+| Prendre la sacoche puis repartir en III.08 | Aucune restitution à Perrine, aucun appel de Lise raconté au chasseur. |
+| Arriver sans livre ni fiole | La vérité est fermée. Montrer le prix de l’affrontement et maintenir le retour avec Éléonore avant l’engagement. |
+| Obtenir le refus du garçon, retirer la main des chaînes et renoncer au rite | Le volontariat et le retour restent accessibles. Aucune fin ne se déclenche sur la seule inspection d’un objet. |
