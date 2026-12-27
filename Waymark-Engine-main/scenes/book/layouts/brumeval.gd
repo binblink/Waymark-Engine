@@ -24,6 +24,11 @@ const GATE := [
 		Vector2(1405,264),Vector2(1387,249)]
 ]
 const ROUTES := {
+	"i2_aubin":[[MARKET,Vector2(601,550),Vector2(589,536),Vector2(598,516),Vector2(600,485),Vector2(613,461)]],
+	"i2_lavoir":[SQUARE,RIVER + [Vector2(1253,531),Vector2(1268,512),Vector2(1270,483),Vector2(1291,463),Vector2(1332,446),Vector2(1347,432),Vector2(1358,413),Vector2(1377,403)]],
+	"i2_fin_visites":[[MARKET,Vector2(616,579),Vector2(643,612),Vector2(678,635),
+		Vector2(748,662),Vector2(810,663),Vector2(851,673),Vector2(867,695)],
+		[Vector2(864,799),Vector2(866,850)]],
 	"i1_parvis":[[MARKET,Vector2(609,539),Vector2(596,524),Vector2(596,502),
 		Vector2(613,464),Vector2(619,436),Vector2(607,414)],
 		[Vector2(590,319),Vector2(562,277),Vector2(551,270)]],
@@ -76,11 +81,16 @@ func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 	pen.draw.connect(_ornaments)
 	add_child(pen)
 	_label("Brumeval",Vector2(260,82),Vector2(260,62),skin.font_bold,48,INK)
-	_label("JOUR  II   ·   SOIR" if state.get("soir_annonce",0) else "JOUR  II",Vector2(273,139),Vector2(230,30),skin.font_bold,19,RED)
+	var third := actions.has("i2_fin_visites")
+	var day := "JOUR  II   ·   SOIR" if state.get("soir_annonce",0) else "JOUR  II"
+	_label("JOUR  III" if third else day,Vector2(273,139),Vector2(230,30),skin.font_bold,19,RED)
 	note = _label("",Vector2(265,657),Vector2(496,104),HAND,30,RED)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	go = _button("",Vector2(847,667),Vector2(475,55),26)
 	go.pressed.connect(func(): travel.emit(actions[selected]))
+	if third:
+		_day_three(state)
+		return
 	_pin("i1_parvis","Église",Vector2(506,216),"Voir frère Aldren. Qui a convoqué le garçon ?" if state.get("date_convocation",0) else "Demander à Aldren les livres d’Éléonore.", "Le signet est bien de la main d’Éléonore.")
 	_pin("i1_grille","Cimetière",Vector2(1162,117),"Pourquoi garder un cimetière ?", "Isolde Veyr. Son cercueil ne contenait que des pierres." if state.get("lest_connu",0) else ("Isolde Veyr. Tobin a porté son cercueil." if state.get("dates_tobin",0) else "Colin garde la grille."))
 	if actions.has("i1_relais"):
@@ -94,6 +104,21 @@ func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 	_pin("i1_moulin","Moulin",Vector2(1268,490),"Traverser le pont pour voir la meunière.","Deux alliances. À qui appartient la plus grande ?")
 	for key in ["i1_parvis","i1_grille",inn]:
 		if actions.has(key) or key == "inn":
+			_select(key)
+			break
+
+func _day_three(state: Dictionary) -> void:
+	_pin("i1_parvis","Église",Vector2(506,216),"Avec qui Aldren prend-il ses repas ?")
+	_pin("i1_grille","Cimetière",Vector2(1162,117),"Tobin, le fossoyeur. Le lavoir est en contrebas.")
+	_pin("post","Poste de garde",Vector2(926,185),"La cour des recrues, en haut des marches.")
+	_pin("inn","Sanglier boiteux",Vector2(416,600),"Berthe n’arrive plus à décrire le visage de Perrine.")
+	_pin("i1_forge","Forge",Vector2(475,370),"Au bout des étals rouges.")
+	_pin("i2_aubin","Atelier d’Aubin",Vector2(585,302),"Aubin veut me montrer ce qu’on lui a apporté.","Trois bottes déchirées au talon. Repasser demain.")
+	_pin("i2_moulin","Moulin",Vector2(1268,490),"Deux alliances. Quelqu’un a-t-il réclamé la seconde ?" if state.get("moulin_visite",0) else "Hugues était meunier. Demander de ses nouvelles.","J’ai vu les deux signatures dans le livre de comptes.")
+	_pin("i2_lavoir","Lavoir",Vector2(1176,306),"À gauche avant le pont, sous le cimetière.","La lavandière est sortie de l’eau.")
+	_pin("i2_fin_visites","Vers le gué",Vector2(955,605),"Rejoindre Ysilde avant la nuit. Vérifier ce qu’il me reste à faire.")
+	for key in ["i2_moulin","i2_lavoir","i2_aubin","i2_fin_visites"]:
+		if actions.has(key):
 			_select(key)
 			break
 
@@ -162,7 +187,8 @@ func _select(key: String) -> void:
 	_update()
 	strokes.clear()
 	length = 0.0
-	for section in ROUTES["inn" if key == "i1_derniere" else key]:
+	var route = {"i1_derniere":"inn","i2_moulin":"i1_moulin"}.get(key,key)
+	for section in ROUTES[route]:
 		var line := PackedVector2Array()
 		for point in section:
 			var pos := _on_map(point)

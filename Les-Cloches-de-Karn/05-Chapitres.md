@@ -31,7 +31,7 @@ Les chemins se rejoignent à Karn. Le joueur conserve ses PV restants, ses allia
 
 Au matin du troisième jour, après les révélations d’Ysilde, le joueur peut quitter définitivement la région. Le choix « Abandonner le contrat et quitter Brumeval » clôt l’aventure. Le chasseur renonce aux 150 couronnes restantes. Dans la fin « Le mercenaire », il retrouve Éléonore et remplit son contrat.
 
-> Vous quittez Brumeval aux premières lueurs du jour.
+> Vous quittez Brumeval dans la matinée.
 >
 > Cinquante couronnes d’or. Une somme raisonnable pour trois jours de pluie, deux mauvaises nuits et quelques souvenirs dont vous vous seriez volontiers passé.
 >

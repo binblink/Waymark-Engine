@@ -2,11 +2,21 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"i2_carte":"Jour 3 · sur la place",
+	"i2_moulin":"Jour 3 · les deux alliances",
+	"i2_lavoir":"Jour 3 · la voix du lavoir",
+	"i2_aubin":"Jour 3 · chez Aubin",
 	"i2_matin_trois":"Chapitre II · le petit déjeuner",
 	"i2_sacoche":"Perrine · la sacoche",
 	"i2_mortier":"Ysilde · la cabane",
 	"i2_fiches":"Le mur des noms",
 	"i2_trois":"La lettre d’Éléonore",
+	"i2_avance":"L’avance · décider du contrat",
+	"i2_depart":"Confirmer le départ",
+	"i2_reponse":"La promesse à Ysilde",
+	"retour_promesse":"Retour · parole donnée",
+	"i2_retour":"Retour · sans promesse",
+	"i2_cinquante":"Fin · Cinquante couronnes",
 	"i1_carte":"Marché · les trois détours",
 	"forge_marche":"Forge · négocier une épée",
 	"i1_peage":"Route du sud · le péage",
@@ -55,6 +65,10 @@ func _ready() -> void:
 	if not OS.has_feature("editor"):
 		return
 	states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	for id in ["i2_moulin","i2_lavoir","i2_aubin"]:
+		var visit: Dictionary = states.i2_carte.duplicate(true)
+		visit.scene = id
+		states[id] = visit
 	for id in ["i1_peage","i1_refus_route","i1_echappee","i1_bandits","i1_forge","i1_gabarit","i1_rembourser","i1_moulin"]:
 		var start_state: Dictionary = states.i1_carte.duplicate(true)
 		start_state.scene = id
@@ -157,9 +171,9 @@ func _verify(start: String) -> void:
 			story.vars.couronnes = -1
 			_launch(selector.selected)
 			await get_tree().process_frame
-	if start in ["i1_carte","carte_apres_colin","carte_souper"]:
+	if start in ["i1_carte","carte_apres_colin","carte_souper","i2_carte"]:
 		var atlas = game._book._layout._atlas
-		if atlas.actions.has("i1_relais") != (start != "carte_apres_colin"):
+		if atlas.actions.has("i1_relais") != (start not in ["carte_apres_colin","i2_carte"]):
 			errors += 1
 		if atlas.actions.has("i1_derniere") != (start == "carte_souper"):
 			errors += 1

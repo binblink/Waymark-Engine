@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const KarnMenu := preload("res://scenes/book/karn_menu.gd")
+
 var story: NarrativeController
 var options: Dictionary
 var preview := false
@@ -9,6 +11,10 @@ var menu := Window.new()
 var info := RichTextLabel.new()
 var file_path: String
 var reading := false
+var manual: Button
+var slots := {}
+var checkpoint := {}
+var close_menu: Button
 var current_track := ""
 var shortcut := Button.new()
 var ledger := Button.new()
@@ -51,27 +57,46 @@ func setup(controller: NarrativeController, view: Book, settings: Dictionary, te
 	ledger.pressed.connect(_show_sheet)
 	menu.visible = false
 	menu.title = settings.get("title","Waymark")
-	menu.size = Vector2i(460,380)
+	menu.size = Vector2i(480,420)
 	menu.transient = true
 	menu.exclusive = true
 	menu.close_requested.connect(menu.hide)
 	add_child(menu)
 	var box := VBoxContainer.new()
+	if settings.get("journal") == "karn":
+		menu.borderless = true
+		menu.wrap_controls = false
+		var paper := Panel.new()
+		menu.add_child(paper)
+		paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		paper.add_theme_stylebox_override("panel",KarnMenu.frame())
+		box.add_theme_constant_override("separation",10)
+		info.add_theme_font_override("normal_font",KarnMenu.TITLE)
+		info.add_theme_font_size_override("normal_font_size",28)
+		info.add_theme_color_override("default_color",KarnMenu.PAPER)
+		info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	menu.add_child(box)
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT,Control.PRESET_MODE_MINSIZE,16)
 	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(info)
 	if settings.get("saves",false) and not preview:
-		_button(box,"Sauvegarder",_save)
-		_button(box,"Charger",_load_save)
-	_button(box,"Reprendre",menu.hide)
+		manual = _button(box,"Sauvegarder manuellement",_save)
+		slots["manual"] = _button(box,"Charger la sauvegarde manuelle",_load_save)
+		if options.get("autosave",false):
+			slots["auto"] = _button(box,"Reprendre la sauvegarde automatique",_load_save.bind("auto"))
+			slots["choice"] = _button(box,"Revenir au dernier choix de fin",_load_save.bind("choice"))
+	close_menu = _button(box,"Reprendre",menu.hide)
 
 
-func _button(box: Control, title: String, action: Callable) -> void:
+func _button(box: Control, title: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = title
+	if options.get("journal") == "karn":
+		KarnMenu.decorate(button)
 	box.add_child(button)
 	button.pressed.connect(action)
+	return button
 
 
 func blocked() -> bool:
@@ -98,6 +123,10 @@ func _show_sheet() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if menu.visible and event.is_action_pressed("ui_cancel"):
+		menu.hide()
+		get_viewport().set_input_as_handled()
+		return
 	var toggle: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_I
 	if sheet and (toggle or event.is_action_pressed("ui_cancel")):
 		sheet.close()
@@ -115,13 +144,50 @@ func _input(event: InputEvent) -> void:
 func _open() -> void:
 	if not reading or not story._pending_roll.is_empty() or story._validation_dialog.visible:
 		return
-	info.text = options.get("title","") + "\n\n"
+	info.text = options.get("title","")
 	for item in options.get("attributes",[]):
 		var value = story.vars.get(item.id,0)
 		if item.kind == "Objet" and value == 0:
 			continue
-		info.text += "%s    %s\n" % [item.label,value]
+		info.text += "\n%s    %s" % [item.label,value]
+	_show_menu(true)
+
+
+func _show_menu(allow_save: bool) -> void:
+	if manual:
+		manual.visible = allow_save
+	for slot in slots:
+		slots[slot].disabled = not FileAccess.file_exists(_path(slot))
+	close_menu.text = "Reprendre" if allow_save else "Retour"
 	menu.popup_centered()
+
+
+func open_load() -> void:
+	info.text = "Charger une sauvegarde"
+	_show_menu(false)
+
+
+func reset_run() -> void:
+	checkpoint = {}
+	reading = false
+	menu.hide()
+
+
+func has_saves() -> bool:
+	if not preview:
+		for slot in slots:
+			if FileAccess.file_exists(_path(slot)):
+				return true
+	return false
+
+
+func can_return(ending: Dictionary) -> bool:
+	return not checkpoint.is_empty() and ending.get("return_choice","") == checkpoint.scene
+
+
+func return_to_choice() -> void:
+	if not checkpoint.is_empty():
+		story.restore(checkpoint.duplicate(true))
 
 
 func enter(scene: Dictionary) -> void:
@@ -140,8 +206,15 @@ func enter(scene: Dictionary) -> void:
 	var cue: String = scene.get("sound",options.get("sound",""))
 	if cue != "" or not reading or not options.get("finish_cues",false):
 		_play(sound,cue)
-	if reading and scene.id != StoryLoader.get_start_scene() and not preview and options.get("saves",false) and options.get("autosave",false):
-		_save()
+	if scene.get("ending_choice",false):
+		checkpoint = _snapshot().duplicate(true)
+	elif not scene.get("ending_path",false) and not scene.has("end"):
+		checkpoint = {}
+	if reading and not preview and options.get("saves",false) and options.get("autosave",false):
+		if scene.get("ending_choice",false):
+			_save("choice")
+		if scene.id != StoryLoader.get_start_scene() or story.vars.has("profil"):
+			_save("auto")
 
 
 func _play(player: AudioStreamPlayer, path: String) -> void:
@@ -152,27 +225,50 @@ func _play(player: AudioStreamPlayer, path: String) -> void:
 			player.play()
 
 
-func _save() -> void:
-	var data := {"scene":story.get_current_scene_id(),"vars":story.vars,"flags":story.flags}
-	var temp := file_path + ".tmp"
+func _path(slot: String) -> String:
+	return file_path if slot == "manual" else file_path.get_basename()+"_"+slot+".json"
+
+
+func _snapshot() -> Dictionary:
+	return {"scene":story.get_current_scene_id(),"vars":story.vars,"flags":story.flags}
+
+
+func _save(slot := "manual") -> void:
+	var data := _snapshot()
+	# Preserve the matching decision even when another run replaces the choice slot.
+	if not checkpoint.is_empty() and checkpoint.scene != data.scene:
+		data["checkpoint"] = checkpoint
+	var path := _path(slot)
+	var temp := path + ".tmp"
 	var file := FileAccess.open(temp, FileAccess.WRITE)
 	if file:
 		var raw := JSON.stringify(data)
 		file.store_string(raw)
 		file.close()
-		if FileAccess.get_file_as_string(temp) == raw and DirAccess.rename_absolute(temp,file_path) == OK:
-			info.text = "Partie sauvegardée."
+		if FileAccess.get_file_as_string(temp) == raw and DirAccess.rename_absolute(temp,path) == OK:
+			if slot == "manual":
+				info.text = "Partie sauvegardée."
+			if slots.has(slot):
+				slots[slot].disabled = false
 			return
 	info.text = "Impossible de sauvegarder."
+	if slot != "manual":
+		push_warning("Impossible de sauvegarder dans " + path)
 
 
-func _load_save() -> bool:
-	if FileAccess.file_exists(file_path):
-		var data = JSON.parse_string(FileAccess.get_file_as_string(file_path))
+func _valid(data: Variant) -> bool:
+	return data is Dictionary and data.get("scene") is String and StoryLoader.has_scene(data.scene) and data.get("vars") is Dictionary and data.get("flags") is Dictionary
+
+
+func _load_save(slot := "manual") -> bool:
+	var path := _path(slot)
+	if FileAccess.file_exists(path):
+		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if data is Dictionary and data.get("scene") is String:
 			data.scene = options.get("scene_aliases", {}).get(data.scene, data.scene)
-		if data is Dictionary and data.get("scene") is String and StoryLoader.has_scene(data.scene) and data.get("vars") is Dictionary and data.get("flags") is Dictionary:
+		if _valid(data):
 			menu.hide()
+			checkpoint = data.checkpoint if _valid(data.get("checkpoint")) else {}
 			story.restore(data)
 			return true
 	info.text = "Aucune sauvegarde compatible."

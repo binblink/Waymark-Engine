@@ -49,6 +49,8 @@ func _ready() -> void:
 				var key := id
 				if id == "i1_relais" and story.vars.get("acces_tobin","") == "menace":
 					key = "relais_menace"
+				if id == "i2_retour" and story.vars.get("promesse_ysilde",0):
+					key = "retour_promesse"
 				if id == "i1_parvis" and story.vars.get("dates_tobin",0):
 					key = "parvis_apres_tobin"
 				if id == "i1_dates" and not story.vars.get("grille_ouverte",0):
@@ -60,8 +62,14 @@ func _ready() -> void:
 				var open_questions: bool = id == "i1_corde" and not story.vars.get("lest_connu",0) and not story.vars.get("quatrieme_tombe",0)
 				if not checkpoints.has(key) or open_questions:
 					checkpoints[key] = {"scene":id,"vars":story.vars.duplicate(true),"flags":story.flags.duplicate(true)}
-			if id == "i1_suite_marche":
+			if id in ["i1_suite_marche","fin_cinquante"]:
 				break
+			if id == "i2_carte":
+				var atlas = layout._atlas
+				check(atlas.visible and atlas.actions.has("i2_fin_visites"),"Carte du jour 3")
+				atlas.pins.i2_fin_visites.pressed.emit()
+				atlas.go.pressed.emit()
+				continue
 			if id == "i1_palier":
 				var progress = story._progress
 				check(progress != null and progress.remaining == 2 and progress.accept.disabled, "Palier disponible")
@@ -279,7 +287,7 @@ func _ready() -> void:
 					check(not journal.contains("Hugues"), "Hugues encore inconnu")
 				"i2_perrine":
 					check(prose.contains("tournée") == (branch < 2), "Courrier examiné")
-					check(prose.contains("posez la sacoche sur la table") == (route%2 == 0),"Sacoche chez Ysilde")
+					check(prose.contains("posez la sacoche devant elle") == (route%2 == 0),"Sacoche chez Ysilde")
 					choice = route/8%2
 				"i2_quinze":
 					check(prose.contains("âge") and prose.contains("Me manque déjà."), "Âge inconnu et mot d’Ysilde")
@@ -292,6 +300,37 @@ func _ready() -> void:
 				"i2_charge":
 					check(prose.contains("pas recopié") == not bool(story.vars.get("date_convocation",0)), "Date de la convocation")
 					check(journal.contains("pensait avoir sauvé"), "Lettre des trois disparitions")
+				"i2_avance":
+					choice = int(route%8 < 4)
+				"i2_depart":
+					check(not story.vars.has("contrat_abandonne") and story._current_choices[1].hint.contains("150"), "Départ encore réversible")
+					choice = int(route%8 < 2)
+				"i2_reponse":
+					check(not story.vars.has("contrat_abandonne") and not story.vars.has("promesse_ysilde"), "Libre de répondre à Ysilde")
+					choice = route/2%2
+				"i2_retour":
+					check(story.vars.get("promesse_ysilde") == 1-route/2%2, "Promesse distincte de la poursuite")
+					check(journal.contains("J’ai promis à Ysilde") == bool(story.vars.promesse_ysilde), "Promesse au carnet")
+					check(prose.contains("cher la question") == bool(story.vars.promesse_ysilde), "Réaction à la réponse")
+					check(prose.contains("reprenez la sacoche") == (route%2 == 0), "Reprise de la sacoche")
+					story.session._show_sheet()
+					var sheet = story.session.sheet
+					sheet.pages.enabled = false
+					sheet.switch(3)
+					await get_tree().process_frame
+					var body: Label = sheet.content.get_node("Note")
+					check(body.text == notes[0].text and body.get_rect().end.y < 650, "Contrat lisible dans le carnet")
+					sheet.close()
+					story.session._save()
+					story.vars.clear()
+					check(story.session._load_save() and story.get_current_scene_id() == id and story.vars.get("promesse_ysilde") == 1-route/2%2, "Promesse après reprise")
+				"i2_cinquante":
+					check(story.vars.get("contrat_abandonne") == 1 and not story.vars.has("promesse_ysilde"), "Abandon confirmé")
+					check(prose.contains("confiez à Berthe") == (route%2 == 0), "Sacoche confiée avant le départ")
+					check(journal.contains("quitté Brumeval") and not journal.contains("Retourner voir Aldren"), "Contrat clos")
+				"i2_fin_visites": choice = 1
+				"i2_releve":
+					check(prose.contains("nom de son fils") and not story.vars.sacoche_perrine and not story.vars.get("souvenir_perrine",0), "Épilogue de la couturière")
 				"i1_aldren": choice = route / 2 % 2
 				"i1_cloche":
 					check(story._current_choices.size() == 1 + route%2,"Isolde après Tobin uniquement")
@@ -455,7 +494,9 @@ func _ready() -> void:
 					check(trial.keep.visible and not trial.fate.visible,"Exercice sans destin")
 					trial.keep.pressed.emit()
 					check(story.vars.jet_colin == ["un","vingt","rate","reussi"][route % 4],"Jet de Colin")
-		check(story.get_current_scene_id() == "i1_suite_marche", "Fin")
+		var departed := route%8 < 2
+		check(story.get_current_scene_id() == ("fin_cinquante" if departed else "i1_suite_marche"), "Fin")
+		check(game._end_screen._title_label.text == ("Cinquante couronnes" if departed else "Les mensonges des vivants"), "Écran de fin")
 		check(story.vars.get("vu_parvis") == 1 and story.vars.get("vu_grille") == 1, "Deux approches")
 		check(story.vars.get("signet_lu") == 1 and story.vars.get("entretien_aldren") == 1,"Église")
 		check(bool(story.vars.get("lien_cloche",0)) == (route/4%2 == 0),"Rapprochement des dates dans les deux ordres")
@@ -465,7 +506,7 @@ func _ready() -> void:
 		check(story.vars.get("convocation_vue") == 1 and bool(story.vars.get("date_convocation",0)) == (route / 2 % 2 == 0),"Convocation")
 		check(bool(story.vars.get("exercice_colin",0)) == (route < 9 or route in [11,12]) and story.vars.destin == (2 if route == 9 else 3),"Colin")
 		check(story.vars.get("temoignage_anselme") == (story.vars.anselme if route < 8 else "reserve"), "Voisine")
-		check(story.vars.get("piste_couturiere") == 1 and story.vars.get("sacoche_perrine") == 1-route%2, "Sacoche du jour 3")
+		check(story.vars.get("piste_couturiere") == 1 and story.vars.get("sacoche_perrine") == (0 if departed else 1-route%2), "Sacoche du jour 3")
 		check(story.vars.get("contrat_relu") == read_contract,"Contrat")
 		check(story.vars.get("charrette_examinee") == search,"Charrette")
 		check(story.vars.get("anselme") == ["aide","escorte","question","passe"][branch],"Anselme")
@@ -475,7 +516,7 @@ func _ready() -> void:
 		check(story.vars.get("questions_veyr",0) == order.size(),"Nombre de questions")
 		for i in 3:
 			check(bool(story.vars.get(["question_portrait","question_prime","question_karn"][i],0)) == order.has(i),"Question")
-		check(story.vars.get("lettre_eleonore") == 1 and story.vars.get("germain_note") == 1,"Carnet")
+		check(story.vars.get("lettre_eleonore") == int(not departed) and story.vars.get("germain_note") == 1,"Lettre rendue en cas de départ")
 		check(story.vars.get("nuits_payees") == 0 and story.vars.get("jour") == 3,"Repos")
 		check(story.vars.pv == story.vars.pv_max,"Deuxième nuit")
 		check(stayed == (route == 10),"Retour sur la place")

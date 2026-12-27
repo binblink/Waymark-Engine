@@ -3,6 +3,7 @@
   "character_creation": true,
   "after_creation": "p_route",
   "saves": true,
+  "autosave": true,
   "font_size": 27,
   "save_id": "karn_prologue",
   "journal": "karn",

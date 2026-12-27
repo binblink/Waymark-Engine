@@ -347,7 +347,9 @@ Chaque rencontre de ce type reste indépendante. Aucun compteur de mémoire, jet
 
 Au [matin du jour 3](09-Refuge.md#matin-du-jour-3--la-sacoche), prendre la sacoche active `sacoche_perrine`. La laisser ou examiner le courrier seul ne donne rien. À [Karn](05-Chapitres.md#la-lettre-de-perrine), seule la restitution retire l’objet et active `souvenir_perrine`. Le garder ne procure aucun avantage.
 
-Dans les deux relèves et la fin de vérité, ce dernier marqueur sélectionne [la scène de la bière](05-Chapitres.md#le-retour-de-perrine). Sinon, employer le paragraphe sans sacoche. Berthe a oublié Perrine dans les deux cas.
+Dans la fin anticipée **Cinquante couronnes**, le chasseur remet à Berthe, sous pli fermé pour Gaspard, la lettre qui lui a permis de reconnaître l’écriture d’Éléonore. La confirmation retire `lettre_eleonore` de l’inventaire. La lettre des trois disparitions reste chez Ysilde. Si le chasseur a la sacoche, il la confie à Berthe avant de partir. À l’entrée de l’épilogue, `sacoche_perrine` vaut zéro. Ce geste ne déclenche pas `souvenir_perrine`.
+
+Dans les deux relèves et la fin de vérité, `souvenir_perrine` sélectionne [la scène de la bière](05-Chapitres.md#le-retour-de-perrine). Sinon, employer le paragraphe sans sacoche. Berthe a oublié Perrine dans les deux cas.
 
 ### Isolde
 

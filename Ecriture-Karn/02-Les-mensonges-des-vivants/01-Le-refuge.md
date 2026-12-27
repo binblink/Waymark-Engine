@@ -2,7 +2,7 @@
 
 [Le matin du jour 3](../01-Le-village-qui-ne-dort-plus/06-La-seconde-nuit.md) · [Scènes jouables](../../Waymark-Engine-main/story/scenes/refuge.json) · [Découpage](../../Les-Cloches-de-Karn/14-Decoupage.md)
 
-Les scènes II.01 à II.03 prolongent le petit déjeuner. Les passages en italique indiquent les conditions. La décision sur le contrat reste à écrire en II.04.
+Les scènes II.01 à II.04 prolongent le petit déjeuner. Les passages en italique indiquent les conditions. Le départ confirmé mène à la fin « Cinquante couronnes ».
 
 ## Le rond de bière
 
@@ -305,7 +305,7 @@ Ysilde regarde la place libre à côté d’Anselme.
 
 *sacoche_perrine = 1*
 
-Vous posez la sacoche sur la table.
+Vous posez la sacoche devant elle.
 
 « Non. Ce matin, il y avait deux bols sur la table. Le mien et celui de Perrine. Berthe savait où Perrine s’assoit, de quel côté elle pose sa sacoche. Mais son visage, plus moyen. Elle a trouvé ça sur le palier. Le lit de Perrine était vide. »
 
@@ -404,7 +404,7 @@ Ysilde tire une chaise.
 
 « Oui. Il a mangé seul. »
 
-« Et il s’en souvenait encore trois jours après, dit Ysilde. Si les cloches l’avaient prise, il aurait peut-être mis deux assiettes. Mais il aurait oublié la question. »
+« Et il s’en souvient encore, dit Ysilde. Si les cloches l’avaient prise, il aurait peut-être mis deux assiettes. Mais il aurait oublié la question. »
 
 Ysilde vous tend une lettre.
 
@@ -471,4 +471,187 @@ Vous repensez à la cuillère qui dépassait de la poche d’Aldren. Aux assiett
 
 « Il mange seul, d’habitude ? »
 
-- Terminer l’extrait. → Fin de l’extrait
+- Revenir à Éléonore. → L’avance
+
+## L’avance
+
+« Vous ne m’avez pas répondu. Où est Éléonore ? »
+
+Ysilde replie la lettre.
+
+« Et si je vous le dis ? »
+
+« Je vais la chercher. »
+
+« Ça, je m’en doutais. Et si elle ne veut pas rentrer ? »
+
+Vous sortez le contrat. Ysilde se penche pour lire par-dessus votre bras.
+
+« Vous cherchez quoi ? »
+
+« Ce que son père a prévu dans ce cas-là. »
+
+« Et alors ? »
+
+« Il a prévu qu’elle rentrerait. »
+
+Votre doigt s’arrête au bas de la page, sur votre signature délavée.
+
+Vous pourriez reprendre la route ce matin. Vous avez déjà touché l’avance. Pour les cent cinquante couronnes qui restent, il faudrait ramener Éléonore à son père.
+
+- Poursuivre l’enquête. → La réponse
+- Abandonner le contrat et quitter Brumeval. → La paillasse
+
+## La paillasse
+
+Vous roulez le contrat et le rangez dans votre sac.
+
+« Vous partez ? » demande Ysilde.
+
+« J’y pense. »
+
+Elle s’accroupit pour repousser la paillasse sous son lit. Vous retenez le coin qui accroche une lame du plancher.
+
+« Si je pars, qu’est-ce que vous direz à Éléonore ? »
+
+Ysilde se redresse.
+
+« Que son père a envoyé quelqu’un. »
+
+Elle attend que vous lâchiez la paillasse.
+
+- Rester et répondre à Ysilde. → La réponse
+- Confirmer le départ. (Fin de l’aventure · Solde de 150 couronnes perdu) → Cinquante couronnes
+
+## La réponse
+
+« Je vais continuer à la chercher », dites-vous.
+
+« Bon. »
+
+Ysilde reprend son pilon. Vous attendez la suite. Elle écrase une graine, puis une autre.
+
+« Vous allez me dire où la trouver ? »
+
+« Vous non plus, vous ne m’avez pas répondu. »
+
+Elle vide son mortier dans un petit pot.
+
+« Vous avez déjà ramené quelqu’un qui ne voulait pas vous suivre ? »
+
+« C’est assez rare qu’on me paie pour les autres. »
+
+Le bouchon reste entre ses doigts.
+
+« Et moi, je suis censée vous dire où trouver cette gamine ? »
+
+- « Je vous promets de lui demander ce qu’elle veut avant de la ramener. » → Le chemin du retour
+- « Je verrai avec elle. Je ne vous promets rien. » → Le chemin du retour
+
+## Le chemin du retour
+
+*promesse_ysilde = 1*
+
+« Et si sa réponse vous coûte cent cinquante couronnes ? » demande Ysilde.
+
+« Ça fera cher la question. Et moi, je vous donne ma parole et vous ne me dites rien ? »
+
+« Ça fait une minute que j’ai votre parole, dit Ysilde. Laissez-moi le temps de voir ce qu’elle vaut. »
+
+*promesse_ysilde = 0*
+
+« Vous vous méfiez de moi », dit Ysilde.
+
+« Vous me demandez de vous donner ma parole. Je ne sais même pas pourquoi elle est partie. »
+
+Ysilde incline la tête.
+
+« C’est vrai. »
+
+« Alors, vous me laissez chercher tout seul ? » demandez-vous.
+
+Ysilde range la lettre d’Éléonore dans une boîte en fer.
+
+« Vous m’avez demandé si Aldren mangeait seul. À votre place, j’irais voir. »
+
+*sacoche_perrine = 1*
+
+Vous reprenez la sacoche de Perrine.
+
+À la porte, Ysilde vous rappelle.
+
+« Avant la nuit, hein ? Même si vous n’avez rien trouvé. »
+
+Au gué, vous retrouvez la branche que vous avez laissée sur la rive. De l’autre côté, le chemin remonte vers Brumeval.
+
+- Rejoindre la place du marché. → Les portes du village
+
+## Cinquante couronnes
+
+Vous lâchez la paillasse.
+
+« Si vous revoyez Éléonore, dites-lui que son père l’attend toujours pour dîner. »
+
+*sacoche_perrine = 1*
+
+Vous reprenez la sacoche de Perrine et la confiez à Berthe au Sanglier.
+
+*sacoche_perrine = 0*
+
+Au Sanglier, vous retrouvez Berthe.
+
+Vous lui laissez la lettre d’Éléonore sous pli fermé, pour Gaspard.
+
+Elle vous rejoint à l’écurie.
+
+« Vous rentrez pour le souper ? »
+
+« Non. Je pars. »
+
+« Ah. »
+
+Elle sort une pomme de sa poche. Vous tendez la main.
+
+« C’est pour le cheval. »
+
+Vous quittez Brumeval dans la matinée.
+
+Cinquante couronnes d’or. Une somme raisonnable pour trois jours de pluie, deux mauvaises nuits et quelques souvenirs dont vous vous seriez volontiers passé.
+
+Vous ignorez ce qu’il adviendra de ce village.
+
+Vous vous répétez que cela ne vous concerne pas.
+
+Votre cheval semble partager cet avis.
+
+Il est le seul.
+
+- Quelques mois plus tard. → Les maisons inoccupées
+
+## Les maisons inoccupées
+
+À Brumeval, le doyen Mortemer fait clouer un nouveau relevé des maisons inoccupées. Il a fallu écrire plus petit que la dernière fois.
+
+Sur la place, la couturière attend que l’homme descende de son échelle.
+
+« Il vous en reste beaucoup à afficher ? »
+
+« Deux. Un pour l’église et un pour le moulin. »
+
+« Je peux vous les emprunter ? »
+
+Il lui tend les deux feuilles. Elle les étale sur le banc, à côté de son encrier. Au pied de chaque feuille, elle écrit le nom de son fils et l’adresse de sa boutique.
+
+L’homme lui montre les deux lignes.
+
+« Le doyen n’a pas demandé ça. »
+
+« Je sais. »
+
+Elle lui rend les feuilles.
+
+« Vous voulez bien me prêter votre échelle ? »
+
+Il tient l’échelle pendant qu’elle écrit les deux lignes une troisième fois.
+
+- Refermer le livre. → Fin · Cinquante couronnes

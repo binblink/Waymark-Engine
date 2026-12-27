@@ -369,7 +369,7 @@
             "op": "eq",
             "value": 1
           },
-          "text": "Vous posez la sacoche sur la table.\n« Non. Ce matin, il y avait deux bols sur la table. Le mien et celui de Perrine. Berthe savait où Perrine s’assoit, de quel côté elle pose sa sacoche. Mais son visage, plus moyen. Elle a trouvé ça sur le palier. Le lit de Perrine était vide. »"
+          "text": "Vous posez la sacoche devant elle.\n« Non. Ce matin, il y avait deux bols sur la table. Le mien et celui de Perrine. Berthe savait où Perrine s’assoit, de quel côté elle pose sa sacoche. Mais son visage, plus moyen. Elle a trouvé ça sur le palier. Le lit de Perrine était vide. »"
         },
         {
           "condition": {
@@ -469,7 +469,7 @@
     {
       "id": "i2_trois",
       "heading": "",
-      "text": "« Gaspard m’a dit qu’elle lui avait demandé s’il rentrait dîner. »\n« Et il est rentré ? »\n« Oui. Il a mangé seul. »\n« Et il s’en souvenait encore trois jours après, dit Ysilde. Si les cloches l’avaient prise, il aurait peut-être mis deux assiettes. Mais il aurait oublié la question. »\nYsilde vous tend une lettre.\n« À sa première visite, Éléonore m’a apporté une copie de ce qu’elle avait écrit le matin de la troisième disparition. »\n« Vous savez où elle est ? »\n« Lisez d’abord. »\nVous reconnaissez l’écriture serrée du signet.\nTrois personnes.\nJe pensais avoir sauvé une vie.\nJe ne sais plus combien je viens d’en condamner.\n« Et les trois personnes ? »\nYsilde regarde le mur.\n« Les trois premières fiches. »",
+      "text": "« Gaspard m’a dit qu’elle lui avait demandé s’il rentrait dîner. »\n« Et il est rentré ? »\n« Oui. Il a mangé seul. »\n« Et il s’en souvient encore, dit Ysilde. Si les cloches l’avaient prise, il aurait peut-être mis deux assiettes. Mais il aurait oublié la question. »\nYsilde vous tend une lettre.\n« À sa première visite, Éléonore m’a apporté une copie de ce qu’elle avait écrit le matin de la troisième disparition. »\n« Vous savez où elle est ? »\n« Lisez d’abord. »\nVous reconnaissez l’écriture serrée du signet.\nTrois personnes.\nJe pensais avoir sauvé une vie.\nJe ne sais plus combien je viens d’en condamner.\n« Et les trois personnes ? »\nYsilde regarde le mur.\n« Les trois premières fiches. »",
       "choices": [
         {
           "text": "« Qui est-ce qu’elle croyait avoir sauvé ? »",
@@ -540,10 +540,182 @@
       ],
       "choices": [
         {
-          "text": "Terminer l’extrait.",
-          "next": "i1_suite_marche"
+          "text": "Revenir à Éléonore.",
+          "next": "i2_avance"
         }
       ]
+    },
+    {
+      "id": "i2_avance",
+      "heading": "",
+      "text": "« Vous ne m’avez pas répondu. Où est Éléonore ? »\nYsilde replie la lettre.\n« Et si je vous le dis ? »\n« Je vais la chercher. »\n« Ça, je m’en doutais. Et si elle ne veut pas rentrer ? »\nVous sortez le contrat. Ysilde se penche pour lire par-dessus votre bras.\n« Vous cherchez quoi ? »\n« Ce que son père a prévu dans ce cas-là. »\n« Et alors ? »\n« Il a prévu qu’elle rentrerait. »\nVotre doigt s’arrête au bas de la page, sur votre signature délavée.\nVous pourriez reprendre la route ce matin. Vous avez déjà touché l’avance. Pour les cent cinquante couronnes qui restent, il faudrait ramener Éléonore à son père.",
+      "choices": [
+        {
+          "text": "Poursuivre l’enquête.",
+          "next": "i2_reponse"
+        },
+        {
+          "text": "Abandonner le contrat et quitter Brumeval.",
+          "next": "i2_depart"
+        }
+      ],
+      "ending_choice": true
+    },
+    {
+      "id": "i2_depart",
+      "heading": "",
+      "text": "Vous roulez le contrat et le rangez dans votre sac.\n« Vous partez ? » demande Ysilde.\n« J’y pense. »\nElle s’accroupit pour repousser la paillasse sous son lit. Vous retenez le coin qui accroche une lame du plancher.\n« Si je pars, qu’est-ce que vous direz à Éléonore ? »\nYsilde se redresse.\n« Que son père a envoyé quelqu’un. »\nElle attend que vous lâchiez la paillasse.",
+      "choices": [
+        {
+          "text": "Rester et répondre à Ysilde.",
+          "next": "i2_reponse"
+        },
+        {
+          "text": "Confirmer le départ.",
+          "next": "i2_cinquante",
+          "effects": [
+            {
+              "op": "set",
+              "var": "contrat_abandonne",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "lettre_eleonore",
+              "value": 0
+            }
+          ],
+          "hint": "Fin de l’aventure · Solde de 150 couronnes perdu"
+        }
+      ],
+      "ending_path": true
+    },
+    {
+      "id": "i2_reponse",
+      "heading": "",
+      "text": "« Je vais continuer à la chercher », dites-vous.\n« Bon. »\nYsilde reprend son pilon. Vous attendez la suite. Elle écrase une graine, puis une autre.\n« Vous allez me dire où la trouver ? »\n« Vous non plus, vous ne m’avez pas répondu. »\nElle vide son mortier dans un petit pot.\n« Vous avez déjà ramené quelqu’un qui ne voulait pas vous suivre ? »\n« C’est assez rare qu’on me paie pour les autres. »\nLe bouchon reste entre ses doigts.\n« Et moi, je suis censée vous dire où trouver cette gamine ? »",
+      "choices": [
+        {
+          "text": "« Je vous promets de lui demander ce qu’elle veut avant de la ramener. »",
+          "next": "i2_retour",
+          "effects": [
+            {
+              "op": "set",
+              "var": "promesse_ysilde",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "« Je verrai avec elle. Je ne vous promets rien. »",
+          "next": "i2_retour",
+          "effects": [
+            {
+              "op": "set",
+              "var": "promesse_ysilde",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_retour",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "promesse_ysilde",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Et si sa réponse vous coûte cent cinquante couronnes ? » demande Ysilde.\n« Ça fera cher la question. Et moi, je vous donne ma parole et vous ne me dites rien ? »\n« Ça fait une minute que j’ai votre parole, dit Ysilde. Laissez-moi le temps de voir ce qu’elle vaut. »"
+        },
+        {
+          "condition": {
+            "var": "promesse_ysilde",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Vous vous méfiez de moi », dit Ysilde.\n« Vous me demandez de vous donner ma parole. Je ne sais même pas pourquoi elle est partie. »\nYsilde incline la tête.\n« C’est vrai. »\n« Alors, vous me laissez chercher tout seul ? » demandez-vous."
+        },
+        "Ysilde range la lettre d’Éléonore dans une boîte en fer.\n« Vous m’avez demandé si Aldren mangeait seul. À votre place, j’irais voir. »",
+        {
+          "condition": {
+            "var": "sacoche_perrine",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous reprenez la sacoche de Perrine."
+        },
+        "À la porte, Ysilde vous rappelle.\n« Avant la nuit, hein ? Même si vous n’avez rien trouvé. »\nAu gué, vous retrouvez la branche que vous avez laissée sur la rive. De l’autre côté, le chemin remonte vers Brumeval."
+      ],
+      "choices": [
+        {
+          "text": "Rejoindre la place du marché.",
+          "next": "i2_place"
+        }
+      ]
+    },
+    {
+      "id": "i2_cinquante",
+      "heading": "",
+      "text": [
+        "Vous lâchez la paillasse.\n« Si vous revoyez Éléonore, dites-lui que son père l’attend toujours pour dîner. »",
+        {
+          "condition": {
+            "var": "sacoche_perrine",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous reprenez la sacoche de Perrine et la confiez à Berthe au Sanglier."
+        },
+        {
+          "condition": {
+            "var": "sacoche_perrine",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Au Sanglier, vous retrouvez Berthe."
+        },
+        "Vous lui laissez la lettre d’Éléonore sous pli fermé, pour Gaspard.\nElle vous rejoint à l’écurie.\n« Vous rentrez pour le souper ? »\n« Non. Je pars. »\n« Ah. »\nElle sort une pomme de sa poche. Vous tendez la main.\n« C’est pour le cheval. »\nVous quittez Brumeval dans la matinée.\nCinquante couronnes d’or. Une somme raisonnable pour trois jours de pluie, deux mauvaises nuits et quelques souvenirs dont vous vous seriez volontiers passé.\nVous ignorez ce qu’il adviendra de ce village.\nVous vous répétez que cela ne vous concerne pas.\nVotre cheval semble partager cet avis.\nIl est le seul."
+      ],
+      "choices": [
+        {
+          "text": "Quelques mois plus tard.",
+          "next": "i2_releve",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sacoche_perrine",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "ending_path": true
+    },
+    {
+      "id": "i2_releve",
+      "heading": "",
+      "text": "À Brumeval, le doyen Mortemer fait clouer un nouveau relevé des maisons inoccupées. Il a fallu écrire plus petit que la dernière fois.\nSur la place, la couturière attend que l’homme descende de son échelle.\n« Il vous en reste beaucoup à afficher ? »\n« Deux. Un pour l’église et un pour le moulin. »\n« Je peux vous les emprunter ? »\nIl lui tend les deux feuilles. Elle les étale sur le banc, à côté de son encrier. Au pied de chaque feuille, elle écrit le nom de son fils et l’adresse de sa boutique.\nL’homme lui montre les deux lignes.\n« Le doyen n’a pas demandé ça. »\n« Je sais. »\nElle lui rend les feuilles.\n« Vous voulez bien me prêter votre échelle ? »\nIl tient l’échelle pendant qu’elle écrit les deux lignes une troisième fois.",
+      "choices": [
+        {
+          "text": "Refermer le livre.",
+          "next": "fin_cinquante"
+        }
+      ],
+      "ending_path": true
+    },
+    {
+      "id": "fin_cinquante",
+      "text": "",
+      "end": {
+        "type": "chapter",
+        "title": "Cinquante couronnes",
+        "eyebrow": "Fin",
+        "return_choice": "i2_avance"
+      }
     }
   ]
 }

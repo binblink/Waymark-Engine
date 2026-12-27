@@ -24,7 +24,8 @@ static func apply_effects(effects: Array, vars: Dictionary) -> void:
 				else:
 					vars[key] = current + amount
 			"sub":
-				vars[effect["var"]] = vars.get(effect["var"], 0) - effect["value"]
+				var remaining = vars.get(effect["var"], 0) - effect["value"]
+				vars[effect["var"]] = max(remaining,effect.min) if effect.has("min") else remaining
 			_:
 				push_warning("EffectRunner: op d'effet inconnu: '%s'" % op)
 

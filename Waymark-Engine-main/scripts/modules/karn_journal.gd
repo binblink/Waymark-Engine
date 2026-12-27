@@ -16,6 +16,11 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		job += "\n\nJ’ai comparé le mot que m’a donné Gaspard au signet du traité. Même écriture."
 	elif letter:
 		job += "\n\nJ’ai un mot d’Éléonore. Comparer son écriture avec ce qu’elle a laissé dans les livres de l’église."
+	var left: bool = v.get("contrat_abandonne",0) == 1
+	if left:
+		job = "J’ai quitté Brumeval. Je garde l’avance. Les cent cinquante autres couronnes resteront chez Gaspard."
+	elif v.has("promesse_ysilde"):
+		job += "\n" + ("J’ai promis à Ysilde de demander son avis à Éléonore." if v.promesse_ysilde else "Je parlerai à Éléonore. Je n’ai rien promis à Ysilde.")
 	result.append({"title":"Le contrat", "text":job})
 	if v.get("barre_des_t",0) or v.get("soupcon_karn",0):
 		var details := PackedStringArray()
@@ -92,23 +97,38 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		var rings := "La meunière cherche le propriétaire d’une alliance trouvée dans la farine. Elle a servi deux tasses. Je ne suis pas resté.\n\nLa marche du seuil est usée à gauche."
 		if v.get("initiales_moulin",0):
 			rings += "\n\nMargot. M et H sur la grande alliance, H et M sur la petite."
+		match v.get("sort_alliances",""):
+			"acte":
+				rings = "Hugues et Margot ont signé ensemble l’emprunt du moulin. Je lui ai montré l’acte."
+				if v.get("nom_cloue",0) or scene == "i2_clou":
+					rings += "\n\nElle m’a demandé d’écrire le nom de son mari en grosses lettres. Elle a cloué le papier au-dessus de son lit."
+			"lettres":
+				rings = "Hugues était son mari. Je lui ai laissé les lettres. Elle en a ouvert une."
+			"silence":
+				rings = "La grande alliance était à Hugues. Je ne lui ai rien dit."
 		result.append({"title":"Le moulin","text":rings})
 	if scene in ["i1_reveil_cloches","i1_palier"] or v.get("note_perrine",0):
 		result.append({"title":"De ma propre main", "text":"Demain, dormir chez Ysilde.\n\nLes cloches n’y prennent pas les souvenirs.\n\nC’est Perrine qui me l’a dit."})
 	if v.has("sacoche_perrine"):
-		var bag := "J’ai sa sacoche. La lui rendre si je la retrouve." if v.sacoche_perrine else "J’ai laissé sa sacoche à Berthe."
+		var bag := "J’ai sa sacoche. La lui rendre si je la retrouve." if v.sacoche_perrine and not left else "J’ai laissé sa sacoche à Berthe."
 		if v.get("courrier_examine",0):
 			bag += " Sa tournée était prête."
 		if v.get("fiche_perrine",0):
 			bag += "\n\nChez Ysilde, quinzième fiche. Perrine frappait trois fois. La troisième avec le pied."
 		result.append({"title":"Perrine", "text":bag})
 	if v.get("refuge_connu",0):
-		result.append({"title":"Au-delà du gué", "text":"Dormir chez Ysilde pour garder ce qu’il me reste de mes souvenirs. Même ici, on peut encore être appelé."})
+		result.append({"title":"Au-delà du gué", "text":"Chez Ysilde, les souvenirs restent. Même là, on peut encore être appelé." if left else "Dormir chez Ysilde pour garder ce qu’il me reste de mes souvenirs. Même ici, on peut encore être appelé."})
 	if v.get("mur_lu",0):
 		result.append({"title":"Le mur des noms", "text":"Hugues, meunier. Boitait à gauche. Mathilde aimait les pommes rouges. Germain devait réparer le toit.\n\nAucune fiche pour Éléonore ni pour le fils de la couturière."})
 	if scene == "i2_trois" or v.get("lettre_trois_lue",0):
 		var note := "Éléonore est venue chez Ysilde. Elle lui a laissé une lettre."
 		if v.get("lettre_trois_lue",0):
-			note += "\n\nÉléonore pensait avoir sauvé le fils de la couturière. Pourquoi le conseil a-t-il dit à sa mère que les cloches l’avaient pris ?\n\nRetourner voir Aldren."
+			note += "\n\nÉléonore pensait avoir sauvé le fils de la couturière. Pourquoi le conseil a-t-il dit à sa mère que les cloches l’avaient pris ?"
+			if not left:
+				note += "\n\nRetourner voir Aldren."
 		result.append({"title":"Trois personnes", "text":note})
+	if v.get("bottes_vues",0):
+		result.append({"title":"Chez Aubin", "text":"Trois bottes mordues au talon sur le sentier des bergers. Regarder demain si l’avis de prime est sur la porte."})
+	if v.get("echo_lavoir",0):
+		result.append({"title":"Au lavoir", "text":"« Ouvrez… pitié… »\n\nLa roue était arrêtée. La lavandière était déjà dehors."})
 	return result

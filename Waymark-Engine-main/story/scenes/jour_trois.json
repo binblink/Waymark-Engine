@@ -1,0 +1,583 @@
+{
+  "scenes": [
+    {
+      "id": "i2_place",
+      "heading": "",
+      "text": [
+        "À votre retour sur la place, Aubin est en train de déclouer sa toile rouge.\n« Vous remballez déjà ? »\n« J’ai du travail à l’atelier. Venez donc voir ce qu’on m’a apporté. »\nDu menton, il vous montre la porte juste derrière son étal.\nUne femme traverse la place. Elle demande à Aubin de lui prêter une brouette.\n« Vous allez au lavoir avec toute cette eau ? » demande Aubin.\n« J’essaie de sauver mes draps avant qu’ils passent sous le pont. »\nIl pousse une brouette vers elle.\n« C’est où, le lavoir ? » demandez-vous.\n« À gauche avant le pont du moulin. Sous le cimetière. »",
+        {
+          "condition": {
+            "var": "moulin_visite",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Hier, la marche du moulin a failli vous coûter une cheville. Vous relisez la fiche recopiée chez Ysilde. Hugues, meunier. Boitait à gauche."
+        },
+        {
+          "condition": {
+            "var": "moulin_visite",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Au bout de la rue, on aperçoit la roue du moulin. Vous avez encore en tête une ligne du mur d’Ysilde. Hugues. Meunier."
+        },
+        "À côté du dessin de l’église, vous notez la question que vous avez posée à Ysilde. Avec qui Aldren prend-il ses repas ?"
+      ],
+      "choices": [
+        {
+          "text": "Ouvrir le carnet à la page de Brumeval.",
+          "next": "i2_carte"
+        }
+      ]
+    },
+    {
+      "id": "i2_carte",
+      "heading": "",
+      "text": "Depuis le puits, choisissez votre prochaine visite ou reprenez le chemin du gué.",
+      "choices": [
+        {
+          "text": "Traverser le pont du moulin",
+          "next": "i2_moulin",
+          "condition": {
+            "var": "sort_alliances",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Descendre au lavoir",
+          "next": "i2_lavoir",
+          "condition": {
+            "var": "lavoir_fini",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Entrer chez Aubin",
+          "next": "i2_aubin",
+          "condition": {
+            "var": "bottes_vues",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Prendre le chemin du gué",
+          "next": "i2_fin_visites"
+        }
+      ],
+      "atlas": "brumeval"
+    },
+    {
+      "id": "i2_fin_visites",
+      "heading": "",
+      "text": [
+        "Au bout de la place, vous rouvrez votre carnet. Sur la page de cette nuit, vous reconnaissez votre écriture. Vous ne vous souvenez toujours pas d’avoir tenu la plume.",
+        {
+          "condition": {
+            "var": "sort_alliances",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Au moulin, quelqu’un doit bien avoir connu Hugues."
+        },
+        {
+          "condition": {
+            "var": "lavoir_fini",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Le lavoir est à gauche avant le pont."
+        },
+        {
+          "condition": {
+            "var": "bottes_vues",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Aubin vous attend à son atelier."
+        },
+        "À côté du nom d’Aldren, vous dessinez une petite cuillère.\nUn homme passe avec une charrette de bois. Vous vous écartez pour le laisser sortir du village.\nC’est aussi votre chemin. Si vous voulez dormir chez Ysilde ce soir, il faudra franchir le gué avant la nuit."
+      ],
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i2_carte"
+        },
+        {
+          "text": "Terminer l’extrait.",
+          "next": "i1_suite_marche",
+          "hint": "La suite au gué reste à venir."
+        }
+      ]
+    },
+    {
+      "id": "i2_moulin",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "moulin_visite",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Cette fois, vous enjambez la marche creusée à gauche.\n« Alors ? » demande la meunière en vous voyant entrer.\n« Personne n’a réclamé la bague. »\nElle tire le cordon de son col. Les deux alliances s’entrechoquent."
+        },
+        {
+          "condition": {
+            "var": "moulin_visite",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "À l’entrée du moulin, votre pied gauche s’enfonce dans le creux d’une marche.\n« Un jour, quelqu’un va se tuer là-dessus », dit la meunière.\nElle vous demande si on vous a parlé d’une alliance perdue. Elle en porte deux au bout d’un cordon.\n« La petite est à moi. La grosse, je l’ai trouvée dans la farine. »\nElle met de l’eau à chauffer et sort deux tasses.\n« Je ne reste pas. »\n« Je sais. »"
+        },
+        "« Vous avez connu un meunier qui s’appelait Hugues ? » demandez-vous.\n« Ici ? »\n« Oui. Il boitait un peu. »\nElle secoue la tête.\n« S’il m’a vendu du grain, j’ai son nom quelque part. »"
+      ],
+      "choices": [
+        {
+          "text": "Lui demander son livre de comptes.",
+          "next": "i2_registre",
+          "effects": [
+            {
+              "op": "set",
+              "var": "moulin_visite",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_registre",
+      "heading": "",
+      "text": [
+        "La meunière pose un gros livre sur la balance. Le plateau descend d’un coup.\n« Si vous cherchez un fournisseur, commencez par la fin. »\nVous y trouvez le prix du seigle et les noms de trois fermiers. Aucun Hugues.\nAu début du livre, vous trouvez une colonne de chiffres barrés. Tous les mois, la même somme sortait de la caisse.\n« Vous remboursiez quoi ? »\n« Le moulin. J’ai fini de le payer au printemps. »\nVous posez le livre sur le comptoir.",
+        {
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous avez noté les lettres gravées dans les alliances. M et H sur la grande. H et M sur la petite."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Remonter les versements jusqu’à l’emprunt.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "intelligence",
+            "difficulty": 12,
+            "success_next": "i2_emprunt",
+            "failure_next": "i2_somme"
+          }
+        },
+        {
+          "text": "Examiner les deux alliances.",
+          "next": "i2_anneaux",
+          "effects": [
+            {
+              "op": "set",
+              "var": "initiales_moulin",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Chercher les initiales dans les signatures.",
+          "next": "i2_signatures",
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "i2_somme",
+      "heading": "",
+      "text": [
+        "En remontant les versements, vous tombez sur une page où la même somme figure trois fois.\n« Vous avez payé trois mois d’un coup ? »\n« J’aurais bien aimé. »\nLa meunière tourne le livre vers elle.\n« Là, c’est le charpentier. Et ça, c’est ce que je lui devais encore après lui avoir donné deux sacs de farine. »\n« Vous vous y retrouvez, vous ? »\n« La plupart du temps. »",
+        {
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Elle se penche sur les comptes. Les deux alliances glissent hors de son col."
+        },
+        {
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Sur les pages de gauche, les clients ont signé à côté de leur nom. Vous avez encore les initiales des deux alliances dans votre carnet."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Examiner les alliances.",
+          "next": "i2_anneaux",
+          "effects": [
+            {
+              "op": "set",
+              "var": "initiales_moulin",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Comparer les initiales aux signatures.",
+          "next": "i2_signatures",
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "i2_anneaux",
+      "heading": "",
+      "text": "La meunière défait le nœud du cordon. Elle passe la petite bague à son doigt et vous tend l’autre.\n« Il y a quelque chose d’écrit dedans », dites-vous.\n« Ah bon ? »\nVous dégagez un peu de farine du bout de l’ongle. Un M, puis un H.\n« Et dans la vôtre ? »\nElle la retire et l’approche de la fenêtre.\n« H et M. »\n« Comment vous vous appelez ? »\n« Margot. »\nCette fois, c’est elle qui rouvre le livre.",
+      "choices": [
+        {
+          "text": "Chercher les deux initiales côte à côte.",
+          "next": "i2_signatures"
+        }
+      ]
+    },
+    {
+      "id": "i2_signatures",
+      "heading": "",
+      "text": "Margot, puis Henri. Vous trouvez les deux noms ensemble à quatre reprises.\n« Henri, c’est un client. Il vient tous les jeudis. »\nAu bas d’une autre page, deux signatures se touchent. Quelqu’un a tracé un H si grand que la dernière boucle du M s’y est prise.\nVous dépliez le coin de la feuille.\nCette fois, le prénom est écrit en toutes lettres.\nHugues.\nVous gardez un doigt sur la ligne et ramenez le livre vers vous.",
+      "choices": [
+        {
+          "text": "Lire ce qu’ils ont signé.",
+          "next": "i2_emprunt"
+        }
+      ]
+    },
+    {
+      "id": "i2_emprunt",
+      "heading": "",
+      "text": "Pour l’achat du moulin de Brumeval, Margot et Hugues, son époux, s’engagent à rembourser…\nVous sautez les chiffres et les délais. Ils ont signé tous les deux.\nDans le pli du livre, vous trouvez une liasse de lettres adressées à Margot. Sur la première enveloppe, vous reconnaissez le grand H de la signature.\n« Vous avez trouvé mon homme ? » demande la meunière.\nElle vous tourne le dos, occupée à peser un sac de grain.\n« Celui de la bague », précise-t-elle.",
+      "choices": [
+        {
+          "text": "Lui montrer l’acte et lui laisser les lettres.",
+          "next": "i2_hugues",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_alliances",
+              "value": "acte"
+            }
+          ]
+        },
+        {
+          "text": "Lui donner la liasse fermée.",
+          "next": "i2_liasse",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_alliances",
+              "value": "lettres"
+            }
+          ]
+        },
+        {
+          "text": "Refermer le livre sans rien dire.",
+          "next": "i2_silence",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_alliances",
+              "value": "silence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_hugues",
+      "heading": "",
+      "text": "Margot relit l’acte. Elle passe le doigt sur sa signature.\n« C’est bien moi qui ai écrit ça. »\nElle s’assoit sur un sac de blé.\n« Vous le connaissiez ? »\n« J’ai lu sa fiche chez Ysilde. Il boitait de la jambe gauche. Et il chantait, paraît-il. »\n« Il chantait comment ? »\nVous revoyez la dernière ligne de la fiche.\n« Il paraît que le moulin couvrait une bonne partie du bruit. »\nElle rit. Un instant plus tard, elle vous demande une feuille.\n« Écrivez son nom pour moi. En grosses lettres. »",
+      "choices": [
+        {
+          "text": "Écrire le nom d’Hugues.",
+          "next": "i2_clou"
+        }
+      ]
+    },
+    {
+      "id": "i2_clou",
+      "heading": "",
+      "text": "Vous écrivez « Hugues » sur toute la largeur de la feuille.\nMargot prend un marteau et un clou et vous emmène à l’étage. Elle vous demande de tenir le papier bien droit pendant qu’elle le cloue au-dessus de son lit.\n« Comme ça, demain matin, je saurai qui c’est. »\nEn bas, elle range la liasse dans le tiroir de la balance.\n« Les lettres, je les lirai ce soir. »\nElle s’arrête sur le seuil.\n« Vous croyez que j’aurai oublié que c’est vous qui me l’avez dit ? »\n« Je ne sais pas. »\n« Alors merci. Au cas où. »",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "nom_cloue",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_liasse",
+      "heading": "",
+      "text": "« C’est pour vous. »\nLa meunière essuie ses mains sur son tablier avant de prendre la liasse.\n« Vous les avez lues ? »\n« Non. »\nElle retourne la première enveloppe. Ses doigts s’arrêtent sur le cachet.\n« Vous voulez bien me laisser un instant ? »\nVous attendez dehors, assis sur la marche. Un client arrive avec une brouette de sacs vides. Vous lui tenez la porte.\nPrès de la balance, il y a une enveloppe ouverte. La meunière lit toujours.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i2_carte"
+        }
+      ]
+    },
+    {
+      "id": "i2_silence",
+      "heading": "",
+      "text": "Vous remettez les lettres à leur place et refermez le livre.\n« Rien ? » demande la meunière.\nVous lui rendez le registre.\n« S’il se présente, je lui dirai de passer vous voir. »\nElle s’efforce de renouer le cordon derrière sa nuque. Vous lui donnez un coup de main.\n« Merci. J’aimerais bien qu’il la récupère. »\nSur le seuil, vous posez le pied gauche dans le creux de la marche. Votre botte y tient tout entière.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i2_carte"
+        }
+      ]
+    },
+    {
+      "id": "i2_aubin",
+      "heading": "",
+      "text": [
+        "Aubin a posé trois bottes sur son établi. Deux gauches et une droite.\n« Vous comprenez pourquoi je voulais vous voir ? »\n« Vous cherchez quelqu’un qui a trois pieds ? »\n« Retournez-les. »\nSur les trois talons, les mêmes entailles. Vous écartez les deux bords d’une déchirure. Le cuir est percé de part en part.\n« Des loups ? » demandez-vous.\n« C’est ce que je me dis. Les trois types qui m’ont apporté ça sont passés par le même sentier, à la lisière. »",
+        {
+          "condition": {
+            "var": "botte_recousue",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous examinez le talon de votre botte gauche.\n« Celle-là, je l’ai recousue hier, dit Aubin. Je l’aurais vu. »"
+        },
+        {
+          "condition": {
+            "var": "botte_recousue",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Il jette un coup d’œil à votre botte gauche.\n« Vous, par contre, c’est toujours le même trou. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Demander où commence le sentier.",
+          "next": "i2_sentier",
+          "effects": [
+            {
+              "op": "set",
+              "var": "bottes_vues",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_sentier",
+      "heading": "",
+      "text": "« De l’autre côté du gué, dit Aubin. Prenez le sentier des bergers. Les bergers vont mettre une prime. »\n« Les trois hommes s’en sont sortis ? »\n« Oui. C’est bien ce qui m’étonne. »\nIl passe le doigt dans l’une des déchirures.\n« J’ai demandé à voir leurs pieds. Pas une égratignure. Vous avez déjà vu un loup faire ça ? »\nVous lui demandez de vous mettre de côté l’avis de prime.\n« Passez demain matin. Si je ne suis pas là, regardez sur la porte. »",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i2_carte"
+        }
+      ]
+    },
+    {
+      "id": "i2_lavoir",
+      "heading": "",
+      "text": "Avant le pont, vous tournez à gauche. Sous le cimetière, des draps trempent dans un bassin qui déborde sur le chemin.\n« Par ici ! » crie Tobin.\nLe fossoyeur est à genoux devant une grille. Sa corde passe par-dessus la grille, dans l’ouverture entre le fer et la voûte.\n« Une lavandière a glissé dans le conduit. J’arrive à lui tenir la tête hors de l’eau, mais elle est coincée. »\nUn coup d’eau secoue la grille.\n« Ouvrez… pitié… »\nLa voix s’interrompt le temps d’une inspiration. Au coup suivant, les mêmes mots, la même inspiration, au même endroit.\n« Je vais faire sauter les gonds », dit Tobin.\nL’eau vous arrive déjà aux chevilles. Si la grille cède, le courant vous emportera tous les deux.",
+      "choices": [
+        {
+          "text": "Chercher d’où vient l’eau.",
+          "next": "i2_roue"
+        },
+        {
+          "text": "Laisser Tobin appeler du renfort.",
+          "next": "i2_renfort",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lavoir_fini",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_roue",
+      "heading": "",
+      "text": "Un bout de drap rouge dépasse de l’eau, disparaît et revient. Il s’est enroulé autour d’une des pales de la roue du lavoir.\nÀ chaque tour, le tissu soulève une nappe d’eau qui retombe dans le conduit.\nDe l’autre côté d’une poutre, juste au-dessus du déversoir, vous voyez le levier du frein.\nSur votre rive, une vanne permet de dévier le courant vers la rivière. Son contrepoids est coincé au ras du sol.\nUn filet d’eau sale coule aussi le long du mur, dans une rigole qui passe sous la clôture du jardin de Tobin.",
+      "choices": [
+        {
+          "text": "Traverser la poutre pour atteindre le frein.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "agilite",
+            "difficulty": 12,
+            "success_next": "i2_frein",
+            "failure_next": "i2_chute",
+            "failure_effects": [
+              {
+                "op": "sub",
+                "var": "pv",
+                "value": 2,
+                "min": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "Soulever le contrepoids avec Tobin.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "force",
+            "difficulty": 12,
+            "success_next": "i2_vanne",
+            "failure_next": "i2_chute",
+            "failure_effects": [
+              {
+                "op": "sub",
+                "var": "pv",
+                "value": 2,
+                "min": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "Suivre la rigole jusqu’au jardin.",
+          "next": "i2_trappe"
+        }
+      ]
+    },
+    {
+      "id": "i2_chute",
+      "heading": "",
+      "text": "Votre botte glisse sur la pierre mouillée. Vous vous rattrapez à la margelle, le coude en premier.\nUn instant, tout votre bras s’engourdit.\n« Vous tenez ? » crie Tobin.\n« Oui. Et elle ? »\n« Elle tient encore ! »\nVous vous hissez sur la berge. La manche de votre chemise est déchirée. En dessous, la peau aussi.\nÀ vos pieds, l’eau qui longe le mur disparaît sous la clôture du jardin.\n« Tobin ! On peut entrer chez vous ? »\n« La porte est ouverte ! »",
+      "choices": [
+        {
+          "text": "Passer par le jardin.",
+          "next": "i2_trappe"
+        }
+      ]
+    },
+    {
+      "id": "i2_trappe",
+      "heading": "",
+      "text": "Dans le jardin de Tobin, la rigole se termine sous une trappe en bois. Vous soulevez le battant.\nLa lavandière lève les yeux vers vous. Elle s’accroche à la corde des deux mains.\n« Vous pouvez bouger les jambes ? »\nLa lavandière secoue la tête. Une vague lui passe sur le visage.\nQuand l’eau redescend, vous voyez ce qui la retient. Un panier à linge coincé en travers du conduit lui écrase la cheville.\nUne gaffe est accrochée au mur. Vous engagez le crochet dans l’anse du panier.",
+      "choices": [
+        {
+          "text": "Dégager le panier.",
+          "next": "i2_panier"
+        }
+      ]
+    },
+    {
+      "id": "i2_panier",
+      "heading": "",
+      "text": "L’anse vous reste au bout de la gaffe.\nVous jurez. La lavandière aussi.\n« Par le fond ! » crie-t-elle.\nVous enfoncez la pointe dans l’osier. Cette fois, le panier bascule. La femme replie sa jambe contre elle.\nVous la soutenez sous les épaules.\n« Tobin, venez m’aider ! »\nLa corde se détend. Vous entendez Tobin courir dans le jardin.",
+      "choices": [
+        {
+          "text": "Rejoindre la lavandière.",
+          "next": "i2_berge"
+        }
+      ]
+    },
+    {
+      "id": "i2_frein",
+      "heading": "",
+      "text": "La poutre tremble sous vos pieds. Vous franchissez les deux derniers pas d’un bond et vous rabattez le levier.\nLe bois grince. La roue ralentit.\n« Ça descend ! » crie Tobin.\nÀ travers les barreaux, vous voyez enfin la lavandière. Un panier lui plaque la cheville au fond du conduit.\nElle attend que la vague passe, soulève le panier et retire son pied.\nTobin tire sur la corde. La tête de la lavandière passe au-dessus de la grille.",
+      "choices": [
+        {
+          "text": "Repasser sur la berge.",
+          "next": "i2_berge"
+        }
+      ]
+    },
+    {
+      "id": "i2_vanne",
+      "heading": "",
+      "text": "Tobin passe la corde autour d’un poteau et vient prendre l’autre bout du contrepoids.\n« À trois », dites-vous.\nIl soulève à deux. Vous manquez d’y laisser un doigt.\nLa vanne se lève et le gros du courant se déverse dans la rivière.\nUn panier à linge apparaît derrière la grille. La lavandière le soulève des deux mains et dégage sa cheville.\nTobin tire sur la corde. Vous saisissez la main qui passe par-dessus la grille.",
+      "choices": [
+        {
+          "text": "Aider Tobin à la sortir de l’eau.",
+          "next": "i2_berge"
+        }
+      ]
+    },
+    {
+      "id": "i2_berge",
+      "heading": "",
+      "text": "Tobin hisse la lavandière au sec et lui met son manteau sur les épaules.\nAu déversoir, une femme s’arc-boute sur le frein. La roue s’immobilise.\nLa lavandière tousse, crache de l’eau et se met à pleurer contre la poitrine de Tobin.\n« Ouvrez… pitié… »\nÇa vient de derrière la grille.\nTobin baisse les yeux vers la femme dans ses bras.\n« Vous étiez combien là-dedans ? »\n« Toute seule. »\nVous attendez devant la grille jusqu’à ce que l’eau cesse de couler.\nLa voix ne revient pas.",
+      "choices": [
+        {
+          "text": "Noter les deux mots dans le carnet.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lavoir_fini",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "echo_lavoir",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Refermer le carnet.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lavoir_fini",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_renfort",
+      "heading": "",
+      "text": "Tobin appelle les gens qui travaillent au jardin.\nDeux hommes accourent. L’un prend la corde. L’autre repart avec le fossoyeur.\nVous remontez vers le pont.\nQuand vous vous retournez, il y a une femme enveloppée dans un manteau, assise au bord du bassin. Un des hommes s’accroupit pour lui examiner la cheville.\nElle lui repousse la main et essaie de se mettre debout.\nCette fois, ils s’y mettent à trois pour l’en empêcher.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i2_carte"
+        }
+      ]
+    }
+  ]
+}

@@ -16,11 +16,12 @@ func reset() -> void:
 	story.restore(base.duplicate(true))
 
 func play(path: String) -> void:
+	var prefix: String = story.get_current_scene_id().left(3)
 	for step in path.split(" "):
-		var target := "i1_"+step.get_slice("/",0)
+		var target: String = prefix+step.get_slice("/",0)
 		var face := int(step.get_slice("/",1))
 		var id: String = story.get_current_scene_id()
-		if id == "i1_carte":
+		if id == prefix+"carte":
 			var atlas = layout._atlas
 			if not atlas.actions.has(target):
 				check(false,"Destination absente "+target)
@@ -51,7 +52,7 @@ func play(path: String) -> void:
 			check(false,"Attendu "+target)
 			return
 		visited[target] = true
-		if target == "i1_bandits" or target == "i1_carte":
+		if target == "i1_bandits" or target == prefix+"carte":
 			continue
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -61,6 +62,9 @@ func play(path: String) -> void:
 		check(spread.continuation.is_empty(),"Suite inattendue")
 		check(spread._choices.size.y <= spread._actions.size.y+1 or spread.is_linear,"Choix coupés")
 		check(spread._body.get_content_height() <= spread._body.size.y+1,"Texte coupé")
+		if prefix == "i2_":
+			for column in [spread._left,spread._body]:
+				check(column.get_content_height() >= 120 and column.get_content_height() <= column.size.y+1,"Hauteur de page")
 		check(story.vars.couronnes >= 0 and story.vars.potions <= 3,"Ressources")
 
 func _ready() -> void:
@@ -181,6 +185,50 @@ func _ready() -> void:
 	await play("carte")
 	check(story.vars.couronnes == 0 and story.vars.get("peage") == "defaite","Perte plafonnée")
 	check(str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i1_carte")).contains("femme aux chaises"),"Carnet rendu après la défaite")
+	await day_three()
 	DirAccess.remove_absolute(story.session.file_path)
 	print("Détours, ",visited.size()," destinations, erreurs ",failures)
 	get_tree().quit(int(failures > 0))
+
+func day_three() -> void:
+	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i2_carte
+	var mill := [
+		"moulin registre anneaux signatures emprunt hugues clou carte",
+		"moulin registre somme/1 anneaux signatures emprunt liasse carte",
+		"moulin registre emprunt/20 silence carte",
+		"moulin registre somme/1 signatures emprunt hugues clou carte",
+		"moulin registre signatures emprunt liasse carte",
+		"moulin registre emprunt/20 silence carte"
+	]
+	var water := [
+		"lavoir roue frein/20 berge carte",
+		"lavoir roue vanne/20 berge carte//1",
+		"lavoir roue trappe panier berge carte",
+		"lavoir roue chute/1/0 trappe panier berge carte//1",
+		"lavoir roue chute/1/1 trappe panier berge carte",
+		"lavoir renfort carte"
+	]
+	for i in 6:
+		reset()
+		story.vars.moulin_visite = int(i > 1)
+		story.vars.initiales_moulin = int(i > 2)
+		story.vars.botte_recousue = i%2
+		story.vars.pv = 2 if i == 3 else 10
+		story._play_scene("i2_place")
+		await play("carte")
+		var paths := [mill[i],water[i],"aubin sentier carte"]
+		if i >= 3:
+			paths.reverse()
+		for j in 3:
+			await play(paths[(i+j)%3])
+			if story.get_current_scene_id() != "i2_carte":
+				return
+			check(layout._atlas.actions.size() == 3-j,"Retrait du détour terminé")
+			story.session._save()
+			check(story.session._load_save() and layout._atlas.actions.size() == 3-j,"Reprise de la place")
+		check(story.vars.pv == (1 if i==3 else (8 if i==4 else 10)),"Chute sans décès")
+		check(story.vars.sort_alliances == ["acte","lettres","silence"][i%3],"Sort des lettres")
+		var journal := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i2_carte"))
+		check(journal.contains("au-dessus de son lit") == (i%3==0),"Nom au-dessus du lit")
+		check(journal.contains("Ouvrez…") == (i in [0,2,4]),"Écho facultatif")
+		await play("fin_visites carte")

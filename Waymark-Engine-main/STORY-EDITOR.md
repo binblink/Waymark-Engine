@@ -16,7 +16,9 @@ Après une modification des choix en amont ou l’ajout de scènes aux parcours 
 
 ## Configurer le jeu
 
-Dans **Projet et modules**, sélectionne la première scène et le titre dans **Jeu**. Choisis un identifiant de sauvegarde différent pour chaque histoire. La sauvegarde automatique utilise le même emplacement que la sauvegarde manuelle. Active les deux pour enregistrer la progression en lecture, hors scène de départ, combat et fin.
+Dans **Projet et modules**, sélectionne la première scène et le titre dans **Jeu**. Choisis un identifiant de sauvegarde différent pour chaque histoire. L’emplacement manuel garde son ancien nom. Avec les sauvegardes et l’enregistrement automatique activés, chaque nouvelle scène de lecture est enregistrée séparément dans le fichier suffixé `_auto`. La scène de départ est enregistrée si le personnage a un profil. Le combat et l’écran de fin ne remplacent pas cette sauvegarde.
+
+Dans le JSON, place `"ending_choice": true` sur la décision qui précède une fin. Elle dispose de son propre emplacement `_choice`. Marque chaque scène intermédiaire jusqu’à l’épilogue avec `"ending_path": true`. Dans le bloc `end`, renseigne `return_choice` avec l’identifiant de la décision. Le bouton **Revenir au choix** restaure les variables et les marqueurs de cette partie. Le premier passage ordinaire après la décision interrompt ce lien.
 
 Dans **Interface**, choisis Grimoire ou Terminal. Les deux utilisent les mêmes scènes et les mêmes choix. Règle la couleur du terminal ou le papier et l’encre du livre. Les animations de lecture peuvent être désactivées.
 
@@ -30,6 +32,10 @@ Dans **Bibliothèque**, associe une image du projet à un identifiant comme gard
 4. Utilise **Valider**, puis **Jouer cette scène**. Pour tester la porte directement, donne à cle la valeur 1 dans **Variables → Valeurs de test uniquement**. Retire cette valeur pour essayer sans clé.
 
 Pour tester le début du chapitre II, sélectionne **Chapitre II · le petit déjeuner**. Le raccourci **Perrine · la sacoche** permet de comparer les quatre parcours avec ou sans examen du courrier, en emportant ou en laissant la sacoche. Les raccourcis suivants reprennent un parcours enregistré. Pour conserver tes propres choix, poursuis la lecture sans changer de raccourci.
+
+Depuis **L’avance · décider du contrat**, essaie le départ puis confirme pour lire « Cinquante couronnes ». Tu peux encore te raviser sur la page de confirmation. Si tu restes, les deux réponses à Ysilde donnent des notes différentes dans le carnet. Utilise **F3** pour rejouer depuis le raccourci sélectionné.
+
+**Jour 3 · sur la place** permet de choisir le moulin, le lavoir ou l’atelier d’Aubin. Pour relire les indications d’Aubin avant la carte, sélectionne `i2_place`. **Vers le gué** affiche les visites encore possibles avant la fin de l’extrait.
 
 ## Ajouter une indication sous un choix
 

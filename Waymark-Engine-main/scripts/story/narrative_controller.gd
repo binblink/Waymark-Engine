@@ -46,6 +46,11 @@ func start(
 	_dice_roller.dice_rolled.connect(_on_dice_rolled)
 	_validation_dialog.continue_pressed.connect(restart)
 	_end_screen.restart_pressed.connect(restart)
+	if StoryLoader.settings.get("journal") == "karn":
+		_end_screen.use_karn_theme()
+	if session:
+		_end_screen.load_requested.connect(session.open_load)
+		_end_screen.return_requested.connect(session.return_to_choice)
 	_combat_controller.combat_finished.connect(_on_combat_finished)
 	_combat_controller.outcome_decided.connect(_on_outcome_decided)
 
@@ -71,6 +76,8 @@ func start(
 
 func restart() -> void:
 	_clear_progress()
+	if session:
+		session.reset_run()
 	flags.clear()
 	vars.clear()
 	vars.merge(StoryLoader.get_initial_vars())
@@ -84,6 +91,8 @@ func restart() -> void:
 			_creator = preload("res://scenes/book/character_creator.gd").new()
 			_book.get_parent().add_child(_creator)
 			_creator.completed.connect(_on_created)
+			if session and session.has_saves():
+				_creator.button(275,722,410,"Charger une sauvegarde",session.open_load)
 		return
 	if not preview_id.is_empty():
 		if preview_state.is_empty():
@@ -106,6 +115,11 @@ func _on_created(data: Dictionary) -> void:
 func restore(data: Dictionary) -> void:
 	if not StoryLoader.has_scene(data.get("scene","")) or not data.get("vars") is Dictionary or not data.get("flags") is Dictionary:
 		return
+	if _creator:
+		_creator.hide()
+		_creator.queue_free()
+		_creator = null
+	_end_screen.hide()
 	vars = data.vars
 	flags = data.flags
 	_play_scene(data.scene)
@@ -318,6 +332,8 @@ func _play_scene(scene_id: String) -> void:
 
 	if scene.get("end", null) != null:
 		_book.hide()
+		if session:
+			_end_screen.set_actions(session.can_return(scene.end),session.has_saves())
 		_end_screen.show_end(scene["end"], vars)
 		return
 
