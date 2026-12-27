@@ -225,7 +225,7 @@ Dans la rue, les fers neufs des mules claquent sur les pavés.
 
 *fer = deux*
 
-Dans la rue, les fers neufs des mules claquent sur les pavés. Dans la maison d’à côté, une porte s’ouvre, se ferme, se rouvre. Les gonds neufs ne grincent pas.
+Les fers neufs des mules claquent sur les pavés. À côté, la porte s’ouvre et se ferme sans un grincement. Les gonds aussi sont neufs.
 
 *fer = mensonge*
 

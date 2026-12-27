@@ -33,7 +33,15 @@ Aldren repose sa plume.
 « Celle d’ici, on l’a descendue il y a vingt-sept ans. »
 
 - « Qui a donné l’ordre ? » → Le clocher vide
-- « Je peux aller voir ? » → Le clocher vide
+- « Je peux aller voir ? » → Les étriers
+
+## Les étriers
+
+Aldren vous indique un escalier dans l’épaisseur du mur.
+
+En haut, il faut vous baisser pour passer sous la poutre. Il reste deux étriers de fer, assez grands pour y passer le poing. La pluie entre par la baie et tombe sur les marches.
+
+→ Le clocher vide
 
 ## Le clocher vide
 
@@ -52,10 +60,6 @@ Il remet le bouchon sur l’encrier.
 « Vous n’êtes pas le premier à me poser la question. »
 
 *attache_vue = 1*
-
-Aldren vous indique un escalier dans l’épaisseur du mur.
-
-En haut, il faut vous baisser pour passer sous la poutre. Il reste deux étriers de fer, assez grands pour y passer le poing. La pluie entre par la baie et tombe sur les marches.
 
 À votre retour, le prêtre vous tend un linge.
 

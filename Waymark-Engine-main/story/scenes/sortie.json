@@ -1,0 +1,361 @@
+{
+  "scenes": [
+    {
+      "id": "i2_doyen",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/marchandage.png",
+      "heading": "",
+      "text": [
+        "Au bout de la rue, un homme plie une feuille d’une seule main. Vous reconnaissez le geste avant de distinguer le visage.\n« Vous marchez vite », dit Mortemer.\n« Vous m’attendez depuis longtemps ? »\n« Assez pour avoir eu le temps de réfléchir à ce que je vais vous demander. »",
+        {
+          "condition": {
+            "var": "mortemer_informe",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Vous m’aviez caché que vous cherchiez Éléonore Veyr. »\n« J’ai dû oublier de vous le dire. »"
+        },
+        {
+          "condition": {
+            "var": "mortemer_informe",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Vous m’avez dit au Sanglier que vous cherchiez Éléonore Veyr. J’espère que vous n’avez pas renoncé. »"
+        },
+        "Il glisse le papier dans sa manche.\n« Quand vous la retrouverez, confiez-la au conseil. Nous la traiterons avec les mêmes égards que le fils de la couturière. »"
+      ],
+      "choices": [
+        {
+          "text": "« Comme votre second tirage ? »",
+          "next": "i2_accusation",
+          "condition": {
+            "var": "seconde_fraude",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "« Mettez-moi ça par écrit. »",
+          "next": "i2_ordre_ecrit",
+          "condition": {
+            "var": "seconde_fraude",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Lui parler des lanternes.",
+          "next": "i2_lanternes",
+          "condition": {
+            "or": [
+              {
+                "var": "sort_recu",
+                "op": "eq",
+                "value": "garde"
+              },
+              {
+                "var": "sort_recu",
+                "op": "eq",
+                "value": "familles"
+              },
+              {
+                "var": "sort_recu",
+                "op": "eq",
+                "value": "silence"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i2_lanternes",
+      "heading": "",
+      "text": "« C’est bien vous qui avez fait éclairer le gué. »\n« Oui. Pourquoi ? »\n« Cette nuit, un homme est tombé dans la rivière. Colin l’a vu à temps. »\nLe doyen sort la feuille de sa manche.\n« Vous croyez qu’il en faudrait d’autres ? »\nIl a déjà pris de quoi écrire.",
+      "choices": [
+        {
+          "text": "« Parlons plutôt du tirage d’Isolde. »",
+          "next": "i2_accusation",
+          "condition": {
+            "var": "seconde_fraude",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "« Écrivez plutôt ce que vous me demandez. »",
+          "next": "i2_ordre_ecrit",
+          "condition": {
+            "var": "seconde_fraude",
+            "op": "eq",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "i2_accusation",
+      "heading": "",
+      "text": "« L’urne que vous teniez il y a vingt-sept ans. Combien de billets au nom d’Isolde ? »\n« Vous avez vu le papier. »\nMortemer déplie sa feuille et passe le pouce sur le pli.\n« Vous me reprochez d’avoir choisi une femme pour en sauver trois cents. »\n« Vous avez surtout choisi la femme de quelqu’un d’autre. »\nIl marque le pli de l’ongle.\n« Naturellement. »",
+      "choices": [
+        {
+          "text": "« Et cette fois, pourquoi pas vous ? »",
+          "next": "i2_manchettes"
+        },
+        {
+          "text": "Le laisser partir.",
+          "next": "i2_hommes"
+        }
+      ]
+    },
+    {
+      "id": "i2_ordre_ecrit",
+      "heading": "",
+      "text": "« Juste deux lignes, dites-vous. Vous voulez que je remette Éléonore Veyr au conseil. Vous mettez la date et vous signez. »\n« Ma parole ne vous suffit pas ? »\n« Vous venez de trouver une autre façon de dire non. »\nMortemer lisse sa manche.\n« Un ordre écrit de ma main, ça finit toujours par arriver entre les mains de quelqu’un d’autre. »",
+      "choices": [
+        {
+          "text": "« Pourquoi ne pas prendre la relève ? »",
+          "next": "i2_manchettes",
+          "condition": {
+            "or": [
+              {
+                "var": "rencontre_garcon",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "entretien_veyr",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "Reprendre le chemin du gué.",
+          "next": "i2_hommes"
+        }
+      ]
+    },
+    {
+      "id": "i2_manchettes",
+      "heading": "",
+      "text": "« Si je comprends bien, vous avez besoin de quelqu’un qui accepte la place d’Isolde. Vous savez ce qui l’attend. Vous êtes de Brumeval. »\n« C’est exact. »\n« Alors ? »\nThéobald lisse ses manchettes, l’une après l’autre.\n« Quelqu’un devait tout de même continuer à gouverner. »\nIl vous salue de la tête et remonte vers le poste.",
+      "choices": [
+        {
+          "text": "Descendre vers la porte sud.",
+          "next": "i2_hommes"
+        }
+      ]
+    },
+    {
+      "id": "i2_hommes",
+      "heading": "",
+      "text": "Deux hommes quittent le porche d’en face et vous emboîtent le pas. À la porte sud, vous vous arrêtez. Eux aussi.\n« Vous pouvez marcher à côté. À cette distance, vous allez finir par me monter sur les talons. »\nLe plus grand vous rejoint.\n« Monsieur de Mortemer voudrait qu’on arrive avant vous. Vous avez une idée de l’endroit où elle est passée ? »\n« C’est lui qui vous paie ? »\n« Il nous paie pour marcher. » Son camarade regarde du côté du gué.",
+      "choices": [
+        {
+          "text": "Mentir sur la route du sud.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "eloquence",
+            "difficulty": 12,
+            "success_next": "i2_voitures_sud",
+            "failure_next": "i2_mefiance"
+          }
+        },
+        {
+          "text": "Acheter une heure d’avance.",
+          "next": "i2_dessous_table",
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 8
+          },
+          "hint": "8 couronnes",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "text": "Leur barrer le passage.",
+          "next": "i2_patrouille",
+          "hint": "Combat · les hommes du doyen sont deux"
+        },
+        {
+          "text": "Les laisser prendre de l’avance.",
+          "next": "i2_avance_doyen"
+        }
+      ]
+    },
+    {
+      "id": "i2_mefiance",
+      "heading": "",
+      "text": "« Vous avez vérifié les voitures de la route du sud ? » demandez-vous.\n« J’ai passé la matinée à interroger les cochers. »\nIl tend la main.\n« Maintenant, si vous avez autre chose à proposer, c’est le moment. »\nSon camarade a déjà quelques pas d’avance.",
+      "choices": [
+        {
+          "text": "Acheter une heure d’avance.",
+          "next": "i2_dessous_table",
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 8
+          },
+          "hint": "8 couronnes",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "text": "Leur barrer le passage.",
+          "next": "i2_patrouille",
+          "hint": "Combat · les hommes du doyen sont deux"
+        },
+        {
+          "text": "Les laisser prendre de l’avance.",
+          "next": "i2_avance_doyen"
+        }
+      ]
+    },
+    {
+      "id": "i2_voitures_sud",
+      "heading": "",
+      "text": "« Vous avez vérifié les voitures de la route du sud ? »\n« On a parlé aux cochers. »\n« L’un d’eux a pris une passagère après la première côte. Il vous l’a dit ? »\nLes deux hommes se consultent. Le grand envoie l’autre chercher des chevaux.\nVous avez le temps de passer le gué avant de les voir revenir. Cette fois, ils prennent la direction de Karn.",
+      "choices": [
+        {
+          "text": "Regagner la cabane.",
+          "next": "i2_retour_veyr",
+          "effects": [
+            {
+              "op": "set",
+              "var": "patrouille",
+              "value": "mensonge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_dessous_table",
+      "heading": "",
+      "text": "Vous comptez huit couronnes dans sa paume.\n« J’ai besoin d’une heure. »\n« Ça vous laisse le temps d’aller où ? »\n« Pour le savoir, il faut me rendre l’argent. »\nLes deux hommes s’installent sur le muret. Quand vous vous retournez, ils partagent déjà les pièces.\nDepuis le sentier de la cabane, vous les verrez finalement prendre la direction des ruines.",
+      "choices": [
+        {
+          "text": "Retrouver Ysilde.",
+          "next": "i2_retour_veyr",
+          "effects": [
+            {
+              "op": "set",
+              "var": "patrouille",
+              "value": "payee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_avance_doyen",
+      "heading": "",
+      "text": "Les hommes du doyen passent devant vous. À la sortie du village, ils prennent le chemin de Karn.\nVous auriez préféré qu’ils perdent un peu de temps à chercher.\nAu gué, vous les voyez encore sur la hauteur. L’un d’eux fait signe à l’autre de presser le pas.",
+      "choices": [
+        {
+          "text": "Remonter chez Ysilde.",
+          "next": "i2_retour_veyr",
+          "effects": [
+            {
+              "op": "set",
+              "var": "patrouille",
+              "value": "avance"
+            },
+            {
+              "op": "set",
+              "var": "avance_mortemer",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_retard",
+      "heading": "",
+      "text": "Les deux hommes reprennent leur souffle au bord du chemin.\n« On est censés passer devant lui », dit le plus grand.\n« Eh bien vas-y. »\nVous les laissez se mettre d’accord. Depuis le gué, vous les apercevez enfin qui montent vers Karn. Ils ont perdu du temps. Pas la piste.",
+      "choices": [
+        {
+          "text": "Rejoindre Ysilde.",
+          "next": "i2_retour_veyr",
+          "effects": [
+            {
+              "op": "set",
+              "var": "patrouille",
+              "value": "retard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_revers",
+      "heading": "",
+      "text": "Vous vous réveillez dans le fossé de la route du sud. Quelqu’un a pris la peine de vous tirer du chemin.\nVous vérifiez vos affaires. Rien ne manque.\nSur la hauteur, les deux hommes du doyen marchent déjà vers les ruines. Quand vous atteignez le gué, ils ont disparu derrière la crête.",
+      "choices": [
+        {
+          "text": "Gagner la cabane.",
+          "next": "i2_retour_veyr",
+          "effects": [
+            {
+              "op": "set",
+              "var": "patrouille",
+              "value": "defaite"
+            },
+            {
+              "op": "set",
+              "var": "avance_mortemer",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_patrouille",
+      "combat": {
+        "background": "res://assets/karn/col.png",
+        "player_portrait": "res://assets/karn/chasseur_duel.png",
+        "enemy_portrait": "res://assets/karn/pillard.png",
+        "enemy_name": "Les hommes du doyen",
+        "player_name": "{nom}",
+        "enemy_skill": 4,
+        "enemy_stamina": 21,
+        "player_skill_var": "agilite",
+        "player_stamina_var": "pv",
+        "player_luck_var": "destin",
+        "victory_next": "i2_retard",
+        "defeat_next": "i2_revers",
+        "d20": {
+          "enemy": {
+            "pv": 21,
+            "force": 3,
+            "agilite": 4,
+            "armor": 1,
+            "weapon": 3
+          },
+          "recovery": 5,
+          "group": 2,
+          "leader_portrait": true,
+          "group_singular": "homme",
+          "group_plural": "hommes",
+          "flee": "i2_avance_doyen"
+        }
+      }
+    }
+  ]
+}

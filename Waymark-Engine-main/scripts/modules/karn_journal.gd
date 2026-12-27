@@ -11,6 +11,8 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 	var market: bool = v.has("piste_couturiere") or scene == "i1_course"
 	var summons: bool = v.get("convocation_vue",0) == 1 or scene == "i1_convocation"
 	var job := "Ramener Éléonore Veyr à son père, Gaspard, à Brumeval.\n\nCinquante couronnes reçues. Cent cinquante à son retour."
+	if v.get("solde_abandonne",0):
+		job = "Retrouver Éléonore Veyr. J’ai gardé les cinquante couronnes d’avance et renoncé aux cent cinquante autres en échange du registre."
 	var signet: bool = v.get("signet_lu",0) == 1 or scene == "i1_signet"
 	if signet:
 		job += "\n\nJ’ai comparé le mot que m’a donné Gaspard au signet du traité. Même écriture."
@@ -165,4 +167,25 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 	if v.get("sort_recu",0) is String and v.sort_recu != "refus":
 		var oil := {"garde":"Le sergent a repris l’argent.","familles":"Les familles ont eu leur huile.","silence":"Quatre couronnes pour me taire."}
 		result.append({"title":"Le bon 47","text":"Mortemer a bien payé pour éclairer le gué. C’est le marchand qui a encaissé deux fois.\n\n"+oil[v.sort_recu]})
+	if v.get("boite_musique",0):
+		result.append({"title":"La boîte à musique","text":"Gaspard m’a confié la boîte d’Isolde. La lui faire écouter si je la retrouve."})
+	if v.get("seconde_fraude",0):
+		result.append({"title":"Le second tirage","text":"J’ai lu les instructions de Théobald. Sur chaque billet, le même nom. Isolde Veyr. Gaspard a gardé le brouillon."})
+	if v.get("registre",0):
+		var source := "J’ai volé le registre aux Veyr." if v.get("voie_registre")=="vol" else "Gaspard m’a remis le registre."
+		if v.get("entretien_veyr",0) or v.get("fiole_ysilde",0) or v.get("fiole_refusee",0) or scene in ["i2_bilan_veyr","i2_recette","i2_flacon","i2_laisser_fiole"]:
+			source += " Mille huit cent quarante-deux noms. En face, les familles qui ont profité de leur disparition."
+		result.append({"title":"Biens confisqués","text":source})
+	elif v.has("patrouille"):
+		result.append({"title":"Les archives","text":"Les comptes de Karn sont restés au manoir."})
+	if v.has("patrouille"):
+		var lead := "Ils ont de l’avance." if v.get("avance_mortemer",0) else "J’ai réussi à les retarder."
+		result.append({"title":"Les hommes du doyen","text":"Mortemer veut qu’on lui livre Éléonore. Deux de ses hommes sont en route pour Karn. "+lead})
+	if v.get("fiole_ysilde",0) or v.get("fiole_refusee",0):
+		var flask := "J’en emporte une fiole." if v.get("fiole_ysilde",0) else "J’ai laissé la fiole chez Ysilde."
+		result.append({"title":"Le remède","text":"On se soigne encore à Brumeval avec la recette volée aux malades de Karn. "+flask})
+	if v.get("destination_confirmee",0):
+		result.append({"title":"Le dernier mot d’Éléonore","text":"Ysilde me l’a confirmé. Éléonore est partie à Karn dans l’espoir de ramener les appelés."})
+	if v.get("noms_copies",0)==6:
+		result.append({"title":"Du onzième au seizième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin.\n\nDemain, reprendre la piste d’Aubin jusqu’à Karn."})
 	return result

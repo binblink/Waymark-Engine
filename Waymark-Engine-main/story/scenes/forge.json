@@ -2,8 +2,16 @@
   "scenes": [
     {
       "id": "i1_forge",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/enclume.png",
       "heading": "",
-      "text": "« Si vous venez pour vos gonds, c’est elle », dit le forgeron.\nL’apprentie ne lève même pas la tête.\n« Et si c’est pour les fers des mules, c’est moi aussi. »\nDeux clients attendent devant l’enclume. L’un tient un gond cassé dans chaque main. L’autre, un muletier, porte un sac de vieux clous.\n« Le fer devait arriver hier, explique l’apprentie. On a de quoi faire une commande. »\n« Alors faites la mienne », dit le muletier. « J’ai payé d’avance. »\n« Moi aussi », répond l’homme aux gonds.\nLe forgeron vous prend à part.",
+      "text": "« Si vous venez pour vos gonds, c’est elle », dit le forgeron.\nL’apprentie ne lève même pas la tête.\n« Et si c’est pour les fers des mules, c’est moi aussi. »\nDeux clients attendent devant l’enclume. L’un tient un gond cassé dans chaque main. L’autre, un muletier, porte un sac de vieux clous.",
+      "next": "i1_commandes"
+    },
+    {
+      "id": "i1_commandes",
+      "heading": "",
+      "text": "« Le fer devait arriver hier, explique l’apprentie. On a de quoi faire une commande. »\n« Alors faites la mienne », dit le muletier. « J’ai payé d’avance. »\n« Moi aussi », répond l’homme aux gonds.\nLe forgeron vous prend à part.",
       "choices": [
         {
           "text": "Écouter sa proposition.",

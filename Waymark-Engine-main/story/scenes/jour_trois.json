@@ -26,7 +26,7 @@
       "choices": [
         {
           "text": "Traverser la place.",
-          "next": "i2_perron"
+          "next": "i2_releve_poste"
         }
       ]
     },
@@ -349,6 +349,8 @@
     },
     {
       "id": "i2_clou",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/hugues.png",
       "heading": "",
       "text": "Vous écrivez « Hugues » sur toute la largeur de la feuille.\nMargot prend un marteau et un clou et vous emmène à l’étage. Sur le lit, il y a deux oreillers. Elle vous demande de tenir le papier bien droit pendant qu’elle le cloue au-dessus de son lit.\n« Comme ça, demain matin, je saurai qui c’est. »\nEn bas, elle range la liasse dans le tiroir de la balance.\n« Les lettres, je les lirai ce soir. »\nElle s’arrête sur le seuil.\n« Vous croyez que j’aurai oublié que c’est vous qui me l’avez dit ? »\n« Je ne sais pas. »\n« Alors merci. Au cas où. »",
       "choices": [
@@ -389,9 +391,17 @@
     },
     {
       "id": "i2_aubin",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/cordonnier.png",
+      "heading": "",
+      "text": "Aubin a posé trois bottes sur son établi. Deux gauches et une droite.\n« Un type a essayé de me vendre ça hier. »\n« Combien ? »\n« Trois couronnes. »\n« Pour trois bottes ? »\n« C’est surtout les deux pieds gauches qui m’ont fait hésiter. »\nIl vous en tend une. Le cuir du talon est percé de part en part.\n« Regardez les deux autres. »",
+      "next": "i2_talons"
+    },
+    {
+      "id": "i2_talons",
       "heading": "",
       "text": [
-        "Aubin a posé trois bottes sur son établi. Deux gauches et une droite.\n« Un type a essayé de me vendre ça hier. »\n« Combien ? »\n« Trois couronnes. »\n« Pour trois bottes ? »\n« C’est surtout les deux pieds gauches qui m’ont fait hésiter. »\nIl vous en tend une. Le cuir du talon est percé de part en part.\n« Regardez les deux autres. »\nLes mêmes trous, au même endroit.\n« Des loups ? » demandez-vous.\n« C’est ce que je me dis. Le type les a ramassées sur le sentier des bergers. »",
+        "Les mêmes trous, au même endroit.\n« Des loups ? » demandez-vous.\n« C’est ce que je me dis. Le type les a ramassées sur le sentier des bergers. »",
         {
           "condition": {
             "var": "botte_recousue",
@@ -436,8 +446,16 @@
     },
     {
       "id": "i2_lavoir",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/lavoir.png",
       "heading": "",
-      "text": "Avant le pont, vous tournez à gauche. La brouette d’Aubin est renversée au bord du bassin.\n« Par ici ! » crie Tobin.\nLe fossoyeur est à genoux devant une grille. Sa corde passe par-dessus la grille, dans l’ouverture entre le fer et la voûte.\n« La femme à la brouette a glissé dans le conduit. J’arrive à lui tenir la tête hors de l’eau, mais elle est coincée. »\nUn coup d’eau secoue la grille.\n« Ouvrez… pitié… »\nAu coup suivant, les mêmes mots, la même inspiration, au même endroit.\n« Je vais faire sauter les gonds », dit Tobin.\nL’eau vous arrive déjà aux chevilles. Si la grille cède, le courant vous emportera tous les deux.",
+      "text": "Avant le pont, vous tournez à gauche. La brouette d’Aubin est renversée au bord du bassin.\n« Par ici ! » crie Tobin.\nLe fossoyeur est à genoux devant une grille. Sa corde passe par-dessus la grille, dans l’ouverture entre le fer et la voûte.\n« La femme à la brouette a glissé dans le conduit. J’arrive à lui tenir la tête hors de l’eau, mais elle est coincée. »",
+      "next": "i2_grille_lavoir"
+    },
+    {
+      "id": "i2_grille_lavoir",
+      "heading": "",
+      "text": "Un coup d’eau secoue la grille.\n« Ouvrez… pitié… »\nAu coup suivant, les mêmes mots, la même inspiration, au même endroit.\n« Je vais faire sauter les gonds », dit Tobin.\nL’eau vous arrive déjà aux chevilles. Si la grille cède, le courant vous emportera tous les deux.",
       "choices": [
         {
           "text": "Chercher d’où vient l’eau.",

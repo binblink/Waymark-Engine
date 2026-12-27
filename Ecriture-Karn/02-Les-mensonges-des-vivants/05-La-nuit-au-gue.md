@@ -126,6 +126,14 @@ Ysilde reprend sa cuillère.
 
 « Mangez. Ça va refroidir. »
 
+*rencontre_garcon = 0*
+
+« Et Éléonore, toujours rien ? » demandez-vous.
+
+Ysilde regarde la porte.
+
+« Si elle avait trouvé ce qu’elle cherchait, elle serait déjà revenue. »
+
 Après le souper, elle tire la paillasse de dessous le lit et ouvre sa boîte de remèdes.
 
 - Laisser Ysilde s’occuper de vous. (Repos et soins · Tous les PV) → Après la dernière vibration
@@ -152,10 +160,6 @@ Vous ignorez depuis combien de temps vous dormez quand un cri vous réveille.
 
 « Aubin ! Le pont n’est plus là ! »
 
-- Courir vers la rivière. → Le vieux pont
-
-## Le vieux pont
-
 Vous enfilez vos bottes sans les lacer et dévalez le chemin. Vous prenez la corde au passage.
 
 En contrebas, une lanterne éclaire le pied d’un frêne. Colin est déjà dans l’eau.
@@ -166,9 +170,13 @@ Sur la rive du village, Aubin avance pieds nus sur ce qui reste du pont. Il tien
 
 Le cordonnier fait un pas dans le vide.
 
-Vous nouez un bout de la corde au frêne. Quand vous relevez la tête, le courant a poussé Aubin de votre côté. Colin le rattrape à deux pas de la berge.
+- Attacher la corde. → Le vieux pont
 
-L’eau lui monte jusqu’au menton. Il tient les souliers à bout de bras, au-dessus de l’eau.
+## Le vieux pont
+
+Vous nouez la corde au frêne. Le courant pousse Aubin de votre côté. Colin le rattrape près de la berge.
+
+L’eau monte au menton d’Aubin. Il tient les souliers à bout de bras, au-dessus de l’eau.
 
 - Lancer la corde à Colin. → La corde du frêne
 - Entrer dans l’eau pour aider Colin. → Dans le courant

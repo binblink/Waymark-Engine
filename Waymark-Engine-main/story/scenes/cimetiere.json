@@ -440,6 +440,8 @@
     },
     {
       "id": "i1_lest",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/pierres.png",
       "heading": "",
       "text": "« Monsieur, avec tout le respect que je dois aux défunts, cette femme pesait son poids. »\nTobin se masse l’épaule.\n« Il a fallu s’arrêter à mi-chemin pour changer de côté. Et maintenant je sais pourquoi. »\n« Pourquoi ? »\n« Des pierres. Deux rangées bien calées avec de la paille. Dans les trois cercueils. »\n« Vous êtes sûr qu’elles y étaient déjà le jour de l’enterrement ? »\n« Je peux vous dire une chose. Si on les a mises après, j’aimerais savoir ce que j’ai porté ce jour-là. »",
       "choices": [

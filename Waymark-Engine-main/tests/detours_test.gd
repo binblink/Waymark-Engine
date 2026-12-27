@@ -52,13 +52,23 @@ func play(path: String) -> void:
 			check(false,"Attendu "+target)
 			return
 		visited[target] = true
-		if target in ["i1_bandits","i2_pillards","i2_meute","i2_carte_quatre",prefix+"carte"]:
+		if target in ["i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i2_carte_quatre",prefix+"carte"]:
 			continue
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var spread = layout._spread
+		if target in ["i2_sergent","i2_familles","i2_silence_huile"]:
+			var transfer := "tendez le reçu" if target=="i2_sergent" else "rendez le reçu"
+			check(page_text().contains(transfer)==bool(story.vars.get("recu_paye",0)),"Remise après la décision")
 		if target == "i2_double_paie":
+			var compared := page_text()
+			var negotiated: bool = not story.vars.get("recu_paye",0) and not story.vars.get("copie_lampiste",0)
+			check(compared.contains("Il le retire") == negotiated,"Pouce uniquement après négociation")
+			check(compared.find("Il le retire") < compared.find("comparez les deux signatures"),"Signature dégagée avant comparaison")
+			check(not compared.contains("rendez le papier"),"Garder la preuve")
 			check(page_text().contains("Rendez-moi mes six couronnes") == bool(story.vars.get("recu_paye",0)),"Réclamation après paiement")
+		if target in ["i2_chemise_bleue","i2_lavoir","i2_perron","i2_releve_poste"]:
+			check(spread._plate.visible and spread._plate.size.x==562,"Planche en pleine taille")
 		if target == "i2_enclos":
 			check(page_text().contains("Ceux de la nuit"),"Témoignage des bergers")
 		if target == "i1_refus_route":
@@ -68,6 +78,8 @@ func play(path: String) -> void:
 		check(spread._body.get_content_height() <= spread._body.size.y+1,"Texte coupé")
 		if prefix == "i2_":
 			for column in [spread._left,spread._body]:
+				if not column.visible:
+					continue
 				check(column.get_content_height() >= 120 and column.get_content_height() <= column.size.y+1,"Hauteur de page")
 		check(story.vars.couronnes >= 0 and story.vars.potions <= 3,"Ressources")
 
@@ -81,6 +93,10 @@ func _ready() -> void:
 	layout = game._book._layout
 	layout._page_flip.enabled = false
 	story.session.file_path = "user://detours_test_%d.json" % Time.get_ticks_usec()
+	if "--manoir" in OS.get_cmdline_user_args():
+		await manor()
+		finish()
+		return
 	var routes := {
 		"peage recu collecteur dispute route_libre carte":"libre",
 		"peage patures/20 pre_libre carte":"patures",
@@ -96,7 +112,7 @@ func _ready() -> void:
 		check(not layout._atlas.actions.has("i1_peage"),"Péage déjà joué")
 		await play("derniere souper")
 	reset()
-	await play("forge chutes clous_rates/1 chutes coupe_ratee/1 chutes gabarit forge_issue etabli carte moulin tasses anneaux marche_moulin carte peage repli carte")
+	await play("forge commandes chutes clous_rates/1 chutes coupe_ratee/1 chutes gabarit forge_issue etabli carte moulin tasses anneaux marche_moulin carte peage repli carte")
 	check(story.vars.get("fer") == "deux" and story.vars.get("initiales_moulin") == 1,"Indices après deux échecs")
 	story.session._save()
 	reset()
@@ -106,31 +122,31 @@ func _ready() -> void:
 	var notes := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i1_carte"))
 	check(notes.contains("Margot") and not notes.contains("Hugues"),"Moulin avant Ysilde")
 	reset()
-	await play("moulin tasses marche_moulin carte forge acompte forge_issue etabli etabli etabli etabli carte")
+	await play("moulin tasses marche_moulin carte forge commandes acompte forge_issue etabli etabli etabli etabli carte")
 	check(story.vars.potions == 3 and story.vars.couronnes == base.vars.couronnes+5-36,"Achats")
 	for face in [1,2,18,20]:
 		reset()
 		story.vars.arme = "Rapière"
-		await play("forge etabli offre/"+str(face))
+		await play("forge commandes etabli offre/"+str(face))
 		check(story.vars.get("tarif") == {1:70,2:60,18:45,20:35}[face],"Tarif du fer")
 		story.select_choice(0)
 		check((story.vars.arme == "Épée longue") == (face == 20),"Équipement")
 		for choice in story._current_choices:
 			check(not choice.has("roll"),"Marchandage unique")
 	reset()
-	await play("forge chutes forge_issue/20/1 etabli carte")
+	await play("forge commandes chutes forge_issue/20/1 etabli carte")
 	check(story.vars.get("solution_fer") == "intelligence","Découpe")
 	reset()
-	await play("forge chutes forge_issue/20/0 etabli carte")
+	await play("forge commandes chutes forge_issue/20/0 etabli carte")
 	check(story.vars.get("solution_fer") == "eloquence","Clous")
 	reset()
-	await play("forge acompte rembourser forge_issue/0/1 etabli carte")
+	await play("forge commandes acompte rembourser forge_issue/0/1 etabli carte")
 	check(story.vars.get("fer") == "fers","Remboursement de l’homme aux gonds")
 	reset()
-	await play("forge acompte rembourser forge_issue etabli carte")
+	await play("forge commandes acompte rembourser forge_issue etabli carte")
 	check(story.vars.get("fer") == "gonds","Remboursement")
 	reset()
-	await play("forge chutes gabarit rembourser chutes gabarit rembourser forge_issue etabli carte")
+	await play("forge commandes chutes gabarit rembourser chutes gabarit rembourser forge_issue etabli carte")
 	check(story.vars.get("fer") == "gonds" and story.vars.couronnes == base.vars.couronnes, "Gabarit puis remboursement sans dépense du chasseur")
 	for coins in [4,40]:
 		reset()
@@ -145,6 +161,7 @@ func _ready() -> void:
 		morning.vars.fer = order
 		story.restore(morning)
 		var page = layout._spread
+		check(page._plate.visible and page._plate.size.x >= 300, "Sacoche visible après la forge "+order)
 		var prose: String = page._left.get_parsed_text()+page._body.get_parsed_text()
 		check(page.continuation.is_empty() and prose.contains("gonds") == (order in ["deux","gonds"]) and prose.contains("mules") == (order in ["deux","fers"]) and prose.contains("paie") == (order == "mensonge"),"Répercussion de la forge "+order)
 	reset()
@@ -194,6 +211,10 @@ func _ready() -> void:
 	await church()
 	await lise()
 	await day_four()
+	await manor()
+	finish()
+
+func finish() -> void:
 	DirAccess.remove_absolute(story.session.file_path)
 	print("Détours, ",visited.size()," destinations, erreurs ",failures)
 	get_tree().quit(int(failures > 0))
@@ -209,12 +230,12 @@ func day_three() -> void:
 		"moulin registre emprunt/20 silence carte"
 	]
 	var water := [
-		"lavoir roue frein/20 berge carte",
-		"lavoir roue vanne/20 berge carte//1",
-		"lavoir roue trappe panier berge carte",
-		"lavoir roue chute/1/0 trappe panier berge carte//1",
-		"lavoir roue chute/1/1 trappe panier berge carte",
-		"lavoir renfort carte"
+		"lavoir grille_lavoir roue frein/20 berge carte",
+		"lavoir grille_lavoir roue vanne/20 berge carte//1",
+		"lavoir grille_lavoir roue trappe panier berge carte",
+		"lavoir grille_lavoir roue chute/1/0 trappe panier berge carte//1",
+		"lavoir grille_lavoir roue chute/1/1 trappe panier berge carte",
+		"lavoir grille_lavoir renfort carte"
 	]
 	for i in 6:
 		reset()
@@ -223,8 +244,8 @@ func day_three() -> void:
 		story.vars.botte_recousue = i%2
 		story.vars.pv = 2 if i == 3 else 10
 		story._play_scene("i2_place")
-		await play("perron carte")
-		var paths := [mill[i],water[i],"aubin sentier carte"]
+		await play("releve_poste perron carte")
+		var paths := [mill[i],water[i],"aubin talons sentier carte"]
 		if i >= 3:
 			paths.reverse()
 		for j in 3:
@@ -247,7 +268,7 @@ func page_text() -> String:
 
 func church() -> void:
 	var entrances := ["plateau descente/20 pupitre","plateau bruit/1 convocation_j3 pupitre","plateau convocation_j3 pupitre"]
-	var exits := ["retrait_cellule carte","chemise_bleue refus_garcon releve_karn mathilde libre_garcon carte","chemise_bleue refus_garcon releve_karn mathilde promesse_garcon cle_rendue carte","chemise_bleue refus_garcon releve_karn mathilde voyage_garcon cle_rendue carte"]
+	var exits := ["retrait_cellule carte","chemise_bleue banc refus_garcon releve_karn mathilde libre_garcon carte","chemise_bleue banc refus_garcon releve_karn mathilde promesse_garcon cle_rendue carte","chemise_bleue banc refus_garcon releve_karn mathilde voyage_garcon cle_rendue carte"]
 	for entry in entrances:
 		for i in exits.size():
 			for copy in [true,false]:
@@ -261,6 +282,7 @@ func church() -> void:
 				check(page_text().contains("vous mentez"),"Mensonge après avoir entendu le garçon")
 				await play("abri souper")
 				var dinner := page_text()
+				check(dinner.contains("toujours rien") == (i==0),"Relance sur Éléonore sans entretien")
 				check(dinner.contains("fait sortir") == (i == 1),"Évasion racontée à Ysilde")
 				check(dinner.contains("laisser mourir") == (i in [2,3]),"Paroles du garçon resté en cellule")
 				if i != 0:
@@ -359,6 +381,10 @@ func day_four() -> void:
 		check(story.vars.get("sort_recu")==["garde","familles","silence","refus","familles","garde"][i],"Reçu")
 		check(story.vars.get("sort_loups")==["ronde","ecartes","ronde","abandon","abandon","ronde"][i],"Meute")
 		await play("hauteurs carte_quatre hauteurs grilles")
+	reset()
+	story.vars.couronnes = 6
+	await play("huile double_paie/0/0 silence_huile carte_quatre")
+	check(story.vars.couronnes == 4,"Reçu payé puis silence")
 	for route in ["roc_nu/1 glissade/1","glissade/1 roc_nu/1"]:
 		reset()
 		await play("enclos empreinte "+route)
@@ -387,3 +413,92 @@ func day_four() -> void:
 		await play("soins_quatre carte_quatre")
 		check(story.vars.pv==story.vars.pv_max and story.vars.soins_ysilde_j4==1,"Soins du jour 4")
 		check(not layout._atlas.actions.has("i2_enclos"),"Pas de deuxième chasse")
+
+func manor() -> void:
+	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i2_grilles
+	for via in ["confiance","preuve","negociation","persuasion","intimidation","sans"]:
+		reset()
+		story.vars.mortemer_informe = int(via!="confiance")
+		story.vars.ordre_detention = int(via=="preuve")
+		story.vars.rencontre_garcon = int(via=="sans")
+		story.vars.sort_recu = "familles"
+		var money: int = story.vars.couronnes
+		await play("salon tiroir gardienne recherches urne_veyr discretion")
+		match via:
+			"confiance": await play("confiance_veyr brouillon comptes offres livre_veyr doyen")
+			"preuve": await play("temoignage brouillon comptes offres livre_veyr doyen")
+			"sans": await play("temoignage brouillon comptes offres sans_livre offres sans_livre doyen")
+			"negociation": await play("comptes offres insister_veyr refus_veyr/1/0 offres insister_veyr refus_veyr/1/0 offres marche_veyr offres marche_veyr livre_veyr doyen")
+			"persuasion": await play("comptes offres insister_veyr livre_veyr/20/0 doyen")
+			"intimidation": await play("comptes offres insister_veyr livre_veyr/20/1 doyen")
+		check(story.vars.get("voie_registre","sans")==via and bool(story.vars.get("registre",0))==(via!="sans"),"Registre "+via)
+		check(story.vars.couronnes==money and bool(story.vars.get("solde_abandonne",0))==(via=="negociation"),"Solde du contrat")
+		check(not story.vars.get("boite_musique",0),"Boîte facultative")
+		await play("lanternes accusation manchettes hommes" if via in ["confiance","preuve","sans"] else "lanternes ordre_ecrit hommes")
+		await play("mefiance/1 dessous_table retour_veyr")
+		check(story.vars.couronnes==money-8,"Paiement unique")
+		story.vars.promesse_ysilde = 0
+		await play("mur_soir dette bilan_veyr")
+		if via!="sans":
+			await play("recette flacon laisser_fiole parole_soir/0/1")
+			check(story.vars.get("fiole_refusee")==1,"Refus confirmé")
+		else:
+			await play("parole_soir")
+		await play("six_noms ligne_vide")
+		check(not story.vars.get("fiole_ysilde",0) and not story.vars.get("destination_confirmee",0),"Aucune confidence")
+	reset()
+	story.vars.ordre_detention = 1
+	await play("salon tiroir gardienne boite recherches peur urne_veyr discretion confiance_veyr brouillon comptes offres")
+	check(story._current_choices.size()==5,"Confiance et preuve accessibles ensemble")
+	await play("insister_veyr offres livre_veyr/0/1 doyen")
+	check(story.vars.get("voie_registre")=="preuve","Choix de la preuve malgré la confiance")
+	reset()
+	story.vars.ordre_detention = 1
+	await play("salon tiroir gardienne recherches urne_veyr discretion comptes offres deux_ordres livre_veyr doyen accusation hommes avance_doyen retour_veyr")
+	check(story.vars.get("seconde_fraude")==1 and story.vars.get("voie_registre")=="preuve","Preuve présentée tardivement")
+	reset()
+	story.vars.promesse_ysilde = 1
+	await play("livraison rayons vol_veyr/20 doyen")
+	var journal = preload("res://scripts/modules/karn_journal.gd")
+	check(not str(journal.entries(story.vars,"i2_doyen")).contains("quarante-deux noms"),"Pas de total avant lecture")
+	await play("ordre_ecrit hommes voitures_sud/20 retour_veyr mur_soir bilan_veyr recette flacon parole_soir dernier_mot six_noms ligne_vide")
+	check(str(journal.entries(story.vars,"i2_ligne_vide")).contains("quarante-deux noms"),"Relevé de Karn")
+	story.session._save()
+	reset()
+	check(story.session._load_save() and story.get_current_scene_id()=="i2_ligne_vide","Reprise au refuge")
+	check(story.vars.get("voie_registre")=="vol" and not story.vars.get("entretien_veyr",0) and story.vars.get("fiole_ysilde")==1 and story.vars.get("destination_confirmee")==1,"Vol sans entretien et promesse")
+	for escape in ["sortie_vide/20 doyen","sommation/1 salon","salon"]:
+		reset()
+		await play("livraison rayons surpris/1 "+escape)
+	for action in ["victoire","défaite","fuite"]:
+		reset()
+		story.vars.couronnes = 0
+		story.vars.soins_ysilde_j4 = 1
+		await play("livraison rayons surpris/1 garde_veyr")
+		await resolve_manor(action,1)
+		if action=="défaite":
+			await play("salon tiroir gardienne boite recherches peur urne_veyr discretion comptes offres sans_livre doyen")
+			check(story.vars.get("boite_musique")==1,"Écoute après capture")
+		else:
+			await play("doyen")
+		await play("ordre_ecrit hommes")
+		check(story._current_choices.size()==3,"Pas de paiement à crédit")
+		await play("patrouille")
+		await resolve_manor(action,2)
+		var hp: int = story.vars.pv
+		await play("retour_veyr mur_soir")
+		check(hp>0 and story.vars.pv==hp and not story.vars.get("registre",0),"Pas de deuxième soin")
+
+func resolve_manor(action: String, count: int) -> void:
+	var arena = game._combat_panel.hunter
+	var duel = arena.duel
+	check(duel.count_alive()==count,"Effectif")
+	if action=="fuite":
+		duel.resolve("Fuite",20)
+		arena.leave(duel.destination)
+	else:
+		if action=="victoire": duel.foe.pv = 0
+		else: story.vars.pv = 0
+		arena.end_duel()
+		story.select_choice(0)
+	await get_tree().process_frame

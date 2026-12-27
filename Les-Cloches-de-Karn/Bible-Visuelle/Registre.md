@@ -71,3 +71,30 @@ Les deux illustrations du marché sont proposées en jeu. Le cadrage a été vé
 
 - [Le col](../../Waymark-Engine-main/assets/karn/col.png) et [le loup](../../Waymark-Engine-main/assets/karn/loup.png) sont proposés et intégrés à [la rencontre](../../Apercus/Grimoire/lecture_i2_meute.png). Le portrait représente l’un des deux loups. Aucun collier. Les bergers et leurs chiens restent à l’enclos en contrebas jusqu’à une éventuelle intervention.
 - [La carte du jour 4](../../Apercus/Grimoire/lecture_i2_carte_quatre.png) mène à l’étal jaune, à la sortie sud vers le gué et au parvis vers les Veyr. Le trajet du manoir s’arrête au dernier repère établi, avant la rue des jardins. Le bâtiment reste hors cadre.
+
+## Jour 3 · Deux planches proposées en jeu le 27 décembre 2026
+
+- [Ysilde et les fiches](../../Waymark-Engine-main/assets/karn/livre/ysilde.png) · [i2_lit](../../Apercus/Grimoire/lecture_i2_lit.png). Profil gauche, nez légèrement busqué, tempes argentées, longue tresse brune, robe bleu ardoise et tablier de toile. Le coude reste visible. Une partie du mur au pied du lit suffit. Ysilde retient une fiche pendant que le chasseur rattrape celle d’Anselme hors champ. Quatorze fiches récentes au total. Perrine n’a pas encore la sienne. L’ancien papier et la sacoche restent hors cadre.
+- [Aubin au gué](../../Waymark-Engine-main/assets/karn/livre/aubin_crue.png) · [i2_crue](../../Apercus/Grimoire/lecture_i2_crue.png). Reprendre le cordonnier assis à gauche du [marché](../../Waymark-Engine-main/assets/karn/livre/marche.png). Le courant l’a poussé côté cabane. La lanterne du frêne éclaire les deux souliers. Colin est au contact, hors cadre. Le choix du secours et la déchirure de la manche viennent plus tard.
+
+## Planches complémentaires en jeu · en attente de validation
+
+Les deux planches du gué et du mur des noms restent les références de travail pour Aubin et Ysilde. Les aperçus ci-dessous montrent les cadrages dans le grimoire. Les choix du lecteur déterminent les images rencontrées.
+
+| Scène et aperçu | Lavis | Raccord |
+|---|---|---|
+| [i1_forge](../../Apercus/Grimoire/lecture_i1_forge.png) | [L’apprentie](../../Waymark-Engine-main/assets/karn/livre/enclume.png) | Suie loin des yeux. Les clients et la quantité de fer restent hors champ. |
+| [i1_etriers](../../Apercus/Grimoire/lecture_i1_etriers.png) | [Les deux étriers](../../Waymark-Engine-main/assets/karn/livre/clocher.png) | Uniquement si le chasseur monte. L’escalier débouche sous la poutre. |
+| [i1_lest](../../Apercus/Grimoire/lecture_i1_lest.png) | [Les pierres](../../Waymark-Engine-main/assets/karn/livre/pierres.png) | Évocation des deux rangées calées dans la paille d’après Tobin. Le chasseur ne fait pas ouvrir une tombe. |
+| [i2_matin_trois](../../Apercus/Grimoire/lecture_i2_matin_trois.png) | [La chaise de Perrine](../../Waymark-Engine-main/assets/karn/livre/chope.png) | À la transition des deux chapitres, avant le retrait de la chope. Reprendre [le couvert du matin](Lieux/Sanglier-matin.png) et [la sacoche](Personnages/Perrine.md). |
+| [i2_gue](../../Apercus/Grimoire/lecture_i2_gue.png) | [Au-delà du gué](../../Waymark-Engine-main/assets/karn/livre/lisiere.png) | Le chemin monte à la lisière. Ysilde vide sa marmite. La sacoche éventuelle reste hors champ. |
+| [i2_clou](../../Apercus/Grimoire/lecture_i2_clou.png) | [Les deux oreillers](../../Waymark-Engine-main/assets/karn/livre/hugues.png) | Uniquement après la lecture de l’acte. À l’étage, la fenêtre donne sur la cime des arbres. |
+| [i2_aubin](../../Apercus/Grimoire/lecture_i2_aubin.png) | [Le talon](../../Waymark-Engine-main/assets/karn/livre/cordonnier.png) | Aubin examine une des trois bottes. Les deux trous sont visibles avant la discussion sur les loups. |
+| [i2_lavoir](../../Apercus/Grimoire/lecture_i2_lavoir.png) | [La voix du lavoir](../../Waymark-Engine-main/assets/karn/livre/lavoir.png) | Tobin agenouillé, corde par-dessus la grille, conduit noir. La femme et le panier restent invisibles. Tourner la page après « mais elle est coincée ». |
+| [i2_releve_poste](../../Apercus/Grimoire/lecture_i2_releve_poste.png) | [La relève](../../Waymark-Engine-main/assets/karn/livre/releve_couturiere.png) | Seule devant les marches du poste, la couturière lève la main droite. La malle de Lise apparaît après le changement de page. |
+| [i2_perron](../../Apercus/Grimoire/lecture_i2_perron.png) | [La malle de Lise](../../Waymark-Engine-main/assets/karn/livre/malle.png) | Le porteur de dos a relevé sa capuche brune. Seul l’homme côté porte est bouclé. Le chef du péage et Lise restent absents. |
+| [i2_chemise_bleue](../../Apercus/Grimoire/lecture_i2_chemise_bleue.png) | [La chemise bleue](../../Waymark-Engine-main/assets/karn/livre/cellule.png) | Le garçon de dix-neuf ans se lève et renverse son bol. Montrer son visage seulement après ouverture de la porte. La réponse sur les gardes termine cette double page. |
+| [i2_grilles](../../Apercus/Grimoire/lecture_i2_grilles.png) | [Les archives à vendre](../../Waymark-Engine-main/assets/karn/livre/grilles.png) | Caisses sans texte dans le dessin. La mention « à vendre » figure dans le récit, sur un côté hors champ. Aucun blason inventé. |
+| [i2_boite](../../Apercus/Grimoire/lecture_i2_boite.png) | [La chanson](../../Waymark-Engine-main/assets/karn/livre/boite.png) | [Gaspard](Personnages/Gaspard.md) porte sa chevalière à droite. Uniquement si le chasseur prend le temps de l’écouter. |
+| [i2_doyen](../../Apercus/Grimoire/lecture_i2_doyen.png) | [Les mêmes égards](../../Waymark-Engine-main/assets/karn/livre/marchandage.png) | [Mortemer](Personnages/Mortemer.md) plie son billet d’une seule main. Pas de chevalière. |
+| [i2_recette](../../Apercus/Grimoire/lecture_i2_recette.png) | [La recette](../../Waymark-Engine-main/assets/karn/livre/remede.png) | Après la discussion sur l’épidémie. Ysilde a les yeux sombres, baissés vers le livre. Elle reconnaît la recette avant le choix de prendre ou de laisser la fiole. Le registre est requis. |

@@ -279,17 +279,21 @@ Vous recopiez la date et le numéro. Vous reconnaissez la signature au bas du re
 
 *recu_paye = 1*
 
-Le marchand empoche vos six couronnes et vous laisse déplier l’original.
+Le marchand empoche vos six couronnes. Vous dépliez le reçu sur le comptoir et gardez la main sur le bord du papier.
 
 *copie_lampiste = 1*
 
 Vous ouvrez votre carnet à côté du sien.
 
+« Le lampiste m’a montré le double. Vous voulez qu’on vérifie ensemble ? »
+
+Le marchand sort l’original et le pose à côté de la souche.
+
 *recu_paye = 0 et copie_lampiste = 0*
 
 « D’accord. Juste la date et le numéro. »
 
-Le marchand pose le reçu sur la souche. Pour vous cacher le montant, il couvre la signature du pouce.
+Il pose le reçu à côté de la souche. Son pouce cache la signature.
 
 Sur la souche, la garde a payé le jour de la livraison. Sur le reçu du conseil, le lendemain. Dans les deux cas, le bon porte le numéro quarante-sept.
 
@@ -299,17 +303,17 @@ Sur la souche, la garde a payé le jour de la livraison. Sur le reçu du conseil
 
 « Montrez-moi qui a signé pour les encaisser. »
 
-Le marchand ne répond pas. Vous comparez les deux signatures.
+*recu_paye = 0 et copie_lampiste = 0*
 
-La sienne, les deux fois.
+Vous tapotez son pouce. Il le retire.
+
+Vous comparez les deux signatures. La sienne, les deux fois.
 
 *recu_paye = 1*
 
 « Rendez-moi mes six couronnes. »
 
 « Vous avez payé pour voir le reçu. Vous l’avez vu. »
-
-Vous lui rendez le papier.
 
 Le marchand baisse la voix.
 
@@ -320,6 +324,10 @@ Le marchand baisse la voix.
 - Accepter quatre couronnes et me taire. → Quatre couronnes
 
 ## Le compte est bon
+
+*recu_paye = 1*
+
+Vous tendez le reçu au sergent dès qu’il arrive.
 
 Le sergent compte les pièces sur le comptoir. Il en repousse une du bout de l’ongle.
 
@@ -337,7 +345,15 @@ Le sergent cesse de compter.
 
 ## La seconde livraison
 
-Le marchand roule un tonnelet sur la place. Vous allez chercher le lampiste.
+*recu_paye = 1*
+
+Le marchand roule un tonnelet sur la place. Alors seulement, vous lui rendez le reçu.
+
+*recu_paye = 0*
+
+Le marchand roule un tonnelet sur la place.
+
+Vous allez chercher le lampiste.
 
 « Vous pouvez rester le temps qu’il soit vide ? »
 
@@ -348,6 +364,12 @@ Une femme vient avec une lampe. Une autre apporte une bouteille et un entonnoir.
 - Revenir au puits. → Brumeval, jour 4
 
 ## Quatre couronnes
+
+*recu_paye = 1*
+
+Le marchand vous compte quatre couronnes. Vous lui rendez le reçu.
+
+*recu_paye = 0*
 
 Vous tendez la main. Le marchand y compte quatre couronnes.
 
@@ -630,7 +652,7 @@ Une fois aux grilles, vous n’aurez plus le temps de revenir au marché.
 
 ## Les grilles des Veyr
 
-À travers les barreaux, vous apercevez une file de caisses ouvertes. Des livres, par dizaines. Sur la plus proche, quelqu’un a écrit à la craie « à vendre ».
+À travers les barreaux, vous apercevez une file de caisses ouvertes. Des livres, par dizaines. Sur le côté de l’une d’elles, on a écrit à la craie « à vendre ».
 
 « Vous venez pour l’inventaire ? » demande le garde.
 
@@ -646,4 +668,5 @@ Le garde regarde les caisses.
 
 « Là, j’ai comme l’impression qu’il a trouvé. »
 
-- Terminer l’extrait. → Fin de l’extrait
+- Demander à voir Gaspard. → Le couvercle
+- Chercher une autre entrée. → La porte des caisses

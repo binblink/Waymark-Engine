@@ -33,12 +33,14 @@ var button_color := ""
 var _skin: BookTheme
 var _insert: Control
 var _left := RichTextLabel.new()
+var _plate_bounds: Rect2
 var _arrow := preload("res://scenes/book/layouts/turn_arrow.gd").new()
 var continuation := ""
 var pending_choices: Array[String] = []
 
 
 func _ready() -> void:
+	_plate_bounds = _plate.get_rect()
 	_left.position = Vector2(260,238)
 	_left.size = Vector2(474,450)
 	_left.scroll_active = false
@@ -129,6 +131,42 @@ func _fill_left(text: String, initial: bool) -> String:
 	return text.substr(cut).strip_edges()
 
 
+# Keep a large plate when possible. Otherwise place the opening sentences
+# beneath a smaller drawing, reserving room for every choice on the right.
+func _flow_under_plate(text: String) -> String:
+	_write(_body, text, false)
+	if _body.get_content_height() <= _body.size.y:
+		return text
+	var boundaries: Array[int] = []
+	for i in range(1, text.length()-1):
+		if text[i] == "\n" or (text[i] == " " and text[i-1] in ".!?…»" and text[i+1] == text[i+1].to_upper()):
+			boundaries.append(i)
+	for spacing in [2, 1]:
+		for column in [_left, _body]:
+			column.add_theme_constant_override("line_separation", spacing)
+		for cut in boundaries:
+			_write(_left, text.left(cut).strip_edges(), false)
+			var height := _left.get_content_height()
+			if height < 120:
+				continue
+			var side := _left.offset_bottom - height - _plate_bounds.position.y - 12
+			if side < 300:
+				break
+			var rest := text.substr(cut).strip_edges()
+			_write(_body, rest, false)
+			if _body.get_content_height() > _body.size.y:
+				continue
+			_left.visible = true
+			_left.offset_top = _left.offset_bottom - height
+			_plate.size = Vector2(side,side)
+			_plate.position.x = _plate_bounds.get_center().x - side / 2.0
+			return rest
+	_left.clear()
+	for column in [_left, _body]:
+		column.add_theme_constant_override("line_separation", 4)
+	return text
+
+
 func _fill_right(text: String, initial: bool) -> String:
 	var cut := _cut(_body, text, initial, _body.size.y)
 	if cut == text.length():
@@ -187,6 +225,8 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 	_fit_label(_caption, 33)
 	$LeftNumber.text = str(number * 2 - 1)
 	$RightNumber.text = str(number * 2)
+	_plate.position = _plate_bounds.position
+	_plate.size = _plate_bounds.size
 	_paint(landscape, actor, plate_data)
 	if _insert:
 		_insert.queue_free()
@@ -207,7 +247,7 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 	continuation = ""
 	pending_choices = []
 	match choices.size():
-		0, 1: _actions.offset_top = 614
+		0, 1: _actions.offset_top = 574 if _plate.visible and choices.size() == 1 and choices[0].length() > 30 else 614
 		2: _actions.offset_top = 502
 		3: _actions.offset_top = 408
 		_: _actions.offset_top = 352
@@ -228,6 +268,10 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 		handwritten = not note.is_empty() and choices.is_empty() and _note_spread(text,note)
 		if not handwritten:
 			text = _fill_left(text, has_title)
+	elif _plate.visible and plate_data.get("ink_on_paper",false) and not has_title and caption.is_empty() and not _insert and wounds < 0 and not actor:
+		text = _flow_under_plate(text.replace("\n\n","\n"))
+		if _left.visible:
+			_paint(landscape, actor, plate_data)
 	if wounds >= 0.0:
 		_body.rotation = deg_to_rad(-0.45-1.1*wounds)
 		_body.push_font(preload("res://assets/fonts/Caveat.ttf"),maxi(38,_body.get_theme_font_size("normal_font_size")))

@@ -239,6 +239,8 @@
     },
     {
       "id": "i2_matin_trois",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/chope.png",
       "heading": "",
       "text": [
         {
@@ -263,7 +265,7 @@
             "op": "eq",
             "value": "deux"
           },
-          "text": "Dans la rue, les fers neufs des mules claquent sur les pavés. Dans la maison d’à côté, une porte s’ouvre, se ferme, se rouvre. Les gonds neufs ne grincent pas."
+          "text": "Les fers neufs des mules claquent sur les pavés. À côté, la porte s’ouvre et se ferme sans un grincement. Les gonds aussi sont neufs."
         },
         {
           "condition": {

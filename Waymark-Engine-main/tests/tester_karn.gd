@@ -2,16 +2,34 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"clocher_vide":"Le clocher vide",
+	"i1_lest":"Tobin · les pierres",
+	"i2_gue":"La cabane à la lisière",
+	"i2_clou":"Le moulin · la chambre",
+	"i2_chemise_bleue":"Le garçon dans la cellule",
+	"i2_boite":"Gaspard · la chanson",
+	"i2_recette":"Le remède de Karn",
 	"i2_matin_quatre":"Jour 4 · chez Ysilde",
 	"sortie_surveillee":"Lise · fouille après l’évasion",
 	"piste_aubin":"Le col · les pieds nus",
 	"recu_paye":"Le reçu · six couronnes",
 	"i2_voiture":"Lise · la voiture",
+	"i2_grilles":"Jour 4 · les grilles du manoir",
+	"i2_salon":"Gaspard · la visite",
+	"i2_livraison":"Le manoir · infiltration",
+	"i2_garde_veyr":"Le garde des Veyr · combat",
+	"i2_offres":"Le registre · négociation",
+	"i2_doyen":"Mortemer · les mêmes égards",
+	"i2_hommes":"La patrouille · discussion",
+	"i2_patrouille":"La patrouille · combat",
+	"i2_retour_veyr":"Le retour chez Ysilde",
+	"i2_ligne_vide":"Nuit 17 · la ligne vide",
 	"i2_carte_quatre":"Jour 4 · avant les grilles",
 	"i2_huile":"Le marchand de reçus",
 	"i2_enclos":"Le sentier des bergers",
 	"i2_meute":"Les deux loups · combat",
 	"i2_hauteurs":"Vers le manoir",
+	"i2_releve_poste":"La couturière · la relève",
 	"i2_perron":"Lise · la malle sur le perron",
 	"i2_pillards":"Lise · combat dans la ruelle",
 	"i2_plateau":"Aldren · la cuillère",
@@ -22,6 +40,7 @@ const LABELS := {
 	"souper_evasion":"Ysilde · après l’évasion",
 	"souper_isolde":"Ysilde · après le prisonnier",
 	"i2_abri":"Nuit 16 · chez Ysilde",
+	"i2_lit":"Ysilde · le mur des noms",
 	"i2_crue":"Le sauvetage au gué",
 	"i2_carte":"Jour 3 · sur la place",
 	"i2_moulin":"Jour 3 · les deux alliances",
@@ -90,12 +109,25 @@ func _ready() -> void:
 		var visit: Dictionary = states.i2_carte.duplicate(true)
 		visit.scene = id
 		states[id] = visit
+	states.i2_clou = states.i2_moulin.duplicate(true)
+	states.clocher_vide = states.i1_cloche.duplicate(true)
+	states.clocher_vide.scene = "i1_etriers"
+	states.clocher_vide.vars.merge({"attache_vue":1,"ordre_cloche":0},true)
+	states.i2_clou.scene = "i2_clou"
+	states.i2_clou.vars.sort_alliances = "acte"
+	states.i2_chemise_bleue = states.i2_plateau.duplicate(true)
+	states.i2_chemise_bleue.scene = "i2_chemise_bleue"
+	states.i2_chemise_bleue.vars.merge({"rencontre_garcon":1,"aldren_absent":0},true)
 	for id in ["i2_huile","i2_enclos","i2_meute","i2_empreinte"]:
 		var fourth: Dictionary = states.i2_carte_quatre.duplicate(true)
 		fourth.scene = id
 		if id == "i2_meute":
 			fourth.vars.combat_loups = 1
 		states[id] = fourth
+	for id in ["i2_livraison","i2_garde_veyr","i2_patrouille"]:
+		var visit: Dictionary = (states.i2_hommes if id=="i2_patrouille" else states.i2_grilles).duplicate(true)
+		visit.scene = id
+		states[id] = visit
 	var search: Dictionary = states.i2_voiture.duplicate(true)
 	search.vars.merge({"malle_lise":"perdue","lise_ignoree":0,"peage":"libre","fin_peage":"menace","rencontre_garcon":1,"choix_garcon":"libre","eglise_j3":1},true)
 	states.sortie_surveillee = search
@@ -164,6 +196,9 @@ func _ready() -> void:
 	hide_bar.pressed.connect(bar.hide)
 	bar.add_child(hide_bar)
 	var args := OS.get_cmdline_user_args()
+	if "--plates" in args:
+		await _check_plates()
+		return
 	var start := "i1_carte"
 	for arg in args:
 		if arg.begins_with("--scene="):
@@ -198,6 +233,41 @@ func _launch(index: int) -> void:
 	add_child(game)
 	game._narrative.session.file_path = "user://karn_test.json"
 
+func _check_plates() -> void:
+	bar.hide()
+	var errors := 0
+	for id in ["i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","clocher_vide","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue"]:
+		var index := -1
+		for i in selector.item_count:
+			if selector.get_item_metadata(i)==id:
+				index = i
+				break
+		if index < 0:
+			push_error("Aperçu absent "+id)
+			errors += 1
+			continue
+		_launch(index)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var spread = game._book._layout._spread
+		var plate: Rect2 = spread._plate.get_rect()
+		var valid: bool = spread._plate.visible and spread.continuation.is_empty() and spread._plate.texture != null
+		valid = valid and plate.size.x >= (562 if id in ["i1_forge","clocher_vide","i2_aubin","i2_lavoir","i2_perron","i2_chemise_bleue","i2_releve_poste"] else 300)
+		if spread._left.visible:
+			valid = valid and plate.end.y <= spread._left.position.y and spread._left.get_content_height() <= spread._left.size.y+1
+		valid = valid and spread._body.get_content_height() <= spread._body.size.y+1
+		valid = valid and (spread.is_linear or spread._choices.size.y <= spread._actions.size.y+1)
+		if not valid:
+			errors += 1
+		print(id, " ", "OK" if valid else "ÉCHEC", " image ", int(plate.size.x), " suite ", spread.continuation.length())
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			var capture := get_viewport().get_texture().get_image()
+			capture.resize(1200,675,Image.INTERPOLATE_LANCZOS)
+			capture.save_png("res://.godot/lecture_"+id+".png")
+	print("Illustrations, erreurs ",errors)
+	get_tree().quit(int(errors>0))
+
 func _verify(start: String) -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
@@ -205,7 +275,7 @@ func _verify(start: String) -> void:
 	bar.hide()
 	await get_tree().process_frame
 	if DisplayServer.get_name() != "headless":
-		await get_tree().create_timer(5.5 if start in ["i1_bandits","i2_pillards","i2_meute"] else 1.0).timeout
+		await get_tree().create_timer(5.5 if start in ["i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille"] else 1.0).timeout
 		if start == "i1_bandits" and "--rules" in OS.get_cmdline_user_args():
 			game._combat_panel._open_page(true)
 			await get_tree().process_frame

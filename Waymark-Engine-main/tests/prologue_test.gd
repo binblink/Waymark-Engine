@@ -40,7 +40,7 @@ func _ready() -> void:
 		var search := route % 8 < 4
 		var order: Array = [[],[0],[1],[2],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]][route % 10]
 		var stayed := false
-		for step in 190:
+		for step in 240:
 			if layout._page_flip.turning:
 				await layout._page_flip.flip_finished
 			var id: String = story.get_current_scene_id()
@@ -167,7 +167,7 @@ func _ready() -> void:
 				await get_tree().process_frame
 				check(spread._heading.visible == (id in ["p_route","p_titre"]),id + " titre")
 				check(spread._chapter.visible == spread._heading.visible,id + " chapitre")
-				check(spread._plate.visible == (id in ["p_route","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere"]), id + " illustration")
+				check(spread._plate.visible == (id in ["p_route","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers"]), id + " illustration")
 				check(spread._arrow.visible == story._in_continue_mode, id + " flèche")
 				check(not spread._body.scroll_active and not spread._left.scroll_active, id + " défilement")
 				var overflow = spread._body.get_content_height() - spread._body.size.y
@@ -206,7 +206,7 @@ func _ready() -> void:
 				check(spread._left.get_parsed_text().contains(phrase) or spread._body.get_parsed_text().contains(phrase), id + " incise isolée")
 			if id == "p_porte":
 				check(not spread._body.get_parsed_text().begins_with("lanterne s’arrête."), "Phrase de la lanterne coupée")
-			if spread._left.visible and spread.is_linear:
+			if spread._left.visible and not spread._plate.visible and spread.is_linear:
 				check(spread._left.get_content_height() >= 500, id + " marge basse excessive")
 			if not spread.is_linear:
 				var gap = spread._actions.position.y - spread._body.position.y - spread._body.get_content_height()
@@ -335,14 +335,18 @@ func _ready() -> void:
 					check(prose.contains("confiez à Berthe") == (route%2 == 0), "Sacoche confiée avant le départ")
 					check(journal.contains("quitté Brumeval") and not journal.contains("Retourner voir Aldren"), "Contrat clos")
 				"i2_fin_visites": choice = 1
-				"i2_perron": choice = int(route%4 < 2)
+				"i2_releve_poste":
+					check(prose.contains("couturière") and not prose.contains("malle"),"La relève avant la malle")
+				"i2_perron":
+					check(prose.strip_edges().begins_with("Derrière les étals jaunes") and not prose.contains("couturière"),"Le perron de Lise")
+					choice = int(route%4 < 2)
 				"i2_malle": choice = 0
 				"i2_voisin": choice = 0
 				"i2_barrer": choice = 2
 				"i2_abri":
 					check(prose.contains("manger votre part") and not story.vars.get("soins_ysilde_j3",0),"Arrivée avant le souper")
 				"i2_souper":
-					check(not prose.contains("Isolde est vivante"),"Souper sans visite")
+					check(not prose.contains("Isolde est vivante") and prose.contains("Et Éléonore, toujours rien"),"Souper sans visite")
 				"i2_crue":
 					check(prose.contains("à bout de bras"),"Souliers hors de l’eau")
 					check(story._current_choices.size() == 3+int(story.vars.botte_recousue),"Couture au gué")
@@ -354,6 +358,9 @@ func _ready() -> void:
 				"i2_lisiere":
 					check(prose.contains("trois bottes") == bool(story.vars.get("bottes_vues",0)),"Indice de la lisière")
 				"i2_hauteurs": choice = 1
+				"i2_offres": choice = 0 if story.vars.get("confiance_gaspard",0) else story._current_choices.size()-2
+				"i2_hommes": choice = story._current_choices.size()-1
+				"i2_ligne_vide": check(story.vars.get("noms_copies")==6,"Noms du mur")
 				"i2_prime":
 					check(prose.contains("cloué ça hier soir"),"Avis d’Aubin avant l’appel")
 				"i2_grilles":
@@ -364,10 +371,12 @@ func _ready() -> void:
 				"i2_releve":
 					check(prose.contains("nom de son fils") and not story.vars.sacoche_perrine and not story.vars.get("souvenir_perrine",0), "Épilogue de la couturière")
 				"i1_aldren": choice = route / 2 % 2
+				"i1_etriers":
+					check(route/2%2 == 1 and prose.contains("étriers") and spread._plate.visible,"Clocher visible après la montée uniquement")
 				"i1_cloche":
 					check(prose.contains("Karn"), "Nom de Karn sur le chemin commun")
 					check(story._current_choices.size() == 1 + route%2,"Isolde après Tobin uniquement")
-					check(prose.contains("étriers") == (route/2%2 == 1),"Attache ou ordre")
+					check(prose.contains("linge") == (route/2%2 == 1),"Attache ou ordre")
 					choice = route/4%2 if route%2 else 0
 				"i1_isolde_aldren":
 					check(prose.contains("pierres") == bool(story.vars.get("lest_connu",0)), "Lest devant Aldren")
@@ -550,7 +559,7 @@ func _ready() -> void:
 		for i in 3:
 			check(bool(story.vars.get(["question_portrait","question_prime","question_karn"][i],0)) == order.has(i),"Question")
 		check(story.vars.get("lettre_eleonore") == int(not departed) and story.vars.get("germain_note") == 1,"Lettre rendue en cas de départ")
-		check(story.vars.get("nuits_payees") == 0 and story.vars.get("jour") == 3,"Repos")
+		check(story.vars.get("nuits_payees") == 0 and story.vars.get("jour") == (3 if departed else 4),"Repos")
 		check(story.vars.pv == story.vars.pv_max,"Deuxième nuit")
 		check(stayed == (route == 10),"Retour sur la place")
 	layout._page_flip.enabled = false

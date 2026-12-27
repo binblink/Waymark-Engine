@@ -71,6 +71,8 @@
     },
     {
       "id": "i2_gue",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/lisiere.png",
       "heading": "",
       "text": [
         {
@@ -298,8 +300,10 @@
     },
     {
       "id": "i2_lit",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/ysilde.png",
       "heading": "",
-      "text": "« Vous dormirez ici ce soir », décide Ysilde.\n« C’est une invitation ? »\n« C’est une mesure de précaution. Les invitations, je les réserve aux gens que j’apprécie. »\nElle vous fait tirer une paillasse de dessous son lit. Vous la redressez contre le mur. Une douzaine de petits papiers se soulèvent dans le courant d’air.\n« Pas là ! »\nVous rattrapez de justesse une feuille qui se détache. Vous connaissez le nom écrit en haut.\nAnselme. Apothicaire.\n« Vous l’avez vu ? » demande Ysilde.",
+      "text": "« Vous dormirez ici », décide Ysilde.\n« C’est une invitation ? »\n« Une précaution. Les invitations, je les réserve aux gens que j’apprécie. »\nVous tirez la paillasse de sous son lit et la redressez contre le mur.\n« Pas là ! »\nLes papiers se soulèvent. Vous en rattrapez un au vol.\nAnselme. Apothicaire.\n« Vous l’avez vu ? » demande Ysilde.",
       "choices": [
         {
           "text": "Lui raconter la rencontre sur la route.",

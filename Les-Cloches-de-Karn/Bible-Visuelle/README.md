@@ -29,6 +29,8 @@ Pour un décor, vérifier d’abord le fonctionnement du lieu en plan. Faire cir
 
 ## Direction picturale
 
+Pour la localisation, garder les illustrations sans texte à traduire. Placer les inscriptions dans le récit ou les afficher séparément dans Godot, comme les noms de lieux sur la carte. Vérifier que les surfaces visibles dans le dessin restent cohérentes avec le texte.
+
 Pour les planches de référence, conserver les matières et les proportions réalistes. Pour le grimoire, la série proposée emploie la plume et le lavis sur papier ivoire. Prendre [Berthe](../../Waymark-Engine-main/assets/karn/livre/berthe.png) pour le trait des visages et [Brumeval](../../Waymark-Engine-main/assets/karn/livre/village.png) pour les plans lointains. Laisser des réserves de papier autour des silhouettes, varier l’épaisseur du trait et concentrer les détails sur le geste. Dans la vallée, la lumière froide de l’averse découpe les silhouettes. Les rares touches chaudes viennent des fenêtres, du cuivre ou du feu. Dans l’auberge, la laine reste sombre et mouillée, même à la lueur du foyer. Réserver le centre de la composition au geste et au regard. Garder les détails indispensables à plus de 15 % du bord.
 
 ## Prochaines références

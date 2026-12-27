@@ -1,0 +1,324 @@
+{
+  "scenes": [
+    {
+      "id": "i2_retour_veyr",
+      "heading": "",
+      "text": [
+        "Ysilde vous ouvre avec un tisonnier à la main.\n« J’ai vu passer deux hommes. »\n« Les chiens de Mortemer. Ils vont à Karn. »\n« Alors on va fermer les volets. »\nElle repose le tisonnier et vous fait entrer.",
+        {
+          "condition": {
+            "var": "soins_ysilde_j4",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Je vous ai déjà donné tout ce que je pouvais aujourd’hui. Asseyez-vous au moins. »"
+        },
+        {
+          "condition": {
+            "var": "soins_ysilde_j4",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Elle ouvre sa boîte de remèdes.\n« Voyons un peu dans quel état vous revenez. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "La laisser me soigner.",
+          "next": "i2_mur_soir",
+          "condition": {
+            "var": "soins_ysilde_j4",
+            "op": "eq",
+            "value": 0
+          },
+          "hint": "Tous les PV · soin du jour",
+          "effects": [
+            {
+              "op": "set",
+              "var": "soins_ysilde_j4",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "pv",
+              "value": 1,
+              "max_var": "pv_max",
+              "fraction_of_max": true
+            }
+          ]
+        },
+        {
+          "text": "Passer à table.",
+          "next": "i2_mur_soir"
+        }
+      ]
+    },
+    {
+      "id": "i2_mur_soir",
+      "heading": "",
+      "text": [
+        "À côté de la fiche d’Aubin, vous remarquez un bout de papier jauni, épinglé à part.\nIsolde Veyr\nElle m’a donné une vie.\nJe lui en dois une.",
+        {
+          "condition": {
+            "var": "entretien_veyr",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Gaspard m’a parlé du premier tirage. »\n« J’avais dix-neuf ans, dit Ysilde. C’est moi qu’ils avaient choisie. »"
+        },
+        {
+          "condition": {
+            "var": "entretien_veyr",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Qu’est-ce que vous lui devez ? »\n« Ma place ici. J’avais dix-neuf ans quand on a tiré mon nom pour le clocher de Karn. Isolde a découvert que c’était truqué. Elle les a fait recommencer. C’est son nom qui est sorti. »"
+        },
+        "Ysilde reprend son pilon.\n« Ça fait vingt-sept ans qu’elle garde les morts à ma place. »"
+      ],
+      "choices": [
+        {
+          "text": "« Et aujourd’hui, vous pourriez prendre sa place ? »",
+          "next": "i2_dette"
+        },
+        {
+          "text": "Parler de la bibliothèque.",
+          "next": "i2_bilan_veyr"
+        }
+      ]
+    },
+    {
+      "id": "i2_dette",
+      "heading": "",
+      "text": "Le pilon s’immobilise.\n« Vous pensez que je me suis jamais posé la question ? »\nElle regarde le vieux papier.\n« À dix-neuf ans, j’étais terrifiée. J’en ai quarante-six aujourd’hui. »\n« Et ? »\n« Je suis toujours terrifiée. »\nElle passe un doigt sur le bord du mortier.\n« Isolde a refusé qu’on m’enferme dans ce clocher. Je crois pas qu’elle apprécierait beaucoup que j’y entre pour lui faire plaisir. »\nElle reprend son pilon.\n« Alors j’essaie de lui rendre sa vie. C’est nettement plus compliqué. »",
+      "choices": [
+        {
+          "text": "Lui raconter la visite au manoir.",
+          "next": "i2_bilan_veyr"
+        }
+      ]
+    },
+    {
+      "id": "i2_bilan_veyr",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous posez le grand livre sur la table. Ysilde se lave les mains avant d’y toucher.\n« Vous les avez tous ? »\n« Les gens de Karn ? Mille huit cent quarante-deux noms. Même les enfants. »\nYsilde tourne les pages. À côté du nom de chaque famille, la liste des biens. En face, celui qui en a hérité.\n« C’est drôle, dit-elle. »\n« Quoi donc ? »\n« À peu de chose près, c’est encore le plan des terres de Brumeval. »\nÀ la fin, une autre main a dressé l’inventaire des réserves emportées hors de Karn.\n« Qu’est-ce qui a tué tous ces gens ? »\n« Une épidémie, dit Ysilde. On leur a demandé de rester chez eux et d’attendre le remède. »\n« Et il est arrivé quand ? »\nElle tourne la page."
+        },
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Et les comptes ? » demande Ysilde.\n« Ils sont restés chez les Veyr. »\nElle se rassoit. Vous lui racontez ce que le garde vous a dit du clerc et de son départ précipité.\n« S’il travaille pour le conseil, dit-elle, il a peut-être lu la même chose qu’Éléonore. »\nVous repensez à Mortemer qui vous attendait au bout de la rue.\n« Il avait l’air de savoir exactement qui chercher. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Examiner les réserves.",
+          "next": "i2_recette",
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Revenir à Éléonore.",
+          "next": "i2_parole_soir",
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "i2_recette",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/remede.png",
+      "heading": "",
+      "text": "Au début, des sacs de farine. Ensuite, des couvertures, du savon. Puis une page entière de fioles.\nRéserves du dispensaire de Karn. Sorties par le passage de service. À conserver pour l’usage des familles fondatrices.\nSous la liste, la recette du remède.\n« Ils l’avaient donc, dites-vous. Et ils sont partis avec. »\nYsilde relit la page.\n« C’est pas possible. »\nElle ouvre un placard et pose une petite fiole sur la table.\n« J’en ai donné à Lise la semaine dernière. »\nElle tire le bouchon. Une odeur amère vous prend à la gorge.\n« Ma mère m’a appris à le préparer. La sienne le lui avait appris avant elle. »",
+      "choices": [
+        {
+          "text": "« C’est la même recette ? »",
+          "next": "i2_flacon"
+        }
+      ]
+    },
+    {
+      "id": "i2_flacon",
+      "heading": "",
+      "text": "« Jusqu’à la dernière goutte. »\nYsilde regarde le fond du flacon.\n« Par les dieux… Ça fait trois cents ans qu’on se soigne avec ça. »\nElle le rebouche et le pousse vers vous.\n« Emportez-le. »\n« Vous pensez que ça peut encore servir à quelqu’un ? »\n« Je sais pas. Mais s’il y a encore quelqu’un là-haut pour le réclamer, j’aimerais bien qu’on lui réponde autre chose que demain. »",
+      "choices": [
+        {
+          "text": "Emporter la fiole.",
+          "next": "i2_parole_soir",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fiole_ysilde",
+              "value": 1
+            }
+          ],
+          "hint": "Remède de Karn · objet de quête"
+        },
+        {
+          "text": "La laisser à Ysilde.",
+          "next": "i2_laisser_fiole"
+        }
+      ]
+    },
+    {
+      "id": "i2_laisser_fiole",
+      "heading": "",
+      "text": "« Vous en aurez plus besoin que moi », dites-vous.\nYsilde montre le placard du menton. Derrière la porte entrouverte, vous distinguez une rangée de flacons identiques.\n« Vous êtes sûr de vouloir monter là-haut les mains vides ? »\nLa petite fiole est toujours à portée de votre main.",
+      "choices": [
+        {
+          "text": "La glisser dans mon sac.",
+          "next": "i2_parole_soir",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fiole_ysilde",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "La laisser ici.",
+          "next": "i2_parole_soir",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fiole_refusee",
+              "value": 1
+            }
+          ],
+          "hint": "Vous partirez sans le remède de Karn."
+        }
+      ]
+    },
+    {
+      "id": "i2_parole_soir",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "promesse_ysilde",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Hier matin, dit Ysilde, vous m’avez promis que vous demanderiez à Éléonore ce qu’elle voulait. »\n« Je m’en souviens. »\n« Moi aussi. »\nElle pose sur la table la boîte en fer où elle range ses lettres.\n« Elle est partie pour Karn. Elle voulait retrouver sa mère et faire revenir ceux qui étaient déjà partis. »\n« Et vous l’avez laissée y aller seule ? »\n« Vous essayerez de lui faire changer d’avis. Vous me direz comment vous vous en êtes sorti. »"
+        },
+        {
+          "condition": {
+            "var": "promesse_ysilde",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Vous allez enfin me dire où est Éléonore ? »\n« Si je vous le dis, vous me promettez de la laisser choisir ? »\n« Je vous ai déjà répondu. »\n« Alors moi aussi. »\nElle pousse la boîte en fer au fond de l’étagère.\nVous avez vu les hommes du doyen prendre la route des ruines. Et vous savez où reprendre la piste d’Aubin. Demain, vous irez à Karn."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Lire le dernier message.",
+          "next": "i2_dernier_mot",
+          "effects": [
+            {
+              "op": "set",
+              "var": "destination_confirmee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "promesse_ysilde",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Préparer le départ.",
+          "next": "i2_six_noms",
+          "condition": {
+            "var": "promesse_ysilde",
+            "op": "eq",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "i2_dernier_mot",
+      "heading": "",
+      "text": "« Elle m’a laissé ça la veille de partir. »\nSous le mot d’Éléonore, un feuillet plus ancien. Un témoin y raconte avoir retrouvé un appelé à Karn. Il respirait encore.\nVous lisez les quelques lignes de la fille de Gaspard.\nIls sont peut-être encore vivants. Si c’est vrai, je peux encore faire quelque chose.\nSi c’est faux…\nJe préfère le découvrir moi-même.\nYsilde reprend le feuillet.\n« Elle avait déjà son sac sur le dos quand elle m’a demandé si je pensais qu’elle devait y aller. »",
+      "choices": [
+        {
+          "text": "Sortir le carnet.",
+          "next": "i2_six_noms"
+        }
+      ]
+    },
+    {
+      "id": "i2_six_noms",
+      "heading": "",
+      "text": [
+        "Vous regardez les fiches au mur.\n« Quand Éléonore est partie, il y en avait combien ? » demandez-vous.\n« Dix. On a accroché la dixième fiche ensemble. »\nVous ouvrez votre carnet sur une page blanche. Ysilde vous dicte les six noms qui manquaient à Éléonore.\nHugues. Mathilde. Germain.\nAnselme. Perrine. Aubin.\n« Six », dites-vous.\n« Pour l’instant. »",
+        {
+          "condition": {
+            "var": "repere_aubin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Sous les noms, vous dessinez deux pierres et la branche qui marque la piste au col."
+        },
+        {
+          "condition": {
+            "var": "repere_aubin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Sous les noms, vous dessinez le rocher où vous avez perdu la trace d’Aubin. Il faudra reprendre la piste de jour."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Préparer la paillasse.",
+          "next": "i2_ligne_vide",
+          "effects": [
+            {
+              "op": "set",
+              "var": "noms_copies",
+              "value": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_ligne_vide",
+      "heading": "",
+      "text": "Cette nuit, la première cloche vous réveille. À la seconde, vous entendez Ysilde remuer dans son lit.\nVous attendez un cri du côté de la rivière.\nRien.\nQuand vous rallumez la bougie, Ysilde est déjà debout. Elle prend un carré de papier sous le mortier.\n« Vous allez écrire quoi ? » demandez-vous.\n« La date. »\nElle trempe votre plume dans l’encrier, écrit la date et vous rend la plume.\nDans votre carnet, sous le nom d’Aubin, vous laissez une ligne vide.",
+      "choices": [
+        {
+          "text": "Terminer le chapitre.",
+          "next": "i1_suite_marche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "nuit_17",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -94,7 +94,7 @@ Ces états dépendent uniquement des PV restants. Ils peuvent modifier les passa
 | Potion de soin | 15 PV | 12 couronnes |
 | Soins chez Ysilde | Retour au maximum | Gratuit, une fois par jour du récit |
 
-Au jour 4, la visite de retour après le combat des loups propose le soin d’Ysilde, même en cas de fuite ou de défaite. Une acceptation fixe `soins_ysilde_j4` à 1. Le retour après la patrouille devra respecter cet état. Les grilles affichent les PV, les potions et le risque de combats successifs. Le garde et la patrouille restent à intégrer et à tester ensemble.
+Au jour 4, la visite de retour après le combat des loups propose le soin d’Ysilde, même en cas de fuite ou de défaite. Une acceptation fixe `soins_ysilde_j4` à 1. Le retour après la patrouille respecte cet état. Les grilles affichent les PV, les potions et le risque de combats successifs. La défaite contre le garde ramène chez Gaspard. Face aux deux hommes de Mortemer, on peut mentir (Éloquence 12), payer huit couronnes, combattre ou les laisser passer. Une fuite ou une défaite leur donne aussi de l’avance.
 
 Les soins ne dépassent jamais les PV maximum. Le repos suit le calendrier du récit. Le joueur ne peut pas ajouter de nuit pour récupérer davantage de PV.
 
@@ -329,7 +329,7 @@ Un adversaire qui possède strictement moins de 30 % de ses PV maximum est plus 
 | Confrontation | Présenter les preuves obtenues auprès du prisonnier. |
 | Confiance | Avoir gagné la confiance de Gaspard. |
 
-Les six voies donnent le même document. Retenir la manière dont le chasseur l’a obtenu pour adapter les réactions ultérieures de Gaspard. La négociation, les preuves et la confiance suffisent sans jet supplémentaire.
+Les six voies donnent le même document. Dans la version jouable, les trois jets ont un seuil de 12. La copie de l’ordre suffit comme preuve. Parler du garçon sans avoir copié l’ordre peut révéler le brouillon, mais ne donne pas le registre. Retenir la manière dont le chasseur l’a obtenu pour adapter les réactions ultérieures de Gaspard. La négociation, les preuves et la confiance suffisent sans jet supplémentaire.
 
 Le joueur peut quitter le manoir sans le registre et poursuivre l’aventure. Dans ce cas, il ne pourra pas restituer les 1 842 noms et la fin « Le poids de la vérité » sera inaccessible.
 

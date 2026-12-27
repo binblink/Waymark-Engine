@@ -245,17 +245,17 @@ Vous revoyez Berthe, les yeux fermés, qui attendait que ça revienne.
 
 ## L’invitation
 
-« Vous dormirez ici ce soir », décide Ysilde.
+« Vous dormirez ici », décide Ysilde.
 
 « C’est une invitation ? »
 
-« C’est une mesure de précaution. Les invitations, je les réserve aux gens que j’apprécie. »
+« Une précaution. Les invitations, je les réserve aux gens que j’apprécie. »
 
-Elle vous fait tirer une paillasse de dessous son lit. Vous la redressez contre le mur. Une douzaine de petits papiers se soulèvent dans le courant d’air.
+Vous tirez la paillasse de sous son lit et la redressez contre le mur.
 
 « Pas là ! »
 
-Vous rattrapez de justesse une feuille qui se détache. Vous connaissez le nom écrit en haut.
+Les papiers se soulèvent. Vous en rattrapez un au vol.
 
 Anselme. Apothicaire.
 

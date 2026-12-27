@@ -328,6 +328,8 @@ Il vous en tend une. Le cuir du talon est percé de part en part.
 
 « Regardez les deux autres. »
 
+## Les talons
+
 Les mêmes trous, au même endroit.
 
 « Des loups ? » demandez-vous.
@@ -377,6 +379,8 @@ Avant le pont, vous tournez à gauche. La brouette d’Aubin est renversée au b
 Le fossoyeur est à genoux devant une grille. Sa corde passe par-dessus la grille, dans l’ouverture entre le fer et la voûte.
 
 « La femme à la brouette a glissé dans le conduit. J’arrive à lui tenir la tête hors de l’eau, mais elle est coincée. »
+
+## La grille
 
 Un coup d’eau secoue la grille.
 

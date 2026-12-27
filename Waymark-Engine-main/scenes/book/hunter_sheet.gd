@@ -102,7 +102,7 @@ func draw_section() -> void:
 					items.append(quests[key])
 			var list := RichTextLabel.new()
 			place(list,875,505,440,184)
-			list.add_theme_font_size_override("normal_font_size",25)
+			list.add_theme_font_size_override("normal_font_size",21 if items.size()>5 else 25)
 			list.add_theme_color_override("default_color",INK)
 			list.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			list.text = "\n".join(items) if items.size() else "Aucun objet de quête."

@@ -193,6 +193,8 @@ Le garçon se lève si vite que le bol se renverse.
 
 « Elle passe ses matinées à engueuler les gardes. »
 
+## Le banc
+
 Il baisse la tête. Vous croyez d’abord qu’il pleure.
 
 « Elle a fait pareil quand j’ai eu la fièvre. Elle a passé trois jours à engueuler le médecin. »

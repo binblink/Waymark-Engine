@@ -220,6 +220,8 @@
     },
     {
       "id": "i2_chemise_bleue",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/cellule.png",
       "heading": "",
       "text": [
         {
@@ -238,8 +240,14 @@
           },
           "text": "Vous demandez à Aldren de vous laisser seuls. Vous attendez de l’entendre remonter avant de pousser la porte."
         },
-        "La chemise est bleue. Un bouton manque au col, un autre au poignet gauche.\n« Votre mère m’a parlé de vous. »\nLe garçon se lève si vite que le bol se renverse.\n« Elle va bien ? »\n« Elle passe ses matinées à engueuler les gardes. »\nIl baisse la tête. Vous croyez d’abord qu’il pleure.\n« Elle a fait pareil quand j’ai eu la fièvre. Elle a passé trois jours à engueuler le médecin. »\nIl essuie le banc avec sa manche et vous fait une place.\n« On lui a dit quoi ? »\n« Que les cloches vous avaient pris. »"
+        "La chemise est bleue. Un bouton manque au col, un autre au poignet gauche.\n« Votre mère m’a parlé de vous. »\nLe garçon se lève si vite que le bol se renverse.\n« Elle va bien ? »\n« Elle passe ses matinées à engueuler les gardes. »"
       ],
+      "next": "i2_banc"
+    },
+    {
+      "id": "i2_banc",
+      "heading": "",
+      "text": "Il baisse la tête. Vous croyez d’abord qu’il pleure.\n« Elle a fait pareil quand j’ai eu la fièvre. Elle a passé trois jours à engueuler le médecin. »\nIl essuie le banc avec sa manche et vous fait une place.\n« On lui a dit quoi ? »\n« Que les cloches vous avaient pris. »",
       "choices": [
         {
           "text": "Lui demander pourquoi on le garde ici.",

@@ -163,6 +163,14 @@
           },
           "text": "« Il dit qu’Isolde est vivante. Là-haut, à Karn. Vous le saviez ? » demandez-vous.\nYsilde reprend sa cuillère.\n« Oui. »\n« Et Éléonore ? Elle est partie retrouver sa mère ? »\n« Mangez. Ça va refroidir. »"
         },
+        {
+          "condition": {
+            "var": "rencontre_garcon",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Et Éléonore, toujours rien ? » demandez-vous.\nYsilde regarde la porte.\n« Si elle avait trouvé ce qu’elle cherchait, elle serait déjà revenue. »"
+        },
         "Après le souper, elle tire la paillasse de dessous le lit et ouvre sa boîte de remèdes."
       ],
       "choices": [
@@ -190,18 +198,20 @@
     {
       "id": "i2_vibration",
       "heading": "",
-      "text": "Cette nuit, vous attendez les cloches.\nVous avez posé le carnet ouvert près de votre tête. Au cas où, vous avez aussi préparé la plume.\nQuand la première sonne, vous êtes encore éveillé.\nLa seconde fait trembler l’eau dans la cuvette.\nSur le lit, Ysilde a les yeux ouverts. Elle attend, elle aussi.\nLa dernière vibration s’éteint.\nVous vous souvenez de la couturière. De la toile rouge d’Aubin. Du sourire de Perrine.\nVous soufflez la bougie.\nVous ignorez depuis combien de temps vous dormez quand un cri vous réveille.\n« Aubin ! Le pont n’est plus là ! »",
+      "text": "Cette nuit, vous attendez les cloches.\nVous avez posé le carnet ouvert près de votre tête. Au cas où, vous avez aussi préparé la plume.\nQuand la première sonne, vous êtes encore éveillé.\nLa seconde fait trembler l’eau dans la cuvette.\nSur le lit, Ysilde a les yeux ouverts. Elle attend, elle aussi.\nLa dernière vibration s’éteint.\nVous vous souvenez de la couturière. De la toile rouge d’Aubin. Du sourire de Perrine.\nVous soufflez la bougie.\nVous ignorez depuis combien de temps vous dormez quand un cri vous réveille.\n« Aubin ! Le pont n’est plus là ! »\nVous enfilez vos bottes sans les lacer et dévalez le chemin. Vous prenez la corde au passage.\nEn contrebas, une lanterne éclaire le pied d’un frêne. Colin est déjà dans l’eau.\nSur la rive du village, Aubin avance pieds nus sur ce qui reste du pont. Il tient une paire de souliers d’enfant à la main.\n« Aubin ! » hurle Colin.\nLe cordonnier fait un pas dans le vide.",
       "choices": [
         {
-          "text": "Courir vers la rivière.",
+          "text": "Attacher la corde.",
           "next": "i2_crue"
         }
       ]
     },
     {
       "id": "i2_crue",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/aubin_crue.png",
       "heading": "",
-      "text": "Vous enfilez vos bottes sans les lacer et dévalez le chemin. Vous prenez la corde au passage.\nEn contrebas, une lanterne éclaire le pied d’un frêne. Colin est déjà dans l’eau.\nSur la rive du village, Aubin avance pieds nus sur ce qui reste du pont. Il tient une paire de souliers d’enfant à la main.\n« Aubin ! » hurle Colin.\nLe cordonnier fait un pas dans le vide.\nVous nouez un bout de la corde au frêne. Quand vous relevez la tête, le courant a poussé Aubin de votre côté. Colin le rattrape à deux pas de la berge.\nL’eau lui monte jusqu’au menton. Il tient les souliers à bout de bras, au-dessus de l’eau.",
+      "text": "Vous nouez la corde au frêne. Le courant pousse Aubin de votre côté. Colin le rattrape près de la berge.\nL’eau monte au menton d’Aubin. Il tient les souliers à bout de bras, au-dessus de l’eau.",
       "choices": [
         {
           "text": "Lancer la corde à Colin.",
@@ -474,6 +484,11 @@
               "op": "set",
               "var": "fiche_aubin",
               "value": 1
+            },
+            {
+              "op": "set",
+              "var": "jour",
+              "value": 4
             }
           ]
         }

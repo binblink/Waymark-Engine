@@ -404,7 +404,7 @@
             "op": "eq",
             "value": 1
           },
-          "text": "Le marchand empoche vos six couronnes et vous laisse déplier l’original."
+          "text": "Le marchand empoche vos six couronnes. Vous dépliez le reçu sur le comptoir et gardez la main sur le bord du papier."
         },
         {
           "condition": {
@@ -412,7 +412,7 @@
             "op": "eq",
             "value": 1
           },
-          "text": "Vous ouvrez votre carnet à côté du sien."
+          "text": "Vous ouvrez votre carnet à côté du sien.\n« Le lampiste m’a montré le double. Vous voulez qu’on vérifie ensemble ? »\nLe marchand sort l’original et le pose à côté de la souche."
         },
         {
           "condition": {
@@ -429,16 +429,34 @@
               }
             ]
           },
-          "text": "« D’accord. Juste la date et le numéro. »\nLe marchand pose le reçu sur la souche. Pour vous cacher le montant, il couvre la signature du pouce."
+          "text": "« D’accord. Juste la date et le numéro. »\nIl pose le reçu à côté de la souche. Son pouce cache la signature."
         },
-        "Sur la souche, la garde a payé le jour de la livraison. Sur le reçu du conseil, le lendemain. Dans les deux cas, le bon porte le numéro quarante-sept.\n« Une seule livraison, dites-vous. Et deux paiements. »\n« Vous voyez bien que le doyen… »\n« Montrez-moi qui a signé pour les encaisser. »\nLe marchand ne répond pas. Vous comparez les deux signatures.\nLa sienne, les deux fois.",
+        "Sur la souche, la garde a payé le jour de la livraison. Sur le reçu du conseil, le lendemain. Dans les deux cas, le bon porte le numéro quarante-sept.\n« Une seule livraison, dites-vous. Et deux paiements. »\n« Vous voyez bien que le doyen… »\n« Montrez-moi qui a signé pour les encaisser. »",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "recu_paye",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "copie_lampiste",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "Vous tapotez son pouce. Il le retire."
+        },
+        "Vous comparez les deux signatures. La sienne, les deux fois.",
         {
           "condition": {
             "var": "recu_paye",
             "op": "eq",
             "value": 1
           },
-          "text": "« Rendez-moi mes six couronnes. »\n« Vous avez payé pour voir le reçu. Vous l’avez vu. »\nVous lui rendez le papier."
+          "text": "« Rendez-moi mes six couronnes. »\n« Vous avez payé pour voir le reçu. Vous l’avez vu. »"
         },
         "Le marchand baisse la voix.\n« Quatre couronnes pour oublier ce que vous avez vu. »"
       ],
@@ -467,7 +485,17 @@
     {
       "id": "i2_sergent",
       "heading": "",
-      "text": "Le sergent compte les pièces sur le comptoir. Il en repousse une du bout de l’ongle.\n« Celle-là, elle est rognée. »\nLe marchand la remplace.\n« Je vais avoir besoin d’un reçu », dit-il.\nLe sergent cesse de compter.\n« Vous êtes sûr ? »",
+      "text": [
+        {
+          "condition": {
+            "var": "recu_paye",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous tendez le reçu au sergent dès qu’il arrive."
+        },
+        "Le sergent compte les pièces sur le comptoir. Il en repousse une du bout de l’ongle.\n« Celle-là, elle est rognée. »\nLe marchand la remplace.\n« Je vais avoir besoin d’un reçu », dit-il.\nLe sergent cesse de compter.\n« Vous êtes sûr ? »"
+      ],
       "choices": [
         {
           "text": "Revenir au puits.",
@@ -485,7 +513,25 @@
     {
       "id": "i2_familles",
       "heading": "",
-      "text": "Le marchand roule un tonnelet sur la place. Vous allez chercher le lampiste.\n« Vous pouvez rester le temps qu’il soit vide ? »\n« Si vous me trouvez une chaise. »\nUne femme vient avec une lampe. Une autre apporte une bouteille et un entonnoir. Quand vous repassez devant l’étal, le lampiste est assis sur le tonnelet vide. Il a gardé l’entonnoir.",
+      "text": [
+        {
+          "condition": {
+            "var": "recu_paye",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Le marchand roule un tonnelet sur la place. Alors seulement, vous lui rendez le reçu."
+        },
+        {
+          "condition": {
+            "var": "recu_paye",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Le marchand roule un tonnelet sur la place."
+        },
+        "Vous allez chercher le lampiste.\n« Vous pouvez rester le temps qu’il soit vide ? »\n« Si vous me trouvez une chaise. »\nUne femme vient avec une lampe. Une autre apporte une bouteille et un entonnoir. Quand vous repassez devant l’étal, le lampiste est assis sur le tonnelet vide. Il a gardé l’entonnoir."
+      ],
       "choices": [
         {
           "text": "Revenir au puits.",
@@ -503,7 +549,25 @@
     {
       "id": "i2_silence_huile",
       "heading": "",
-      "text": "Vous tendez la main. Le marchand y compte quatre couronnes.\n« Et le reçu ? » demandez-vous.\nIl le déchire en petits morceaux, puis s’en sert pour caler le pied de sa balance.\nVous le regardez ranger ses mèches et fermer sa caisse. Il a fini sa journée.",
+      "text": [
+        {
+          "condition": {
+            "var": "recu_paye",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Le marchand vous compte quatre couronnes. Vous lui rendez le reçu."
+        },
+        {
+          "condition": {
+            "var": "recu_paye",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous tendez la main. Le marchand y compte quatre couronnes."
+        },
+        "« Et le reçu ? » demandez-vous.\nIl le déchire en petits morceaux, puis s’en sert pour caler le pied de sa balance.\nVous le regardez ranger ses mèches et fermer sa caisse. Il a fini sa journée."
+      ],
       "choices": [
         {
           "text": "Revenir au puits.",
@@ -1056,12 +1120,32 @@
     },
     {
       "id": "i2_grilles",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/grilles.png",
       "heading": "",
-      "text": "À travers les barreaux, vous apercevez une file de caisses ouvertes. Des livres, par dizaines. Sur la plus proche, quelqu’un a écrit à la craie « à vendre ».\n« Vous venez pour l’inventaire ? » demande le garde.\n« C’est encore possible ? »\n« Le clerc a fini ce matin. Parti comme un voleur, d’ailleurs. »\n« Il manquait quelque chose ? »\n« Quand il manque quelque chose, il reste jusqu’à ce qu’on le retrouve. »\nLe garde regarde les caisses.\n« Là, j’ai comme l’impression qu’il a trouvé. »",
+      "text": "À travers les barreaux, vous apercevez une file de caisses ouvertes. Des livres, par dizaines. Sur le côté de l’une d’elles, on a écrit à la craie « à vendre ».\n« Vous venez pour l’inventaire ? » demande le garde.\n« C’est encore possible ? »\n« Le clerc a fini ce matin. Parti comme un voleur, d’ailleurs. »\n« Il manquait quelque chose ? »\n« Quand il manque quelque chose, il reste jusqu’à ce qu’on le retrouve. »\nLe garde regarde les caisses.\n« Là, j’ai comme l’impression qu’il a trouvé. »",
       "choices": [
         {
-          "text": "Terminer l’extrait.",
-          "next": "i1_suite_marche"
+          "text": "Demander à voir Gaspard.",
+          "next": "i2_salon",
+          "effects": [
+            {
+              "op": "set",
+              "var": "jour",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "text": "Chercher une autre entrée.",
+          "next": "i2_livraison",
+          "effects": [
+            {
+              "op": "set",
+              "var": "jour",
+              "value": 4
+            }
+          ]
         }
       ]
     }

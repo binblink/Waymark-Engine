@@ -76,6 +76,12 @@ Pour la distribution, utiliser uniquement des ressources Godot de confiance. Les
 
 Dans le lanceur F6, **Jour 4 · chez Ysilde** reprend au réveil. **Jour 4 · avant les grilles** donne accès aux deux détours dans l’ordre souhaité. Trois raccourcis permettent de vérifier des variantes précises. **Lise · fouille après l’évasion** combine la libération du garçon et la perte de la malle devant les hommes du péage. **Le col · les pieds nus** reprend après un pistage réussi. **Le reçu · six couronnes** reprend après paiement. **Les deux loups · combat** simule le choix de combattre sur le sentier. Les soins facultatifs au retour consomment le soin du jour. **Vers le manoir** permet de vérifier les ressources et de revenir au marché avant de confirmer.
 
+### Du manoir à la nuit 17
+
+Dans Tester_Karn, **Jour 4 · les grilles du manoir** donne le choix des deux entrées. **Le registre · négociation** permet de comparer les offres. **Le garde des Veyr · combat** et **La patrouille · combat** lancent les duels directement. Pour tester leurs conséquences à la suite, partir des grilles. **Le retour chez Ysilde** et **Nuit 17 · la ligne vide** reprennent au refuge.
+
+Pour vérifier les variantes sans rejouer les premiers jours, lancer `godot --headless --path . res://tests/detours_test.tscn -- --manoir` depuis le dossier du projet.
+
 ### Nom des adversaires en groupe
 
 Dans `combat.d20`, avec `leader_portrait` activé, définir `group_singular` et `group_plural` pour personnaliser le nombre d’adversaires encore debout. La ruelle utilise « pillard » et « pillards ». Par défaut, le péage conserve « bandit » et « bandits ».

@@ -10,21 +10,21 @@ Au pied des marches, la couturière attend la relève.
 
 Elle vous aperçoit et lève la main.
 
-Vous lui faites signe que non.
+Vous lui faites signe que non. Vous détestez déjà ce geste.
 
 Elle reprend sa place.
 
-Vous détestez déjà ce geste.
+## Le perron de Lise
 
-Dans la ruelle qui longe les étals jaunes, deux hommes descendent une malle. Celui qui marche à reculons rate une marche. Le couvercle s’ouvre un peu. Une bourse glisse entre deux chemises.
+Derrière les étals jaunes, deux hommes descendent une malle. L’un trébuche. Le couvercle se soulève. Une bourse glisse entre deux chemises.
 
 « Doucement avec ça ! » crie un vieux à la fenêtre d’en face.
 
-« C’est à qui ? » lui demandez-vous.
+« À qui est la malle ? »
 
-« À la boulangère. C’est chez elle, là. »
+« À la boulangère. Elle vit là. »
 
-L’homme sur le perron pousse la porte du pied.
+Sur le perron, l’autre ferme la porte du pied.
 
 - M’arrêter devant la maison de Lise. → Les déménageurs
 - Poursuivre mon chemin. (Les deux hommes repartiront avec la malle.) → Brumeval, jour 3

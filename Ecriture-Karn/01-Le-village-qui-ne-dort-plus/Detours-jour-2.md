@@ -343,6 +343,8 @@ L’apprentie ne lève même pas la tête.
 
 Deux clients attendent devant l’enclume. L’un tient un gond cassé dans chaque main. L’autre, un muletier, porte un sac de vieux clous.
 
+### Les deux commandes
+
 « Le fer devait arriver hier, explique l’apprentie. On a de quoi faire une commande. »
 
 « Alors faites la mienne », dit le muletier. « J’ai payé d’avance. »

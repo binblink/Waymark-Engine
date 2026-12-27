@@ -1,9 +1,19 @@
 {
   "scenes": [
     {
-      "id": "i2_perron",
+      "id": "i2_releve_poste",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/releve_couturiere.png",
       "heading": "",
-      "text": "Au pied des marches, la couturière attend la relève.\nElle vous aperçoit et lève la main.\nVous lui faites signe que non.\nElle reprend sa place.\nVous détestez déjà ce geste.\nDans la ruelle qui longe les étals jaunes, deux hommes descendent une malle. Celui qui marche à reculons rate une marche. Le couvercle s’ouvre un peu. Une bourse glisse entre deux chemises.\n« Doucement avec ça ! » crie un vieux à la fenêtre d’en face.\n« C’est à qui ? » lui demandez-vous.\n« À la boulangère. C’est chez elle, là. »\nL’homme sur le perron pousse la porte du pied.",
+      "text": "Au pied des marches, la couturière attend la relève.\nElle vous aperçoit et lève la main.\nVous lui faites signe que non. Vous détestez déjà ce geste.\nElle reprend sa place.",
+      "next": "i2_perron"
+    },
+    {
+      "id": "i2_perron",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/malle.png",
+      "heading": "",
+      "text": "Derrière les étals jaunes, deux hommes descendent une malle. L’un trébuche. Le couvercle se soulève. Une bourse glisse entre deux chemises.\n« Doucement avec ça ! » crie un vieux à la fenêtre d’en face.\n« À qui est la malle ? »\n« À la boulangère. Elle vit là. »\nSur le perron, l’autre ferme la porte du pied.",
       "choices": [
         {
           "text": "M’arrêter devant la maison de Lise.",

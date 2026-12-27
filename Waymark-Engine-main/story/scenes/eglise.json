@@ -23,7 +23,7 @@
         },
         {
           "text": "« Je peux aller voir ? »",
-          "next": "i1_cloche",
+          "next": "i1_etriers",
           "effects": [
             {
               "op": "set",
@@ -38,6 +38,14 @@
           ]
         }
       ]
+    },
+    {
+      "id": "i1_etriers",
+      "heading": "",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/clocher.png",
+      "text": "Aldren vous indique un escalier dans l’épaisseur du mur.\nEn haut, il faut vous baisser pour passer sous la poutre. Il reste deux étriers de fer, assez grands pour y passer le poing. La pluie entre par la baie et tombe sur les marches.",
+      "next": "i1_cloche"
     },
     {
       "id": "i1_cloche",
@@ -57,7 +65,7 @@
             "op": "eq",
             "value": 1
           },
-          "text": "Aldren vous indique un escalier dans l’épaisseur du mur.\nEn haut, il faut vous baisser pour passer sous la poutre. Il reste deux étriers de fer, assez grands pour y passer le poing. La pluie entre par la baie et tombe sur les marches.\nÀ votre retour, le prêtre vous tend un linge.\n« Pour vos bottes. J’ai déjà eu un bras cassé dans cet escalier. »"
+          "text": "À votre retour, le prêtre vous tend un linge.\n« Pour vos bottes. J’ai déjà eu un bras cassé dans cet escalier. »"
         },
         "« Alors les deux que j’ai entendues, elles sont où ? » demandez-vous.\n« Si vous les trouvez, venez me le dire. »",
         {
