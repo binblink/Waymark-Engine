@@ -94,6 +94,8 @@ Ces états dépendent uniquement des PV restants. Ils peuvent modifier les passa
 | Potion de soin | 15 PV | 12 couronnes |
 | Soins chez Ysilde | Retour au maximum | Gratuit, une fois par jour du récit |
 
+Au jour 4, la visite de retour après le combat des loups propose le soin d’Ysilde, même en cas de fuite ou de défaite. Une acceptation fixe `soins_ysilde_j4` à 1. Le retour après la patrouille devra respecter cet état. Les grilles affichent les PV, les potions et le risque de combats successifs. Le garde et la patrouille restent à intégrer et à tester ensemble.
+
 Les soins ne dépassent jamais les PV maximum. Le repos suit le calendrier du récit. Le joueur ne peut pas ajouter de nuit pour récupérer davantage de PV.
 
 Le chasseur transporte au maximum trois potions de soin. En combat, boire une potion consomme un tour d’action. La fiole destinée aux malades de Karn reste un objet de quête distinct, hors de cette limite.

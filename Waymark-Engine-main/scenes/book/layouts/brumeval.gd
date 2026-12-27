@@ -24,6 +24,7 @@ const GATE := [
 		Vector2(1405,264),Vector2(1387,249)]
 ]
 const ROUTES := {
+	"i2_huile":[SQUARE],
 	"i2_aubin":[[MARKET,Vector2(601,550),Vector2(589,536),Vector2(598,516),Vector2(600,485),Vector2(613,461)]],
 	"i2_lavoir":[SQUARE,RIVER + [Vector2(1253,531),Vector2(1268,512),Vector2(1270,483),Vector2(1291,463),Vector2(1332,446),Vector2(1347,432),Vector2(1358,413),Vector2(1377,403)]],
 	"i2_fin_visites":[[MARKET,Vector2(616,579),Vector2(643,612),Vector2(678,635),
@@ -81,13 +82,25 @@ func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 	pen.draw.connect(_ornaments)
 	add_child(pen)
 	_label("Brumeval",Vector2(260,82),Vector2(260,62),skin.font_bold,48,INK)
+	var fourth := actions.has("i2_hauteurs")
 	var third := actions.has("i2_fin_visites")
 	var day := "JOUR  II   ·   SOIR" if state.get("soir_annonce",0) else "JOUR  II"
-	_label("JOUR  III" if third else day,Vector2(273,139),Vector2(230,30),skin.font_bold,19,RED)
+	_label("JOUR  IV" if fourth else ("JOUR  III" if third else day),Vector2(273,139),Vector2(230,30),skin.font_bold,19,RED)
 	note = _label("",Vector2(265,657),Vector2(496,104),HAND,30,RED)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	go = _button("",Vector2(847,667),Vector2(475,55),26)
 	go.pressed.connect(func(): travel.emit(actions[selected]))
+	if fourth:
+		_pin("i2_hauteurs","Vers les Veyr",Vector2(510,212),"Monter au parvis, puis longer l’église. Chercher dans la bibliothèque.")
+		_pin("i2_huile","Étal jaune",Vector2(757,330),"Le marchand veut me vendre un reçu du conseil.","J’en ai fini avec le marchand.")
+		_pin("i2_enclos","Vers le gué",Vector2(960,605),"Passer la porte sud. Les bergers offrent douze couronnes pour deux loups.","J’ai rendu les sonnailles." if state.get("sort_loups","") == "abandon" else "De retour du sentier des bergers.")
+		_pin("post","Poste de garde",Vector2(945,175),"La couturière est revenue à la relève.")
+		_pin("i2_aubin","Atelier d’Aubin",Vector2(544,301),"Le dernier clou qu’il a planté tient l’avis de prime.")
+		for destination in ["i2_huile","i2_enclos","i2_hauteurs"]:
+			if actions.has(destination):
+				_select(destination)
+				break
+		return
 	if third:
 		_day_three(state)
 		return
@@ -187,7 +200,7 @@ func _select(key: String) -> void:
 	_update()
 	strokes.clear()
 	length = 0.0
-	var route = {"i1_derniere":"inn","i2_moulin":"i1_moulin","i2_plateau":"i1_parvis"}.get(key,key)
+	var route = {"i2_enclos":"i2_fin_visites","i2_hauteurs":"i1_parvis","i1_derniere":"inn","i2_moulin":"i1_moulin","i2_plateau":"i1_parvis"}.get(key,key)
 	for section in ROUTES[route]:
 		var line := PackedVector2Array()
 		for point in section:

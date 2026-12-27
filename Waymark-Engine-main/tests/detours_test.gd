@@ -21,7 +21,7 @@ func play(path: String) -> void:
 		var target: String = prefix+step.get_slice("/",0)
 		var face := int(step.get_slice("/",1))
 		var id: String = story.get_current_scene_id()
-		if id == prefix+"carte":
+		if id in [prefix+"carte","i2_carte_quatre"]:
 			var atlas = layout._atlas
 			if not atlas.actions.has(target):
 				check(false,"Destination absente "+target)
@@ -52,11 +52,15 @@ func play(path: String) -> void:
 			check(false,"Attendu "+target)
 			return
 		visited[target] = true
-		if target in ["i1_bandits","i2_pillards",prefix+"carte"]:
+		if target in ["i1_bandits","i2_pillards","i2_meute","i2_carte_quatre",prefix+"carte"]:
 			continue
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var spread = layout._spread
+		if target == "i2_double_paie":
+			check(page_text().contains("Rendez-moi mes six couronnes") == bool(story.vars.get("recu_paye",0)),"Réclamation après paiement")
+		if target == "i2_enclos":
+			check(page_text().contains("Ceux de la nuit"),"Témoignage des bergers")
 		if target == "i1_refus_route":
 			check(not spread._body.get_parsed_text().begins_with("mains."), "Phrase des rênes coupée")
 		check(spread.continuation.is_empty(),"Suite inattendue")
@@ -189,6 +193,7 @@ func _ready() -> void:
 	await day_three()
 	await church()
 	await lise()
+	await day_four()
 	DirAccess.remove_absolute(story.session.file_path)
 	print("Détours, ",visited.size()," destinations, erreurs ",failures)
 	get_tree().quit(int(failures > 0))
@@ -254,7 +259,15 @@ func church() -> void:
 				check(story.get_current_scene_id()=="i2_carte" and not layout._atlas.actions.has("i2_plateau"),"Visite unique")
 				await play("fin_visites main")
 				check(page_text().contains("vous mentez"),"Mensonge après avoir entendu le garçon")
-				await play("abri")
+				await play("abri souper")
+				var dinner := page_text()
+				check(dinner.contains("fait sortir") == (i == 1),"Évasion racontée à Ysilde")
+				check(dinner.contains("laisser mourir") == (i in [2,3]),"Paroles du garçon resté en cellule")
+				if i != 0:
+					check(dinner.find("signature de Mortemer") < dinner.find("Isolde est vivante"),"Ordre avant Isolde")
+					check(dinner.find("Ça va refroidir") > dinner.find("retrouver sa mère"),"Ysilde clôt la conversation")
+				check(page_text().contains("Isolde est vivante") == (i != 0),"Isolde seulement après l’entretien")
+				check(page_text().contains("retrouver sa mère") == (i != 0),"Hypothèse sur Éléonore")
 				check(page_text().contains("signature de Mortemer") == copy,"Copie montrée uniquement si disponible")
 				check(page_text().contains("lu le nom de Perrine") == (i == 0),"Témoignage sans rencontre")
 	reset()
@@ -296,3 +309,81 @@ func lise() -> void:
 		var lost: bool = action in ["Fuite","défaite"]
 		await play("carte" if lost else "fournil carte")
 		check(story.vars.get("malle_lise") == ("perdue" if lost else "intacte"),"Combat et malle "+action)
+
+func day_four() -> void:
+	var starts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	base = starts.i2_matin_quatre
+	for i in 7:
+		reset()
+		story.vars.peage = "libre" if i in [3,5,6] else "couple"
+		story.vars.malle_lise = ["intacte","bourse","perdue","perdue",0,"perdue","perdue"][i]
+		story.vars.lise_ignoree = int(i==3)
+		story.vars.choix_garcon = ["libre","promesse","voyage",0,0,"libre",0][i]
+		story.vars.rencontre_garcon = int(i<3 or i==5)
+		story.vars.garcon_entendu = int(i==3)
+		story.vars.bottes_vues = i%2
+		await play("bibliotheque")
+		check(page_text().contains("Au clocher") == (i<3 or i==5),"Manoir selon le garçon")
+		await play("voiture")
+		check(page_text().contains("signalement") == (i in [2,5,6]),"Reconnaître les voleurs")
+		check(page_text().contains("hommes du péage") == (i in [5,6]),"Péage seulement après confrontation")
+		check(page_text().contains("banquettes") == (i in [0,5]),"Fouille après évasion")
+		check(page_text().contains("Deux épis") == (i==0),"Pain de Lise")
+		check(page_text().contains("ficelle") == (i==1),"Bourse perdue")
+		await play("marches_quatre")
+		check(page_text().contains("Pour trois") == (i in [0,5]),"La mère sait")
+		check(page_text().contains("Il me l’a dit") == (i in [0,5]),"Le mensonge expliqué")
+		check(page_text().contains("dans vos poches") == (i in [1,2,3]),"La mère ignore")
+		await play("prime carte_quatre")
+		check(story.vars.avis_loups==1,"Avis présent")
+		var journal := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i2_carte_quatre"))
+		check(journal.contains("Douze couronnes pour deux loups") and journal.contains("Elle le cache") == (i in [0,5]),"Carnet après la relève")
+	base = starts.i2_carte_quatre
+	var receipts := ["huile double_paie/0/0 sergent carte_quatre","huile double_paie/20/1 familles carte_quatre","huile prix_ferme/1 lampiste double_paie silence_huile carte_quatre","huile autre_client carte_quatre","huile prix_ferme/1 double_paie/0/0 familles carte_quatre","huile lampiste double_paie sergent carte_quatre"]
+	var wolves := ["enclos empreinte pistage/20 ronde","enclos empreinte vacarme/20","enclos empreinte roc_nu/1 glissade/1 ruisseau mousse ronde","enclos abandon_loups","enclos empreinte glissade/1 roc_nu/1 abandon_loups","enclos empreinte ruisseau mousse ronde"]
+	for i in receipts.size():
+		reset()
+		story.vars.couronnes = 6 if i!=2 else 0
+		story.vars.bottes_vues = i%2
+		var paths := [receipts[i],wolves[i]+" retour_loups carte_quatre"]
+		if i%2: paths.reverse()
+		for j in 2:
+			await play(paths[j])
+			check(layout._atlas.actions.size()==2-j,"Retrait sur la carte")
+			story.session._save()
+			check(story.session._load_save() and layout._atlas.actions.size()==2-j,"Reprise du jour 4")
+		var notes := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i2_carte_quatre"))
+		check(notes.contains("branche entre deux pierres") == (i==0),"Repère après pistage et reprise")
+		check(notes.contains("Le bon 47") == (i!=3) and notes.contains("sentier des bergers"),"Notes des préparatifs")
+		check(story.vars.couronnes==[0,6,4,6,0,6][i],"Prix et silence")
+		check(story.vars.get("sort_recu")==["garde","familles","silence","refus","familles","garde"][i],"Reçu")
+		check(story.vars.get("sort_loups")==["ronde","ecartes","ronde","abandon","abandon","ronde"][i],"Meute")
+		await play("hauteurs carte_quatre hauteurs grilles")
+	for route in ["roc_nu/1 glissade/1","glissade/1 roc_nu/1"]:
+		reset()
+		await play("enclos empreinte "+route)
+		check(story.vars.get("piste_ratee",0)==1 and story.vars.get("ressaut_rate",0)==1,"Deux jets épuisés")
+		for option in story._current_choices:
+			check(not option.has("roll"),"Aucun jet à répéter")
+		await play("ruisseau mousse ronde retour_loups carte_quatre")
+	for action in ["victoire","défaite","fuite"]:
+		reset()
+		var cash: int = story.vars.couronnes
+		await play("enclos empreinte meute")
+		var arena = game._combat_panel.hunter
+		var duel = arena.duel
+		check(duel.count_alive()==2 and duel.talks().is_empty(),"Meute sans dialogue")
+		if action == "fuite":
+			duel.resolve("Fuite",20)
+			arena.leave(duel.destination)
+		else:
+			if action == "victoire": duel.foe.pv = 0
+			else: story.vars.pv = 0
+			arena.end_duel()
+			story.select_choice(0)
+		await play("retour_loups")
+		check(story.vars.couronnes==cash+(12 if action=="victoire" else 0),"Prime conditionnelle")
+		check(story.vars.pv>0,"Survie au col")
+		await play("soins_quatre carte_quatre")
+		check(story.vars.pv==story.vars.pv_max and story.vars.soins_ysilde_j4==1,"Soins du jour 4")
+		check(not layout._atlas.actions.has("i2_enclos"),"Pas de deuxième chasse")

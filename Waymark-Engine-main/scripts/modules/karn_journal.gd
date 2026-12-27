@@ -129,21 +129,40 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 			if not left and not v.get("eglise_j3",0) and not v.get("visites_closes",0):
 				note += "\n\nRetourner voir Aldren."
 		result.append({"title":"Trois personnes", "text":note})
-	if v.get("bottes_vues",0):
+	if v.get("bottes_vues",0) and not v.get("avis_loups",0):
 		result.append({"title":"Chez Aubin", "text":"Trois bottes mordues au talon sur le sentier des bergers. Regarder demain si l’avis de prime est sur la porte."})
 	if v.get("echo_lavoir",0):
 		result.append({"title":"Au lavoir", "text":"« Ouvrez… pitié… »\n\nLa roue était arrêtée. La lavandière était déjà dehors."})
-	if v.has("malle_lise"):
+	if v.get("malle_lise","") is String and v.get("malle_lise","") in ["intacte","bourse","perdue"]:
 		var malle := {"intacte":"J’ai rapporté sa malle à Lise. Même la bourse y était.","bourse":"Lise a récupéré son tampon et sa malle. Les voleurs ont emporté la bourse.","perdue":"Deux hommes sont repartis avec la malle de Lise."}
-		result.append({"title":"Chez Lise","text":malle[v.malle_lise]})
+		result.append({"title":"Chez Lise","text":malle[v.malle_lise]+("\n\nElle est partie chez sa sœur." if v.get("lise_partie",0) else "")})
 	if v.get("garcon_entendu",0):
 		result.append({"title":"Sous l’église","text":"Le fils de la couturière est vivant. Je l’ai entendu derrière la porte. Mortemer a signé l’ordre de l’enfermer."})
 	if v.get("ordre_detention",0):
 		result.append({"title":"Copié sous l’église","text":"Garder le garçon sous clé. Porter son nom au relevé des disparus.\n\nThéobald de Mortemer"})
-	if v.get("choix_garcon","") != "":
+	if v.get("choix_garcon","") is String and not str(v.get("choix_garcon","")).is_empty():
 		var boy := {"libre":"Il est sorti. Il retrouvera sa mère ce soir.","promesse":"Je lui ai promis de chercher un autre moyen de faire taire les cloches.","voyage":"Il ira à Karn avec Aldren. Il s’est réservé le droit de refuser."}
+		if v.choix_garcon == "libre" and v.get("revu_mere",0):
+			boy.libre = "Il a retrouvé sa mère. Elle le cache chez une voisine et continue à réclamer des recherches."
 		result.append({"title":"Le refus","text":"Le fils de la couturière devait remplacer Isolde au clocher de Karn. Éléonore l’a averti.\n\n"+boy[v.choix_garcon]})
 	if v.get("rapport_gue",0):
 		var report := "Colin a noté mon nom dans son rapport." if v.get("aide_colin",0) else "Colin l’a tiré de l’eau seul. Il s’est blessé à la main."
 		result.append({"title":"Au gué","text":"On a perdu Aubin à la lisière. Pieds nus, avec des souliers d’enfant.\n\n"+report})
+	if v.get("jour_quatre",0):
+		result.append({"title":"Les Veyr","text":"Les papiers de Gaspard sur Karn sont dans sa bibliothèque. Qu’est-ce qu’Éléonore a trouvé là-bas ?"})
+	if v.get("avis_loups",0):
+		var trail := "Aubin a cloué l’avis avant de partir. Douze couronnes pour deux loups."
+		if v.get("piste_examinee",0):
+			trail = "À gauche une botte, à droite un pied nu. Les loups ont suivi ce marcheur. Aubin avait déjà les deux pieds nus."
+		if v.get("repere_aubin",0):
+			trail += "\n\nDeux pieds nus au col. Aubin ? J’ai coincé une branche entre deux pierres. Reprendre vers le nord."
+		var wolves := {"ronde":"Les bergers montent la garde au col.","ecartes":"Les sonnailles ont fait fuir les bêtes.","abattus":"Deux loups abattus. Douze couronnes.","abandon":"Les moutons sont rentrés tôt.","fuite":"J’ai dû courir. Les loups tiennent encore le sentier.","defaite":"Le berger m’a ramené. Le sentier reste dangereux."}
+		if v.has("sort_loups"):
+			trail += "\n\n"+wolves[v.sort_loups]
+		elif v.get("preparatifs_finis",0):
+			trail += " Je n’ai pas pris la prime."
+		result.append({"title":"Le sentier des bergers","text":trail})
+	if v.get("sort_recu",0) is String and v.sort_recu != "refus":
+		var oil := {"garde":"Le sergent a repris l’argent.","familles":"Les familles ont eu leur huile.","silence":"Quatre couronnes pour me taire."}
+		result.append({"title":"Le bon 47","text":"Mortemer a bien payé pour éclairer le gué. C’est le marchand qui a encaissé deux fois.\n\n"+oil[v.sort_recu]})
 	return result

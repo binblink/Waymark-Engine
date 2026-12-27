@@ -237,7 +237,7 @@ func _open_journal(outcome: String, wounds: float, resume: Callable) -> void:
 	_book.show()
 	_book.set_headings("Carnet de chasse","De ma main",_combat_panel._enemy._title)
 	var finish: String = _combat_panel.hunter.finishing_move if _combat_panel.hunter else ""
-	_book.set_page(_journal_entry(outcome,wounds,vars.get("ennemi",""),finish),[],
+	_book.set_page(_journal_entry(outcome,wounds,combat.get("journal_enemy",vars.get("ennemi","")),finish),[],
 		StoryArt.texture(combat.get("background",combat.get("artwork")),vars),
 		StoryArt.texture(combat.get("enemy_portrait"),vars),wounds)
 
@@ -255,7 +255,9 @@ static func _journal_entry(outcome: String, wounds: float, enemy := "", finish :
 		"Intimider":"J’ai bluffé. Pour une fois, ça a suffi."
 	}
 	if outcome == "victoire":
-		if finish == "riposte":
+		if enemy == "wolves":
+			lines.victoire = "Le second a bondi avant que le premier touche terre."
+		elif finish == "riposte":
 			lines.victoire = "J’ai laissé le loup bondir avant de frapper." if enemy == "wolf" else "J’ai attendu l’ouverture et frappé en retour."
 		elif enemy == "wolf":
 			lines.victoire = "J’ai senti son souffle sur ma joue avant que le loup ne tombe."

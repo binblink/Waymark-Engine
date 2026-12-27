@@ -2,6 +2,16 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"i2_matin_quatre":"Jour 4 · chez Ysilde",
+	"sortie_surveillee":"Lise · fouille après l’évasion",
+	"piste_aubin":"Le col · les pieds nus",
+	"recu_paye":"Le reçu · six couronnes",
+	"i2_voiture":"Lise · la voiture",
+	"i2_carte_quatre":"Jour 4 · avant les grilles",
+	"i2_huile":"Le marchand de reçus",
+	"i2_enclos":"Le sentier des bergers",
+	"i2_meute":"Les deux loups · combat",
+	"i2_hauteurs":"Vers le manoir",
 	"i2_perron":"Lise · la malle sur le perron",
 	"i2_pillards":"Lise · combat dans la ruelle",
 	"i2_plateau":"Aldren · la cuillère",
@@ -9,6 +19,8 @@ const LABELS := {
 	"i2_main":"La couturière · au départ",
 	"i2_berge_gue":"Colin · le registre",
 	"i2_lisiere":"Sur les traces d’Aubin",
+	"souper_evasion":"Ysilde · après l’évasion",
+	"souper_isolde":"Ysilde · après le prisonnier",
 	"i2_abri":"Nuit 16 · chez Ysilde",
 	"i2_crue":"Le sauvetage au gué",
 	"i2_carte":"Jour 3 · sur la place",
@@ -78,10 +90,38 @@ func _ready() -> void:
 		var visit: Dictionary = states.i2_carte.duplicate(true)
 		visit.scene = id
 		states[id] = visit
+	for id in ["i2_huile","i2_enclos","i2_meute","i2_empreinte"]:
+		var fourth: Dictionary = states.i2_carte_quatre.duplicate(true)
+		fourth.scene = id
+		if id == "i2_meute":
+			fourth.vars.combat_loups = 1
+		states[id] = fourth
+	var search: Dictionary = states.i2_voiture.duplicate(true)
+	search.vars.merge({"malle_lise":"perdue","lise_ignoree":0,"peage":"libre","fin_peage":"menace","rencontre_garcon":1,"choix_garcon":"libre","eglise_j3":1},true)
+	states.sortie_surveillee = search
+	var trail: Dictionary = states.i2_empreinte.duplicate(true)
+	trail.scene = "i2_pistage"
+	trail.vars.piste_examinee = 1
+	trail.vars.repere_aubin = 1
+	states.piste_aubin = trail
+	var paid: Dictionary = states.i2_huile.duplicate(true)
+	paid.scene = "i2_double_paie"
+	paid.vars.recu_paye = 1
+	paid.vars.couronnes -= 6
+	states.recu_paye = paid
 	var heard: Dictionary = states.i2_main.duplicate(true)
 	heard.vars.eglise_j3 = 1
 	heard.vars.garcon_entendu = 1
 	states.depart_sans_copie = heard
+	var supper: Dictionary = states.i2_abri.duplicate(true)
+	supper.scene = "i2_souper"
+	supper.vars.eglise_j3 = 1
+	supper.vars.rencontre_garcon = 1
+	supper.vars.choix_garcon = "promesse"
+	supper.vars.ordre_detention = 1
+	states.souper_isolde = supper
+	states.souper_evasion = supper.duplicate(true)
+	states.souper_evasion.vars.choix_garcon = "libre"
 	states.i2_pillards = states.i2_barrer.duplicate(true)
 	states.i2_pillards.scene = "i2_pillards"
 	for id in ["i1_peage","i1_refus_route","i1_echappee","i1_bandits","i1_forge","i1_gabarit","i1_rembourser","i1_moulin"]:
@@ -165,7 +205,7 @@ func _verify(start: String) -> void:
 	bar.hide()
 	await get_tree().process_frame
 	if DisplayServer.get_name() != "headless":
-		await get_tree().create_timer(5.5 if start in ["i1_bandits","i2_pillards"] else 1.0).timeout
+		await get_tree().create_timer(5.5 if start in ["i1_bandits","i2_pillards","i2_meute"] else 1.0).timeout
 		if start == "i1_bandits" and "--rules" in OS.get_cmdline_user_args():
 			game._combat_panel._open_page(true)
 			await get_tree().process_frame
@@ -186,9 +226,9 @@ func _verify(start: String) -> void:
 			story.vars.couronnes = -1
 			_launch(selector.selected)
 			await get_tree().process_frame
-	if start in ["i1_carte","carte_apres_colin","carte_souper","i2_carte"]:
+	if start in ["i1_carte","carte_apres_colin","carte_souper","i2_carte","i2_carte_quatre"]:
 		var atlas = game._book._layout._atlas
-		if atlas.actions.has("i1_relais") != (start not in ["carte_apres_colin","i2_carte"]):
+		if atlas.actions.has("i1_relais") != (start not in ["carte_apres_colin","i2_carte","i2_carte_quatre"]):
 			errors += 1
 		if atlas.actions.has("i1_derniere") != (start == "carte_souper"):
 			errors += 1

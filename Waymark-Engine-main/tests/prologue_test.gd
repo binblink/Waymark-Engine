@@ -40,7 +40,7 @@ func _ready() -> void:
 		var search := route % 8 < 4
 		var order: Array = [[],[0],[1],[2],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]][route % 10]
 		var stayed := false
-		for step in 170:
+		for step in 190:
 			if layout._page_flip.turning:
 				await layout._page_flip.flip_finished
 			var id: String = story.get_current_scene_id()
@@ -64,6 +64,12 @@ func _ready() -> void:
 					checkpoints[key] = {"scene":id,"vars":story.vars.duplicate(true),"flags":story.flags.duplicate(true)}
 			if id in ["i1_suite_marche","fin_cinquante"]:
 				break
+			if id == "i2_carte_quatre":
+				var fourth = layout._atlas
+				check(fourth.visible and fourth.actions.size() == 3,"Trois destinations au jour 4")
+				fourth.pins.i2_hauteurs.pressed.emit()
+				fourth.go.pressed.emit()
+				continue
 			if id == "i2_carte":
 				var atlas = layout._atlas
 				check(atlas.visible and atlas.actions.has("i2_fin_visites"),"Carte du jour 3")
@@ -333,7 +339,12 @@ func _ready() -> void:
 				"i2_malle": choice = 0
 				"i2_voisin": choice = 0
 				"i2_barrer": choice = 2
+				"i2_abri":
+					check(prose.contains("manger votre part") and not story.vars.get("soins_ysilde_j3",0),"Arrivée avant le souper")
+				"i2_souper":
+					check(not prose.contains("Isolde est vivante"),"Souper sans visite")
 				"i2_crue":
+					check(prose.contains("à bout de bras"),"Souliers hors de l’eau")
 					check(story._current_choices.size() == 3+int(story.vars.botte_recousue),"Couture au gué")
 					choice = [0,1,2,2][route%4]
 				"i2_main":
@@ -342,7 +353,13 @@ func _ready() -> void:
 					check(prose.contains("mon écriture") and prose.contains("Anselme") == (story.vars.anselme == "escorte"),"Registre et escorte")
 				"i2_lisiere":
 					check(prose.contains("trois bottes") == bool(story.vars.get("bottes_vues",0)),"Indice de la lisière")
+				"i2_hauteurs": choice = 1
+				"i2_prime":
+					check(prose.contains("cloué ça hier soir"),"Avis d’Aubin avant l’appel")
+				"i2_grilles":
+					check(story.vars.get("preparatifs_finis",0) == 1 and not story.vars.has("sort_recu") and not story.vars.has("sort_loups"),"Manoir sans détours")
 				"i2_seize":
+					check(prose.contains("vu Ysilde les écrire"),"Écriture de la fiche de Perrine")
 					check(story.vars.get("rapport_gue") == 1 and story.vars.aide_colin == int(route%4 != 3),"Rapport de Colin")
 				"i2_releve":
 					check(prose.contains("nom de son fils") and not story.vars.sacoche_perrine and not story.vars.get("souvenir_perrine",0), "Épilogue de la couturière")

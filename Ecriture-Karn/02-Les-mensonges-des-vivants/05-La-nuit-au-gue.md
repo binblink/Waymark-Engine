@@ -42,23 +42,49 @@ Vous l’entendez encore frapper au bout de la rue.
 
 ## Avant la nuit
 
-Vous traversez le gué avant que le jour baisse. Sur la rive, vous passez devant la caisse des lanternes. Une longue corde est roulée à l’intérieur.
+Vous traversez le gué avant la nuit. Sur la rive, le couvercle de la caisse des lanternes est resté ouvert. Une longue corde est roulée au fond.
 
-Ysilde vous ouvre avec une assiette à la main.
+En haut du chemin, la porte de la cabane s’ouvre. Ysilde vous attend, une assiette à la main.
 
 « J’ai failli manger votre part. »
 
-Vous lui demandez à quoi sert la corde.
+Vous entrez. Elle pousse la porte du pied.
+
+« À quoi elle sert, la corde dans la caisse ? » demandez-vous.
 
 « À repêcher les imbéciles qui cherchent encore à traverser en bas. Le vieux pont est parti avec la crue. »
 
+Elle vous tend l’assiette et retourne chercher la sienne.
+
+Quand vous vous asseyez, il fait déjà nuit dehors.
+
+- Passer à table. → Le souper
+
+## Le souper
+
 *rencontre_garcon = 1*
 
-Une fois à table, vous lui dites que vous avez vu le fils de la couturière. Elle pose sa cuillère.
+Vous dites à Ysilde que vous avez vu le fils de la couturière.
 
 « Et comment il va ? »
 
+*choix_garcon = libre*
+
+« Il doit être chez sa mère, à l’heure qu’il est. »
+
+Ysilde pose sa cuillère.
+
+« Vous l’avez fait sortir ? »
+
+« Il connaissait le chemin mieux que moi. »
+
+*choix_garcon = promesse ou choix_garcon = voyage*
+
 Vous cherchez un moment quoi lui répondre.
+
+« Il m’a demandé combien de gens il devait laisser mourir. »
+
+Ysilde pose sa cuillère.
 
 *garcon_entendu = 1*
 
@@ -72,11 +98,33 @@ Vous cherchez un moment quoi lui répondre.
 
 *ordre_detention = 1*
 
-Vous ouvrez votre carnet à la page où vous avez copié l’ordre de détention. Ysilde relit deux fois la signature de Mortemer.
+Vous lui montrez l’ordre copié dans votre carnet. Elle relit deux fois la signature de Mortemer.
 
 *rencontre_garcon = 0 et garcon_entendu = 0 et ordre_detention = 0*
 
-Vous lui parlez de la couturière qui guette toujours la relève des gardes. Ysilde vous écoute en trempant son pain dans la soupe.
+Vous lui parlez de la couturière qui guette toujours la relève des gardes.
+
+« Quand je suis parti, elle frappait à la porte du poste. »
+
+« Ils lui ont ouvert ? »
+
+« Je sais pas. J’ai continué mon chemin. »
+
+Vous reposez votre cuillère.
+
+« Je l’entendais encore au bout de la rue. »
+
+*rencontre_garcon = 1*
+
+« Il dit qu’Isolde est vivante. Là-haut, à Karn. Vous le saviez ? » demandez-vous.
+
+Ysilde reprend sa cuillère.
+
+« Oui. »
+
+« Et Éléonore ? Elle est partie retrouver sa mère ? »
+
+« Mangez. Ça va refroidir. »
 
 Après le souper, elle tire la paillasse de dessous le lit et ouvre sa boîte de remèdes.
 
@@ -112,7 +160,7 @@ Vous enfilez vos bottes sans les lacer et dévalez le chemin. Vous prenez la cor
 
 En contrebas, une lanterne éclaire le pied d’un frêne. Colin est déjà dans l’eau.
 
-Sur la rive du village, Aubin avance pieds nus sur ce qui reste du pont. Il serre contre sa poitrine une paire de souliers d’enfant.
+Sur la rive du village, Aubin avance pieds nus sur ce qui reste du pont. Il tient une paire de souliers d’enfant à la main.
 
 « Aubin ! » hurle Colin.
 
@@ -120,7 +168,7 @@ Le cordonnier fait un pas dans le vide.
 
 Vous nouez un bout de la corde au frêne. Quand vous relevez la tête, le courant a poussé Aubin de votre côté. Colin le rattrape à deux pas de la berge.
 
-L’eau monte jusqu’au menton du cordonnier.
+L’eau lui monte jusqu’au menton. Il tient les souliers à bout de bras, au-dessus de l’eau.
 
 - Lancer la corde à Colin. → La corde du frêne
 - Entrer dans l’eau pour aider Colin. → Dans le courant
@@ -159,7 +207,7 @@ Tous les trois, vous restez là un instant, le temps que Colin retrouve un appui
 
 « Maintenant ! »
 
-Vous poussez ensemble. Aubin tombe à genoux sur la berge, les souliers serrés sous le menton.
+Vous poussez ensemble. Aubin tombe à genoux sur la berge et serre les souliers contre lui.
 
 - Aider Aubin à se relever. → Les souliers d’enfant
 
@@ -339,8 +387,8 @@ Ysilde note l’histoire des chaussures et épingle la seizième fiche au mur.
 
 Vous retrouvez la fiche de Perrine. Les trois mots ajoutés ce matin sont toujours là.
 
-Vous vous souvenez de l’avoir vue les écrire.
+Vous vous souvenez d’avoir vu Ysilde les écrire.
 
 Cette fois, vous n’avez pas besoin du carnet.
 
-- Terminer l’extrait. → Fin de l’extrait
+- Dormir un peu avant le jour. → [Seize](06-Avant-les-grilles.md#seize)

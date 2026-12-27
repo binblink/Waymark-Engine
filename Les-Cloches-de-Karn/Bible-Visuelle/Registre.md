@@ -66,3 +66,8 @@ Les deux illustrations du marché sont proposées en jeu. Le cadrage a été vé
 
 - [La ruelle](../../Waymark-Engine-main/assets/karn/rue_lise.png) et [le pillard aux cheveux bouclés](../../Waymark-Engine-main/assets/karn/pillard.png) sont intégrés à [l’affrontement](../../Apercus/Grimoire/lecture_i2_pillards.png) de `i2_pillards`. Propositions à valider. Le portrait représente un des deux adversaires. Le chef du péage au poignet bandé ne participe jamais au vol.
 - La [fiche du marché](Lieux/Marche.md) situe la rencontre. Le perron apparaît avant le premier accès à la carte du jour 3. La scène ne constitue pas un trajet permanent.
+
+### Le sentier des bergers, jour 4
+
+- [Le col](../../Waymark-Engine-main/assets/karn/col.png) et [le loup](../../Waymark-Engine-main/assets/karn/loup.png) sont proposés et intégrés à [la rencontre](../../Apercus/Grimoire/lecture_i2_meute.png). Le portrait représente l’un des deux loups. Aucun collier. Les bergers et leurs chiens restent à l’enclos en contrebas jusqu’à une éventuelle intervention.
+- [La carte du jour 4](../../Apercus/Grimoire/lecture_i2_carte_quatre.png) mène à l’étal jaune, à la sortie sud vers le gué et au parvis vers les Veyr. Le trajet du manoir s’arrête au dernier repère établi, avant la rue des jardins. Le bâtiment reste hors cadre.

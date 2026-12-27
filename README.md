@@ -1,6 +1,8 @@
 # Les Cloches de Karn
 
-Aventure narrative sous Godot 4.7.1, développée avec Waymark Engine. Cette version couvre le prologue, le chapitre I et le début du chapitre II. Le [choix du contrat chez Ysilde](Ecriture-Karn/02-Les-mensonges-des-vivants/01-Le-refuge.md#lavance) mène à la fin « Cinquante couronnes » ou au [retour à Brumeval](Ecriture-Karn/02-Les-mensonges-des-vivants/02-Les-portes-du-village.md). Le jour 3 est jouable jusqu’à [la nuit au gué](Ecriture-Karn/02-Les-mensonges-des-vivants/05-La-nuit-au-gue.md), avec la maison de Lise, le moulin, le lavoir, l’atelier et le retour chez Aldren.
+Aventure narrative sous Godot 4.7.1, développée avec Waymark Engine. Cette version couvre le prologue, le chapitre I et le chapitre II jusqu’aux grilles des Veyr. Le [choix du contrat chez Ysilde](Ecriture-Karn/02-Les-mensonges-des-vivants/01-Le-refuge.md#lavance) mène à la fin « Cinquante couronnes » ou au [retour à Brumeval](Ecriture-Karn/02-Les-mensonges-des-vivants/02-Les-portes-du-village.md). Le jour 3 est jouable jusqu’à [la nuit au gué](Ecriture-Karn/02-Les-mensonges-des-vivants/05-La-nuit-au-gue.md), avec la maison de Lise, le moulin, le lavoir, l’atelier et le retour chez Aldren.
+
+Le [matin du jour 4](Ecriture-Karn/02-Les-mensonges-des-vivants/06-Avant-les-grilles.md) ouvre deux détours facultatifs, le bon de livraison et le sentier des bergers. L’extrait se termine aux grilles, avant l’entrée dans le manoir.
 
 ## Jouer dans Godot
 

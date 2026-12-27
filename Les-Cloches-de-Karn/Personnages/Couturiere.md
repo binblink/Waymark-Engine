@@ -20,7 +20,7 @@ La couturière lève la main comme au retour de chez Ysilde. Avant le pupitre, l
 
 ## Si son fils s’évade
 
-Le soir du jour 3, elle le conduit chez la voisine qui lui confie ses ourlets. Les gardes connaissent sa boutique. Dès le lendemain, elle retourne au marché et leur demande, comme chaque matin, où en sont les recherches. Cette fois, elle sait très bien où il est.
+Le soir du jour 3, elle le conduit chez la voisine qui lui confie ses ourlets. Les gardes connaissent sa boutique. Dès le lendemain, elle retourne au marché et leur demande, comme chaque matin, où en sont les recherches. Cette fois, elle sait très bien où il est. Quand le garde est rentré, elle redresse le col du chasseur. Son fils lui a dit pourquoi le chasseur lui avait fait signe que non. Elle peut lui en parler sans lui en faire le reproche.
 
 > — Vous ne deviez pas prendre la route ?
 >
