@@ -274,4 +274,4 @@ Berthe tire la chaise.
 
 « Je sais même de quel côté elle pose sa sacoche. »
 
-- Terminer l’extrait. → Fin de l’extrait
+- Décrire Perrine à Berthe. → [Le rond de bière](../02-Les-mensonges-des-vivants/01-Le-refuge.md#le-rond-de-bière)

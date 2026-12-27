@@ -2,10 +2,16 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"i2_matin_trois":"Chapitre II · le petit déjeuner",
+	"i2_sacoche":"Perrine · la sacoche",
+	"i2_mortier":"Ysilde · la cabane",
+	"i2_fiches":"Le mur des noms",
+	"i2_trois":"La lettre d’Éléonore",
 	"i1_carte":"Marché · les trois détours",
 	"forge_marche":"Forge · négocier une épée",
 	"i1_peage":"Route du sud · le péage",
 	"i1_refus_route":"Péage · face au chef",
+	"i1_echappee":"Péage · après la fuite",
 	"i1_bandits":"Péage · combat",
 	"i1_forge":"Forge · les deux commandes",
 	"i1_gabarit":"Forge · mesurer les bandes",
@@ -17,7 +23,6 @@ const LABELS := {
 	"i1_souper":"Le Sanglier · deuxième soir",
 	"i1_reveil_cloches":"Le réveil · les cloches",
 	"i1_palier":"Fin du chapitre I · progression",
-	"i2_matin_trois":"Matin du jour 3",
 	"i1_parvis":"Église · avant le cimetière",
 	"parvis_apres_tobin":"Église · après le cimetière",
 	"i1_signet":"Le signet d’Éléonore",
@@ -50,7 +55,7 @@ func _ready() -> void:
 	if not OS.has_feature("editor"):
 		return
 	states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
-	for id in ["i1_peage","i1_refus_route","i1_bandits","i1_forge","i1_gabarit","i1_rembourser","i1_moulin"]:
+	for id in ["i1_peage","i1_refus_route","i1_echappee","i1_bandits","i1_forge","i1_gabarit","i1_rembourser","i1_moulin"]:
 		var start_state: Dictionary = states.i1_carte.duplicate(true)
 		start_state.scene = id
 		states[id] = start_state

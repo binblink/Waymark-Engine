@@ -90,9 +90,11 @@ Elle retourne à son mortier.
 >
 > Elle vous tend la plume.
 
-*Qu’il écrive lui-même ou qu’il dicte, Ysilde complète la quinzième fiche devant lui. Elle ajoute un détail que le chasseur n’a pas pu lire dans son carnet.*
+*Qu’il écrive lui-même ou qu’il dicte, l’âge de Perrine reste en blanc. Ysilde ne le lui a jamais demandé. Elle complète la quinzième fiche devant le chasseur et ajoute un détail qu’il n’a pas pu lire dans son carnet.*
 
 > **Perrine** — Porte les lettres des fermes. Frappe trois fois à ma porte. La troisième avec le pied.
+>
+> Me manque déjà.
 
 Au premier regard, on pourrait prendre ces papiers pour les fiches de ses patients. Ce sont les personnes disparues. Ysilde note ce qu’un registre ordinaire aurait laissé de côté.
 

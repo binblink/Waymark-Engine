@@ -29,6 +29,8 @@ Dans **Bibliothèque**, associe une image du projet à un identifiant comme gard
 3. Sur le choix d’ouverture de la porte, ajoute une condition qui exige cle supérieur ou égal à 1. Pour consommer la clé, ajoute un effet sub de 1.
 4. Utilise **Valider**, puis **Jouer cette scène**. Pour tester la porte directement, donne à cle la valeur 1 dans **Variables → Valeurs de test uniquement**. Retire cette valeur pour essayer sans clé.
 
+Pour tester le début du chapitre II, sélectionne **Chapitre II · le petit déjeuner**. Le raccourci **Perrine · la sacoche** permet de comparer les quatre parcours avec ou sans examen du courrier, en emportant ou en laissant la sacoche. Les raccourcis suivants reprennent un parcours enregistré. Pour conserver tes propres choix, poursuis la lecture sans changer de raccourci.
+
 ## Ajouter une indication sous un choix
 
 Dans le JSON du choix, ajoute le champ facultatif `"hint": "Puissante · dégâts × 1,5"` à côté de `"text": "Frapper fort"`. Le grimoire affiche cette indication en plus petit et en doré sur la deuxième ligne du bouton. Elle ne modifie aucun jet. La difficulté affichée tient déjà compte de `roll.modifier`. Pour vérifier le résultat, ouvre `Tester_Karn.tscn`, lance **F6** et sélectionne **Colin · attaque**.

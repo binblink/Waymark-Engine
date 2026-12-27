@@ -1,6 +1,6 @@
 # Les Cloches de Karn
 
-Aventure narrative sous Godot 4.7.1, développée avec Waymark Engine. Cette version couvre le prologue, le chapitre I et le début du chapitre II.
+Aventure narrative sous Godot 4.7.1, développée avec Waymark Engine. Cette version couvre le prologue, le chapitre I et le début du chapitre II jusqu’à la [première visite chez Ysilde](Ecriture-Karn/02-Les-mensonges-des-vivants/01-Le-refuge.md).
 
 ## Jouer dans Godot
 

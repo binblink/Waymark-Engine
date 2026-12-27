@@ -153,6 +153,16 @@ func _ready() -> void:
 	duel.reset()
 	duel.resolve("Fuite",20)
 	check(duel.destination == "i1_echappee","Fuite critique")
+	arena.leave(duel.destination)
+	await get_tree().process_frame
+	var escape_page = layout._spread
+	var question := "Vous voyez le trou dans le mur ? demandez-vous au cocher"
+	check(escape_page._left.get_parsed_text().contains(question) or escape_page._body.get_parsed_text().contains(question), "Incise du cocher isolée")
+	await play("pre_libre carte")
+	reset()
+	await play("peage barriere bandits")
+	arena = game._combat_panel.hunter
+	duel = arena.duel
 	duel.reset()
 	duel.foe.pv = 10
 	check(duel.available("Reddition") and duel.count_alive() == 1,"Reddition")

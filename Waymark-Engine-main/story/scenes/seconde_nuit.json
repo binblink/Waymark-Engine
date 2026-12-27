@@ -317,8 +317,8 @@
       ],
       "choices": [
         {
-          "text": "Terminer l’extrait.",
-          "next": "i1_suite_marche"
+          "text": "Décrire Perrine à Berthe.",
+          "next": "i2_sacoche"
         }
       ]
     }

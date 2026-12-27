@@ -95,4 +95,20 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Le moulin","text":rings})
 	if scene in ["i1_reveil_cloches","i1_palier"] or v.get("note_perrine",0):
 		result.append({"title":"De ma propre main", "text":"Demain, dormir chez Ysilde.\n\nLes cloches n’y prennent pas les souvenirs.\n\nC’est Perrine qui me l’a dit."})
+	if v.has("sacoche_perrine"):
+		var bag := "J’ai sa sacoche. La lui rendre si je la retrouve." if v.sacoche_perrine else "J’ai laissé sa sacoche à Berthe."
+		if v.get("courrier_examine",0):
+			bag += " Sa tournée était prête."
+		if v.get("fiche_perrine",0):
+			bag += "\n\nChez Ysilde, quinzième fiche. Perrine frappait trois fois. La troisième avec le pied."
+		result.append({"title":"Perrine", "text":bag})
+	if v.get("refuge_connu",0):
+		result.append({"title":"Au-delà du gué", "text":"Dormir chez Ysilde pour garder ce qu’il me reste de mes souvenirs. Même ici, on peut encore être appelé."})
+	if v.get("mur_lu",0):
+		result.append({"title":"Le mur des noms", "text":"Hugues, meunier. Boitait à gauche. Mathilde aimait les pommes rouges. Germain devait réparer le toit.\n\nAucune fiche pour Éléonore ni pour le fils de la couturière."})
+	if scene == "i2_trois" or v.get("lettre_trois_lue",0):
+		var note := "Éléonore est venue chez Ysilde. Elle lui a laissé une lettre."
+		if v.get("lettre_trois_lue",0):
+			note += "\n\nÉléonore pensait avoir sauvé le fils de la couturière. Pourquoi le conseil a-t-il dit à sa mère que les cloches l’avaient pris ?\n\nRetourner voir Aldren."
+		result.append({"title":"Trois personnes", "text":note})
 	return result

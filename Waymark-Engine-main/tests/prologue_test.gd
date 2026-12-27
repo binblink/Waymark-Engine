@@ -1,5 +1,12 @@
 extends Node
 
+const SPEECH_TAGS := {
+	"i1_arrivee":"Dehors, s’il vous plaît ! » lance une femme",
+	"i1_sud":"Tu préfères rentrer chez ta mère ? » réplique son mari",
+	"i1_lise":"je prends par où ? » demandez-vous",
+	"i1_marrek":"Vous avez servi où ? » vous demande Marrek",
+}
+
 var visited := {}
 var failures := 0
 var checkpoints := {}
@@ -33,7 +40,7 @@ func _ready() -> void:
 		var search := route % 8 < 4
 		var order: Array = [[],[0],[1],[2],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]][route % 10]
 		var stayed := false
-		for step in 110:
+		for step in 140:
 			if layout._page_flip.turning:
 				await layout._page_flip.flip_finished
 			var id: String = story.get_current_scene_id()
@@ -180,6 +187,9 @@ func _ready() -> void:
 						get_viewport().get_texture().get_image().save_png("res://.godot/p_pli_long.png")
 					signed_copy.set_signature("Aloïs")
 			check(spread.continuation.is_empty(),id + " suite imprévue")
+			if SPEECH_TAGS.has(id):
+				var phrase: String = SPEECH_TAGS[id]
+				check(spread._left.get_parsed_text().contains(phrase) or spread._body.get_parsed_text().contains(phrase), id + " incise isolée")
 			if id == "p_porte":
 				check(not spread._body.get_parsed_text().begins_with("lanterne s’arrête."), "Phrase de la lanterne coupée")
 			if spread._left.visible and spread.is_linear:
@@ -240,6 +250,48 @@ func _ready() -> void:
 						check(story.vars == before and story.get_current_scene_id() == id,"Palier et repos uniques")
 				"i2_couvert":
 					check(prose.contains("tablier") == (route%2 == 1),"Chope retirée par la bonne personne")
+				"i2_sacoche":
+					check(not story.vars.has("sacoche_perrine"), "Perrine avait récupéré sa sacoche au marché")
+					choice = [0,0,1,2][route%4]
+				"i2_courrier":
+					check(not story.vars.has("sacoche_perrine"), "Examiner ne donne pas la sacoche")
+					choice = route%2
+				"i2_gue":
+					check(prose.contains("sacoche à votre épaule") == (route%2 == 0), "Regard d’Ysilde au gué")
+					check(journal.contains("J’ai sa sacoche") == (route%2 == 0), "Choix de la sacoche")
+					check(prose.contains("Au sec") == bool(story.vars.get("botte_recousue",0)), "Botte au gué")
+					if route < 4:
+						story.session._save()
+						story.vars.clear()
+						check(story.session._load_save() and story.get_current_scene_id() == id,"Reprise au gué")
+				"i2_mortier":
+					check(prose.contains("recousu la main") == not bool(story.vars.get("question_courrier",0)), "Souvenir de Perrine")
+					choice = route/2%2
+				"i2_reveil": choice = route/4%2
+				"i2_grange":
+					check(prose.count("Passez la nuit") == 1 and prose.contains("ne font pas la différence") == (route%2 == 1), "Réponse d’Ysilde sur la solde")
+					choice = route/4%2
+				"i2_refuge":
+					check(prose.contains("Ysilde lit") == (route/4%2 == 0), "Carnet montré ou gardé")
+					choice = route%2
+				"i2_fiches":
+					check(prose.contains("médaillon") == (branch < 2), "Anselme chez Ysilde")
+					check(not journal.contains("Hugues"), "Hugues encore inconnu")
+				"i2_perrine":
+					check(prose.contains("tournée") == (branch < 2), "Courrier examiné")
+					check(prose.contains("posez la sacoche sur la table") == (route%2 == 0),"Sacoche chez Ysilde")
+					choice = route/8%2
+				"i2_quinze":
+					check(prose.contains("âge") and prose.contains("Me manque déjà."), "Âge inconnu et mot d’Ysilde")
+					check(not journal.contains("Éléonore est venue chez Ysilde"), "Visite encore inconnue")
+					check(journal.contains("quinzième fiche"), "Fiche de Perrine")
+				"i2_trois":
+					check(journal.contains("Éléonore est venue chez Ysilde") and prose.contains("Les trois premières fiches"), "Visite d’Éléonore et lettre")
+					check(journal.contains("Hugues") and not journal.contains("pensait avoir sauvé"), "Lecture du mur")
+					choice = route/2%2
+				"i2_charge":
+					check(prose.contains("pas recopié") == not bool(story.vars.get("date_convocation",0)), "Date de la convocation")
+					check(journal.contains("pensait avoir sauvé"), "Lettre des trois disparitions")
 				"i1_aldren": choice = route / 2 % 2
 				"i1_cloche":
 					check(story._current_choices.size() == 1 + route%2,"Isolde après Tobin uniquement")
@@ -413,7 +465,7 @@ func _ready() -> void:
 		check(story.vars.get("convocation_vue") == 1 and bool(story.vars.get("date_convocation",0)) == (route / 2 % 2 == 0),"Convocation")
 		check(bool(story.vars.get("exercice_colin",0)) == (route < 9 or route in [11,12]) and story.vars.destin == (2 if route == 9 else 3),"Colin")
 		check(story.vars.get("temoignage_anselme") == (story.vars.anselme if route < 8 else "reserve"), "Voisine")
-		check(story.vars.get("piste_couturiere") == 1 and not story.vars.get("sacoche_perrine",false), "Sacoche rendue")
+		check(story.vars.get("piste_couturiere") == 1 and story.vars.get("sacoche_perrine") == 1-route%2, "Sacoche du jour 3")
 		check(story.vars.get("contrat_relu") == read_contract,"Contrat")
 		check(story.vars.get("charrette_examinee") == search,"Charrette")
 		check(story.vars.get("anselme") == ["aide","escorte","question","passe"][branch],"Anselme")
@@ -444,7 +496,7 @@ func _ready() -> void:
 		spread._arrow.pressed.emit()
 	check(read.size() > 2 and " ".join(read).replace("\n"," ") == long_text, "Pagination sans perte")
 	check(spread._choices.get_child_count() == 2, "Choix après pagination")
-	print("Prologue et chapitre I, 16 parcours, ",visited.size()," doubles pages, erreurs ",failures)
+	print("Prologue et chapitres I et II, 16 parcours, ",visited.size()," doubles pages, erreurs ",failures)
 	if failures == 0 and not checkpoints.is_empty():
 		var file := FileAccess.open("res://tests/karn_checkpoints.json",FileAccess.WRITE)
 		check(file != null,"Écriture des points de départ")

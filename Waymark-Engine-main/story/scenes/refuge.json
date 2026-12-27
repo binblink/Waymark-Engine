@@ -1,0 +1,549 @@
+{
+  "scenes": [
+    {
+      "id": "i2_sacoche",
+      "heading": "",
+      "text": "« Les yeux bruns, dites-vous. Des taches de rousseur. Elle porte sa tresse sur l’épaule droite. »\nBerthe ferme les yeux.\n« Et quand elle sourit, ça remonte plus d’un côté que de l’autre », ajoutez-vous.\n« Lequel ? »\nVous essayez de l’imiter.\n« Non, dit Berthe. Là, on dirait que vous avez mal aux dents. »\nElle attend encore un peu, les yeux fermés.\n« Ça revient ? »\nBerthe secoue la tête.\n« Sur l’ardoise, j’ai marqué de la réveiller au premier chant du coq. Son lit est vide. J’ai trouvé ça sur le palier. »\nElle ramène la sacoche devant elle. Un coin de papier dépasse sous le rabat.",
+      "choices": [
+        {
+          "text": "Examiner le courrier avec Berthe.",
+          "next": "i2_courrier",
+          "effects": [
+            {
+              "op": "set",
+              "var": "courrier_examine",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Emporter la sacoche pour la rendre à Perrine.",
+          "next": "i2_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sacoche_perrine",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Confier la sacoche à Berthe.",
+          "next": "i2_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sacoche_perrine",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_courrier",
+      "heading": "",
+      "text": "« On peut regarder ? » demandez-vous.\n« Les adresses, oui. »\nVous ouvrez la sacoche. Trois plis cachetés, tous pour des fermes. Le coin qui dépasse appartient à une feuille volante.\nEn haut, Perrine a écrit « Tournée du matin ». Vous lisez les noms des fermes à voix haute. Berthe vous arrête au deuxième.\n« Chez les Roux, faut passer par derrière. Le chien. »\nVous retournez la feuille.\n« Quoi ? » demande Berthe.\n« C’est écrit au dos. Mot pour mot. »\nVous lui montrez la ligne sous votre pouce.\nChez les Roux, faut passer par derrière. Le chien.\nBerthe remet la feuille avec les lettres.\n« C’est moi qui lui ai dit de l’écrire. »",
+      "choices": [
+        {
+          "text": "Emporter la sacoche pour la rendre à Perrine.",
+          "next": "i2_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sacoche_perrine",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Confier la sacoche à Berthe.",
+          "next": "i2_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sacoche_perrine",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_gue",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "sacoche_perrine",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Je vais chez Ysilde. Perrine y est passée hier. Si je la retrouve, je lui rends ça. »\nBerthe vous passe la sacoche.\n« Et si elle revient ici ? »\n« Dites-lui où je suis. »"
+        },
+        {
+          "condition": {
+            "var": "sacoche_perrine",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Si Perrine revient, dites-lui que je suis chez Ysilde. »\nBerthe range la sacoche sous le comptoir. Vous la voyez déplacer le seau qui recueille les gouttes du tonneau."
+        },
+        "Au gué, l’eau passe par-dessus deux des pierres plates. Vous traversez en prenant appui sur une branche ramassée au bord du chemin.",
+        {
+          "condition": {
+            "var": "botte_recousue",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "De l’autre côté, vous remuez les orteils. Au sec. Aubin avait raison, le cuir était bon."
+        },
+        {
+          "condition": {
+            "var": "botte_recousue",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "À chaque pas, votre botte gauche fait un petit bruit de succion. Vous auriez dû laisser Aubin la recoudre."
+        },
+        "À la lisière, une femme vide une marmite devant sa porte.\n« Ysilde ? »",
+        {
+          "condition": {
+            "var": "sacoche_perrine",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Son regard s’arrête sur la sacoche à votre épaule, puis passe derrière vous. Personne."
+        },
+        "« Si c’est pour remplir la marmite, vous arrivez juste à temps. »"
+      ],
+      "choices": [
+        {
+          "text": "Donner un coup de main à Ysilde.",
+          "next": "i2_mortier"
+        }
+      ]
+    },
+    {
+      "id": "i2_mortier",
+      "heading": "",
+      "text": [
+        "Vous remplissez la marmite au tonneau et la portez jusqu’au foyer. La femme vous indique du pied un crochet pour la suspendre.\n« Je m’appelle {nom}. Je loge chez Berthe. »\n« Alors vous savez déjà que je suis sorcière. »",
+        {
+          "condition": {
+            "var": "question_courrier",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« On m’a dit que vous aviez recousu la main d’un homme sur la table de sa cuisine. »\n« Oui. Sa femme avait peur que je tache la nappe de la salle à manger. »"
+        },
+        {
+          "condition": {
+            "var": "question_courrier",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« On m’a dit que vous étiez herboriste. »\n« C’est ce que je mets sur mes factures. »"
+        },
+        "Ysilde reprend son pilon.\n« Il commence à se passer des choses étranges », dites-vous.\n« Vous allez devoir être plus précis. On habite à côté d’une ville morte dont les cloches sonnent toutes les nuits. »\n« J’oublie des choses. »\nLe pilon s’arrête.\n« Depuis quand ? »"
+      ],
+      "choices": [
+        {
+          "text": "« J’imagine que la question est censée être amusante. »",
+          "next": "i2_reveil",
+          "effects": [
+            {
+              "op": "set",
+              "var": "ironie_ysilde",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "« Depuis cette nuit. »",
+          "next": "i2_reveil"
+        }
+      ]
+    },
+    {
+      "id": "i2_reveil",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "ironie_ysilde",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Elle est sérieuse, dit Ysilde. Hier matin, vous aviez déjà des trous de mémoire ? »\n« Non. Le premier, c’était cette nuit. »"
+        },
+        {
+          "condition": {
+            "var": "ironie_ysilde",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Cette nuit, répète Ysilde. Vous avez dormi combien de fois chez Berthe ? »\n« Deux. »"
+        },
+        "« Qu’est-ce qui vous manque ? »\n« Une conversation avec Perrine. Je me rappelle qu’elle m’a expliqué le chemin pour venir ici. Elle m’a même fait promettre de ne jamais poser ma chope sur sa sacoche. »\n« Elle a bien fait. »\n« Ce que je voudrais savoir, c’est pourquoi j’ai écrit dans mon carnet qu’il fallait que je dorme chez vous. J’ai même précisé que c’était Perrine qui me l’avait dit. »\nYsilde vous tend la main.\n« Je peux voir ? »"
+      ],
+      "choices": [
+        {
+          "text": "Lui montrer la page du carnet.",
+          "next": "i2_refuge",
+          "effects": [
+            {
+              "op": "set",
+              "var": "carnet_montre",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Garder le carnet et raconter le réveil.",
+          "next": "i2_refuge",
+          "effects": [
+            {
+              "op": "set",
+              "var": "carnet_montre",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_refuge",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "carnet_montre",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Ysilde lit les trois lignes. Elle garde le doigt sur le nom de Perrine.\n« C’est bien votre écriture ? »\n« Oui. J’aimerais bien pouvoir vous dire le contraire. »"
+        },
+        {
+          "condition": {
+            "var": "carnet_montre",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Il y a des noms là-dedans que je préfère garder pour moi. »\nYsilde retire sa main.\nVous lui racontez les cloches, la bougie rallumée, puis les trois lignes sur la table de nuit. Vous les lui récitez de mémoire."
+        },
+        "« Pourquoi cette nuit ? demandez-vous. J’étais déjà chez Berthe la veille. »\n« Et hier soir, quand vous êtes entré, il a fallu vous présenter ? »\nBerthe vous avait même gardé un tabouret.\n« Vous avez mangé à leur table, dit Ysilde. Vous avez dormi sous leur toit. Vous avez écouté leurs malheurs. Ils commencent à vous compter parmi les leurs. »"
+      ],
+      "choices": [
+        {
+          "text": "« Comment je fais pour que ça s’arrête ? »",
+          "next": "i2_grange"
+        },
+        {
+          "text": "« Je voulais surtout toucher mes cent cinquante couronnes. »",
+          "next": "i2_grange",
+          "effects": [
+            {
+              "op": "set",
+              "var": "solde_ysilde",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_grange",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "solde_ysilde",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Les cloches ne font pas la différence, dit Ysilde. Passez la nuit de ce côté du gué. Ce que vous avez perdu, vous ne le retrouverez pas en dormant ici. Mais demain matin, vous saurez encore à quoi ressemble Perrine. »"
+        },
+        {
+          "condition": {
+            "var": "solde_ysilde",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Passez la nuit de ce côté du gué, dit Ysilde. Ce que vous avez perdu, vous ne le retrouverez pas en dormant ici. Mais demain matin, vous saurez encore à quoi ressemble Perrine. »"
+        },
+        "« Il suffit de partir ? »\n« Pour garder ses souvenirs, oui. À condition d’être assez loin quand ça sonne. »\nVous lui parlez de l’homme à la charrette. De la grange à deux jours de marche. De sa femme qui entendait les cloches alors que lui n’entendait rien.\n« Il avait même gardé ses souliers à elle », dites-vous.\n« Et il se souvient d’elle. »\n« Ça ne l’a pas empêchée de disparaître. »\n« Voilà. »\nYsilde retire la marmite du feu.\n« D’ici, on peut encore vous appeler. Moi aussi. »"
+      ],
+      "choices": [
+        {
+          "text": "« Et Berthe, si elle vient dormir ici ? »",
+          "next": "i2_bert_refuge"
+        },
+        {
+          "text": "« Vous auriez un lit de libre ? »",
+          "next": "i2_lit"
+        }
+      ]
+    },
+    {
+      "id": "i2_bert_refuge",
+      "heading": "",
+      "text": "« Si Berthe vient ici ce soir, dit Ysilde, elle gardera ce qu’il lui reste de Perrine. Si elle retourne dormir au village demain, elle en perdra encore. »\n« Et son visage ? »\n« Essayez de lui décrire quelqu’un qu’elle n’a jamais vu. Vous pourrez lui dire la couleur de ses yeux, la forme de son nez. Est-ce qu’elle le reconnaîtra dans la rue ? »\nVous revoyez Berthe, les yeux fermés, qui attendait que ça revienne.\n« Je lui ai même fait le sourire. »\n« Et alors ? »\n« Elle a cru que j’avais mal aux dents. »",
+      "choices": [
+        {
+          "text": "« Vous auriez une place pour moi ce soir ? »",
+          "next": "i2_lit"
+        }
+      ]
+    },
+    {
+      "id": "i2_lit",
+      "heading": "",
+      "text": "« Vous dormirez ici ce soir », décide Ysilde.\n« C’est une invitation ? »\n« C’est une mesure de précaution. Les invitations, je les réserve aux gens que j’apprécie. »\nElle vous fait tirer une paillasse de dessous son lit. Vous la redressez contre le mur. Une douzaine de petits papiers se soulèvent dans le courant d’air.\n« Pas là ! »\nVous rattrapez de justesse une feuille qui se détache. Vous connaissez le nom écrit en haut.\nAnselme. Apothicaire.\n« Vous l’avez vu ? » demande Ysilde.",
+      "choices": [
+        {
+          "text": "Lui raconter la rencontre sur la route.",
+          "next": "i2_fiches",
+          "effects": [
+            {
+              "op": "set",
+              "var": "refuge_connu",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_fiches",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "aide"
+          },
+          "text": "Vous sortez le médaillon de votre poche. Ysilde passe le pouce sur l’aile usée de l’oiseau.\n« Il vous l’a donné ? »\n« Je l’ai aidé à se relever. »"
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "escorte"
+          },
+          "text": "« Je l’ai raccompagné jusqu’à sa porte. J’ai même entendu la clé tourner. »\nVous lui montrez le médaillon qu’il vous a donné."
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "question"
+          },
+          "text": "« Il a cru que quelqu’un l’appelait. J’étais juste à côté et je n’ai entendu que les cloches. »"
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "passe"
+          },
+          "text": "« Sur la route, avant d’arriver au village. Il a levé la main. Je ne me suis pas arrêté. »"
+        },
+        "Ysilde reprend la feuille et la fixe au mur.\nVous comptez quatorze fiches sur le même papier. Un vieux parchemin jauni est épinglé à l’écart.\n« Vous les soigniez tous ? »\n« J’en ai soigné quelques-uns. Les autres, je les ai connus en demandant à ceux qui les cherchaient de me parler d’eux. »\nYsilde regarde la place libre à côté d’Anselme.\n« Et ce matin, vous l’avez vue, Perrine ? »"
+      ],
+      "choices": [
+        {
+          "text": "Lui parler du couvert de Perrine.",
+          "next": "i2_perrine"
+        }
+      ]
+    },
+    {
+      "id": "i2_perrine",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "sacoche_perrine",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous posez la sacoche sur la table.\n« Non. Ce matin, il y avait deux bols sur la table. Le mien et celui de Perrine. Berthe savait où Perrine s’assoit, de quel côté elle pose sa sacoche. Mais son visage, plus moyen. Elle a trouvé ça sur le palier. Le lit de Perrine était vide. »"
+        },
+        {
+          "condition": {
+            "var": "sacoche_perrine",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Non. Ce matin, il y avait deux bols sur la table. Le mien et celui de Perrine. Berthe savait où Perrine s’assoit, de quel côté elle pose sa sacoche. Mais son visage, plus moyen. Le lit de Perrine était vide. J’ai laissé sa sacoche à Berthe. C’est elle qui l’a trouvée sur le palier. »"
+        },
+        {
+          "condition": {
+            "var": "courrier_examine",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous lui parlez des trois plis cachetés et de la feuille où Perrine avait noté sa tournée du matin."
+        },
+        "Ysilde soulève son mortier et tire un carré de papier de dessous.\n« Vous voulez bien inscrire son nom ? »\n« Vous avez peur de l’oublier ? »\n« Moi, non. Vous, je ne sais pas encore. »\nElle vous tend la plume."
+      ],
+      "choices": [
+        {
+          "text": "Écrire le nom de Perrine.",
+          "next": "i2_quinze",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fiche_perrine",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "main_perrine",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Dicter la fiche à Ysilde.",
+          "next": "i2_quinze",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fiche_perrine",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_quinze",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "main_perrine",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous écrivez « Perrine » en haut de la feuille. Vous laissez un peu de place avant d’ajouter « Porte les lettres des fermes ».\n« Qu’est-ce que vous avez laissé en blanc ? » demande Ysilde.\n« Son âge. »"
+        },
+        {
+          "condition": {
+            "var": "main_perrine",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Perrine, dites-vous. Elle porte les lettres des fermes. »\nYsilde écrit sous votre dictée.\n« Quel âge elle a ? »\n« Je ne sais pas. Et vous ? »"
+        },
+        "Ysilde réfléchit.\n« Ça fait des années qu’elle vient ici. Je ne le lui ai jamais demandé. »\nYsilde ajoute une ligne.\nFrappe trois fois à ma porte. La troisième avec le pied.\n« Pourquoi avec le pied ? »\n« Les deux premières, elle frappait comme tout le monde. La troisième, c’était pour me faire croire qu’elle allait défoncer la porte. »\nElle attend que l’encre sèche. Puis elle ajoute trois mots en dessous.\nMe manque déjà.\nElle fixe la fiche à côté de celle d’Anselme."
+      ],
+      "choices": [
+        {
+          "text": "Lire les autres fiches.",
+          "next": "i2_absents"
+        }
+      ]
+    },
+    {
+      "id": "i2_absents",
+      "heading": "",
+      "text": "Hugues. Meunier. Boitait de la jambe gauche. Chantait particulièrement mal.\nMathilde. Sept ans. Aimait les pommes rouges.\nGermain. Charpentier. Avait promis de réparer le toit avant l’hiver.\nVous lisez les quinze fiches. Puis vous recommencez.\n« Vous cherchez quelqu’un ? » demande Ysilde.\n« Éléonore Veyr. Son père me paie pour la retrouver. Et le fils de la couturière. »\n« Vous ne les trouverez pas sur ce mur. »\n« Pourtant sa mère vous a vue hier. »\n« Elle m’a parlé de lui pendant une heure. Elle se rappelait jusqu’au prix du fil qu’elle avait pris pour sa chemise. »\nYsilde tire une chaise.\n« Et Gaspard, il se rappelle sa fille ? »",
+      "choices": [
+        {
+          "text": "Raconter à Ysilde ce que Gaspard vous a dit.",
+          "next": "i2_trois",
+          "effects": [
+            {
+              "op": "set",
+              "var": "mur_lu",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_trois",
+      "heading": "",
+      "text": "« Gaspard m’a dit qu’elle lui avait demandé s’il rentrait dîner. »\n« Et il est rentré ? »\n« Oui. Il a mangé seul. »\n« Et il s’en souvenait encore trois jours après, dit Ysilde. Si les cloches l’avaient prise, il aurait peut-être mis deux assiettes. Mais il aurait oublié la question. »\nYsilde vous tend une lettre.\n« À sa première visite, Éléonore m’a apporté une copie de ce qu’elle avait écrit le matin de la troisième disparition. »\n« Vous savez où elle est ? »\n« Lisez d’abord. »\nVous reconnaissez l’écriture serrée du signet.\nTrois personnes.\nJe pensais avoir sauvé une vie.\nJe ne sais plus combien je viens d’en condamner.\n« Et les trois personnes ? »\nYsilde regarde le mur.\n« Les trois premières fiches. »",
+      "choices": [
+        {
+          "text": "« Qui est-ce qu’elle croyait avoir sauvé ? »",
+          "next": "i2_charge",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lettre_trois_lue",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "question_vie",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Parler à Ysilde de la convocation.",
+          "next": "i2_charge",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lettre_trois_lue",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_charge",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "question_vie",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Un garçon de dix-neuf ans à qui le conseil voulait confier une charge. »\nVous reposez la lettre.\n« Le fils de la couturière ? »\nYsilde hoche la tête."
+        },
+        {
+          "condition": {
+            "var": "question_vie",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Le fils de la couturière devait recevoir une charge honorifique. J’ai vu la convocation. »\n« Alors vous savez de qui parle Éléonore », dit Ysilde.\nVous relisez la deuxième ligne.\n« C’est lui qu’elle voulait sauver ? »\n« Oui. »"
+        },
+        {
+          "condition": {
+            "var": "date_convocation",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous retrouvez la date dans votre carnet. Le soir du rendez-vous, les cloches ont recommencé à sonner."
+        },
+        {
+          "condition": {
+            "var": "date_convocation",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous n’avez pas recopié la date. Mais vous vous souvenez de ce que la couturière vous a dit. Les cloches ont recommencé à sonner le soir du rendez-vous."
+        },
+        "« Vous avez parlé au prêtre ? » demande Ysilde.\n« Oui. Il m’a renvoyé au conseil. »\nVous repensez à la cuillère qui dépassait de la poche d’Aldren. Aux assiettes que vous avez entendues derrière la porte de la sacristie.\n« Il mange seul, d’habitude ? »"
+      ],
+      "choices": [
+        {
+          "text": "Terminer l’extrait.",
+          "next": "i1_suite_marche"
+        }
+      ]
+    }
+  ]
+}

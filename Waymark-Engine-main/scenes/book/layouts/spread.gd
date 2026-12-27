@@ -110,8 +110,13 @@ func _fill_left(text: String, initial: bool) -> String:
 	# Keep a sentence together when it costs at most one line on the left.
 	var boundary := cut
 	while boundary > 0 and boundary < text.length():
-		if text[boundary] == "\n" or (text[boundary] == " " and text[boundary - 1] in ".!?…»"):
+		if text[boundary] == "\n":
 			break
+		if text[boundary] == " " and text[boundary - 1] in ".!?…»":
+			# A lowercase continuation can be a speech tag, even after a closing quote.
+			var following := text.substr(boundary + 1).strip_edges()
+			if not following.is_empty() and following[0] == following[0].to_upper():
+				break
 		boundary -= 1
 	if boundary > 0 and boundary < cut:
 		_write(_left, text.left(cut), initial)
