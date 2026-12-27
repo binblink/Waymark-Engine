@@ -554,9 +554,17 @@ Le bouchon reste entre ses doigts.
 
 « Et si sa réponse vous coûte cent cinquante couronnes ? » demande Ysilde.
 
-« Ça fera cher la question. Et moi, je vous donne ma parole et vous ne me dites rien ? »
+« Ça fera cher la question. »
 
-« Ça fait une minute que j’ai votre parole, dit Ysilde. Laissez-moi le temps de voir ce qu’elle vaut. »
+« Je lui dirai que vous me l’avez promis. »
+
+« Vous comptez la revoir ? »
+
+« J’espère. »
+
+« Je vous ai donné ma parole. Vous ne me dites toujours rien ? »
+
+« Ça fait une minute que je l’ai. Laissez-moi le temps de voir ce qu’elle vaut. »
 
 *promesse_ysilde = 0*
 

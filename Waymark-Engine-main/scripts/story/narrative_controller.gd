@@ -92,7 +92,9 @@ func restart() -> void:
 			_book.get_parent().add_child(_creator)
 			_creator.completed.connect(_on_created)
 			if session and session.has_saves():
-				_creator.button(275,722,410,"Charger une sauvegarde",session.open_load)
+				if session.has_auto():
+					_creator.button(275,722,410,"Reprendre la partie",session.resume_auto,true)
+				_creator.button(880,722,430,"Charger une sauvegarde",session.open_load)
 		return
 	if not preview_id.is_empty():
 		if preview_state.is_empty():
@@ -104,6 +106,13 @@ func restart() -> void:
 
 
 func _on_created(data: Dictionary) -> void:
+	if session:
+		session.request_creation(data)
+	else:
+		_start_character(data)
+
+
+func _start_character(data: Dictionary) -> void:
 	vars.merge(data, true)
 	_creator.hide()
 	_creator.queue_free()

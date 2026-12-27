@@ -1,0 +1,440 @@
+{
+  "scenes": [
+    {
+      "id": "i2_main",
+      "heading": "",
+      "text": [
+        "En passant devant le poste, vous cherchez la couturière des yeux.\nElle descend les marches. Un garde lui tient la porte. Il attend qu’elle soit en bas pour la refermer.\nElle vous voit et lève la main.",
+        {
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "libre"
+          },
+          "text": "Son fils ira la retrouver ce soir. Il vous a demandé de ne rien lui dire."
+        },
+        {
+          "condition": {
+            "var": "garcon_entendu",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous avez encore dans l’oreille la voix qui venait de derrière la porte. Un mot de vous et elle monte à l’église. Et les gardes n’auront qu’à la suivre."
+        },
+        {
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "promesse"
+          },
+          "text": "Vous avez promis à son fils de ne rien dire. Elle irait le chercher jusque dans sa cellule."
+        },
+        {
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "voyage"
+          },
+          "text": "Son fils veut voir Isolde. Sa mère irait le chercher sous l’église avant même qu’il ait pu en parler au prêtre. Vous lui avez promis de vous taire."
+        },
+        "Vous lui faites signe que non.",
+        {
+          "condition": {
+            "or": [
+              {
+                "var": "rencontre_garcon",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "garcon_entendu",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "ordre_detention",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "Cette fois, vous mentez."
+        },
+        "Elle remonte les marches et frappe à la porte.\nVous l’entendez encore frapper au bout de la rue."
+      ],
+      "choices": [
+        {
+          "text": "Prendre la route du gué.",
+          "next": "i2_abri"
+        }
+      ]
+    },
+    {
+      "id": "i2_abri",
+      "heading": "",
+      "text": [
+        "Vous traversez le gué avant que le jour baisse. Sur la rive, vous passez devant la caisse des lanternes. Une longue corde est roulée à l’intérieur.\nYsilde vous ouvre avec une assiette à la main.\n« J’ai failli manger votre part. »\nVous lui demandez à quoi sert la corde.\n« À repêcher les imbéciles qui cherchent encore à traverser en bas. Le vieux pont est parti avec la crue. »",
+        {
+          "condition": {
+            "var": "rencontre_garcon",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Une fois à table, vous lui dites que vous avez vu le fils de la couturière. Elle pose sa cuillère.\n« Et comment il va ? »\nVous cherchez un moment quoi lui répondre."
+        },
+        {
+          "condition": {
+            "var": "garcon_entendu",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "À table, vous racontez à Ysilde ce que vous avez entendu sous l’église.\n« Il a demandé qui avait disparu cette nuit. Aldren lui a lu le nom de Perrine. »\n« Et sa mère qui le cherche partout… »\n« Mortemer a signé l’ordre de l’enfermer. Je l’ai lu. »"
+        },
+        {
+          "condition": {
+            "var": "ordre_detention",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous ouvrez votre carnet à la page où vous avez copié l’ordre de détention. Ysilde relit deux fois la signature de Mortemer."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "rencontre_garcon",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "garcon_entendu",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "ordre_detention",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "Vous lui parlez de la couturière qui guette toujours la relève des gardes. Ysilde vous écoute en trempant son pain dans la soupe."
+        },
+        "Après le souper, elle tire la paillasse de dessous le lit et ouvre sa boîte de remèdes."
+      ],
+      "choices": [
+        {
+          "text": "Laisser Ysilde s’occuper de vous.",
+          "next": "i2_vibration",
+          "effects": [
+            {
+              "op": "add",
+              "var": "pv",
+              "value": 1,
+              "max_var": "pv_max",
+              "fraction_of_max": true
+            },
+            {
+              "op": "set",
+              "var": "soins_ysilde_j3",
+              "value": 1
+            }
+          ],
+          "hint": "Repos et soins · Tous les PV"
+        }
+      ]
+    },
+    {
+      "id": "i2_vibration",
+      "heading": "",
+      "text": "Cette nuit, vous attendez les cloches.\nVous avez posé le carnet ouvert près de votre tête. Au cas où, vous avez aussi préparé la plume.\nQuand la première sonne, vous êtes encore éveillé.\nLa seconde fait trembler l’eau dans la cuvette.\nSur le lit, Ysilde a les yeux ouverts. Elle attend, elle aussi.\nLa dernière vibration s’éteint.\nVous vous souvenez de la couturière. De la toile rouge d’Aubin. Du sourire de Perrine.\nVous soufflez la bougie.\nVous ignorez depuis combien de temps vous dormez quand un cri vous réveille.\n« Aubin ! Le pont n’est plus là ! »",
+      "choices": [
+        {
+          "text": "Courir vers la rivière.",
+          "next": "i2_crue"
+        }
+      ]
+    },
+    {
+      "id": "i2_crue",
+      "heading": "",
+      "text": "Vous enfilez vos bottes sans les lacer et dévalez le chemin. Vous prenez la corde au passage.\nEn contrebas, une lanterne éclaire le pied d’un frêne. Colin est déjà dans l’eau.\nSur la rive du village, Aubin avance pieds nus sur ce qui reste du pont. Il serre contre sa poitrine une paire de souliers d’enfant.\n« Aubin ! » hurle Colin.\nLe cordonnier fait un pas dans le vide.\nVous nouez un bout de la corde au frêne. Quand vous relevez la tête, le courant a poussé Aubin de votre côté. Colin le rattrape à deux pas de la berge.\nL’eau monte jusqu’au menton du cordonnier.",
+      "choices": [
+        {
+          "text": "Lancer la corde à Colin.",
+          "next": "i2_corde_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "secours_gue",
+              "value": "corde"
+            }
+          ]
+        },
+        {
+          "text": "Entrer dans l’eau pour aider Colin.",
+          "next": "i2_eau_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "secours_gue",
+              "value": "eau"
+            }
+          ]
+        },
+        {
+          "text": "Montrer à Aubin la botte qu’il a recousue.",
+          "next": "i2_botte_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "secours_gue",
+              "value": "botte"
+            }
+          ],
+          "condition": {
+            "var": "botte_recousue",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Rester à couvert.",
+          "next": "i2_retrait_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "secours_gue",
+              "value": "retrait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_corde_gue",
+      "heading": "",
+      "text": "« Colin ! »\nVous lancez la corde. Il l’attrape au vol et la passe sous le bras d’Aubin.\n« Tirez ! »\nVous ramenez la corde à vous, une brassée après l’autre. Colin soutient le menton du cordonnier au-dessus de l’eau.\nQuand vous arrivez à portée de sa manche, Aubin vous tend quelque chose.\n« Tenez-moi ça. »\nVous prenez les souliers. Ils sont presque secs.\nColin se traîne sur la berge à quatre pattes.",
+      "choices": [
+        {
+          "text": "Rendre les souliers à Aubin.",
+          "next": "i2_berge_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "aide_colin",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_eau_gue",
+      "heading": "",
+      "text": "Vous agrippez la corde et descendez dans l’eau. Le froid vous coupe le souffle.\n« Prenez-le sous l’autre bras ! » crie Colin.\nVous réussissez à glisser une épaule sous celle du cordonnier. Vos pieds dérapent sur les pierres. La corde se tend.\nTous les trois, vous restez là un instant, le temps que Colin retrouve un appui.\n« Maintenant ! »\nVous poussez ensemble. Aubin tombe à genoux sur la berge, les souliers serrés sous le menton.",
+      "choices": [
+        {
+          "text": "Aider Aubin à se relever.",
+          "next": "i2_berge_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "aide_colin",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_botte_gue",
+      "heading": "",
+      "text": "Colin rattrape Aubin par le col. Vous arrachez votre botte gauche et la levez dans la lumière de la lanterne.\n« Aubin ! Regardez ! Avec toute cette flotte, j’ai encore le pied sec ! »\nUn instant, ses yeux s’arrêtent sur la couture.\n« Je vous avais dit que ça tiendrait. »\nIl regarde vos pieds. Puis les siens.\n« Où est-ce que j’ai mis les miennes ? »\nVous lui tendez la main. Il la prend et, cette fois, quand Colin le pousse, il fait un pas vers vous.",
+      "choices": [
+        {
+          "text": "Le hisser sur la berge.",
+          "next": "i2_berge_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "aide_colin",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_retrait_gue",
+      "heading": "",
+      "text": "Vous gardez la corde à la main. Dans le noir, vous n’arrivez plus à distinguer les pierres sous l’eau.\nColin empoigne le col du cordonnier. Le courant les plaque tous les deux contre ce qui reste du pont.\nLe garde se rattrape à une ferrure. Vous l’entendez crier.\nIl ne lâche pas.\nUn genou sur la berge, puis l’autre. Il tire Aubin par la ceinture jusqu’à ce qu’ils soient tous les deux hors de l’eau.\nQuand Colin ouvre enfin la main, du sang lui coule entre les doigts.",
+      "choices": [
+        {
+          "text": "Sortir de l’ombre.",
+          "next": "i2_berge_gue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "aide_colin",
+              "value": 0
+            },
+            {
+              "op": "set",
+              "var": "colin_blesse",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_berge_gue",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "secours_gue",
+            "op": "eq",
+            "value": "corde"
+          },
+          "text": "Aubin reprend les souliers et les essuie avec sa chemise trempée."
+        },
+        {
+          "condition": {
+            "var": "secours_gue",
+            "op": "eq",
+            "value": "botte"
+          },
+          "text": "Vous renfilez votre botte. Aubin ne vous regarde déjà plus."
+        },
+        {
+          "condition": {
+            "var": "secours_gue",
+            "op": "eq",
+            "value": "eau"
+          },
+          "text": "Aubin s’appuie sur votre bras pour se remettre debout."
+        },
+        {
+          "condition": {
+            "var": "secours_gue",
+            "op": "eq",
+            "value": "retrait"
+          },
+          "text": "Colin vous voit enfin. Il enroule son mouchoir autour de sa main sans rien dire."
+        },
+        "Aubin passe devant la caisse des lanternes et prend le sentier de la lisière.\nColin le rattrape par la manche.\n« Aubin, attendez ! »\nLa couture lâche.\nLe cordonnier continue de marcher.",
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "escorte"
+          },
+          "text": "« J’en ai déjà ramené un chez lui, dites-vous. Anselme. J’ai même attendu qu’il ferme à clé. »\n« Et alors ? »\n« Il est reparti. »\nVous regardez la corde au pied du frêne."
+        },
+        "« On pourrait l’attacher », dites-vous.\n« Et le détacher quand ? »\nColin regarde le morceau de chemise dans sa main.\n« On en a gardé un au poste, au début. Deux jours. Il a rien mangé. Rien bu. Il s’est cassé les mains sur la porte. »\n« Vous l’avez laissé sortir ? »\n« C’est ce qui est marqué dans le registre. »\n« Vous étiez pas là ? »\n« Si. C’est mon écriture. »"
+      ],
+      "choices": [
+        {
+          "text": "Rattraper Aubin.",
+          "next": "i2_lisiere"
+        }
+      ]
+    },
+    {
+      "id": "i2_lisiere",
+      "heading": "",
+      "text": [
+        "Vous empoignez la lanterne et partez en courant. Colin vous suit.\nÀ l’entrée du bois, vous apercevez le dos blanc de la chemise d’Aubin. Il marche dans le noir aussi vite que sur la place en plein jour.",
+        {
+          "condition": {
+            "var": "bottes_vues",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "C’est le sentier des bergers. Vous repensez aux trois bottes sur l’établi, aux trous dans le cuir."
+        },
+        "Le sentier se divise autour d’un gros rocher. Vous prenez à droite, Colin à gauche.\nDe l’autre côté, vous tombez nez à nez.\n« Vous l’avez vu ? » demande Colin.\nVous secouez la tête.\nVous revenez au rocher. Vous fouillez les fourrés, la lanterne au ras du sol. Deux fois, vous croyez entendre ses pas. Deux fois, c’est Colin.\nIl tremble tellement qu’il n’arrive plus à boutonner sa veste.\n« Venez. On va vous mettre au chaud. »"
+      ],
+      "choices": [
+        {
+          "text": "Raccompagner Colin chez Ysilde.",
+          "next": "i2_rapport"
+        }
+      ]
+    },
+    {
+      "id": "i2_rapport",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "aide_colin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Chez Ysilde, Colin étale une feuille sur la table.\n« Votre nom, ça s’écrit comment ? »\nVous le lui écrivez dans la marge.\n« Le capitaine voudra savoir qui m’a aidé. »"
+        },
+        {
+          "condition": {
+            "var": "aide_colin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Ysilde retire un éclat de fer de la paume de Colin. Il serre les dents pendant qu’elle le soigne.\n« Vous allez mettre quoi dans votre rapport ? » demandez-vous.\n« Que je l’ai sorti de l’eau. »\nIl vous regarde.\n« C’est ce qui s’est passé. »"
+        },
+        "Colin écrit le nom d’Aubin tout en haut de la feuille.\n« Vous me prêtez votre plume ? » demande Ysilde.\nElle prend un carré de papier sous le mortier.\n« Dites-moi quelque chose sur lui. »\n« Il était cordonnier », répond Colin.\n« Ça, je le sais. Dites-moi quelque chose sur lui. »"
+      ],
+      "choices": [
+        {
+          "text": "Regarder ce qu’écrit Ysilde.",
+          "next": "i2_seize",
+          "effects": [
+            {
+              "op": "set",
+              "var": "rapport_gue",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_seize",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "bottes_vues",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Il m’a montré trois bottes, dites-vous. Il a payé un sou pour les trois. Deux pieds gauches et un droit. »"
+        },
+        {
+          "condition": {
+            "var": "bottes_vues",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Il était toujours en face de Lise, dites-vous. Sous la toile rouge. »"
+        },
+        "Colin sourit.\n« Quand j’étais gosse, il me faisait essayer les deux chaussures, même si on lui en apportait qu’une à réparer. »\n« Pourquoi ? »\n« Il disait qu’il voulait pas faire de jalouse. »\nYsilde note l’histoire des chaussures et épingle la seizième fiche au mur.\nVous retrouvez la fiche de Perrine. Les trois mots ajoutés ce matin sont toujours là.\nVous vous souvenez de l’avoir vue les écrire.\nCette fois, vous n’avez pas besoin du carnet."
+      ],
+      "choices": [
+        {
+          "text": "Terminer l’extrait.",
+          "next": "i1_suite_marche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fiche_aubin",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

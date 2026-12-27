@@ -100,6 +100,8 @@ Vous retirez votre pied du banc.
 
 À peine avez-vous traversé l’allée que la boulangère vous fait signe d’approcher.
 
+Devant vous, un vieux prend deux miches. Il en coince une sous chaque bras pour compter sa monnaie.
+
 « Vous logez chez Berthe ? » demande Lise.
 
 « Oui. »

@@ -2,6 +2,15 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"i2_perron":"Lise · la malle sur le perron",
+	"i2_pillards":"Lise · combat dans la ruelle",
+	"i2_plateau":"Aldren · la cuillère",
+	"depart_sans_copie":"La couturière · entendu sans copie",
+	"i2_main":"La couturière · au départ",
+	"i2_berge_gue":"Colin · le registre",
+	"i2_lisiere":"Sur les traces d’Aubin",
+	"i2_abri":"Nuit 16 · chez Ysilde",
+	"i2_crue":"Le sauvetage au gué",
 	"i2_carte":"Jour 3 · sur la place",
 	"i2_moulin":"Jour 3 · les deux alliances",
 	"i2_lavoir":"Jour 3 · la voix du lavoir",
@@ -65,10 +74,16 @@ func _ready() -> void:
 	if not OS.has_feature("editor"):
 		return
 	states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
-	for id in ["i2_moulin","i2_lavoir","i2_aubin"]:
+	for id in ["i2_moulin","i2_lavoir","i2_aubin","i2_plateau"]:
 		var visit: Dictionary = states.i2_carte.duplicate(true)
 		visit.scene = id
 		states[id] = visit
+	var heard: Dictionary = states.i2_main.duplicate(true)
+	heard.vars.eglise_j3 = 1
+	heard.vars.garcon_entendu = 1
+	states.depart_sans_copie = heard
+	states.i2_pillards = states.i2_barrer.duplicate(true)
+	states.i2_pillards.scene = "i2_pillards"
 	for id in ["i1_peage","i1_refus_route","i1_echappee","i1_bandits","i1_forge","i1_gabarit","i1_rembourser","i1_moulin"]:
 		var start_state: Dictionary = states.i1_carte.duplicate(true)
 		start_state.scene = id
@@ -150,7 +165,7 @@ func _verify(start: String) -> void:
 	bar.hide()
 	await get_tree().process_frame
 	if DisplayServer.get_name() != "headless":
-		await get_tree().create_timer(5.5 if start == "i1_bandits" else 1.0).timeout
+		await get_tree().create_timer(5.5 if start in ["i1_bandits","i2_pillards"] else 1.0).timeout
 		if start == "i1_bandits" and "--rules" in OS.get_cmdline_user_args():
 			game._combat_panel._open_page(true)
 			await get_tree().process_frame

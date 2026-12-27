@@ -15,6 +15,8 @@ var manual: Button
 var slots := {}
 var checkpoint := {}
 var close_menu: Button
+var replace_auto: Button
+var pending_creation := {}
 var current_track := ""
 var shortcut := Button.new()
 var ledger := Button.new()
@@ -84,6 +86,8 @@ func setup(controller: NarrativeController, view: Book, settings: Dictionary, te
 		manual = _button(box,"Sauvegarder manuellement",_save)
 		slots["manual"] = _button(box,"Charger la sauvegarde manuelle",_load_save)
 		if options.get("autosave",false):
+			replace_auto = _button(box,"Remplacer et commencer",_confirm_creation)
+			replace_auto.hide()
 			slots["auto"] = _button(box,"Reprendre la sauvegarde automatique",_load_save.bind("auto"))
 			slots["choice"] = _button(box,"Revenir au dernier choix de fin",_load_save.bind("choice"))
 	close_menu = _button(box,"Reprendre",menu.hide)
@@ -154,9 +158,13 @@ func _open() -> void:
 
 
 func _show_menu(allow_save: bool) -> void:
+	pending_creation.clear()
+	if replace_auto:
+		replace_auto.hide()
 	if manual:
 		manual.visible = allow_save
 	for slot in slots:
+		slots[slot].show()
 		slots[slot].disabled = not FileAccess.file_exists(_path(slot))
 	close_menu.text = "Reprendre" if allow_save else "Retour"
 	menu.popup_centered()
@@ -165,6 +173,39 @@ func _show_menu(allow_save: bool) -> void:
 func open_load() -> void:
 	info.text = "Charger une sauvegarde"
 	_show_menu(false)
+
+
+func has_auto() -> bool:
+	return not preview and slots.has("auto") and FileAccess.file_exists(_path("auto"))
+
+
+func resume_auto() -> void:
+	if not _load_save("auto"):
+		_show_menu(false)
+
+
+func request_creation(data: Dictionary) -> void:
+	if not has_auto():
+		story._start_character(data)
+		return
+	pending_creation = data.duplicate(true)
+	manual.hide()
+	for button in slots.values():
+		button.hide()
+	info.text = "Signer ce contrat remplacera votre sauvegarde automatique.\n\nVotre sauvegarde manuelle sera conservée."
+	replace_auto.show()
+	close_menu.text = "Annuler"
+	menu.popup_centered()
+	close_menu.grab_focus()
+
+
+func _confirm_creation() -> void:
+	if pending_creation.is_empty() or not menu.visible:
+		return
+	var data := pending_creation
+	pending_creation = {}
+	menu.hide()
+	story._start_character(data)
 
 
 func reset_run() -> void:

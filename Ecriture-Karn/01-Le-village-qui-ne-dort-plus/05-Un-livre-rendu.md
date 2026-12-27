@@ -65,6 +65,28 @@ En haut, il faut vous baisser pour passer sous la poutre. Il reste deux étriers
 
 « Si vous les trouvez, venez me le dire. »
 
+*soupcon_karn = 0*
+
+« Et dans les environs ? Il y a une autre église ? »
+
+« Une cathédrale. À Karn. »
+
+« C’est loin ? »
+
+« Vous aurez surtout du mal à trouver quelqu’un pour y dire la messe. La ville est en ruines. »
+
+*soupcon_karn = 1*
+
+« Et à Karn ? » demandez-vous.
+
+Aldren vous regarde.
+
+« Vous connaissez Karn ? »
+
+« De nom. »
+
+« Il reste une cathédrale là-bas. Et tout autour, les ruines d’une ville. »
+
 - « Isolde Veyr a été enterrée la même année. Pourquoi ? » → Les funérailles *(dates_tobin = 1)*
 - Demander les livres d’Éléonore. → Le registre de prêt
 

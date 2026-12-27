@@ -1,0 +1,470 @@
+{
+  "scenes": [
+    {
+      "id": "i2_perron",
+      "heading": "",
+      "text": "Au pied des marches, la couturière attend la relève.\nElle vous aperçoit et lève la main.\nVous lui faites signe que non.\nElle reprend sa place.\nVous détestez déjà ce geste.\nDans la ruelle qui longe les étals jaunes, deux hommes descendent une malle. Celui qui marche à reculons rate une marche. Le couvercle s’ouvre un peu. Une bourse glisse entre deux chemises.\n« Doucement avec ça ! » crie un vieux à la fenêtre d’en face.\n« C’est à qui ? » lui demandez-vous.\n« À la boulangère. C’est chez elle, là. »\nL’homme sur le perron pousse la porte du pied.",
+      "choices": [
+        {
+          "text": "M’arrêter devant la maison de Lise.",
+          "next": "i2_malle"
+        },
+        {
+          "text": "Poursuivre mon chemin.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "perdue"
+            },
+            {
+              "op": "set",
+              "var": "lise_ignoree",
+              "value": 1
+            }
+          ],
+          "hint": "Les deux hommes repartiront avec la malle."
+        }
+      ]
+    },
+    {
+      "id": "i2_malle",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "peage",
+            "op": "neq",
+            "value": "libre"
+          },
+          "text": "L’homme aux cheveux bouclés vous sourit.\n« Un coup de main, l’ami ? »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "peage",
+                "op": "eq",
+                "value": "libre"
+              },
+              {
+                "var": "fin_peage",
+                "op": "neq",
+                "value": "soin"
+              },
+              {
+                "var": "fin_peage",
+                "op": "neq",
+                "value": "dispute"
+              },
+              {
+                "var": "fin_peage",
+                "op": "neq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "Vous reconnaissez le frère de l’homme au bonnet jaune et celui qui surveillait les pâtures.\n« Ah, non », dit le premier.\n« Quoi ? »\n« Le type du péage. »\nL’homme aux cheveux bouclés se retourne.\n« Celui qui nous a mis au chômage ? »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "peage",
+                "op": "eq",
+                "value": "libre"
+              },
+              {
+                "var": "fin_peage",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "Vous reconnaissez les deux hommes du péage qui accompagnaient le chef. Le bouclé vous a reconnu aussi."
+        },
+        {
+          "condition": {
+            "var": "fin_peage",
+            "op": "eq",
+            "value": "soin"
+          },
+          "text": "« Comment va la main de votre frère ? »\nLes deux hommes du péage s’arrêtent.\n« Mieux, merci. »\nSon complice aux cheveux bouclés se racle la gorge.\n« On peut vous expliquer. »\n« J’espérais bien. »"
+        },
+        {
+          "condition": {
+            "var": "fin_peage",
+            "op": "eq",
+            "value": "dispute"
+          },
+          "text": "Vous reconnaissez les deux hommes du péage qui accompagnaient le chef.\n« C’est lui, dit le frère du chef. Celui qui m’a fait croire que mon frère me volait. »\nSon complice aux cheveux bouclés soupire.\n« Tu veux vraiment qu’on en reparle ? »"
+        },
+        "Vous posez la main sur le couvercle.\n« Où vous allez avec ça ? »\n« La dame est partie, dit le bouclé. On porte ses affaires à sa sœur. »\nUn manche de bois blanc dépasse du linge. À la fenêtre, le vieux attend votre réaction."
+      ],
+      "choices": [
+        {
+          "text": "« Et comment elle s’appelle, la dame ? »",
+          "next": "i2_voisin"
+        },
+        {
+          "text": "Demander au voisin de vérifier le tampon.",
+          "next": "i2_tampon",
+          "condition": {
+            "var": "tampon_lise",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Leur barrer le passage.",
+          "next": "i2_barrer"
+        },
+        {
+          "text": "Les laisser partir.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "perdue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_voisin",
+      "heading": "",
+      "text": "« C’est justement ça, dit le bouclé. On cherche son nom depuis ce matin. Vous savez comment ça se passe, ces jours-ci. »\nLe vieux hoche la tête.\n« Il se pourrait bien que j’aie oublié son nom. »\nVous le reconnaissez. Hier matin, vous étiez juste derrière lui à l’étal de Lise.\n« Vous lui avez pris quoi, hier ? » demandez-vous.\n« Deux miches. »\n« Et aujourd’hui ? »\n« Rien. Elle est encore au fournil. »\nIl regarde la malle.\n« Dites donc… »",
+      "choices": [
+        {
+          "text": "Lui faire vérifier le tampon de Lise.",
+          "next": "i2_tampon",
+          "condition": {
+            "var": "tampon_lise",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Leur barrer le passage.",
+          "next": "i2_barrer"
+        },
+        {
+          "text": "Les laisser partir.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "perdue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_tampon",
+      "heading": "",
+      "text": "« Vous avez encore du pain d’hier ? » demandez-vous au voisin.\nIl disparaît de la fenêtre et revient avec un quignon.\nVous tirez le manche en bois blanc de la malle.\n« Regardez l’épi sur la croûte. Il manque un grain. »\nVous retournez le tampon. Le vieux se penche.\n« La même dent en moins. Bougez pas, je vais chercher Lise au fournil. »\nLes deux hommes posent la malle avec beaucoup de précaution.\nPour le reste du trajet, ils se mettent à courir.",
+      "choices": [
+        {
+          "text": "Rapporter la malle au fournil.",
+          "next": "i2_fournil",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "intacte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_barrer",
+      "heading": "",
+      "text": "Vous vous plantez au pied du perron.\n« Posez ça. »\nL’homme du bas recule encore d’un pas. Vous voyez sa main glisser sous le couvercle, tout près de la bourse.\n« Faudrait vous décider, dit le bouclé. Vous aidez ou vous nous laissez passer ? »\nLa dernière marche est haute. Pour la descendre, ils vont devoir soulever la malle ensemble.",
+      "choices": [
+        {
+          "text": "« Posez ça doucement. Je tiens à vos doigts. »",
+          "roll": {
+            "dice": "1d20",
+            "stat": "force",
+            "difficulty": 12,
+            "success_next": "i2_recul",
+            "failure_next": "i2_couteaux"
+          }
+        },
+        {
+          "text": "Tirer la malle quand ils la soulèvent.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "agilite",
+            "difficulty": 12,
+            "success_next": "i2_recul",
+            "failure_next": "i2_bourse"
+          }
+        },
+        {
+          "text": "Appeler la garde.",
+          "next": "i2_bourse",
+          "effects": [
+            {
+              "op": "set",
+              "var": "garde_criee",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Dégainer.",
+          "next": "i2_pillards"
+        },
+        {
+          "text": "M’écarter.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "perdue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_couteaux",
+      "heading": "",
+      "text": "La malle tombe sur les pavés. Vous retirez votre pied juste à temps.\nLes deux hommes ont maintenant les mains libres.\nUn couteau apparaît. Puis un deuxième.\n« Les doigts de qui ? » demande le bouclé.\nVous entendez un volet claquer derrière vous. Les gardes sont à l’autre bout de la place, à portée de voix.",
+      "choices": [
+        {
+          "text": "Appeler la garde.",
+          "next": "i2_bourse",
+          "effects": [
+            {
+              "op": "set",
+              "var": "garde_criee",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Dégainer.",
+          "next": "i2_pillards"
+        },
+        {
+          "text": "Les laisser reprendre la malle.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "perdue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_recul",
+      "heading": "",
+      "text": "La malle bascule de votre côté. Vous la retenez contre votre hanche.\nSur le perron, les deux hommes hésitent encore.\n« Je suis là ! » crie le voisin.\nIl est sorti dans la rue avec un tisonnier. Il le tient à deux mains, comme une lance.\nPour les deux autres, ça suffit.\n« C’est lourd ? » demande le vieux en les regardant filer.\n« Prenez donc l’autre bout. »",
+      "choices": [
+        {
+          "text": "Rapporter la malle au fournil.",
+          "next": "i2_fournil",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "intacte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_bourse",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "garde_criee",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous tirez trop tôt. Le coin de la malle heurte la marche et la poignée vous échappe."
+        },
+        {
+          "condition": {
+            "var": "garde_criee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« La garde ! Deux voleurs devant chez Lise ! »"
+        },
+        "Le bouclé se sauve le premier. Son complice lui emboîte le pas avec quelque chose de serré contre sa poitrine.\nLe couvercle de la malle est grand ouvert.\nDeux chemises, un tablier propre et un tampon de bois blanc. La bourse a disparu.\n« Je peux vous aider à porter ça », propose le voisin.\nIl vous montre le fournil, de l’autre côté de la place."
+      ],
+      "choices": [
+        {
+          "text": "Prévenir Lise du vol de la bourse.",
+          "next": "i2_fournil",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "bourse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_pillards",
+      "combat": {
+        "background": "res://assets/karn/rue_lise.png",
+        "player_portrait": "res://assets/karn/chasseur_duel.png",
+        "enemy_portrait": "res://assets/karn/pillard.png",
+        "enemy_name": "Les pillards",
+        "player_name": "{nom}",
+        "enemy_skill": 4,
+        "enemy_stamina": 23,
+        "player_skill_var": "agilite",
+        "player_stamina_var": "pv",
+        "player_luck_var": "destin",
+        "victory_next": "i2_reprise",
+        "defeat_next": "i2_perte",
+        "d20": {
+          "enemy": {
+            "pv": 23,
+            "force": 3,
+            "agilite": 4,
+            "armor": 0,
+            "weapon": 3
+          },
+          "group": 2,
+          "leader_portrait": true,
+          "recovery": 5,
+          "flee": "i2_fuite",
+          "flee_critical": "i2_fuite",
+          "dialogue": {
+            "*": {
+              "Intimider": {
+                "dc": 15,
+                "next": "i2_reprise",
+                "success": "Le bouclé recule. Son complice le suit."
+              },
+              "Persuader": {
+                "dc": 12,
+                "next": "i2_reprise",
+                "success": "Ils préfèrent partir avant la relève."
+              },
+              "Reddition": {
+                "dc": 9,
+                "next": "i2_reprise",
+                "success": "Le dernier couteau tombe sur les pavés."
+              }
+            }
+          },
+          "group_singular": "pillard",
+          "group_plural": "pillards"
+        }
+      }
+    },
+    {
+      "id": "i2_reprise",
+      "heading": "",
+      "text": "La rue est libre. Vous rengainez.\nLe vieux traverse la ruelle. Il s’accroupit devant la malle et ramasse la bourse, tombée sur le seuil.\n« Vous avez vu ça ? » vous demande-t-il.\nUne longue rayure traverse le couvercle.\n« C’est vous qui allez expliquer ça à Lise. »\nIl vous tend la bourse.\n« Moi, je porterai le côté lourd. »",
+      "choices": [
+        {
+          "text": "Rapporter la malle à Lise.",
+          "next": "i2_fournil",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "intacte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_fuite",
+      "heading": "",
+      "text": "Vous vous repliez jusqu’à la place. Lorsque vous revenez avec le voisin, la ruelle est déserte.\nIl reste une chemise sur le perron. Plus de malle.\n« Je vais prévenir Lise », dit le vieux.\nIl ramasse la chemise et la plie soigneusement avant de partir pour le fournil.\nLa porte de la maison est toujours ouverte. Vous tirez le battant derrière vous.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "perdue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_perte",
+      "heading": "",
+      "text": "Le voisin vous aide à vous relever. Le goût du sang vous reste dans la bouche.\nIl reste une chemise sur le perron. Plus de malle.\n« Je vais prévenir Lise », dit le vieux.\nIl ramasse la chemise et la plie soigneusement avant de partir pour le fournil.\nLa porte de la maison est toujours ouverte. Vous tirez le battant derrière vous.",
+      "choices": [
+        {
+          "text": "Revenir sur la place.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "malle_lise",
+              "value": "perdue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_fournil",
+      "heading": "",
+      "text": [
+        "Lise sort une fournée. Elle vous indique un coin libre avec sa pelle.\n« Posez-la là, je suis à vous dans… »\nElle repose la pelle.\n« C’est ma malle. »",
+        {
+          "condition": {
+            "var": "malle_lise",
+            "op": "eq",
+            "value": "intacte"
+          },
+          "text": "« Deux hommes allaient la livrer à votre sœur. »\n« À pied, avec tout ça ? »\n« Ils avaient l’air pressés. »\nLise vérifie le contenu de la bourse. Tout y est."
+        },
+        {
+          "condition": {
+            "var": "malle_lise",
+            "op": "eq",
+            "value": "bourse"
+          },
+          "text": "« Deux hommes l’emportaient. J’ai récupéré la malle, mais ils ont pris votre bourse. »\nLise soulève le linge, regarde au fond puis s’assoit sur le couvercle.\n« Il me reste de quoi payer la voiture. C’est déjà ça. »"
+        },
+        {
+          "condition": {
+            "var": "peage",
+            "op": "eq",
+            "value": "libre"
+          },
+          "text": "« Je les connais, dites-vous. Deux des types qui faisaient payer le passage sur la route du sud. »\nLise regarde du côté du poste.\n« Je vais en toucher un mot à la garde. »"
+        },
+        "Elle prend le tampon et passe une ficelle dans le manche.\n« Ça, je le garde sur moi. Le reste ira chez ma voisine jusqu’à demain. »\nElle noue la ficelle autour de son poignet."
+      ],
+      "choices": [
+        {
+          "text": "Ouvrir le carnet à la page de Brumeval.",
+          "next": "i2_carte"
+        }
+      ]
+    }
+  ]
+}

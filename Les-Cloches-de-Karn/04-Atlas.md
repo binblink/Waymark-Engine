@@ -44,7 +44,7 @@ Le village sert de point de retour pendant la première moitié de l’aventure.
 
 ## Deux chemins vers Karn
 
-**Forêt des Soupirs.** Le gué se trouve en contrebas de la cabane d’[Ysilde](Personnages/Ysilde.md). Colin y fait sa ronde après la sonnerie. Les troisième et quatrième nuits se passent à la cabane, quel que soit l’itinéraire du lendemain. Le chasseur peut montrer le registre et obtenir la fiole avant de choisir son chemin.
+**Forêt des Soupirs.** Le gué se trouve en contrebas de la cabane d’[Ysilde](Personnages/Ysilde.md). Colin fait sa ronde sur la rive de la cabane après la sonnerie. En aval du gué de pierres, l’ancien pont a été emporté. Aubin tombe côté village, est repêché côté cabane et rejoint la lisière sur cette même rive. Les troisième et quatrième nuits se passent à la cabane, quel que soit l’itinéraire du lendemain. Le chasseur peut montrer le registre et obtenir la fiole avant de choisir son chemin.
 
 **Ancienne route.** Au poste, le joueur voit les deux bols et la feuille de service. Si le chasseur traverse les bois, [Marrek](Personnages/Marrek.md) emporte la feuille à la lisière et raconte l’incident. Ne jouer la confrontation qu’une fois. Derrière le poste, la cour des écuries débouche sur le sentier du ravin. C’est l’issue du chasseur en cas de capture.
 

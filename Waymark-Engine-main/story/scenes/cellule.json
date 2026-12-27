@@ -1,0 +1,410 @@
+{
+  "scenes": [
+    {
+      "id": "i2_plateau",
+      "heading": "",
+      "text": "La porte de la sacristie est entrouverte. Vous entendez le même bruit de vaisselle qu’hier.\nAldren en sort à reculons, un plateau dans les mains. Du pain, un bol de soupe et une cuillère qui menace de tomber.\nVous vous écartez pour le laisser passer. Il ne vous a pas vu.\nAu bout de la nef, le prêtre s’arrête devant une petite porte. Il cale le plateau contre son ventre pour libérer une main.\nLa cuillère tombe.\n« Bon Dieu. »\nIl regarde vers l’autel.\n« Pardon. »\nIl ramasse la cuillère et l’essuie sur sa manche.",
+      "choices": [
+        {
+          "text": "Le suivre sans bruit.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "agilite",
+            "difficulty": 12,
+            "success_next": "i2_descente",
+            "failure_next": "i2_bruit",
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "marche_craque",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "Lui parler de la convocation.",
+          "next": "i2_convocation_j3"
+        },
+        {
+          "text": "Le laisser partir et retourner sur la place.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "eglise_j3",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_bruit",
+      "heading": "",
+      "text": "Vous posez le pied sur la première marche. Le bois craque.\n« Je vous ai déjà dit de voir le conseil », dit Aldren, sans se retourner.\n« Comment vous savez que c’est moi ? »\n« Vous êtes le seul à m’avoir suivi. Les autres m’attendent en haut. »\nIl remonte une marche.\n« Vous voulez bien me laisser descendre ? La soupe va refroidir. »",
+      "choices": [
+        {
+          "text": "Lui rappeler la convocation.",
+          "next": "i2_convocation_j3"
+        },
+        {
+          "text": "Remonter sur la place.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "eglise_j3",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_convocation_j3",
+      "heading": "",
+      "text": "« Frère Aldren, la femme qui vient tous les jours réclamer son fils aux gardes… »\n« Je sais de qui vous parlez. »\n« J’ai lu la convocation. Il devait venir vous voir le soir où les cloches ont recommencé. »\nLe prêtre serre le plateau contre lui.\n« Sa mère a dormi au village toutes les nuits depuis sa disparition. Elle se souvient même des boutons qui manquent à sa chemise. »\n« Qu’est-ce que vous lui avez dit ? »\n« Rien. Je préfère que vous le fassiez vous-même. Je l’ai vue au pied des marches. »\nIl regarde la porte de l’église. La soupe tremble dans le bol.\n« Descendez avec moi. »",
+      "choices": [
+        {
+          "text": "Suivre Aldren.",
+          "next": "i2_pupitre"
+        }
+      ]
+    },
+    {
+      "id": "i2_descente",
+      "heading": "",
+      "text": "Vous attendez que la lumière de sa bougie disparaisse au tournant.\nEn bas, un couloir donne sur une petite pièce voûtée. Aldren pose le plateau sur un pupitre. Il tire une clé et un feuillet du tiroir.\n« Qui, cette nuit ? » demande une voix derrière la porte.\nAldren déplie le papier.\n« Perrine. La messagère. »\nIl ouvre, passe le plateau, puis ressort avec celui de la veille. La clé tourne deux fois.\nLe prêtre range la clé et le feuillet dans le tiroir.\nVous vous glissez derrière un pilier pour le laisser remonter.",
+      "choices": [
+        {
+          "text": "Ouvrir le tiroir.",
+          "next": "i2_pupitre",
+          "effects": [
+            {
+              "op": "set",
+              "var": "aldren_absent",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_pupitre",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Au bas de l’escalier, Aldren pose le plateau sur un pupitre. Il ouvre un tiroir pour prendre une clé et en sort deux papiers.\n« Qui, cette nuit ? » demande une voix derrière la porte.\nAldren lit le premier feuillet.\n« Perrine. La messagère. »\nLa clé tourne deux fois. Il dépose le plateau à l’intérieur.\n« Laissez-nous une minute », vous demande-t-il.\nLe second papier est resté sur le pupitre."
+        },
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Le tiroir accroche. Vous le soulevez légèrement et la clé glisse contre votre paume.\nSous le relevé des absences, vous trouvez un billet plié en quatre. Le papier est usé aux plis, comme si on le relisait souvent."
+        },
+        "Garder le garçon sous clé. Porter son nom au relevé des disparus.\nThéobald de Mortemer\nVous entendez la cuillère racler le fond du bol."
+      ],
+      "choices": [
+        {
+          "text": "Recopier l’ordre et la signature.",
+          "next": "i2_seuil_cellule",
+          "effects": [
+            {
+              "op": "set",
+              "var": "ordre_detention",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Remettre le billet en place.",
+          "next": "i2_seuil_cellule"
+        }
+      ]
+    },
+    {
+      "id": "i2_seuil_cellule",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "ordre_detention",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous comparez les deux textes, mot à mot, puis refermez votre carnet."
+        },
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "La clé est lourde. Depuis l’escalier, vous entendez la voix du prêtre qui accueille quelqu’un dans l’église.\n« Vous êtes encore là ? » demande le garçon.\nVous approchez de la porte.\n« Je ne suis pas le prêtre. »\nUn silence.\n« Tant mieux. »"
+        },
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Aldren ressort et tire la porte derrière lui.\n« Un ordre écrit ? » demandez-vous.\n« J’ai tenu à l’avoir. Le jour où sa mère viendra ici, je veux pouvoir lui montrer qui a décidé ça. »\nIl laisse la clé dans la serrure.\n« Il ne me parle presque plus. Vous aurez peut-être plus de chance. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Entrer et écouter le garçon.",
+          "next": "i2_chemise_bleue",
+          "effects": [
+            {
+              "op": "set",
+              "var": "rencontre_garcon",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Repartir sans lui parler.",
+          "next": "i2_retrait_cellule"
+        }
+      ]
+    },
+    {
+      "id": "i2_retrait_cellule",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous remettez la clé sous les deux papiers. Vous retenez le tiroir pour qu’il ne claque pas."
+        },
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous vous écartez pour laisser Aldren tourner la clé. Le prêtre la remet dans le tiroir, à côté du billet."
+        },
+        "Dans la nef, une vieille dame essaie de rallumer un cierge avec la flamme du voisin.\n« Vous pourriez me tenir ça ? »\nVous prenez son livre de prières. Elle a le temps d’allumer trois autres cierges avant que vous vous décidiez à le lui rendre."
+      ],
+      "choices": [
+        {
+          "text": "Retourner sur la place.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "eglise_j3",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "garcon_entendu",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_chemise_bleue",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous tournez la clé et ouvrez doucement."
+        },
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous demandez à Aldren de vous laisser seuls. Vous attendez de l’entendre remonter avant de pousser la porte."
+        },
+        "La chemise est bleue. Un bouton manque au col, un autre au poignet gauche.\n« Votre mère m’a parlé de vous. »\nLe garçon se lève si vite que le bol se renverse.\n« Elle va bien ? »\n« Elle passe ses matinées à engueuler les gardes. »\nIl baisse la tête. Vous croyez d’abord qu’il pleure.\n« Elle a fait pareil quand j’ai eu la fièvre. Elle a passé trois jours à engueuler le médecin. »\nIl essuie le banc avec sa manche et vous fait une place.\n« On lui a dit quoi ? »\n« Que les cloches vous avaient pris. »"
+      ],
+      "choices": [
+        {
+          "text": "Lui demander pourquoi on le garde ici.",
+          "next": "i2_refus_garcon"
+        }
+      ]
+    },
+    {
+      "id": "i2_refus_garcon",
+      "heading": "",
+      "text": "« Ils voulaient que je prenne la relève au clocher de Karn. Ils m’ont dit que ma mère serait fière. »\n« Et vous avez refusé ? »\n« Quand j’ai su ce que c’était, oui. J’ai dit que j’irais raconter aux gens ce qu’ils allaient me faire. Le soir même, j’étais ici. »\n« Qui vous a prévenu ? »\nIl rentre la tête dans les épaules.\n« Ça, ils me l’ont demandé aussi. »\nVous baissez la voix.\n« J’ai lu une lettre d’Éléonore. Elle pensait avoir sauvé une vie. »\nLe garçon regarde la porte ouverte.\n« Vous voulez bien la pousser ? »",
+      "choices": [
+        {
+          "text": "Refermer la porte sans la verrouiller.",
+          "next": "i2_releve_karn"
+        }
+      ]
+    },
+    {
+      "id": "i2_releve_karn",
+      "heading": "",
+      "text": [
+        "« C’est elle qui m’a dit pour sa mère. »\n« La mère d’Éléonore ? »\n« Isolde. Ça fait vingt-sept ans qu’elle garde les morts de Karn dans sa tête. Il paraît que maintenant elle ne reconnaîtrait même plus sa fille. »",
+        {
+          "condition": {
+            "var": "dates_tobin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous revoyez le nom sur la tombe.\n« On l’a enterrée. »\n« C’est ce qu’on m’avait dit aussi. »"
+        },
+        {
+          "condition": {
+            "var": "dates_tobin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Elle est encore là-haut ? »\n« C’est ce que m’a dit sa fille. »"
+        },
+        "Le garçon redresse le bol du bout du pied.\n« Il faut que j’accepte de prendre sa place. Ils ne peuvent pas m’y obliger. »\n« Alors pourquoi vous garder sous clé ? »\n« Pour que je me taise. Pour me faire changer d’avis, le frère Aldren a trouvé autre chose. »"
+      ],
+      "choices": [
+        {
+          "text": "« La liste de ce matin ? »",
+          "next": "i2_mathilde"
+        }
+      ]
+    },
+    {
+      "id": "i2_mathilde",
+      "heading": "",
+      "text": "« Tous les matins. Je lui ai demandé d’arrêter. Et puis un jour il est remonté sans rien dire. J’ai frappé à la porte jusqu’à ce qu’il revienne. »\nIl se frotte les yeux avec les poignets.\n« C’était qui, ce jour-là ? » demandez-vous.\n« Mathilde. La fille du tanneur. »\nAu Sanglier, Mortemer vous avait parlé de la chaussure retrouvée au gué.\n« Elle avait sept ans. J’ai dit au prêtre de sortir. Le lendemain, j’ai demandé le nom suivant. »\nVous restez assis à côté de lui.\n« Dites-moi, combien de personnes faut-il que je laisse mourir avant d’avoir le droit de vouloir vivre ? »",
+      "choices": [
+        {
+          "text": "L’aider à sortir et lui conseiller de fuir.",
+          "next": "i2_libre_garcon",
+          "effects": [
+            {
+              "op": "set",
+              "var": "choix_garcon",
+              "value": "libre"
+            }
+          ]
+        },
+        {
+          "text": "Lui promettre de chercher une autre solution.",
+          "next": "i2_promesse_garcon",
+          "effects": [
+            {
+              "op": "set",
+              "var": "choix_garcon",
+              "value": "promesse"
+            }
+          ]
+        },
+        {
+          "text": "L’encourager à aller voir Isolde, libre de refuser.",
+          "next": "i2_voyage_garcon",
+          "effects": [
+            {
+              "op": "set",
+              "var": "choix_garcon",
+              "value": "voyage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_libre_garcon",
+      "heading": "",
+      "text": "« Vous sauriez sortir d’ici sans qu’on vous voie ? »\nIl lève un doigt.\nVous entendez des pas au-dessus de vos têtes. Une porte grince.\n« La sacristie, murmure-t-il. Attendez. »\nUn long raclement sur les dalles.\n« Sa chaise. Maintenant. »\nVous laissez la clé dans la serrure. Il monte devant vous, en enjambant la dernière marche.\nVous entrouvrez la porte qui donne sur la nef. Une vieille dame prie devant les cierges, le dos tourné. Vous vous glissez derrière les piliers jusqu’à la petite porte latérale.\nDehors, il vous retient par le bras.\n« J’irai chez ma mère ce soir. »\n« C’est là qu’ils vous chercheront. »\n« Je sais. Elle saura où me mettre. »\nVous lui conseillez de quitter Brumeval avec elle dès qu’ils le pourront.\n« Vous lui dites rien, hein ? Je veux qu’elle me voie. »",
+      "choices": [
+        {
+          "text": "Le laisser filer et revenir sur la place.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "eglise_j3",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_promesse_garcon",
+      "heading": "",
+      "text": "« Donnez-moi un peu de temps. Je vais chercher un autre moyen de faire taire ces cloches. »\n« Vous savez où chercher ? »\n« Je commence à avoir une idée. »\nIl vous regarde assez longtemps pour vous faire regretter d’avoir dit ça.\n« Et si je me sauvais ? »\n« Je peux vous laisser sortir. »\nIl secoue la tête.\n« Ils iraient chez ma mère. Je préfère attendre ici. »\nVous rouvrez la porte.\n« Quand vous aurez trouvé, vous viendrez me le dire vous-même ? »\n« Oui. »\nIl tend la main pour vous serrer la vôtre. Sa manche lui tombe sur les doigts.",
+      "choices": [
+        {
+          "text": "Refermer la cellule à sa demande.",
+          "next": "i2_cle_rendue"
+        }
+      ]
+    },
+    {
+      "id": "i2_voyage_garcon",
+      "heading": "",
+      "text": "« Allez la voir. Demandez à Aldren de vous y conduire. »\n« Et une fois là-haut, vous serez combien à me demander de dire oui ? »\n« Vous pourrez toujours refuser. »\n« Ça, je le sais. C’est après avoir vu dans quel état elle est que je ne sais pas si j’y arriverai. »\nIl ramasse le pain tombé sous le banc et en casse un morceau.\n« D’accord. J’irai avec le prêtre. Mais je ne lui promets rien d’autre. »\n« Vous voulez que je lui dise ? »\n« Non. Pour une fois, c’est moi qui aurai quelque chose à lui annoncer. »",
+      "choices": [
+        {
+          "text": "Laisser le garçon attendre Aldren.",
+          "next": "i2_cle_rendue"
+        }
+      ]
+    },
+    {
+      "id": "i2_cle_rendue",
+      "heading": "",
+      "text": [
+        "Avant que vous partiez, le garçon vous rappelle.\n« Dites rien à ma mère. Elle descendrait me chercher. »\n« Vous en êtes sûr ? »\n« Elle viendrait toute seule. Et ils la garderaient aussi. »\nVous lui donnez votre parole et refermez la porte à double tour.",
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous remettez la clé dans le tiroir. En haut de l’escalier, Aldren vous barre le passage. Il regarde derrière vous.\n« Il est toujours là », dites-vous."
+        },
+        {
+          "condition": {
+            "var": "aldren_absent",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous retrouvez Aldren dans la sacristie et lui rendez la clé.\n« Il vous a parlé ? »\n« Assez pour que j’aie une question à vous poser. »"
+        },
+        "Le prêtre attend.",
+        "« Et vous, mon père ? Pourquoi vous ne prendriez pas sa place ? »\n« Mon devoir est d’assurer la transmission. »\n« Vous semblez avoir une très haute opinion du sacrifice. »\n« Il est parfois nécessaire. »\n« Surtout quand il s’agit de celui des autres. »"
+      ],
+      "choices": [
+        {
+          "text": "Retourner sur la place.",
+          "next": "i2_carte",
+          "effects": [
+            {
+              "op": "set",
+              "var": "eglise_j3",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

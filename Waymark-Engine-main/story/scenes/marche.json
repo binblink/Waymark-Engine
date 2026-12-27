@@ -63,7 +63,7 @@
           },
           "text": "Vous retirez votre pied du banc.\n« Une autre fois, Aubin. Je cherche les gardes. »\n« Tout droit. Et si Lise vous propose du pain, prenez-le. »\nÀ peine avez-vous traversé l’allée que la boulangère vous fait signe d’approcher."
         },
-        "« Vous logez chez Berthe ? » demande Lise.\n« Oui. »\n« Alors tenez, le pain est compris dans la chambre. »\nElle vous tend une miche. Vous la faites passer d’une main à l’autre tant elle est chaude.\n« Pour monter à l’église, je prends par où ? » demandez-vous.\n« Derrière les étals, ça grimpe moins. Et attendez un peu avant de mettre ça dans votre sac. Vous allez écraser la croûte. »\nUn épi de blé court tout le long du pain. Il lui manque un grain, juste au milieu."
+        "Devant vous, un vieux prend deux miches. Il en coince une sous chaque bras pour compter sa monnaie.\n« Vous logez chez Berthe ? » demande Lise.\n« Oui. »\n« Alors tenez, le pain est compris dans la chambre. »\nElle vous tend une miche. Vous la faites passer d’une main à l’autre tant elle est chaude.\n« Pour monter à l’église, je prends par où ? » demandez-vous.\n« Derrière les étals, ça grimpe moins. Et attendez un peu avant de mettre ça dans votre sac. Vous allez écraser la croûte. »\nUn épi de blé court tout le long du pain. Il lui manque un grain, juste au milieu."
       ],
       "choices": [
         {
@@ -937,25 +937,45 @@
         {
           "text": "Descendre au péage",
           "next": "i1_peage",
-          "condition": {"var": "peage", "op": "eq", "value": 0}
+          "condition": {
+            "var": "peage",
+            "op": "eq",
+            "value": 0
+          }
         },
         {
           "text": "Entrer à la forge",
           "next": "i1_forge",
-          "condition": {"var": "forge_finie", "op": "eq", "value": 0}
+          "condition": {
+            "var": "forge_finie",
+            "op": "eq",
+            "value": 0
+          }
         },
         {
           "text": "Rejoindre le moulin",
           "next": "i1_moulin",
-          "condition": {"var": "moulin_visite", "op": "eq", "value": 0}
+          "condition": {
+            "var": "moulin_visite",
+            "op": "eq",
+            "value": 0
+          }
         },
         {
           "text": "Rentrer au Sanglier",
           "next": "i1_derniere",
           "condition": {
             "and": [
-              {"var": "vu_grille", "op": "eq", "value": 1},
-              {"var": "entretien_aldren", "op": "eq", "value": 1}
+              {
+                "var": "vu_grille",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "entretien_aldren",
+                "op": "eq",
+                "value": 1
+              }
             ]
           }
         }

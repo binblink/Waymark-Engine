@@ -1,6 +1,6 @@
 # Les Cloches de Karn
 
-Aventure narrative sous Godot 4.7.1, développée avec Waymark Engine. Cette version couvre le prologue, le chapitre I et le début du chapitre II. Le [choix du contrat chez Ysilde](Ecriture-Karn/02-Les-mensonges-des-vivants/01-Le-refuge.md#lavance) mène à la fin « Cinquante couronnes » ou au [retour à Brumeval](Ecriture-Karn/02-Les-mensonges-des-vivants/02-Les-portes-du-village.md). Le moulin, le lavoir et l’atelier sont jouables au jour 3. La maison de Lise, le retour chez Aldren et la nuit au gué restent à intégrer.
+Aventure narrative sous Godot 4.7.1, développée avec Waymark Engine. Cette version couvre le prologue, le chapitre I et le début du chapitre II. Le [choix du contrat chez Ysilde](Ecriture-Karn/02-Les-mensonges-des-vivants/01-Le-refuge.md#lavance) mène à la fin « Cinquante couronnes » ou au [retour à Brumeval](Ecriture-Karn/02-Les-mensonges-des-vivants/02-Les-portes-du-village.md). Le jour 3 est jouable jusqu’à [la nuit au gué](Ecriture-Karn/02-Les-mensonges-des-vivants/05-La-nuit-au-gue.md), avec la maison de Lise, le moulin, le lavoir, l’atelier et le retour chez Aldren.
 
 ## Jouer dans Godot
 
@@ -8,7 +8,7 @@ Aventure narrative sous Godot 4.7.1, développée avec Waymark Engine. Cette ver
 2. Attendre la fin de l’import des ressources.
 3. Appuyer sur **F5** pour commencer l’aventure.
 
-**Échap** ouvre le menu. L’enregistrement automatique laisse intacte la sauvegarde manuelle. Après « Cinquante couronnes », **Revenir au choix** retrouve la partie juste avant la décision sur le contrat. Les sauvegardes sont aussi accessibles depuis la création du personnage.
+**Échap** ouvre le menu. L’enregistrement automatique laisse intacte la sauvegarde manuelle. Après « Cinquante couronnes », **Revenir au choix** retrouve la partie juste avant la décision sur le contrat. À la création du personnage, **Reprendre la partie** rouvre la sauvegarde automatique. Signer un nouveau contrat demande confirmation si cette sauvegarde existe.
 
 Pour tester un passage directement, ouvrir [Tester_Karn.tscn](Waymark-Engine-main/Tester_Karn.tscn) et appuyer sur **F6**. Choisir la scène dans le menu en haut à droite. **F3** relance le passage et **F2** masque ou affiche le menu.
 

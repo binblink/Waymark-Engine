@@ -40,7 +40,7 @@ func _ready() -> void:
 		var search := route % 8 < 4
 		var order: Array = [[],[0],[1],[2],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]][route % 10]
 		var stayed := false
-		for step in 140:
+		for step in 170:
 			if layout._page_flip.turning:
 				await layout._page_flip.flip_finished
 			var id: String = story.get_current_scene_id()
@@ -329,10 +329,26 @@ func _ready() -> void:
 					check(prose.contains("confiez à Berthe") == (route%2 == 0), "Sacoche confiée avant le départ")
 					check(journal.contains("quitté Brumeval") and not journal.contains("Retourner voir Aldren"), "Contrat clos")
 				"i2_fin_visites": choice = 1
+				"i2_perron": choice = int(route%4 < 2)
+				"i2_malle": choice = 0
+				"i2_voisin": choice = 0
+				"i2_barrer": choice = 2
+				"i2_crue":
+					check(story._current_choices.size() == 3+int(story.vars.botte_recousue),"Couture au gué")
+					choice = [0,1,2,2][route%4]
+				"i2_main":
+					check(not prose.contains("vous mentez"),"Aucune preuve sans visite")
+				"i2_berge_gue":
+					check(prose.contains("mon écriture") and prose.contains("Anselme") == (story.vars.anselme == "escorte"),"Registre et escorte")
+				"i2_lisiere":
+					check(prose.contains("trois bottes") == bool(story.vars.get("bottes_vues",0)),"Indice de la lisière")
+				"i2_seize":
+					check(story.vars.get("rapport_gue") == 1 and story.vars.aide_colin == int(route%4 != 3),"Rapport de Colin")
 				"i2_releve":
 					check(prose.contains("nom de son fils") and not story.vars.sacoche_perrine and not story.vars.get("souvenir_perrine",0), "Épilogue de la couturière")
 				"i1_aldren": choice = route / 2 % 2
 				"i1_cloche":
+					check(prose.contains("Karn"), "Nom de Karn sur le chemin commun")
 					check(story._current_choices.size() == 1 + route%2,"Isolde après Tobin uniquement")
 					check(prose.contains("étriers") == (route/2%2 == 1),"Attache ou ordre")
 					choice = route/4%2 if route%2 else 0

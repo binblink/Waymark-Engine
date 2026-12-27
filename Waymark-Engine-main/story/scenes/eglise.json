@@ -59,7 +59,23 @@
           },
           "text": "Aldren vous indique un escalier dans l’épaisseur du mur.\nEn haut, il faut vous baisser pour passer sous la poutre. Il reste deux étriers de fer, assez grands pour y passer le poing. La pluie entre par la baie et tombe sur les marches.\nÀ votre retour, le prêtre vous tend un linge.\n« Pour vos bottes. J’ai déjà eu un bras cassé dans cet escalier. »"
         },
-        "« Alors les deux que j’ai entendues, elles sont où ? » demandez-vous.\n« Si vous les trouvez, venez me le dire. »"
+        "« Alors les deux que j’ai entendues, elles sont où ? » demandez-vous.\n« Si vous les trouvez, venez me le dire. »",
+        {
+          "condition": {
+            "var": "soupcon_karn",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Et dans les environs ? Il y a une autre église ? »\n« Une cathédrale. À Karn. »\n« C’est loin ? »\n« Vous aurez surtout du mal à trouver quelqu’un pour y dire la messe. La ville est en ruines. »"
+        },
+        {
+          "condition": {
+            "var": "soupcon_karn",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Et à Karn ? » demandez-vous.\nAldren vous regarde.\n« Vous connaissez Karn ? »\n« De nom. »\n« Il reste une cathédrale là-bas. Et tout autour, les ruines d’une ville. »"
+        }
       ],
       "choices": [
         {

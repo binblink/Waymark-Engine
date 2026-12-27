@@ -80,6 +80,8 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Le capitaine Marrek", "text":"Je lui ai parlé du cordon de quarantaine. Il m’a demandé ce qu’ils étaient devenus. J’aimerais bien le savoir."})
 	if v.get("cloche_date",0) or scene == "i1_aldren":
 		var bell := "La cloche de Brumeval a été descendue il y a 27 ans. D’où venaient les sonneries sur la route ?"
+		if scene == "i1_cloche" or v.get("entretien_aldren",0) or signet:
+			bell += "\n\nUne cathédrale dans les ruines de Karn, d’après Aldren."
 		if v.get("ordre_cloche",0):
 			bell += "\n\nAldren a donné l’ordre lui-même."
 		if v.get("lien_cloche",0) or scene == "i1_annee":
@@ -124,11 +126,24 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		var note := "Éléonore est venue chez Ysilde. Elle lui a laissé une lettre."
 		if v.get("lettre_trois_lue",0):
 			note += "\n\nÉléonore pensait avoir sauvé le fils de la couturière. Pourquoi le conseil a-t-il dit à sa mère que les cloches l’avaient pris ?"
-			if not left:
+			if not left and not v.get("eglise_j3",0) and not v.get("visites_closes",0):
 				note += "\n\nRetourner voir Aldren."
 		result.append({"title":"Trois personnes", "text":note})
 	if v.get("bottes_vues",0):
 		result.append({"title":"Chez Aubin", "text":"Trois bottes mordues au talon sur le sentier des bergers. Regarder demain si l’avis de prime est sur la porte."})
 	if v.get("echo_lavoir",0):
 		result.append({"title":"Au lavoir", "text":"« Ouvrez… pitié… »\n\nLa roue était arrêtée. La lavandière était déjà dehors."})
+	if v.has("malle_lise"):
+		var malle := {"intacte":"J’ai rapporté sa malle à Lise. Même la bourse y était.","bourse":"Lise a récupéré son tampon et sa malle. Les voleurs ont emporté la bourse.","perdue":"Deux hommes sont repartis avec la malle de Lise."}
+		result.append({"title":"Chez Lise","text":malle[v.malle_lise]})
+	if v.get("garcon_entendu",0):
+		result.append({"title":"Sous l’église","text":"Le fils de la couturière est vivant. Je l’ai entendu derrière la porte. Mortemer a signé l’ordre de l’enfermer."})
+	if v.get("ordre_detention",0):
+		result.append({"title":"Copié sous l’église","text":"Garder le garçon sous clé. Porter son nom au relevé des disparus.\n\nThéobald de Mortemer"})
+	if v.get("choix_garcon","") != "":
+		var boy := {"libre":"Il est sorti. Il retrouvera sa mère ce soir.","promesse":"Je lui ai promis de chercher un autre moyen de faire taire les cloches.","voyage":"Il ira à Karn avec Aldren. Il s’est réservé le droit de refuser."}
+		result.append({"title":"Le refus","text":"Le fils de la couturière devait remplacer Isolde au clocher de Karn. Éléonore l’a averti.\n\n"+boy[v.choix_garcon]})
+	if v.get("rapport_gue",0):
+		var report := "Colin a noté mon nom dans son rapport." if v.get("aide_colin",0) else "Colin l’a tiré de l’eau seul. Il s’est blessé à la main."
+		result.append({"title":"Au gué","text":"On a perdu Aubin à la lisière. Pieds nus, avec des souliers d’enfant.\n\n"+report})
 	return result

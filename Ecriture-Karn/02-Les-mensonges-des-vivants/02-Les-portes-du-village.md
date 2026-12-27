@@ -1,8 +1,8 @@
 # Les mensonges des vivants · Les portes du village
 
-[Le refuge](01-Le-refuge.md) · [Scènes jouables](../../Waymark-Engine-main/story/scenes/jour_trois.json) · [Détours](../../Les-Cloches-de-Karn/12-Quetes-annexes.md)
+[Le refuge](01-Le-refuge.md) · [La maison de Lise](03-La-maison-de-Lise.md) · [Sous l’église](04-Sous-l-eglise.md) · [La nuit au gué](05-La-nuit-au-gue.md) · [Scènes jouables](../../Waymark-Engine-main/story/scenes/jour_trois.json)
 
-II.05, jour 3. Le moulin, le lavoir et l’atelier sont jouables dans l’ordre choisi. Les mentions en italique indiquent les conditions de lecture. En cas d’échec au lavoir, le chasseur perd deux PV et en conserve au moins un.
+II.05, jour 3. La relève se joue avant la première ouverture de la carte. Les autres visites sont libres. Un échec au lavoir coûte deux PV sans descendre sous un PV.
 
 ## Les portes du village
 
@@ -28,7 +28,7 @@ Il pousse une brouette vers elle.
 
 *moulin_visite = 1*
 
-Hier, la marche du moulin a failli vous coûter une cheville. Vous relisez la fiche recopiée chez Ysilde. Hugues, meunier. Boitait à gauche.
+Hier, la marche du moulin a failli vous coûter une cheville. Vous rouvrez votre carnet à la page du mur. Hugues, meunier. Boitait à gauche.
 
 *moulin_visite = 0*
 
@@ -36,12 +36,13 @@ Au bout de la rue, on aperçoit la roue du moulin. Vous avez encore en tête une
 
 À côté du dessin de l’église, vous notez la question que vous avez posée à Ysilde. Avec qui Aldren prend-il ses repas ?
 
-- Ouvrir le carnet à la page de Brumeval. → Brumeval, jour 3
+- Traverser la place. → La relève
 
 ## Brumeval, jour 3
 
 Depuis le puits, choisissez votre prochaine visite ou reprenez le chemin du gué.
 
+- *eglise_j3 = 0* Retourner voir Aldren → Le repas
 - *sort_alliances = 0* Traverser le pont du moulin → La marche
 - *lavoir_fini = 0* Descendre au lavoir → La voix du lavoir
 - *bottes_vues = 0* Entrer chez Aubin → Trois bottes
@@ -63,20 +64,22 @@ Le lavoir est à gauche avant le pont.
 
 Aubin vous attend à son atelier.
 
-À côté du nom d’Aldren, vous dessinez une petite cuillère.
+*eglise_j3 = 0*
+
+Vous n’avez toujours pas revu Aldren. À côté de son nom, vous dessinez une petite cuillère.
 
 Un homme passe avec une charrette de bois. Vous vous écartez pour le laisser sortir du village.
 
 C’est aussi votre chemin. Si vous voulez dormir chez Ysilde ce soir, il faudra franchir le gué avant la nuit.
 
 - Revenir sur la place. → Brumeval, jour 3
-- Terminer l’extrait. (La suite au gué reste à venir.) → Fin de l’extrait
+- Rejoindre Ysilde avant la nuit. (Les affaires du village s’arrêtent ici.) → La main levée
 
 ## La marche
 
 *moulin_visite = 1*
 
-Cette fois, vous enjambez la marche creusée à gauche.
+Cette fois, vous enjambez le creux de la marche.
 
 « Alors ? » demande la meunière en vous voyant entrer.
 
@@ -86,7 +89,7 @@ Elle tire le cordon de son col. Les deux alliances s’entrechoquent.
 
 *moulin_visite = 0*
 
-À l’entrée du moulin, votre pied gauche s’enfonce dans le creux d’une marche.
+À l’entrée du moulin, votre pied s’enfonce dans le creux d’une marche.
 
 « Un jour, quelqu’un va se tuer là-dessus », dit la meunière.
 
@@ -132,7 +135,7 @@ Vous posez le livre sur le comptoir.
 
 Vous avez noté les lettres gravées dans les alliances. M et H sur la grande. H et M sur la petite.
 
-- Remonter les versements jusqu’à l’emprunt. → *Intelligence 12* · réussite → L’emprunt · échec → Trois lignes de trop
+- Remonter les versements jusqu’à l’emprunt. → intelligence 12 · réussite, L’emprunt · échec, Trois lignes de trop
 - *initiales_moulin = 0* Examiner les deux alliances. → Le cordon
 - *initiales_moulin = 1* Chercher les initiales dans les signatures. → Deux signatures
 
@@ -233,7 +236,7 @@ Elle s’assoit sur un sac de blé.
 
 « Vous le connaissiez ? »
 
-« J’ai lu sa fiche chez Ysilde. Il boitait de la jambe gauche. Et il chantait, paraît-il. »
+« J’ai lu sa fiche chez Ysilde. Il boitait de la jambe gauche. Et il chantait. »
 
 « Il chantait comment ? »
 
@@ -251,7 +254,7 @@ Elle rit. Un instant plus tard, elle vous demande une feuille.
 
 Vous écrivez « Hugues » sur toute la largeur de la feuille.
 
-Margot prend un marteau et un clou et vous emmène à l’étage. Elle vous demande de tenir le papier bien droit pendant qu’elle le cloue au-dessus de son lit.
+Margot prend un marteau et un clou et vous emmène à l’étage. Sur le lit, il y a deux oreillers. Elle vous demande de tenir le papier bien droit pendant qu’elle le cloue au-dessus de son lit.
 
 « Comme ça, demain matin, je saurai qui c’est. »
 
@@ -311,17 +314,25 @@ Sur le seuil, vous posez le pied gauche dans le creux de la marche. Votre botte 
 
 Aubin a posé trois bottes sur son établi. Deux gauches et une droite.
 
-« Vous comprenez pourquoi je voulais vous voir ? »
+« Un type a essayé de me vendre ça hier. »
 
-« Vous cherchez quelqu’un qui a trois pieds ? »
+« Combien ? »
 
-« Retournez-les. »
+« Trois couronnes. »
 
-Sur les trois talons, les mêmes entailles. Vous écartez les deux bords d’une déchirure. Le cuir est percé de part en part.
+« Pour trois bottes ? »
+
+« C’est surtout les deux pieds gauches qui m’ont fait hésiter. »
+
+Il vous en tend une. Le cuir du talon est percé de part en part.
+
+« Regardez les deux autres. »
+
+Les mêmes trous, au même endroit.
 
 « Des loups ? » demandez-vous.
 
-« C’est ce que je me dis. Les trois types qui m’ont apporté ça sont passés par le même sentier, à la lisière. »
+« C’est ce que je me dis. Le type les a ramassées sur le sentier des bergers. »
 
 *botte_recousue = 1*
 
@@ -339,37 +350,39 @@ Il jette un coup d’œil à votre botte gauche.
 
 ## Le sentier des bergers
 
-« De l’autre côté du gué, dit Aubin. Prenez le sentier des bergers. Les bergers vont mettre une prime. »
+« De l’autre côté du gué, dit Aubin. À la lisière. »
 
-« Les trois hommes s’en sont sortis ? »
+« Vous les avez payées combien, finalement ? »
 
-« Oui. C’est bien ce qui m’étonne. »
+« Un sou. Pour le cuir. »
 
-Il passe le doigt dans l’une des déchirures.
+Vous retournez la plus petite des trois. Le lacet est encore noué.
 
-« J’ai demandé à voir leurs pieds. Pas une égratignure. Vous avez déjà vu un loup faire ça ? »
+« Et leurs propriétaires ? »
 
-Vous lui demandez de vous mettre de côté l’avis de prime.
+« J’espérais qu’ils passeraient les réclamer. »
 
-« Passez demain matin. Si je ne suis pas là, regardez sur la porte. »
+Aubin remet les bottes sur l’établi.
+
+« Les bergers vont mettre une prime. Si ça vous intéresse, passez demain matin. Je vous clouerai l’avis sur la porte. »
 
 - Revenir sur la place. → Brumeval, jour 3
 
 ## La voix du lavoir
 
-Avant le pont, vous tournez à gauche. Sous le cimetière, des draps trempent dans un bassin qui déborde sur le chemin.
+Avant le pont, vous tournez à gauche. La brouette d’Aubin est renversée au bord du bassin.
 
 « Par ici ! » crie Tobin.
 
 Le fossoyeur est à genoux devant une grille. Sa corde passe par-dessus la grille, dans l’ouverture entre le fer et la voûte.
 
-« Une lavandière a glissé dans le conduit. J’arrive à lui tenir la tête hors de l’eau, mais elle est coincée. »
+« La femme à la brouette a glissé dans le conduit. J’arrive à lui tenir la tête hors de l’eau, mais elle est coincée. »
 
 Un coup d’eau secoue la grille.
 
 « Ouvrez… pitié… »
 
-La voix s’interrompt le temps d’une inspiration. Au coup suivant, les mêmes mots, la même inspiration, au même endroit.
+Au coup suivant, les mêmes mots, la même inspiration, au même endroit.
 
 « Je vais faire sauter les gonds », dit Tobin.
 
@@ -390,11 +403,13 @@ Sur votre rive, une vanne permet de dévier le courant vers la rivière. Son con
 
 Un filet d’eau sale coule aussi le long du mur, dans une rigole qui passe sous la clôture du jardin de Tobin.
 
-- Traverser la poutre pour atteindre le frein. → *Agilité 12* · réussite → Le frein · échec → La margelle
-- Soulever le contrepoids avec Tobin. → *Force 12* · réussite → La vanne · échec → La margelle
+- Traverser la poutre pour atteindre le frein. → agilite 12 · réussite, Le frein · échec, La margelle
+- Soulever le contrepoids avec Tobin. → force 12 · réussite, La vanne · échec, La margelle
 - Suivre la rigole jusqu’au jardin. → La trappe de visite
 
 ## La margelle
+
+*chute_vanne = 0*
 
 Votre botte glisse sur la pierre mouillée. Vous vous rattrapez à la margelle, le coude en premier.
 
@@ -407,6 +422,18 @@ Un instant, tout votre bras s’engourdit.
 « Elle tient encore ! »
 
 Vous vous hissez sur la berge. La manche de votre chemise est déchirée. En dessous, la peau aussi.
+
+*chute_vanne = 1*
+
+Tobin passe la corde autour d’un poteau et vient vous aider.
+
+Vous soulevez le contrepoids de quelques pouces. La chaîne saute d’un cran. Tobin vous tire en arrière juste à temps.
+
+Vous heurtez le muret du coude. La douleur vous descend jusqu’au bout des doigts.
+
+« Montrez-moi ça », dit Tobin.
+
+« Retournez à la corde. Je passe par le jardin. »
 
 À vos pieds, l’eau qui longe le mur disparaît sous la clôture du jardin.
 
@@ -486,7 +513,13 @@ Tobin tire sur la corde. Vous saisissez la main qui passe par-dessus la grille.
 
 Tobin hisse la lavandière au sec et lui met son manteau sur les épaules.
 
-Au déversoir, une femme s’arc-boute sur le frein. La roue s’immobilise.
+*frein_serre = 1*
+
+Sous la pression du frein, la roue finit par s’immobiliser.
+
+*frein_serre = 0*
+
+Le drap rouge se coince sous la roue. Elle s’immobilise.
 
 La lavandière tousse, crache de l’eau et se met à pleurer contre la poitrine de Tobin.
 

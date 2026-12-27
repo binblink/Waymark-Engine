@@ -14,6 +14,10 @@ Elle conserve la convocation de son fils à une fonction honorifique auprès de 
 > — Et vous les croyez ?  
 > — Cela fait près de deux semaines, monsieur. Je pourrais encore vous dire combien de boutons il manquait à sa chemise lorsqu’il est parti.
 
+## Au départ du village, jour 3
+
+La couturière lève la main comme au retour de chez Ysilde. Avant le pupitre, le chasseur n’a aucune réponse sûre. Dès qu’il a entendu le garçon et lu le billet, il ment en faisant signe que non, même sans copie ni entretien. Il craint qu’elle ne se précipite sous l’église et que les gardes ne la suivent. Si le garçon s’évade, il veut la retrouver lui-même. Dans les deux autres issues de l’entretien, le chasseur lui promet de se taire pour la protéger. La mère poursuit ses démarches devant les gardes.
+
 ## Si son fils s’évade
 
 Le soir du jour 3, elle le conduit chez la voisine qui lui confie ses ourlets. Les gardes connaissent sa boutique. Dès le lendemain, elle retourne au marché et leur demande, comme chaque matin, où en sont les recherches. Cette fois, elle sait très bien où il est.

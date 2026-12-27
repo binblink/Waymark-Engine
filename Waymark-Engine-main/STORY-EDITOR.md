@@ -6,7 +6,7 @@ Ouvre le project.godot de ce dossier. Si Story Editor est absent, vérifie que l
 
 Ouvre `res://Tester_Karn.tscn` et appuie sur **F6** pour lancer la scène courante. Le test commence sur la carte du jour 2. La liste en haut à droite donne accès au péage, au combat, à la forge et au moulin avec les affaires du marché. Pour essayer le marchandage, choisis « Forge · négocier une épée ». Ce départ simule un Bretteur muni d’une rapière, car le Vétéran possède déjà une épée longue. **F3** reprend le point de départ sélectionné avec ses choix d’origine. **F2** masque ou réaffiche les commandes. **F5** lance toujours la partie normale.
 
-Le test ciblé des trois détours se lance avec `godot --headless --path . res://tests/detours_test.tscn`. Il part du marché et vérifie aussi la reprise de sauvegarde et le lendemain.
+Le test ciblé des détours des jours 2 et 3 se lance avec `godot --headless --path . res://tests/detours_test.tscn`. Il part du marché et vérifie aussi la reprise de sauvegarde et le lendemain.
 
 Le lanceur fonctionne dans Godot et désactive la sauvegarde de la partie. Les points de départ proviennent de parcours joués par le test du prologue. Chaque entrée correspond à une première arrivée dans la scène sur un parcours donné. Changer d’entrée remplace donc les choix en cours. Pour tester une conséquence précise, lance la scène du choix puis joue la suite.
 
@@ -35,7 +35,11 @@ Pour tester le début du chapitre II, sélectionne **Chapitre II · le petit dé
 
 Depuis **L’avance · décider du contrat**, essaie le départ puis confirme pour lire « Cinquante couronnes ». Tu peux encore te raviser sur la page de confirmation. Si tu restes, les deux réponses à Ysilde donnent des notes différentes dans le carnet. Utilise **F3** pour rejouer depuis le raccourci sélectionné.
 
-**Jour 3 · sur la place** permet de choisir le moulin, le lavoir ou l’atelier d’Aubin. Pour relire les indications d’Aubin avant la carte, sélectionne `i2_place`. **Vers le gué** affiche les visites encore possibles avant la fin de l’extrait.
+**Lise · la malle sur le perron** permet d’intervenir ou de passer son chemin. Pour essayer directement le combat, choisir **Lise · combat dans la ruelle**.
+
+**Jour 3 · sur la place** ouvre la carte après la rencontre avec les pillards. Elle donne accès au moulin, au lavoir, à l’atelier et à l’église. **Aldren · la cuillère** ouvre la visite sous l’église. **Vers le gué** rappelle les visites encore possibles. **La couturière · entendu sans copie** simule un départ après avoir entendu le garçon sans entrer ni recopier le billet. **Colin · le registre** reprend sur la berge. **Nuit 16 · chez Ysilde** et **Le sauvetage au gué** donnent accès à la fin de l’extrait.
+
+En partie normale, **Reprendre la partie** charge l’enregistrement automatique. Si celui-ci existe, signer un nouveau contrat demande confirmation. Annuler laisse la partie intacte. La sauvegarde manuelle est indépendante.
 
 ## Ajouter une indication sous un choix
 
@@ -67,3 +71,7 @@ Le catalogue détecte les ressources res://themes/<dossier>/pack.tres. Conserve 
 La ressource theme_pack.gd référence un BookTheme et sa scène de lecture. La scène expose apply_theme, set_page et le signal choice_selected. Elle peut aussi exposer configure et set_headings. Les champs colors et defaults décrivent les couleurs modifiables et les valeurs initiales. Le catalogue ne gère ni les branches de l’histoire ni les sauvegardes. Une mise en page inédite demande encore une scène Godot.
 
 Pour la distribution, utiliser uniquement des ressources Godot de confiance. Les scènes peuvent exécuter des scripts. L’export actuel embarque tous les packs du projet. Avant commercialisation, prévoir un format de distribution sans scripts pour les variantes, un contrôle des dépendances et un export limité aux contenus nécessaires. Vérifier chaque pack dans un projet vierge, puis dans le jeu exporté.
+
+### Nom des adversaires en groupe
+
+Dans `combat.d20`, avec `leader_portrait` activé, définir `group_singular` et `group_plural` pour personnaliser le nombre d’adversaires encore debout. La ruelle utilise « pillard » et « pillards ». Par défaut, le péage conserve « bandit » et « bandits ».

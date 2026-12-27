@@ -104,7 +104,8 @@ func menu(dialogue := false) -> void:
 	headline.text = "Parlementer" if dialogue else "Assaut %d" % duel.turn
 	if not dialogue and duel.config.get("leader_portrait",false):
 		var count := duel.count_alive()
-		headline.text += "  ·  %d %s" % [count,"bandit" if count == 1 else "bandits"]
+		var label: String = duel.config.get("group_singular","bandit") if count == 1 else duel.config.get("group_plural","bandits")
+		headline.text += "  ·  %d %s" % [count,label]
 	note.text = "%d couronnes" % duel.hero.couronnes if dialogue else duel.hint()
 	info.text = last
 	panel._art.material.set_shader_parameter("poised",2.0 if duel.heavy else 1.0)

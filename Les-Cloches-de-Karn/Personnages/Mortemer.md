@@ -22,7 +22,7 @@ Gaspard a retrouvé après le transfert le brouillon de l’ordre donné au secr
 
 ## En cas d’évasion au jour 3
 
-Aldren prévient le doyen en privé. Mortemer fait surveiller les routes et la boutique sous couvert de recherches. Il ne peut donner publiquement le signalement d’un évadé sans expliquer pourquoi un disparu était sous clé. La couturière continue de réclamer son fils au marché. Le garçon reste caché à Brumeval et ne dénonce pas Éléonore.
+Aldren prévient le doyen en privé. Il lui dit avoir trouvé la cellule ouverte et ne nomme personne. Mortemer peut soupçonner le chasseur sans savoir qui a fait évader le garçon. Son offre du jour 4 tient dans les deux parcours. Mortemer fait surveiller les routes et la boutique sous couvert de recherches. Il ne peut donner publiquement le signalement d’un évadé sans expliquer pourquoi un disparu était sous clé. La couturière continue de réclamer son fils au marché. Le garçon reste caché à Brumeval et ne dénonce pas Éléonore.
 
 ## Jour 4 · La note du manoir
 

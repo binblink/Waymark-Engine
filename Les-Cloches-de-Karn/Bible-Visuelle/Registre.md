@@ -61,3 +61,8 @@ Les deux illustrations du marché sont proposées en jeu. Le cadrage a été vé
 - [Chasseur](../../Waymark-Engine-main/assets/karn/chasseur_duel.png) et [chef du péage](../../Waymark-Engine-main/assets/karn/peager.png) · combat et carnet de combat. Le chasseur présente sa joue droite. La cicatrice du sourcil gauche est hors champ. Le chef au bonnet jaune représente le groupe, dont l’effectif est indiqué pendant le combat.
 - Sur la carte du marché, la forge proposée ouvre à l’ouest de la place, au bout des étals rouges. Pour aller au moulin, rejoindre le chemin du cimetière jusqu’à la bifurcation, puis traverser le pont vers la roue.
 - [Retour sur la place](../../Apercus/Grimoire/lecture_i2_carte.png) · `i2_carte`. Au jour 3, la même gravure reçoit les indications d’Aubin. Le lavoir est accessible par la galerie en amont du pont. Le tracé de l’atelier s’arrête devant les étals rouges. La sortie vers le gué emprunte la porte sud. Ces repères restent à valider par l’auteur.
+
+### La ruelle de Lise, jour 3
+
+- [La ruelle](../../Waymark-Engine-main/assets/karn/rue_lise.png) et [le pillard aux cheveux bouclés](../../Waymark-Engine-main/assets/karn/pillard.png) sont intégrés à [l’affrontement](../../Apercus/Grimoire/lecture_i2_pillards.png) de `i2_pillards`. Propositions à valider. Le portrait représente un des deux adversaires. Le chef du péage au poignet bandé ne participe jamais au vol.
+- La [fiche du marché](Lieux/Marche.md) situe la rencontre. Le perron apparaît avant le premier accès à la carte du jour 3. La scène ne constitue pas un trajet permanent.

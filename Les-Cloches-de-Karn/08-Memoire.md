@@ -90,6 +90,14 @@ Faire sentir ce changement sans jauge visible. Pour que la seconde nuit fonction
 2. **L’effacement.** Les habitants exposés oublient progressivement la personne. Une alliance, une assiette de trop ou une chambre d’enfant demeurent. Un oubli peut être contredit par une preuve.
 3. **La substitution.** Chaque nuit, une identité échappe à la Gardienne. À Karn, la personne appelée cette nuit-là reçoit les souvenirs d’un seul mort et rejoue ses derniers jours. Sa propre identité s’efface peu à peu. Si elle revient, les souvenirs ravivés à Karn l’aident à retrouver une part de son identité. Sans cet appui, des séquelles durables peuvent subsister.
 
+### Si quelqu’un retient un appelé
+
+Avant Karn, un appelé peut encore reconnaître une voix, un objet ou une promesse. On peut le détourner d’un danger immédiat. Le besoin de repartir finit par l’emporter sur la faim, la soif, le sommeil et l’instinct de survie. Enfermé ou attaché, il lutte jusqu’à l’épuisement et peut mourir de ses blessures ou de privations. Aucun délai fixe. Seule la fin de l’appel libère durablement le marcheur.
+
+Au début des disparitions, les gardes ont retenu un appelé deux jours au poste avant de lui ouvrir. Il s’était cassé les mains sur la porte. Cet homme compte parmi les premiers appelés. Colin peut encore lire son propre récit dans le registre sans se souvenir de lui. Personne ne sait d’avance qui se lèvera. Enfermer une victime n’interrompt ni l’effacement chez les proches exposés ni les appels suivants.
+
+En temps normal, la substitution commence à Karn. La rupture des chaînes avant la réparation conserve son effet immédiat, y compris sur les personnes encore en chemin. Une relève ou la libération des morts interrompt la marche. Les blessures déjà subies demeurent.
+
 ## Les cinq nuits du chasseur
 
 Treize appels ont précédé l’arrivée. Les cinq suivants sont fixes. À chaque victime correspond un geste commun avec un mort de Karn. L’identité de la personne appelée reste indépendante des quêtes accomplies. Les choix changent ce que le chasseur peut faire pour elle et les traces qu’elle laisse.
@@ -98,7 +106,7 @@ Treize appels ont précédé l’arrivée. Les cinq suivants sont fixes. À chaq
 |---|---|---|
 | 1 · appel 14 | Anselme, le vieil apothicaire de la route | Comme le médecin de Karn, il a attendu un convoi de remèdes. Même raccompagné, il repart seul après avoir franchi le seuil de sa maison. Garder la scène du médaillon. |
 | 2 · appel 15 | Perrine, habituée de l’auberge, qui porte le courrier des fermes | Elle connaît les chemins comme la messagère envoyée chercher des secours. Elle a renseigné le chasseur sur le marché en journée. Seule leur dernière conversation, hors scène, est perdue. Sa sacoche reste à l’auberge, où Berthe y pose une chope. |
-| 3 · appel 16 | Aubin, le cordonnier qui a recousu la botte du chasseur au marché | Son dernier travail rejoint celui d’un père de Karn qui chaussait sa fille pour la fuite. Au gué, Aubin s’avance pieds nus dans le courant. Le chasseur peut le ramener sur la berge. |
+| 3 · appel 16 | Aubin, le cordonnier qui a proposé de recoudre la botte du chasseur au marché | Son dernier travail rejoint celui d’un père de Karn qui chaussait sa fille pour la fuite. Au gué, Aubin s’avance pieds nus dans le courant. Le chasseur peut le ramener sur la berge. |
 | 4 · appel 17 | Colin, le garde de la grille qui a parlé de sa fille | Comme un soldat des remparts, il a passé la nuit à surveiller une issue. Sa disparition laisse deux bols et un seul homme au poste. |
 | 5 · appel 18 | Lise, la boulangère qui donne au chasseur le pain de son expédition | Elle a partagé ses derniers pains comme une femme de Karn pendant le siège. Le chasseur l’a vue quitter les terres du pacte pour rejoindre sa sœur. Là-bas, elle se lève au milieu de la nuit. Sa sœur se souviendra d’elle. |
 
@@ -122,7 +130,9 @@ Le chasseur peut lancer une corde à Colin, lui prêter main-forte dans l’eau 
 >
 > — Où est-ce que j’ai mis les miennes ?
 
-Une fois sur la rive, Aubin reprend le chemin du gué de pierres en amont. L’accompagner jusqu’au passage sûr permet de le sauver de la crue. Si le chasseur reste à couvert, Colin le tire seul de l’eau et se blesse à la main. Le rapport du garde distingue ces interventions. Le secours préserve des vies sans faire taire l’appel. N’appliquer ni dégâts d’arme ni riposte à Aubin.
+Aubin tombe du côté du village. Le courant le pousse vers la rive de la cabane, où Colin le rejoint. Si le chasseur reste à couvert, Colin le tire seul de l’eau et se blesse à la main. Le rapport du garde distingue ces interventions. N’appliquer ni dégâts d’arme ni riposte à Aubin.
+
+Sur la rive de la cabane, Aubin repart vers la lisière sans repasser le gué. Colin tente de le retenir. La manche cède. Le chasseur évoque Anselme uniquement s’il l’a raccompagné. Colin rapporte l’épisode du registre. Les deux hommes suivent Aubin et perdent sa trace dans le bois. Le froid force le chasseur à ramener Colin chez Ysilde. Elle inscrit Aubin sur la seizième fiche.
 
 ### Les deux bols
 

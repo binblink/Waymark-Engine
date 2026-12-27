@@ -59,7 +59,14 @@
       "choices": [
         {
           "text": "« Il m’a dit que vos quatre couronnes étaient dans sa poche. »",
-          "next": "i1_dispute"
+          "next": "i1_dispute",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fin_peage",
+              "value": "dispute"
+            }
+          ]
         },
         {
           "text": "Rapporter le reçu et rentrer.",
@@ -149,7 +156,14 @@
             "difficulty": 12,
             "success_next": "i1_menace_route",
             "failure_next": "i1_refus_route",
-            "bonuses": {}
+            "bonuses": {},
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "fin_peage",
+                "value": "menace"
+              }
+            ]
           }
         },
         {
@@ -170,7 +184,14 @@
         },
         {
           "text": "Dégainer. Défaite non mortelle.",
-          "next": "i1_bandits"
+          "next": "i1_bandits",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fin_peage",
+              "value": "combat"
+            }
+          ]
         },
         {
           "text": "Renoncer et rentrer.",
@@ -229,7 +250,14 @@
         },
         {
           "text": "Dégainer. Défaite non mortelle.",
-          "next": "i1_bandits"
+          "next": "i1_bandits",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fin_peage",
+              "value": "combat"
+            }
+          ]
         },
         {
           "text": "Renoncer et rentrer.",
@@ -449,6 +477,11 @@
               "op": "sub",
               "var": "potions",
               "value": 1
+            },
+            {
+              "op": "set",
+              "var": "fin_peage",
+              "value": "soin"
             }
           ]
         }

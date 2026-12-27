@@ -30,6 +30,8 @@ Le garçon rapporte cet échange de l’appel 12. Lors d’une visite au matin d
 > — Elle avait sept ans.  
 > — Sortez.
 
+En cas d’évasion, le garçon reconnaît à l’oreille le bruit de la porte de la sacristie puis la chaise d’Aldren. L’escalier débouche dans la nef. Le garçon et le chasseur gagnent la porte latérale à couvert derrière les piliers. Aldren signale la fuite en privé à Mortemer et tait les circonstances. S’il a conduit le chasseur en bas, il protège aussi sa propre réputation. Si le chasseur s’est glissé derrière lui, le prêtre ignore qui a ouvert.
+
 La captivité sert à garder le secret. Pour que le pacte accepte la relève, le jeune homme doit encore pouvoir dire non. Aldren compte sur la culpabilité pour le faire changer d’avis.
 
 Si le chasseur encourage le jeune homme à accepter la charge et que celui-ci accepte de venir, Aldren l’escorte à Karn. Ils rejoignent le chasseur après le combat ou l’apaisement du Sonneur. Au clocher, le garçon est seul à décider de son propre consentement. Si le chasseur lui a promis une autre solution, Aldren le garde en cellule. À la fin des appels, il ouvre la porte et le ramène à sa mère, même si le chasseur est resté au clocher. Dans le Silence, la substitution interrompt ce retour.

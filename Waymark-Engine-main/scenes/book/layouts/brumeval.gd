@@ -108,7 +108,7 @@ func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 			break
 
 func _day_three(state: Dictionary) -> void:
-	_pin("i1_parvis","Église",Vector2(506,216),"Avec qui Aldren prend-il ses repas ?")
+	_pin("i2_plateau","Église",Vector2(506,216),"Avec qui Aldren prend-il ses repas ?", "J’ai recopié l’ordre de Mortemer." if state.get("ordre_detention",0) else "Je suis repassé à l’église.")
 	_pin("i1_grille","Cimetière",Vector2(1162,117),"Tobin, le fossoyeur. Le lavoir est en contrebas.")
 	_pin("post","Poste de garde",Vector2(926,185),"La cour des recrues, en haut des marches.")
 	_pin("inn","Sanglier boiteux",Vector2(416,600),"Berthe n’arrive plus à décrire le visage de Perrine.")
@@ -117,7 +117,7 @@ func _day_three(state: Dictionary) -> void:
 	_pin("i2_moulin","Moulin",Vector2(1268,490),"Deux alliances. Quelqu’un a-t-il réclamé la seconde ?" if state.get("moulin_visite",0) else "Hugues était meunier. Demander de ses nouvelles.","J’ai vu les deux signatures dans le livre de comptes.")
 	_pin("i2_lavoir","Lavoir",Vector2(1176,306),"À gauche avant le pont, sous le cimetière.","La lavandière est sortie de l’eau.")
 	_pin("i2_fin_visites","Vers le gué",Vector2(955,605),"Rejoindre Ysilde avant la nuit. Vérifier ce qu’il me reste à faire.")
-	for key in ["i2_moulin","i2_lavoir","i2_aubin","i2_fin_visites"]:
+	for key in ["i2_plateau","i2_moulin","i2_lavoir","i2_aubin","i2_fin_visites"]:
 		if actions.has(key):
 			_select(key)
 			break
@@ -187,7 +187,7 @@ func _select(key: String) -> void:
 	_update()
 	strokes.clear()
 	length = 0.0
-	var route = {"i1_derniere":"inn","i2_moulin":"i1_moulin"}.get(key,key)
+	var route = {"i1_derniere":"inn","i2_moulin":"i1_moulin","i2_plateau":"i1_parvis"}.get(key,key)
 	for section in ROUTES[route]:
 		var line := PackedVector2Array()
 		for point in section:
