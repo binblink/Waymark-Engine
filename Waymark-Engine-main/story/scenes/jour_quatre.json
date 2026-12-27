@@ -102,9 +102,18 @@
                 "value": 0
               },
               {
-                "var": "peage",
-                "op": "eq",
-                "value": "libre"
+                "or": [
+                  {
+                    "var": "peage",
+                    "op": "eq",
+                    "value": "libre"
+                  },
+                  {
+                    "var": "peage",
+                    "op": "eq",
+                    "value": "defaite"
+                  }
+                ]
               }
             ]
           },
@@ -124,9 +133,18 @@
                 "value": 0
               },
               {
-                "var": "peage",
-                "op": "neq",
-                "value": "libre"
+                "and": [
+                  {
+                    "var": "peage",
+                    "op": "neq",
+                    "value": "libre"
+                  },
+                  {
+                    "var": "peage",
+                    "op": "neq",
+                    "value": "defaite"
+                  }
+                ]
               }
             ]
           },
@@ -325,7 +343,7 @@
           "roll": {
             "dice": "1d20",
             "stat": "eloquence",
-            "difficulty": 12,
+            "difficulty": 9,
             "success_next": "i2_double_paie",
             "failure_next": "i2_prix_ferme"
           }

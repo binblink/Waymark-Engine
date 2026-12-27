@@ -6,7 +6,48 @@
       "illustration": "res://assets/karn/livre/marchandage.png",
       "heading": "",
       "text": [
-        "Au bout de la rue, un homme plie une feuille d’une seule main. Vous reconnaissez le geste avant de distinguer le visage.\n« Vous marchez vite », dit Mortemer.\n« Vous m’attendez depuis longtemps ? »\n« Assez pour avoir eu le temps de réfléchir à ce que je vais vous demander. »",
+        "Au bout de la rue, un homme plie une feuille d’une seule main. Vous reconnaissez le geste avant de distinguer le visage.",
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Vous marchez vite », dit Mortemer.\n« Vous m’attendez depuis longtemps ? »\n« Assez pour avoir eu le temps de réfléchir à ce que je vais vous demander. »"
+        },
+        {
+          "condition": {
+            "var": "voie_registre",
+            "op": "eq",
+            "value": "vol"
+          },
+          "text": "Un coin du livre dépasse de votre manteau. Mortemer le remarque."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "voie_registre",
+                "op": "neq",
+                "value": "vol"
+              }
+            ]
+          },
+          "text": "Mortemer désigne le paquet sous votre bras."
+        },
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« De la lecture ? »\n« Pour m’endormir. »\n« Moi, les comptes me tiennent éveillé. »\nMortemer relève les yeux."
+        },
         {
           "condition": {
             "var": "mortemer_informe",
@@ -305,7 +346,18 @@
     {
       "id": "i2_revers",
       "heading": "",
-      "text": "Vous vous réveillez dans le fossé de la route du sud. Quelqu’un a pris la peine de vous tirer du chemin.\nVous vérifiez vos affaires. Rien ne manque.\nSur la hauteur, les deux hommes du doyen marchent déjà vers les ruines. Quand vous atteignez le gué, ils ont disparu derrière la crête.",
+      "text": [
+        "Vous vous réveillez dans le fossé de la route du sud. Quelqu’un a pris la peine de vous tirer du chemin.\nVous vérifiez vos affaires. Rien ne manque.",
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Même le registre est là. On leur avait dit d’arriver les premiers. Pas de vous fouiller."
+        },
+        "Sur la hauteur, les deux hommes du doyen marchent déjà vers les ruines. Quand vous atteignez le gué, ils ont disparu derrière la crête."
+      ],
       "choices": [
         {
           "text": "Gagner la cabane.",
@@ -328,13 +380,13 @@
     {
       "id": "i2_patrouille",
       "combat": {
-        "background": "res://assets/karn/col.png",
+        "background": "res://assets/karn/porte_sud.png",
         "player_portrait": "res://assets/karn/chasseur_duel.png",
-        "enemy_portrait": "res://assets/karn/pillard.png",
+        "enemy_portrait": "res://assets/karn/patrouilleur.png",
         "enemy_name": "Les hommes du doyen",
         "player_name": "{nom}",
         "enemy_skill": 4,
-        "enemy_stamina": 21,
+        "enemy_stamina": 20,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -342,7 +394,7 @@
         "defeat_next": "i2_revers",
         "d20": {
           "enemy": {
-            "pv": 21,
+            "pv": 20,
             "force": 3,
             "agilite": 4,
             "armor": 1,

@@ -186,6 +186,8 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Le remède","text":"On se soigne encore à Brumeval avec la recette volée aux malades de Karn. "+flask})
 	if v.get("destination_confirmee",0):
 		result.append({"title":"Le dernier mot d’Éléonore","text":"Ysilde me l’a confirmé. Éléonore est partie à Karn dans l’espoir de ramener les appelés."})
-	if v.get("noms_copies",0)==6:
-		result.append({"title":"Du onzième au seizième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin.\n\nDemain, reprendre la piste d’Aubin jusqu’à Karn."})
+	if v.get("appel_colin",0):
+		result.append({"title":"Dix-septième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin. Et maintenant Colin.\n\nSa fille lui a fait une tresse de laine jaune. Il la porte au poignet."})
+	elif v.get("noms_copies",0)==6:
+		result.append({"title":"Du onzième au seizième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin.\n\nRetrouver Éléonore à Karn."})
 	return result

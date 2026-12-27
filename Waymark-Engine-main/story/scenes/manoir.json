@@ -127,6 +127,17 @@
       ]
     },
     {
+      "id": "i2_garde_desarme",
+      "heading": "",
+      "text": "L’épée du garde glisse sous la table. Vous tendez la main vers le registre.\n« Par ici ! » crie le garde.\nDeux hommes accourent. Vous avez juste le temps de passer la porte avant qu’ils vous coupent la route.\nVous traversez la cour entre les caisses et filez à travers le jardin. Le livre est resté sur la table.",
+      "choices": [
+        {
+          "text": "Regagner la rue.",
+          "next": "i2_doyen"
+        }
+      ]
+    },
+    {
       "id": "i2_cour_veyr",
       "heading": "",
       "text": "Vous poussez le battant de la cour et filez entre les caisses. Les porteurs s’écartent à temps.\nDerrière vous, quelqu’un réclame les clés.\nÀ l’autre bout du jardin, vous vous arrêtez pour reprendre haleine. Vous êtes dehors. Le livre est resté sur la table.",
@@ -158,23 +169,23 @@
     {
       "id": "i2_garde_veyr",
       "combat": {
-        "background": "res://assets/karn/rue_lise.png",
+        "background": "res://assets/karn/archives_veyr.png",
         "player_portrait": "res://assets/karn/chasseur_duel.png",
-        "enemy_portrait": "res://assets/karn/pillard.png",
+        "enemy_portrait": "res://assets/karn/garde_veyr.png",
         "enemy_name": "Le garde des Veyr",
         "player_name": "{nom}",
-        "enemy_skill": 4,
+        "enemy_skill": 3,
         "enemy_stamina": 15,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
-        "victory_next": "i2_cour_veyr",
+        "victory_next": "i2_garde_desarme",
         "defeat_next": "i2_capture_veyr",
         "d20": {
           "enemy": {
             "pv": 15,
             "force": 3,
-            "agilite": 4,
+            "agilite": 3,
             "armor": 1,
             "weapon": 3
           },
@@ -218,7 +229,7 @@
       "text": "Dans la bibliothèque, la clé tourne dans le vide. En dessous de la serrure, le bois a éclaté.\nGaspard sort une page de son journal du tiroir. Du bout de l’index, il vous montre la date. Vingt-sept ans plus tôt.\n« C’est ce que j’ai écrit le soir où j’ai laissé ma femme au clocher. Lisez la dernière ligne. »\nIsolde a demandé à garder une mèche de cheveux de la petite.\n« J’ai dit à ma fille que sa mère était morte de fièvre. Elle avait un an. »\n« Et quand elle a lu ça ? »\n« Elle est venue me demander si sa mère avait eu la mèche. »\n« Vous l’avez fait ? »\n« Oui. »\nIl replie la page.\n« Elle m’a dit merci. Ça, je m’y attendais pas. »",
       "choices": [
         {
-          "text": "« Qu’est-ce qu’elle fait dans ce clocher ? »",
+          "text": "Parler de la tombe d’Isolde.",
           "next": "i2_gardienne"
         }
       ]
@@ -227,7 +238,23 @@
       "id": "i2_gardienne",
       "heading": "",
       "text": [
-        "« Et maintenant, qu’est-ce qu’elle fait dans ce clocher ? »\n« Elle garde les morts de Karn, dit Gaspard. Leurs noms, leurs souvenirs. Tant qu’elle les tient, ils nous laissent tranquilles. »\n« Et quand elle n’y arrive plus ? »\n« Vous avez vu ce qui se passe au village. »\nIl ouvre le tiroir du dessous. Vingt-sept lettres, toutes adressées à la même femme. Aucune n’est cachetée.\n« J’en écris une à chacun de ses anniversaires. »",
+        {
+          "condition": {
+            "var": "grille_ouverte",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« J’ai vu sa tombe. Il n’y a personne dedans. »"
+        },
+        {
+          "condition": {
+            "var": "grille_ouverte",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Tobin m’a montré le relevé. Il n’y avait pas de corps dans le cercueil d’Isolde. »"
+        },
+        "« Je sais. J’étais au premier rang. »\n« Et au clocher, qu’est-ce qu’elle fait ? »\n« Elle garde les morts de Karn, dit Gaspard. Leurs noms, leurs souvenirs. Tant qu’elle les tient, ils nous laissent tranquilles. »\n« Et quand elle n’y arrive plus ? »\n« Vous avez vu ce qui se passe au village. »\nIl ouvre le tiroir du dessous. Vingt-sept lettres, toutes adressées à la même femme. Aucune n’est cachetée.\n« J’en écris une à chacun de ses anniversaires. »",
         {
           "condition": {
             "var": "rencontre_garcon",
@@ -409,11 +436,28 @@
         },
         {
           "condition": {
+            "and": [
+              {
+                "var": "ordre_detention",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "rencontre_garcon",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "Vous racontez à Gaspard comment Mortemer a fait enfermer le garçon sous l’église."
+        },
+        {
+          "condition": {
             "var": "rencontre_garcon",
             "op": "eq",
             "value": 1
           },
-          "text": "« Aldren lui lit les noms tous les matins. Vous savez ce qu’il m’a demandé ? Combien de gens il devait laisser mourir pour avoir le droit de vivre. »"
+          "text": "« Aldren lui lisait les noms tous les matins. Vous savez ce qu’il m’a demandé ? Combien de gens il devait laisser mourir pour avoir le droit de vivre. »"
         },
         "Gaspard se lève si vite que la caisse bascule.\n« Le secrétaire du conseil, dit-il. Il gardait les brouillons de tout ce qu’on lui donnait à recopier. »\n« Même les ordres de Mortemer ? »\nGaspard tire un vieux papier de son portefeuille.\n« Surtout ceux-là. »"
       ],
@@ -445,7 +489,25 @@
     {
       "id": "i2_comptes",
       "heading": "",
-      "text": "« Les comptes de Karn ? C’est dans les archives. Vous cherchez quoi ? »\n« Les noms. »\nGaspard vous conduit dans les archives, jusqu’au rayon douze. Il déplace une pile de cahiers et tire un grand livre.\nBiens confisqués.\n« Mes ancêtres ont recopié le recensement de Karn. Ils voulaient savoir qui pouvait encore réclamer quoi. »\nRue par rue, chaque foyer. Même les enfants. Même ceux qui n’avaient rien. Au bas de la dernière page, le total.\nMille huit cent quarante-deux.\n« Je vais avoir besoin de ce livre. »\nGaspard referme la couverture.\n« Il y a de quoi ruiner ma famille là-dedans. »",
+      "text": [
+        {
+          "condition": {
+            "var": "arrete_veyr",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Les comptes de Karn ? C’est dans les archives. Vous cherchez quoi ? »\n« Les noms. »\nGaspard vous conduit dans les archives, jusqu’au rayon douze. Il déplace une pile de cahiers et tire un grand livre."
+        },
+        {
+          "condition": {
+            "var": "arrete_veyr",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Les comptes de Karn ? C’est dans les archives. »\n« Rayon douze. J’y étais presque. »\nGaspard vous regarde.\n« Cette fois, laissez-moi faire. »\nDe retour aux archives, il déplace la pile de cahiers et tire le grand livre."
+        },
+        "Biens confisqués.\n« Mes ancêtres ont recopié le recensement de Karn. Ils voulaient savoir qui pouvait encore réclamer quoi. »\nRue par rue, chaque foyer. Même les enfants. Même ceux qui n’avaient rien. Au bas de la dernière page, le total.\nMille huit cent quarante-deux.\n« Je vais avoir besoin de ce livre. »\nGaspard referme la couverture.\n« Il y a de quoi ruiner ma famille là-dedans. »"
+      ],
       "choices": [
         {
           "text": "Obtenir le registre.",
@@ -456,7 +518,24 @@
     {
       "id": "i2_offres",
       "heading": "",
-      "text": "Gaspard garde les mains à plat sur le livre.\n« Il n’y a pas que des maisons là-dedans. Il y a les terres, les troupeaux. Et sur la droite, le nom de ceux qui ont tout pris. »\n« Votre nom ? »\nIl ouvre le livre à la première page et vous montre la colonne de droite.\n« Le premier de la liste. »",
+      "text": [
+        {
+          "condition": {
+            "var": "offres_reprises",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Gaspard garde les mains à plat sur le livre.\n« Il n’y a pas que des maisons là-dedans. Il y a les terres, les troupeaux. Et sur la droite, le nom de ceux qui ont tout pris. »\n« Votre nom ? »\nIl ouvre le livre à la première page et vous montre la colonne de droite.\n« Le premier de la liste. »"
+        },
+        {
+          "condition": {
+            "var": "offres_reprises",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Gaspard attend, une main sur le registre.\nSous son pouce, vous distinguez encore les premières lettres de son nom.\nVous avez besoin de la colonne de gauche. Lui donnerait cher pour que personne ne lise celle de droite."
+        }
+      ],
       "choices": [
         {
           "text": "Lui rappeler sa confiance.",
@@ -563,7 +642,14 @@
       "choices": [
         {
           "text": "Revoir les possibilités.",
-          "next": "i2_offres"
+          "next": "i2_offres",
+          "effects": [
+            {
+              "op": "set",
+              "var": "offres_reprises",
+              "value": 1
+            }
+          ]
         }
       ]
     },
@@ -596,7 +682,14 @@
         },
         {
           "text": "Barrer les deux lignes et réfléchir.",
-          "next": "i2_offres"
+          "next": "i2_offres",
+          "effects": [
+            {
+              "op": "set",
+              "var": "offres_reprises",
+              "value": 1
+            }
+          ]
         }
       ]
     },
@@ -660,7 +753,14 @@
       "choices": [
         {
           "text": "Faire une dernière offre.",
-          "next": "i2_offres"
+          "next": "i2_offres",
+          "effects": [
+            {
+              "op": "set",
+              "var": "offres_reprises",
+              "value": 1
+            }
+          ]
         },
         {
           "text": "Quitter le manoir sans le registre.",
@@ -741,7 +841,7 @@
           "roll": {
             "dice": "1d20",
             "stat": "force",
-            "difficulty": 12,
+            "difficulty": 15,
             "success_next": "i2_livre_veyr",
             "failure_next": "i2_refus_veyr",
             "failure_effects": [
@@ -772,7 +872,14 @@
         },
         {
           "text": "Retirer la main.",
-          "next": "i2_offres"
+          "next": "i2_offres",
+          "effects": [
+            {
+              "op": "set",
+              "var": "offres_reprises",
+              "value": 1
+            }
+          ]
         }
       ]
     }

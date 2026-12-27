@@ -103,6 +103,18 @@ Il n’y a rien.
 
 - Quitter le domaine. → Les mêmes égards
 
+## Sous la table
+
+L’épée du garde glisse sous la table. Vous tendez la main vers le registre.
+
+« Par ici ! » crie le garde.
+
+Deux hommes accourent. Vous avez juste le temps de passer la porte avant qu’ils vous coupent la route.
+
+Vous traversez la cour entre les caisses et filez à travers le jardin. Le livre est resté sur la table.
+
+- Regagner la rue. → Les mêmes égards
+
 ## Dans la cour
 
 Vous poussez le battant de la cour et filez entre les caisses. Les porteurs s’écartent à temps.
@@ -131,7 +143,7 @@ Deux mains vous aident à vous relever. Le garde vous conduit jusqu’au salon.
 
 *Combat.*
 
-- Victoire → Dans la cour
+- Victoire → Sous la table
 - Fuite → Dans la cour
 - Défaite → Le tapis
 
@@ -187,11 +199,21 @@ Il replie la page.
 
 « Elle m’a dit merci. Ça, je m’y attendais pas. »
 
-- « Qu’est-ce qu’elle fait dans ce clocher ? » → Ce qu’Isolde garde
+- Parler de la tombe d’Isolde. → Ce qu’Isolde garde
 
 ## Ce qu’Isolde garde
 
-« Et maintenant, qu’est-ce qu’elle fait dans ce clocher ? »
+*grille_ouverte = 1*
+
+« J’ai vu sa tombe. Il n’y a personne dedans. »
+
+*grille_ouverte = 0*
+
+« Tobin m’a montré le relevé. Il n’y avait pas de corps dans le cercueil d’Isolde. »
+
+« Je sais. J’étais au premier rang. »
+
+« Et au clocher, qu’est-ce qu’elle fait ? »
 
 « Elle garde les morts de Karn, dit Gaspard. Leurs noms, leurs souvenirs. Tant qu’elle les tient, ils nous laissent tranquilles. »
 
@@ -367,9 +389,13 @@ Vous lui montrez la copie de l’ordre de Mortemer.
 
 « Il devait figurer sur la liste des disparus alors qu’on le gardait sous clé. »
 
+*ordre_detention = 0 et rencontre_garcon = 1*
+
+Vous racontez à Gaspard comment Mortemer a fait enfermer le garçon sous l’église.
+
 *rencontre_garcon = 1*
 
-« Aldren lui lit les noms tous les matins. Vous savez ce qu’il m’a demandé ? Combien de gens il devait laisser mourir pour avoir le droit de vivre. »
+« Aldren lui lisait les noms tous les matins. Vous savez ce qu’il m’a demandé ? Combien de gens il devait laisser mourir pour avoir le droit de vivre. »
 
 Gaspard se lève si vite que la caisse bascule.
 
@@ -405,11 +431,25 @@ Vous lui rendez le papier.
 
 ## Les biens confisqués
 
+*arrete_veyr = 0*
+
 « Les comptes de Karn ? C’est dans les archives. Vous cherchez quoi ? »
 
 « Les noms. »
 
 Gaspard vous conduit dans les archives, jusqu’au rayon douze. Il déplace une pile de cahiers et tire un grand livre.
+
+*arrete_veyr = 1*
+
+« Les comptes de Karn ? C’est dans les archives. »
+
+« Rayon douze. J’y étais presque. »
+
+Gaspard vous regarde.
+
+« Cette fois, laissez-moi faire. »
+
+De retour aux archives, il déplace la pile de cahiers et tire le grand livre.
 
 Biens confisqués.
 
@@ -429,6 +469,8 @@ Gaspard referme la couverture.
 
 ## Le prix d’un nom
 
+*offres_reprises = 0*
+
 Gaspard garde les mains à plat sur le livre.
 
 « Il n’y a pas que des maisons là-dedans. Il y a les terres, les troupeaux. Et sur la droite, le nom de ceux qui ont tout pris. »
@@ -438,6 +480,14 @@ Gaspard garde les mains à plat sur le livre.
 Il ouvre le livre à la première page et vous montre la colonne de droite.
 
 « Le premier de la liste. »
+
+*offres_reprises = 1*
+
+Gaspard attend, une main sur le registre.
+
+Sous son pouce, vous distinguez encore les premières lettres de son nom.
+
+Vous avez besoin de la colonne de gauche. Lui donnerait cher pour que personne ne lise celle de droite.
 
 - *confiance_gaspard = 1* Lui rappeler sa confiance. → La remise
 - *ordre_detention = 1 et seconde_fraude = 1* Invoquer l’ordre de Mortemer. → La remise
@@ -569,5 +619,5 @@ Gaspard regarde la porte des archives.
 Il n’a pas lâché la couverture.
 
 - *persuasion_ratee = 0* Le convaincre. → eloquence 12 · réussite, La remise · échec, Le refus
-- *menace_ratee = 0* L’intimider. → force 12 · réussite, La remise · échec, Le refus
+- *menace_ratee = 0* L’intimider. → force 15 · réussite, La remise · échec, Le refus
 - Retirer la main. → Le prix d’un nom

@@ -13,7 +13,7 @@
       "ink_on_paper": true,
       "illustration": "res://assets/karn/livre/malle.png",
       "heading": "",
-      "text": "Derrière les étals jaunes, deux hommes descendent une malle. L’un trébuche. Le couvercle se soulève. Une bourse glisse entre deux chemises.\n« Doucement avec ça ! » crie un vieux à la fenêtre d’en face.\n« À qui est la malle ? »\n« À la boulangère. Elle vit là. »\nSur le perron, l’autre ferme la porte du pied.",
+      "text": "Derrière les étals jaunes, deux hommes descendent une malle. L’un trébuche. Une bourse apparaît entre deux chemises.\n« Doucement ! » crie un vieux à sa fenêtre.\n« À qui est la malle ? »\n« À la boulangère. Elle vit là. »\nLe deuxième porteur essaie de fermer la porte du pied.",
       "choices": [
         {
           "text": "M’arrêter devant la maison de Lise.",
@@ -44,11 +44,28 @@
       "text": [
         {
           "condition": {
-            "var": "peage",
-            "op": "neq",
-            "value": "libre"
+            "and": [
+              {
+                "var": "peage",
+                "op": "neq",
+                "value": "libre"
+              },
+              {
+                "var": "peage",
+                "op": "neq",
+                "value": "defaite"
+              }
+            ]
           },
           "text": "L’homme aux cheveux bouclés vous sourit.\n« Un coup de main, l’ami ? »"
+        },
+        {
+          "condition": {
+            "var": "peage",
+            "op": "eq",
+            "value": "defaite"
+          },
+          "text": "Vous reconnaissez les deux hommes du péage. Le bouclé aussi vous a reconnu.\n« Tiens. Le type du fossé. »\n« Vous me devez de l’argent. »\n« On peut en reparler quand on aura posé ça ? »"
         },
         {
           "condition": {
@@ -461,9 +478,18 @@
         },
         {
           "condition": {
-            "var": "peage",
-            "op": "eq",
-            "value": "libre"
+            "or": [
+              {
+                "var": "peage",
+                "op": "eq",
+                "value": "libre"
+              },
+              {
+                "var": "peage",
+                "op": "eq",
+                "value": "defaite"
+              }
+            ]
           },
           "text": "« Je les connais, dites-vous. Deux des types qui faisaient payer le passage sur la route du sud. »\nLise regarde du côté du poste.\n« Je vais en toucher un mot à la garde. »"
         },

@@ -302,7 +302,7 @@ Vous lui rendez le registre.
 
 « S’il se présente, je lui dirai de passer vous voir. »
 
-Elle s’efforce de renouer le cordon derrière sa nuque. Vous lui donnez un coup de main.
+Le nœud du cordon a glissé. Elle s’efforce de le resserrer derrière sa nuque. Vous lui donnez un coup de main.
 
 « Merci. J’aimerais bien qu’il la récupère. »
 

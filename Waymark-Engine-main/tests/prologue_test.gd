@@ -62,7 +62,7 @@ func _ready() -> void:
 				var open_questions: bool = id == "i1_corde" and not story.vars.get("lest_connu",0) and not story.vars.get("quatrieme_tombe",0)
 				if not checkpoints.has(key) or open_questions:
 					checkpoints[key] = {"scene":id,"vars":story.vars.duplicate(true),"flags":story.flags.duplicate(true)}
-			if id in ["i1_suite_marche","fin_cinquante"]:
+			if id in ["i3_extrait","fin_cinquante"]:
 				break
 			if id == "i2_carte_quatre":
 				var fourth = layout._atlas
@@ -75,6 +75,22 @@ func _ready() -> void:
 				check(atlas.visible and atlas.actions.has("i2_fin_visites"),"Carte du jour 3")
 				atlas.pins.i2_fin_visites.pressed.emit()
 				atlas.go.pressed.emit()
+				continue
+			if id == "i2_palier":
+				var progress = story._progress
+				check(story.vars.palier==1 and progress.remaining==2 and story.vars.nuit_17==1,"Fin du chapitre II")
+				progress.adjust(4,1)
+				progress.submit()
+				check(story.vars.palier==1 and story.vars.jour==4,"Deux points obligatoires")
+				if route==2:
+					story.session._save()
+					check(story.session._load_save(),"Reprise avant le jour 5")
+					progress = story._progress
+					check(progress.remaining==2,"Reprise avant attribution")
+				progress.reset()
+				progress.adjust(2,1)
+				progress.adjust(4,1)
+				progress.submit()
 				continue
 			if id == "i1_palier":
 				var progress = story._progress
@@ -360,6 +376,26 @@ func _ready() -> void:
 				"i2_hauteurs": choice = 1
 				"i2_offres": choice = 0 if story.vars.get("confiance_gaspard",0) else story._current_choices.size()-2
 				"i2_hommes": choice = story._current_choices.size()-1
+				"i3_aube":
+					var total := 0
+					for key in build.KEYS:
+						total += int(story.vars[key])
+					check(total==26 and story.vars.palier==2 and story.vars.jour==5,"Deuxième palier")
+					if route==2:
+						var before: Dictionary = story.vars.duplicate(true)
+						story.restore({"scene":"i2_palier","vars":before.duplicate(true),"flags":story.flags})
+						check(story.vars == before and story.get_current_scene_id()==id,"Deuxième palier unique")
+					choice = route%2
+				"i3_chemins":
+					check(story.vars.soins_ysilde_j5==1-route%2,"Soin facultatif")
+					choice = route/2%2
+				"i3_poste","i3_lisiere":
+					check((id=="i3_poste")==bool(route/2%2),"Deux chemins")
+				"i3_feuille":
+					check(story.vars.noms_copies==6 and prose.contains("déteste les oignons"),"Reconnaissance")
+				"i3_tresse":
+					check(story.vars.noms_copies==7 and journal.contains("Dix-septième appel"),"Colin au carnet")
+					check(prose.contains("ouvert la main")== (not bool(story.vars.get("aide_colin",0))),"Souvenir du gué")
 				"i2_ligne_vide": check(story.vars.get("noms_copies")==6,"Noms du mur")
 				"i2_prime":
 					check(prose.contains("cloué ça hier soir"),"Avis d’Aubin avant l’appel")
@@ -537,8 +573,8 @@ func _ready() -> void:
 					trial.keep.pressed.emit()
 					check(story.vars.jet_colin == ["un","vingt","rate","reussi"][route % 4],"Jet de Colin")
 		var departed := route%8 < 2
-		check(story.get_current_scene_id() == ("fin_cinquante" if departed else "i1_suite_marche"), "Fin")
-		check(game._end_screen._title_label.text == ("Cinquante couronnes" if departed else "Les mensonges des vivants"), "Écran de fin")
+		check(story.get_current_scene_id() == ("fin_cinquante" if departed else "i3_extrait"), "Fin")
+		check(game._end_screen._title_label.text == ("Cinquante couronnes" if departed else "Là où les morts attendent"), "Écran de fin")
 		check(story.vars.get("vu_parvis") == 1 and story.vars.get("vu_grille") == 1, "Deux approches")
 		check(story.vars.get("signet_lu") == 1 and story.vars.get("entretien_aldren") == 1,"Église")
 		check(bool(story.vars.get("lien_cloche",0)) == (route/4%2 == 0),"Rapprochement des dates dans les deux ordres")
@@ -559,7 +595,7 @@ func _ready() -> void:
 		for i in 3:
 			check(bool(story.vars.get(["question_portrait","question_prime","question_karn"][i],0)) == order.has(i),"Question")
 		check(story.vars.get("lettre_eleonore") == int(not departed) and story.vars.get("germain_note") == 1,"Lettre rendue en cas de départ")
-		check(story.vars.get("nuits_payees") == 0 and story.vars.get("jour") == (3 if departed else 4),"Repos")
+		check(story.vars.get("nuits_payees") == 0 and story.vars.get("jour") == (3 if departed else 5),"Repos")
 		check(story.vars.pv == story.vars.pv_max,"Deuxième nuit")
 		check(stayed == (route == 10),"Retour sur la place")
 	layout._page_flip.enabled = false
@@ -579,7 +615,7 @@ func _ready() -> void:
 		spread._arrow.pressed.emit()
 	check(read.size() > 2 and " ".join(read).replace("\n"," ") == long_text, "Pagination sans perte")
 	check(spread._choices.get_child_count() == 2, "Choix après pagination")
-	print("Prologue et chapitres I et II, 16 parcours, ",visited.size()," doubles pages, erreurs ",failures)
+	print("Prologue et chapitres I à III, 16 parcours, ",visited.size()," doubles pages, erreurs ",failures)
 	if failures == 0 and not checkpoints.is_empty():
 		var file := FileAccess.open("res://tests/karn_checkpoints.json",FileAccess.WRITE)
 		check(file != null,"Écriture des points de départ")

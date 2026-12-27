@@ -144,7 +144,7 @@ Au matin du jour 5, sur l’ancienne route, laisser Marrek servir la soupe. En f
 >
 > — Colin…
 >
-> — Le garçon qui monte la garde avec vous.
+> — L’homme qui monte la garde avec vous.
 >
 > — Bien sûr. Colin.
 >

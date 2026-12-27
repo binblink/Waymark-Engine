@@ -7,7 +7,7 @@ const Check = preload("res://scenes/book/hunter_check.gd")
 # Alternative paths in quest order, not a series of mandatory rolls.
 const CHECKS := [["perception",12],["force",12],["eloquence",12],["intelligence",12],
 	["intelligence",12],["agilite",12],["force",12],["agilite",12],["force",12],
-	["perception",12],["agilite",12],["eloquence",12],["perception",15],["eloquence",15]]
+	["perception",12],["agilite",12],["eloquence",9],["perception",15],["eloquence",15]]
 const RUNS := 1000
 const POLICIES := ["Attaque", "Puissante", "Garde", "Esquive", "Potion"]
 

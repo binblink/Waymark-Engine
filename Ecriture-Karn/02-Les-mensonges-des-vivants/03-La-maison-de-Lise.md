@@ -16,26 +16,36 @@ Elle reprend sa place.
 
 ## Le perron de Lise
 
-Derrière les étals jaunes, deux hommes descendent une malle. L’un trébuche. Le couvercle se soulève. Une bourse glisse entre deux chemises.
+Derrière les étals jaunes, deux hommes descendent une malle. L’un trébuche. Une bourse apparaît entre deux chemises.
 
-« Doucement avec ça ! » crie un vieux à la fenêtre d’en face.
+« Doucement ! » crie un vieux à sa fenêtre.
 
 « À qui est la malle ? »
 
 « À la boulangère. Elle vit là. »
 
-Sur le perron, l’autre ferme la porte du pied.
+Le deuxième porteur essaie de fermer la porte du pied.
 
 - M’arrêter devant la maison de Lise. → Les déménageurs
 - Poursuivre mon chemin. (Les deux hommes repartiront avec la malle.) → Brumeval, jour 3
 
 ## Les déménageurs
 
-*peage ≠ libre*
+*peage ≠ libre et peage ≠ defaite*
 
 L’homme aux cheveux bouclés vous sourit.
 
 « Un coup de main, l’ami ? »
+
+*peage = defaite*
+
+Vous reconnaissez les deux hommes du péage. Le bouclé aussi vous a reconnu.
+
+« Tiens. Le type du fossé. »
+
+« Vous me devez de l’argent. »
+
+« On peut en reparler quand on aura posé ça ? »
 
 *peage = libre et fin_peage ≠ soin et fin_peage ≠ dispute et fin_peage ≠ 0*
 
@@ -294,7 +304,7 @@ Lise soulève le linge, regarde au fond puis s’assoit sur le couvercle.
 
 « Il me reste de quoi payer la voiture. C’est déjà ça. »
 
-*peage = libre*
+*peage = libre ou peage = defaite*
 
 « Je les connais, dites-vous. Deux des types qui faisaient payer le passage sur la route du sud. »
 

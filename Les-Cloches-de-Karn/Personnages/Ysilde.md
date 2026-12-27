@@ -87,4 +87,4 @@ Un long silence s’installe.
 
 Elle contemple la fiole.
 
-> — Par les dieux… Nous les soignons avec ça depuis trois cents ans.
+> — Bon sang… Ça fait trois cents ans qu’on se soigne avec ça.

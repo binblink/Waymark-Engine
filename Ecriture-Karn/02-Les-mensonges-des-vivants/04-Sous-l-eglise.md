@@ -393,7 +393,7 @@ Vous retrouvez Aldren dans la sacristie et lui rendez la clé.
 
 Le prêtre attend.
 
-« Et vous, mon père ? Pourquoi vous ne prendriez pas sa place ? »
+« Et vous, frère Aldren ? Pourquoi vous ne prendriez pas sa place ? »
 
 « Mon devoir est d’assurer la transmission. »
 

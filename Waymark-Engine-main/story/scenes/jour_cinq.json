@@ -1,0 +1,243 @@
+{
+  "scenes": [
+    {
+      "id": "i3_aube",
+      "heading": "",
+      "text": [
+        "Au matin, Ysilde fait du feu. La feuille d’hier soir est toujours sous le mortier. Rien que la date.\n« Personne n’a crié cette nuit », dites-vous.\n« Vous croyez qu’ils crient tous ? »\nVous comptez les fiches. Seize. Dans votre carnet, vous avez les six noms qui manquent à Éléonore.\n« Et si quelqu’un vient vous dire qui c’était ? »\n« Je l’écrirai. Si vous le trouvez avant moi, demandez-lui de rentrer. »",
+        {
+          "condition": {
+            "var": "aide_colin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Elle ouvre sa boîte de remèdes.\n« Avant de partir, faites-moi voir vos mains. »"
+        },
+        {
+          "condition": {
+            "var": "aide_colin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Elle ouvre sa boîte de remèdes.\n« Si vous passez au poste, dites à Colin de venir me montrer sa main. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "La laisser me soigner.",
+          "next": "i3_chemins",
+          "effects": [
+            {
+              "op": "set",
+              "var": "soins_ysilde_j5",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "pv",
+              "value": 1,
+              "max_var": "pv_max",
+              "fraction_of_max": true
+            }
+          ],
+          "hint": "Tous les PV · soin du jour"
+        },
+        {
+          "text": "Partir sans soins.",
+          "next": "i3_chemins",
+          "effects": [
+            {
+              "op": "set",
+              "var": "soins_ysilde_j5",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_chemins",
+      "heading": "",
+      "text": [
+        "Sur le seuil, vous ouvrez le carnet à la page de Brumeval.\n« Par le bois, vous pouvez suivre les traces d’Aubin, dit Ysilde. Sinon, repassez le gué. L’ancienne route part derrière le poste. »",
+        {
+          "condition": {
+            "var": "repere_aubin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous avez encore le dessin des deux pierres. Avec un peu de chance, la branche que vous avez coincée entre elles y est toujours."
+        },
+        {
+          "condition": {
+            "var": "repere_aubin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Dans le bois, il faudra repartir du rocher où vous avez perdu sa trace. Au moins, cette fois, vous y verrez clair."
+        },
+        "« Et si je trouve Éléonore ? Vous voulez que je lui dise quelque chose ? »\nYsilde regarde derrière vous, vers le chemin.\n« Qu’elle vienne me raconter la suite. Je lui ai gardé sa chaise. »"
+      ],
+      "choices": [
+        {
+          "text": "Reprendre la piste d’Aubin dans la forêt.",
+          "next": "i3_lisiere",
+          "effects": [
+            {
+              "op": "set",
+              "var": "chemin_karn",
+              "value": "foret"
+            }
+          ]
+        },
+        {
+          "text": "Passer par le poste et prendre l’ancienne route.",
+          "next": "i3_poste",
+          "effects": [
+            {
+              "op": "set",
+              "var": "chemin_karn",
+              "value": "route"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_poste",
+      "heading": "",
+      "text": [
+        "Vous retraversez le gué. En haut des marches du poste, un garde ouvre la bouche pour vous appeler. Une voix lui coupe la parole.\n« Je l’ai vu. »\nMarrek est assis sur le seuil. Il a posé une marmite entre ses bottes. Vous le regardez servir deux bols de soupe. Pour le second, il retient les oignons avec le dos de la louche.\n« Merci, dites-vous. Moi, les oignons, ça me dérange pas. »\n« C’est pas pour vous. »\nIl pose le bol à côté de lui.\nLa louche reste en l’air. Une goutte tombe sur sa botte.\n« Vous mangez avec qui ? »\nMarrek regarde le bol."
+      ],
+      "choices": [
+        {
+          "text": "Demander à voir la feuille de service.",
+          "next": "i3_feuille"
+        }
+      ]
+    },
+    {
+      "id": "i3_lisiere",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "repere_aubin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous retrouvez la branche au col. Elle tient toujours entre les deux pierres. Dans la terre humide, deux pieds nus, l’un devant l’autre."
+        },
+        {
+          "condition": {
+            "var": "repere_aubin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Au pied du rocher, vous retrouvez l’empreinte d’un talon nu. Un peu plus loin, les cinq orteils. Vous suivez la piste jusqu’au col."
+        },
+        "À la sortie du bois, deux gardes vous font signe de vous arrêter. Marrek les rejoint par l’ancienne route, à cheval.\n« J’ai un homme qui manque à l’appel », dit-il en mettant pied à terre.\n« Son nom ? »\nLe capitaine regarde ses gardes. Aucun des deux ne répond.\n« J’ai servi deux bols de soupe ce matin. Le sien est resté sur les marches du poste. J’ai même pris le temps de lui enlever les oignons. »"
+      ],
+      "choices": [
+        {
+          "text": "Demander à voir la feuille de service.",
+          "next": "i3_feuille"
+        }
+      ]
+    },
+    {
+      "id": "i3_feuille",
+      "heading": "",
+      "text": [
+        "Marrek sort de sa poche un papier plié en quatre.\n« C’est moi qui l’ai remplie hier soir. »\nDeux noms pour la relève de ce matin. Marrek et Colin.\n« Où est Colin ? »\n« Colin… »\n« L’homme qui monte la garde avec vous. »\n« Bien sûr. Colin. »",
+        {
+          "condition": {
+            "var": "chemin_karn",
+            "op": "eq",
+            "value": "route"
+          },
+          "text": "Il ramène le bol sur ses genoux. La soupe a déjà une peau."
+        },
+        {
+          "condition": {
+            "var": "chemin_karn",
+            "op": "eq",
+            "value": "foret"
+          },
+          "text": "Marrek tient toujours la bride de son cheval. La bête lui tire le bras pour atteindre une touffe d’herbe."
+        },
+        "« Je sais qu’il déteste les oignons. »\nIl relève les yeux.\n« Mais je serais incapable de vous dire à quoi il ressemble. »"
+      ],
+      "choices": [
+        {
+          "text": "Inscrire Colin sous le nom d’Aubin.",
+          "next": "i3_tresse",
+          "effects": [
+            {
+              "op": "set",
+              "var": "noms_copies",
+              "value": 7
+            },
+            {
+              "op": "set",
+              "var": "appel_colin",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_tresse",
+      "heading": "",
+      "text": [
+        "Vous remplissez la ligne restée vide cette nuit.\nColin. Garde.\n« Il porte une tresse de laine jaune au poignet, dites-vous. Sa fille voulait qu’il la mette sur son casque. »",
+        {
+          "condition": {
+            "var": "aide_colin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Il s’est ouvert la main en sortant Aubin de la rivière. Ysilde voulait le revoir ce matin. »"
+        },
+        {
+          "condition": {
+            "var": "aide_colin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« On a sorti Aubin de la rivière ensemble. Colin a fait son rapport chez Ysilde. »"
+        },
+        "Le capitaine vous reprend la feuille.\n« Sa fille, je la connais. C’est moi qui la raccompagne quand elle vient traîner au poste. »\nIl passe le pouce sous le nom de Colin.\n« Je vais lui dire quoi, moi ? »"
+      ],
+      "choices": [
+        {
+          "text": "« Dites-lui que je vais chercher son père. »",
+          "next": "i3_ordre"
+        }
+      ]
+    },
+    {
+      "id": "i3_ordre",
+      "heading": "",
+      "text": [
+        "Marrek se tourne vers ses hommes.\n« Vous avez entendu ? »\nDeux gardes acquiescent. Le plus jeune fait un pas pour vous laisser passer.\n« Restez où vous êtes », dit le capitaine.\nIl vous tend un second papier. Celui-ci porte la signature de Mortemer.\nArrêter le chasseur de primes. Saisir tous les documents en sa possession. Intercepter Éléonore Veyr à son retour.\nTout accès à Karn est interdit à la garde. Risque de contagion.\n« Et vous avez reçu ça quand ? » demandez-vous.\n« Ce matin. »\n« Et qui va le chercher si vous m’arrêtez ? »"
+      ],
+      "choices": [
+        {
+          "text": "Terminer l’extrait.",
+          "next": "i3_extrait"
+        }
+      ]
+    },
+    {
+      "id": "i3_extrait",
+      "text": "",
+      "end": {
+        "type": "chapter",
+        "title": "Là où les morts attendent",
+        "eyebrow": "Fin de l’extrait"
+      }
+    }
+  ]
+}

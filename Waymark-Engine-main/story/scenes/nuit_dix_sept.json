@@ -74,7 +74,24 @@
           },
           "text": "« Qu’est-ce que vous lui devez ? »\n« Ma place ici. J’avais dix-neuf ans quand on a tiré mon nom pour le clocher de Karn. Isolde a découvert que c’était truqué. Elle les a fait recommencer. C’est son nom qui est sorti. »"
         },
-        "Ysilde reprend son pilon.\n« Ça fait vingt-sept ans qu’elle garde les morts à ma place. »"
+        "Ysilde reprend son pilon.\n« Ça fait vingt-sept ans qu’elle garde les morts à ma place. »",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "entretien_veyr",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "rencontre_garcon",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "« Elle est vivante ? Mais elle a une tombe au cimetière. »\n« Il fallait bien qu’ils en creusent une. »"
+        }
       ],
       "choices": [
         {
@@ -156,7 +173,7 @@
     {
       "id": "i2_flacon",
       "heading": "",
-      "text": "« Jusqu’à la dernière goutte. »\nYsilde regarde le fond du flacon.\n« Par les dieux… Ça fait trois cents ans qu’on se soigne avec ça. »\nElle le rebouche et le pousse vers vous.\n« Emportez-le. »\n« Vous pensez que ça peut encore servir à quelqu’un ? »\n« Je sais pas. Mais s’il y a encore quelqu’un là-haut pour le réclamer, j’aimerais bien qu’on lui réponde autre chose que demain. »",
+      "text": "« Jusqu’à la dernière goutte. »\nYsilde regarde le fond du flacon.\n« Bon sang… Ça fait trois cents ans qu’on se soigne avec ça. »\nElle le rebouche et le pousse vers vous.\n« Emportez-le. »\n« Vous pensez que ça peut encore servir à quelqu’un ? »\n« Je sais pas. Mais s’il y a encore quelqu’un là-haut pour le réclamer, j’aimerais bien qu’on lui réponde autre chose que demain. »",
       "choices": [
         {
           "text": "Emporter la fiole.",
@@ -224,7 +241,7 @@
             "op": "eq",
             "value": 0
           },
-          "text": "« Vous allez enfin me dire où est Éléonore ? »\n« Si je vous le dis, vous me promettez de la laisser choisir ? »\n« Je vous ai déjà répondu. »\n« Alors moi aussi. »\nElle pousse la boîte en fer au fond de l’étagère.\nVous avez vu les hommes du doyen prendre la route des ruines. Et vous savez où reprendre la piste d’Aubin. Demain, vous irez à Karn."
+          "text": "« Elle est à Karn, n’est-ce pas ? »\n« Si je vous réponds, vous me promettez de la laisser choisir ? »\n« Je vous ai déjà répondu. »\n« Alors moi aussi. »\nElle pousse la boîte en fer au fond de l’étagère.\nVous avez vu les hommes du doyen prendre la route des ruines. Et vous savez où reprendre la piste d’Aubin. Demain, vous irez à Karn."
         }
       ],
       "choices": [
@@ -308,13 +325,32 @@
       "text": "Cette nuit, la première cloche vous réveille. À la seconde, vous entendez Ysilde remuer dans son lit.\nVous attendez un cri du côté de la rivière.\nRien.\nQuand vous rallumez la bougie, Ysilde est déjà debout. Elle prend un carré de papier sous le mortier.\n« Vous allez écrire quoi ? » demandez-vous.\n« La date. »\nElle trempe votre plume dans l’encrier, écrit la date et vous rend la plume.\nDans votre carnet, sous le nom d’Aubin, vous laissez une ligne vide.",
       "choices": [
         {
-          "text": "Terminer le chapitre.",
-          "next": "i1_suite_marche",
+          "text": "Poursuivre vers Karn.",
+          "next": "i2_palier",
           "effects": [
             {
               "op": "set",
               "var": "nuit_17",
               "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_palier",
+      "heading": "",
+      "text": "Fin du chapitre II.",
+      "advancement": 2,
+      "choices": [
+        {
+          "text": "Continuer.",
+          "next": "i3_aube",
+          "effects": [
+            {
+              "op": "set",
+              "var": "jour",
+              "value": 5
             }
           ]
         }

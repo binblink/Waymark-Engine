@@ -96,13 +96,13 @@ Elle se serre dans un châle trop grand.
 
 « Ma voisine me l’a prêté. On m’a pris ma malle hier. Vous pourriez me décrire les deux types ? »
 
-*malle_lise = perdue et lise_ignoree = 0 et peage = libre*
+*malle_lise = perdue et lise_ignoree = 0 et (peage = libre ou peage = defaite)*
 
 « Ce sont deux hommes du péage. Le frère du chef et le bouclé qui surveillait les pâtures. »
 
 Vous répétez ça au garde de la porte. Il note leur signalement.
 
-*malle_lise = perdue et lise_ignoree = 0 et peage ≠ libre*
+*malle_lise = perdue et lise_ignoree = 0 et peage ≠ libre et peage ≠ defaite*
 
 Vous donnez leur signalement au garde de la porte. Il le note au dos de sa feuille.
 
@@ -231,7 +231,7 @@ Sous son coude, un carnet de souches est ouvert. Sur la dernière, vous lisez le
 Le marchand a signé en bas.
 
 - *couronnes ≥ 6* Payer six couronnes pour lire l’original. → Le bon quarante-sept
-- Négocier un aperçu. → eloquence 12 · réussite, Le bon quarante-sept · échec, Le prix ferme
+- Négocier un aperçu. → eloquence 9 · réussite, Le bon quarante-sept · échec, Le prix ferme
 - Relever le numéro et chercher le lampiste. → Le lampiste
 - Le laisser chercher un autre client. → Le client suivant
 

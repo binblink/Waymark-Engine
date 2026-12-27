@@ -72,6 +72,13 @@ Les deux illustrations du marché sont proposées en jeu. Le cadrage a été vé
 - [Le col](../../Waymark-Engine-main/assets/karn/col.png) et [le loup](../../Waymark-Engine-main/assets/karn/loup.png) sont proposés et intégrés à [la rencontre](../../Apercus/Grimoire/lecture_i2_meute.png). Le portrait représente l’un des deux loups. Aucun collier. Les bergers et leurs chiens restent à l’enclos en contrebas jusqu’à une éventuelle intervention.
 - [La carte du jour 4](../../Apercus/Grimoire/lecture_i2_carte_quatre.png) mène à l’étal jaune, à la sortie sud vers le gué et au parvis vers les Veyr. Le trajet du manoir s’arrête au dernier repère établi, avant la rue des jardins. Le bâtiment reste hors cadre.
 
+### Du manoir à la porte sud, jour 4
+
+Propositions intégrées en combat, à valider par l’auteur.
+
+- [Le garde des Veyr](../../Waymark-Engine-main/assets/karn/garde_veyr.png) dans [les archives](../../Waymark-Engine-main/assets/karn/archives_veyr.png) · [i2_garde_veyr](../../Apercus/Grimoire/lecture_i2_garde_veyr.png). Bonnet rouille, barbe grise, livrée verte bordée de galon doré. Les cahiers ont été ramassés. La table reste à l’écart de l’allée. La fenêtre et la porte ouverte donnent sur la cour des porteurs. Les caisses laissent le passage libre.
+- [Le plus grand des deux hommes](../../Waymark-Engine-main/assets/karn/patrouilleur.png) de Mortemer à [la porte sud](../../Waymark-Engine-main/assets/karn/porte_sud.png) · [i2_patrouille](../../Apercus/Grimoire/lecture_i2_patrouille.png). Cheveux noirs courts, moustache fine, cape bleue et fermoir en métal blanc. L’effectif est indiqué au-dessus des actions. Vue depuis la route en direction du village, herse levée, muret où les deux hommes peuvent s’asseoir. Le gué est derrière le spectateur.
+
 ## Jour 3 · Deux planches proposées en jeu le 27 décembre 2026
 
 - [Ysilde et les fiches](../../Waymark-Engine-main/assets/karn/livre/ysilde.png) · [i2_lit](../../Apercus/Grimoire/lecture_i2_lit.png). Profil gauche, nez légèrement busqué, tempes argentées, longue tresse brune, robe bleu ardoise et tablier de toile. Le coude reste visible. Une partie du mur au pied du lit suffit. Ysilde retient une fiche pendant que le chasseur rattrape celle d’Anselme hors champ. Quatorze fiches récentes au total. Perrine n’a pas encore la sienne. L’ancien papier et la sacoche restent hors cadre.

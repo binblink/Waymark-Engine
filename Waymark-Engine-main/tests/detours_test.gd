@@ -69,6 +69,14 @@ func play(path: String) -> void:
 			check(page_text().contains("Rendez-moi mes six couronnes") == bool(story.vars.get("recu_paye",0)),"Réclamation après paiement")
 		if target in ["i2_chemise_bleue","i2_lavoir","i2_perron","i2_releve_poste"]:
 			check(spread._plate.visible and spread._plate.size.x==562,"Planche en pleine taille")
+		if target == "i2_offres":
+			check(page_text().contains("premier de la liste") == (story.vars.get("offres_reprises",0)==0),"Première offre uniquement")
+		if target == "i2_doyen":
+			check(page_text().contains("De la lecture") == bool(story.vars.get("registre",0)),"Mortemer et le registre")
+		if target == "i2_mur_soir":
+			check(page_text().contains("une tombe") == (not story.vars.get("entretien_veyr",0) and not story.vars.get("rencontre_garcon",0)),"Découverte chez Ysilde")
+		if target == "i2_gardienne":
+			check(page_text().contains("le relevé") == (not story.vars.get("grille_ouverte",0)),"Accès au cimetière")
 		if target == "i2_enclos":
 			check(page_text().contains("Ceux de la nuit"),"Témoignage des bergers")
 		if target == "i1_refus_route":
@@ -309,6 +317,13 @@ func lise() -> void:
 			story.vars.fin_peage = ["dispute","menace","combat","soin"][i]
 		await play(routes[i])
 		check(story.vars.get("malle_lise") == ("intacte" if i<3 else ("bourse" if i<5 else "perdue")),"Sort de la malle")
+	reset()
+	story.vars.peage = "defaite"
+	story.vars.fin_peage = "combat"
+	await play("malle")
+	check(page_text().contains("type du fossé") and not page_text().contains("coup de main"),"Reconnaissance après défaite")
+	await play("barrer recul/20/0 fournil")
+	check(page_text().contains("route du sud"),"Signalement à Lise")
 	for action in ["Fuite","défaite","Persuader","Reddition","victoire"]:
 		reset()
 		await play("malle barrer pillards")
@@ -337,7 +352,7 @@ func day_four() -> void:
 	base = starts.i2_matin_quatre
 	for i in 7:
 		reset()
-		story.vars.peage = "libre" if i in [3,5,6] else "couple"
+		story.vars.peage = "defaite" if i==6 else ("libre" if i in [3,5] else "couple")
 		story.vars.malle_lise = ["intacte","bourse","perdue","perdue",0,"perdue","perdue"][i]
 		story.vars.lise_ignoree = int(i==3)
 		story.vars.choix_garcon = ["libre","promesse","voyage",0,0,"libre",0][i]
@@ -418,6 +433,7 @@ func manor() -> void:
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i2_grilles
 	for via in ["confiance","preuve","negociation","persuasion","intimidation","sans"]:
 		reset()
+		story.vars.grille_ouverte = int(via=="preuve")
 		story.vars.mortemer_informe = int(via!="confiance")
 		story.vars.ordre_detention = int(via=="preuve")
 		story.vars.rencontre_garcon = int(via=="sans")
@@ -458,6 +474,7 @@ func manor() -> void:
 	check(story.vars.get("seconde_fraude")==1 and story.vars.get("voie_registre")=="preuve","Preuve présentée tardivement")
 	reset()
 	story.vars.promesse_ysilde = 1
+	story.vars.rencontre_garcon = 0
 	await play("livraison rayons vol_veyr/20 doyen")
 	var journal = preload("res://scripts/modules/karn_journal.gd")
 	check(not str(journal.entries(story.vars,"i2_doyen")).contains("quarante-deux noms"),"Pas de total avant lecture")
@@ -467,6 +484,12 @@ func manor() -> void:
 	reset()
 	check(story.session._load_save() and story.get_current_scene_id()=="i2_ligne_vide","Reprise au refuge")
 	check(story.vars.get("voie_registre")=="vol" and not story.vars.get("entretien_veyr",0) and story.vars.get("fiole_ysilde")==1 and story.vars.get("destination_confirmee")==1,"Vol sans entretien et promesse")
+	reset()
+	await play("livraison rayons vol_veyr/20 doyen ordre_ecrit hommes patrouille")
+	await resolve_manor("défaite",2)
+	await get_tree().process_frame
+	check(page_text().contains("Même le registre") and story.vars.get("registre")==1,"Registre conservé après la défaite")
+	await play("retour_veyr")
 	for escape in ["sortie_vide/20 doyen","sommation/1 salon","salon"]:
 		reset()
 		await play("livraison rayons surpris/1 "+escape)
@@ -476,6 +499,7 @@ func manor() -> void:
 		story.vars.soins_ysilde_j4 = 1
 		await play("livraison rayons surpris/1 garde_veyr")
 		await resolve_manor(action,1)
+		check((story.get_current_scene_id()=="i2_garde_desarme")== (action=="victoire"),"Désarmement du garde")
 		if action=="défaite":
 			await play("salon tiroir gardienne boite recherches peur urne_veyr discretion comptes offres sans_livre doyen")
 			check(story.vars.get("boite_musique")==1,"Écoute après capture")
@@ -485,6 +509,9 @@ func manor() -> void:
 		check(story._current_choices.size()==3,"Pas de paiement à crédit")
 		await play("patrouille")
 		await resolve_manor(action,2)
+		if action=="défaite":
+			await get_tree().process_frame
+			check(not page_text().contains("Même le registre"),"Aucun registre après la capture sans accord")
 		var hp: int = story.vars.pv
 		await play("retour_veyr mur_soir")
 		check(hp>0 and story.vars.pv==hp and not story.vars.get("registre",0),"Pas de deuxième soin")

@@ -329,7 +329,9 @@ Un adversaire qui possède strictement moins de 30 % de ses PV maximum est plus 
 | Confrontation | Présenter les preuves obtenues auprès du prisonnier. |
 | Confiance | Avoir gagné la confiance de Gaspard. |
 
-Les six voies donnent le même document. Dans la version jouable, les trois jets ont un seuil de 12. La copie de l’ordre suffit comme preuve. Parler du garçon sans avoir copié l’ordre peut révéler le brouillon, mais ne donne pas le registre. Retenir la manière dont le chasseur l’a obtenu pour adapter les réactions ultérieures de Gaspard. La négociation, les preuves et la confiance suffisent sans jet supplémentaire.
+Les six voies donnent le même document. Le seuil est de 12 pour la persuasion et l’infiltration, de 15 pour l’intimidation. La copie de l’ordre suffit comme preuve. Parler du garçon sans avoir copié l’ordre peut révéler le brouillon, mais ne donne pas le registre. Retenir la manière dont le chasseur l’a obtenu pour adapter les réactions ultérieures de Gaspard. La négociation, les preuves et la confiance suffisent sans jet supplémentaire.
+
+Si le chasseur désarme le garde, les renforts le contraignent à sortir sans le livre. En cas de fuite, il le laisse sur la table. Une capture lui permet encore de négocier avec Gaspard.
 
 Le joueur peut quitter le manoir sans le registre et poursuivre l’aventure. Dans ce cas, il ne pourra pas restituer les 1 842 noms et la fin « Le poids de la vérité » sera inaccessible.
 

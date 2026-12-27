@@ -55,6 +55,12 @@ Ysilde reprend son pilon.
 
 « Ça fait vingt-sept ans qu’elle garde les morts à ma place. »
 
+*entretien_veyr = 0 et rencontre_garcon = 0*
+
+« Elle est vivante ? Mais elle a une tombe au cimetière. »
+
+« Il fallait bien qu’ils en creusent une. »
+
 - « Et aujourd’hui, vous pourriez prendre sa place ? » → Dix-neuf ans
 - Parler de la bibliothèque. → Le compte des foyers
 
@@ -157,7 +163,7 @@ Elle tire le bouchon. Une odeur amère vous prend à la gorge.
 
 Ysilde regarde le fond du flacon.
 
-« Par les dieux… Ça fait trois cents ans qu’on se soigne avec ça. »
+« Bon sang… Ça fait trois cents ans qu’on se soigne avec ça. »
 
 Elle le rebouche et le pousse vers vous.
 
@@ -203,9 +209,9 @@ Elle pose sur la table la boîte en fer où elle range ses lettres.
 
 *promesse_ysilde = 0*
 
-« Vous allez enfin me dire où est Éléonore ? »
+« Elle est à Karn, n’est-ce pas ? »
 
-« Si je vous le dis, vous me promettez de la laisser choisir ? »
+« Si je vous réponds, vous me promettez de la laisser choisir ? »
 
 « Je vous ai déjà répondu. »
 
@@ -284,4 +290,4 @@ Elle trempe votre plume dans l’encrier, écrit la date et vous rend la plume.
 
 Dans votre carnet, sous le nom d’Aubin, vous laissez une ligne vide.
 
-- Terminer le chapitre. → Fin de l’extrait
+- Poursuivre vers Karn. → Répartir deux points, puis [Les oignons](../03-La-ou-les-morts-attendent/01-Les-oignons.md)

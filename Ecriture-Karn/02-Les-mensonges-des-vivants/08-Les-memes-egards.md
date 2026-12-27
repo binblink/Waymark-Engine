@@ -8,11 +8,31 @@ II.11, jour 4. Mortemer attend le chasseur, avec ou sans le livre.
 
 Au bout de la rue, un homme plie une feuille d’une seule main. Vous reconnaissez le geste avant de distinguer le visage.
 
+*registre = 0*
+
 « Vous marchez vite », dit Mortemer.
 
 « Vous m’attendez depuis longtemps ? »
 
 « Assez pour avoir eu le temps de réfléchir à ce que je vais vous demander. »
+
+*voie_registre = vol*
+
+Un coin du livre dépasse de votre manteau. Mortemer le remarque.
+
+*registre = 1 et voie_registre ≠ vol*
+
+Mortemer désigne le paquet sous votre bras.
+
+*registre = 1*
+
+« De la lecture ? »
+
+« Pour m’endormir. »
+
+« Moi, les comptes me tiennent éveillé. »
+
+Mortemer relève les yeux.
 
 *mortemer_informe = 0*
 
@@ -191,6 +211,10 @@ Vous les laissez se mettre d’accord. Depuis le gué, vous les apercevez enfin 
 Vous vous réveillez dans le fossé de la route du sud. Quelqu’un a pris la peine de vous tirer du chemin.
 
 Vous vérifiez vos affaires. Rien ne manque.
+
+*registre = 1*
+
+Même le registre est là. On leur avait dit d’arriver les premiers. Pas de vous fouiller.
 
 Sur la hauteur, les deux hommes du doyen marchent déjà vers les ruines. Quand vous atteignez le gué, ils ont disparu derrière la crête.
 

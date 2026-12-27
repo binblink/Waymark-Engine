@@ -2,6 +2,13 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"i2_palier":"Fin du chapitre II · deux points",
+	"i3_aube":"Jour 5 · le refuge",
+	"i3_chemins":"Le choix de la route",
+	"i3_poste":"Marrek · au poste",
+	"i3_lisiere":"Marrek · à la lisière",
+	"i3_feuille":"Les oignons",
+	"i3_ordre":"L’ordre de Mortemer",
 	"clocher_vide":"Le clocher vide",
 	"i1_lest":"Tobin · les pierres",
 	"i2_gue":"La cabane à la lisière",

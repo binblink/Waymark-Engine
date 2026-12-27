@@ -9,6 +9,23 @@
 3. Conserver les valeurs actuelles pour la première version jouable. Tester en priorité les profils qui arrivent au Sonneur sans la fiole et les enchaînements de combats sans repos.
 4. Conserver le prix des potions et le soin quotidien d’Ysilde. Faire apparaître les occasions d’achat avant le départ vers Karn, où elle ne pourra plus soigner le chasseur.
 
+## Jour 4 · Du manoir à la porte sud
+
+La difficulté dépend de la situation et des ressources que le joueur a gardées. Le garde des Veyr a 15 PV et 3 en Agilité. À égalité, le chasseur agit en premier. Les deux hommes du doyen partagent 20 PV, ont 4 en Agilité et jouent une seule fois par tour. Le chasseur conserve ses blessures entre les deux rencontres. Il peut boire une potion depuis sa fiche. Même après un mensonge raté, il peut laisser passer les hommes ou les payer s’il lui reste huit couronnes.
+
+Le marchand demande six couronnes pour l’original, mais montrer seulement une partie du reçu lui coûte peu (Éloquence 9). Dégager le registre à temps reste une épreuve moyenne (Agilité 12). Gaspard hésite à confier un livre qui peut ruiner les siens. Le convaincre en évoquant l’accès du clerc demande 12 en Éloquence au total. L’intimider chez lui demande 15 en Force au total. Les voies par la preuve, la confiance et le contrat restent ouvertes selon le parcours.
+
+Depuis le dossier du projet, lancer `godot --headless --path . --script res://tests/day_four_balance.gd`. Les valeurs viennent des scènes jouables. Chaque colonne mesure les victoires sur 3 000 essais à pleine santé au départ, en attaque normale, équipement initial. Un point par caractéristique à la création puis deux en Perception à la fin du chapitre I. Le script teste aussi une répartition sans renfort physique.
+
+| Profil | Garde seul | Patrouille seule | Les deux sans soin | Les deux avec une potion entre eux | Loups puis les deux sans soin |
+|---|---:|---:|---:|---:|---:|
+| Vétéran | 100 % | 100 % | 99,8 % | 100 % | 98,9 % |
+| Bretteur | 100 % | 99,8 % | 99,1 % | 99,8 % | 92,4 % |
+| Traqueur | 97,4 % | 88,4 % | 63,6 % | 83,9 % | 32,8 % |
+| Diplomate et Investigateur | 89,6 % | 57,2 % | 23,5 % | 45,9 % | 3,0 % |
+
+Les taux sont arrondis. Le soin complet d’Ysilde après les loups permet de repartir à pleine santé. Une défaite contre le garde mène à Gaspard et une défaite contre la patrouille laisse de l’avance au doyen. Le récit continue dans les deux cas.
+
 ## Simulation de 60 000 duels
 
 Godot 4.7.1, avec le créateur de personnage et le résolveur D20 du projet. Depuis le répertoire contenant project.godot, lancer `godot --headless --path . --script tests/karn_balance.gd`. Les lignes séparées par des points-virgules correspondent au CSV. Les lignes précédées d’un dièse résument les épreuves hors combat.
@@ -38,14 +55,14 @@ Pour chaque profil et chaque armure, chaque stratégie est rejouée avec les mê
 
 ## Les 14 épreuves des détours
 
-Pour chaque profil, le test énumère les 20 faces de chaque jet proposé dans la [répartition des approches](12-Quetes-annexes.md#répartition-des-approches). Les 12 épreuves moyennes ont un seuil de 12. Les deux difficiles concernent la Perception et l’Éloquence dans le ravin, au seuil de 15. Aucun bonus circonstanciel, preuve, point de destin ou progression.
+Pour chaque profil, le test énumère les 20 faces de chaque jet proposé dans la [répartition des approches](12-Quetes-annexes.md#répartition-des-approches). L’aperçu du reçu est facile au seuil de 9. Les 11 épreuves moyennes ont un seuil de 12. Les deux difficiles concernent la Perception et l’Éloquence dans le ravin, au seuil de 15. Aucun bonus circonstanciel, preuve, point de destin ou progression.
 
 | Profil | Couples épreuve et face réussis sur 280 |
 |---|---:|
-| Vétéran, Bretteur, Traqueur | 183 chacun |
-| Diplomate | 181 |
-| Investigateur | 179 |
-| Libre optimisé | 184 |
+| Vétéran, Bretteur, Traqueur | 186 chacun |
+| Diplomate | 184 |
+| Investigateur | 182 |
+| Libre optimisé | 187 |
 
 Ces nombres évaluent la répartition des options. Plusieurs sont exclusives. En partie, observer quelles solutions le joueur repère et choisit. Donner au Traqueur l’occasion d’utiliser Instinct sur les pistes et à l’Investigateur celle d’utiliser Esprit analytique sur les comptes. Une preuve déjà obtenue reste suffisante.
 
