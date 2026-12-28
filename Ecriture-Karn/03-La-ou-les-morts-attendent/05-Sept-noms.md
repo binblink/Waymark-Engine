@@ -8,11 +8,21 @@ III.08, jour 5. Après la rencontre, le joueur peut rester à Karn ou ramener É
 
 « Il vous paie combien ? »
 
+*solde_abandonne = 0*
+
 « Moins que prévu si vous restez ici. »
 
 Dans le noir, un petit rire vous répond.
 
 « Alors vous allez être déçu. »
+
+*solde_abandonne = 1*
+
+« Plus rien. »
+
+« Alors pourquoi vous êtes venu ? »
+
+« J’ai renoncé à l’argent. J’ai pas dit à votre père que je vous laisserais ici. »
 
 Vous entendez battre le briquet. La lampe se rallume. Éléonore se lève derrière les pierres. Elle a de la poussière jusque dans les sourcils.
 
@@ -27,6 +37,12 @@ Vous entendez battre le briquet. La lampe se rallume. Éléonore se lève derri�
 « On avait la preuve qu’un des disparus respirait encore. Je me suis dit que les autres aussi, peut-être. »
 
 Elle pose la lampe sur une pierre.
+
+« Ysilde vous a gardé votre chaise, dites-vous. Elle veut que vous veniez lui raconter la suite. »
+
+« Elle va être servie. »
+
+Éléonore vous regarde.
 
 « Combien, depuis que je suis partie ? J’en ai compté cinq. »
 
@@ -50,13 +66,31 @@ Elle ferme les yeux.
 
 « C’est elle qui portait mes lettres à Ysilde. »
 
-Vous attendez.
-
-« La dernière fois, elle m’a demandé si elle devait attendre une réponse. Je lui ai dit que je serais partie avant son retour. »
-
-Elle desserre les doigts.
+Vous attendez. Elle desserre les doigts.
 
 « J’ai dit au fils de la couturière ce qui l’attendait s’il prenait la place de ma mère. Lui, il a pu choisir. Perrine, qu’est-ce qu’on lui a demandé ? »
+
+*choix_garcon = promesse ou choix_garcon = voyage ou choix_garcon = libre*
+
+« Le garçon, ils l’ont enfermé sous l’église le soir même, dites-vous. »
+
+« Il leur a dit que c’était moi ? »
+
+« Non. »
+
+*choix_garcon = libre*
+
+« Il est toujours là-bas ? »
+
+« Je l’ai fait sortir. Sa mère le cache. »
+
+*garcon_entendu = 1*
+
+« Mortemer a fait enfermer le garçon sous l’église, dites-vous. Je l’ai entendu derrière la porte. »
+
+« Vous avez pu lui parler ? »
+
+« Non. »
 
 Éléonore baisse les yeux.
 
@@ -64,7 +98,7 @@ Elle desserre les doigts.
 
 - « Aubin. Et cette nuit, Colin. » → Vivant · *lecture_noms = voix*
 - Lui tendre le carnet. → Vivant · *lecture_noms = silence*
-- « Vous lui deviez la vérité. » → Vivant · *lecture_noms = verite*
+- « Ce garçon, vous lui deviez la vérité. » → Vivant · *lecture_noms = verite*
 
 ## Vivant
 
@@ -178,7 +212,7 @@ Elle retourne la feuille.
 
 « Vous avez les noms de ceux qui ont signé. Moi, il me faut ceux des gens qui sont restés derrière ces portes. »
 
-« Je sais. »
+« Il y a un registre des foyers au manoir. Je n’ai pas pu l’emporter. »
 
 « Et le remède ? »
 
@@ -190,8 +224,6 @@ Vous sortez la fiole.
 
 « C’est Ysilde qui l’a préparé. »
 
-Éléonore écarte la lampe pour mieux voir le flacon.
-
 « Tout ça tient dans votre poche ? »
 
 « Le livre, j’ai eu du mal. »
@@ -202,7 +234,13 @@ Vous sortez la fiole.
 
 *registre = 0*
 
-« Je n’ai rien à vous donner. »
+« Je ne sais même pas quel remède ils leur avaient promis. »
+
+*fiole_presentee = 1*
+
+Vous relisez les vers.
+
+« Les portes avant le remède. Anselme m’a dit la même chose quand j’ai voulu lui donner la fiole. »
 
 - « Et votre mère ? » → Au pied du clocher · *vers_lus = 1*
 
@@ -263,17 +301,35 @@ Elle vous précède dans l’escalier. En haut, elle protège la flamme du creux
 
 « Avant d’entrer, il faut que je rende la lampe. La dame me compte l’huile. »
 
-- Terminer l’extrait. → Fin de l’extrait
+- Rendre la lampe à sa propriétaire. → [Trois coups](06-Le-courrier-en-souffrance.md#trois-coups)
 
 ## Rentrer à Brumeval
 
-« Votre père a de quoi vous aider. Rentrez avec moi. »
+« Votre père vous attend. Rentrez avec moi. »
 
 Éléonore regarde vers l’escalier.
 
-« Vous voulez vraiment que je l’abandonne ici ? »
+*fiole_ysilde = 1*
 
-« Je veux que vous reveniez avec une solution. Votre mère a déjà attendu vingt-sept ans. Elle peut attendre quelques jours de plus. »
+« On a les noms. On a le remède. Et vous voulez rentrer ? »
+
+« Montrez-moi encore votre poignet. Vous comptez passer comment ? »
+
+Elle rabat sa manche.
+
+« Allons chercher du renfort chez votre père, dites-vous. »
+
+*fiole_refusee = 1*
+
+« Vous voulez que je laisse ma mère ici ? »
+
+« Vous avez les noms. Il vous manque le remède. Allons le chercher chez Ysilde. »
+
+*registre = 0*
+
+« Vous voulez que je laisse ma mère ici ? »
+
+« Il nous faut ce livre. Votre père sait où le trouver. »
 
 « Et les villageois ? Combien disparaîtront pendant ce temps ? »
 
@@ -281,7 +337,7 @@ Vous ne trouvez rien à répondre.
 
 Éléonore replie ses notes.
 
-« D’accord. Mais vous direz à mon père, devant moi, que je repars dès qu’on a trouvé. Vous me le promettez ? »
+« D’accord. Mais vous direz à mon père, devant moi, que je repars dès qu’on est prêts. Vous me le promettez ? »
 
 *solde_abandonne = 1*
 
@@ -296,17 +352,19 @@ Vous avez déjà cédé les cent cinquante couronnes du contrat contre le regist
 
 Vous rendez la lampe à la femme au balai. Pendant qu’elle vérifie le niveau d’huile, Éléonore range dans sa poche ce qui reste du couteau de son père.
 
-Vous repassez la brèche et redescendez par le ravin. Les hommes de Mortemer peuvent attendre longtemps devant les grandes portes.
+Vous repassez la brèche. Les cloches vous rattrapent dans le ravin. Éléonore s’arrête.
+
+« Dix-huit. »
 
 Bien avant le poste, Éléonore quitte le chemin.
 
 « Par ici. En partant, j’avais accroché ma jupe à… »
 
-Elle dégage un bout de tissu d’une épine.
+À tâtons, elle dégage un bout de tissu d’une épine.
 
 « Voilà. »
 
-Le sentier débouche dans les jardins des Veyr. Gaspard vous voit de sa fenêtre. Quand il arrive en bas, il tient encore sa serviette à la main.
+Le sentier débouche dans les jardins des Veyr. Éléonore frappe au carreau. Gaspard ouvre la porte, sa serviette à la main.
 
 « Papa, je repars. »
 
@@ -314,39 +372,103 @@ Il la prend dans ses bras.
 
 « Tu pourrais au moins me laisser le temps de te dire bonjour. »
 
-- Tenir parole devant Gaspard. → Le solde · *+150 couronnes si solde_abandonne = 0*
+- Tenir parole devant Gaspard. → Le solde · *Contrat rempli. +150 couronnes si solde_abandonne = 0. Le registre, la fiole, la boîte et la sacoche en possession du chasseur restent au manoir.*
 
 ## Le solde
 
-« Dès que vous aurez trouvé comment faire sortir votre femme de là, votre fille y retourne. C’est convenu. »
+« Dès que vous saurez comment franchir cet escalier, votre fille retourne à Karn. C’est convenu. »
 
 Gaspard tire une seconde chaise devant son bureau.
 
 « Alors on s’y met tout de suite. »
 
+*registre_remis = 1*
+
+Vous posez le registre devant Éléonore.
+
+*voie_registre = vol*
+
+Gaspard passe la main sur la couverture.
+
+« Il me semblait bien qu’il en manquait un. »
+
+*fiole_remise = 1*
+
+À côté du livre, vous laissez la fiole d’Ysilde.
+
+*registre_remis = 0*
+
+« Papa, j’ai besoin de la clé des archives. »
+
+Il la détache de sa ceinture.
+
+*boite_confiee = 1*
+
+Vous sortez la boîte à musique. Gaspard la pousse vers sa fille.
+
+« Tu la lui feras écouter. »
+
+*sacoche_confiee = 1*
+
+Vous posez la sacoche de Perrine sur le bureau.
+
+« Je la lui rendrai », dit Éléonore.
+
 *solde_abandonne = 0*
 
-Il compte cent cinquante couronnes et vous fait signer le reçu.
+Gaspard compte cent cinquante couronnes et vous fait signer le reçu.
 
 *solde_abandonne = 1*
 
-Il ouvre le tiroir de sa caisse.
+Gaspard ouvre le tiroir de sa caisse.
 
-« On avait dit le registre, lui rappelez-vous. »
+« Vous m’avez déjà payé avec ce livre. »
 
 Il referme le tiroir.
 
-En repartant, vous croisez deux hommes du conseil à la grille. Par la haie, vous en voyez un troisième au bout du sentier. Mortemer fait surveiller les sorties.
+- Prévenir Marrek pour Colin. → La relève · *message_colin = 1*
+
+## La relève
+
+*choix_garcon = promesse ou choix_garcon = voyage ou garcon_entendu = 1*
+
+Éléonore vous retient une seconde.
+
+« Le fils de la couturière, je m’en occupe. »
 
 *issue_marrek = refus*
 
-Marrek arrive à pied. Il vous demande si vous avez retrouvé Colin.
+On frappe. Gaspard va ouvrir. Vous reconnaissez la voix du capitaine.
+
+« J’ai un papier pour votre fille. Vous le lui donnerez quand elle rentrera. »
+
+Gaspard le fait entrer. Marrek découvre Éléonore assise au bureau, puis vous aperçoit.
+
+« Vous avez retrouvé Colin ? »
 
 « Sur le rempart de Karn. Il attend la relève. »
 
-Le capitaine regarde les hommes à la grille.
+Le capitaine regarde par la fenêtre.
 
 « Je vais être en retard. »
+
+*issue_marrek ≠ refus*
+
+Vous arrachez une page de votre carnet.
+
+« Vous pouvez faire porter ça au capitaine Marrek ? »
+
+Gaspard attend que vous ayez fini d’écrire.
+
+Colin. Rempart de Karn. Il attend la relève.
+
+Vous pliez la feuille en deux. Gaspard la glisse dans sa poche.
+
+« Je la lui donnerai en main propre. »
+
+Vous repartez par les jardins. À travers la haie, vous apercevez deux hommes du conseil à la grille. Ils surveillent la rue.
+
+Vous retrouvez le sentier sans vous faire voir.
 
 - Quitter la vallée. → Les soirs suivants
 
@@ -368,9 +490,15 @@ Le garçon laisse refroidir sa soupe.
 
 La couturière traverse la cour avec une assiette couverte. Chez la voisine, son fils lui ouvre avant qu’elle ait frappé.
 
+Le lendemain, Éléonore passe chez Ysilde. Sa chaise est à sa place.
+
+*fiole_refusee = 1*
+
+Elle en revient avec la fiole dans sa poche.
+
 *choix_garcon = voyage*
 
-Le lendemain, Aldren emmène le garçon à Karn. Le Sonneur leur barre l’escalier. Le soir, le garçon retrouve sa cellule.
+Pendant ce temps, Aldren emmène le garçon à Karn. Le Sonneur leur barre l’escalier. Le soir, le garçon retrouve sa cellule.
 
 Les soirs suivants, au manoir, Gaspard et sa fille travaillent côte à côte. Quand les cloches sonnent, Éléonore se lève et trace un trait sur la boiserie, près de la fenêtre.
 

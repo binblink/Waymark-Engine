@@ -353,13 +353,13 @@ Sur la route du sud, aider le vieil homme à se relever ou le raccompagner perme
 
 ### Conséquence dans l’épilogue
 
-Le choix de montrer le médaillon active le marqueur `souvenir_vieil_homme`. Posséder l’objet seul ne suffit pas. Si la fin permet le retour du vieil homme, une page du grimoire précédant l’écran de fin affiche l’un de deux paragraphes, selon la présence ou l’absence du marqueur. Si le vieil homme ne revient pas, omettre ces deux paragraphes.
+Le choix de montrer le médaillon active le marqueur `medaillon_montre_karn`. Posséder l’objet seul ne suffit pas. Si la fin permet le retour du vieil homme, une page du grimoire précédant l’écran de fin affiche l’un de deux paragraphes, selon la présence ou l’absence du marqueur. Si le vieil homme ne revient pas, omettre ces deux paragraphes.
 
 Chaque rencontre de ce type reste indépendante. Aucun compteur de mémoire, jet de dés ou embranchement supplémentaire de la fin principale.
 
 ### Perrine
 
-Au [matin du jour 3](09-Refuge.md#matin-du-jour-3--la-sacoche), prendre la sacoche active `sacoche_perrine`. La laisser ou examiner le courrier seul ne donne rien. À [Karn](05-Chapitres.md#la-lettre-de-perrine), seule la restitution retire l’objet et active `souvenir_perrine`. Le garder ne procure aucun avantage.
+Au [matin du jour 3](09-Refuge.md#matin-du-jour-3--la-sacoche), prendre la sacoche active `sacoche_perrine`. La laisser ou examiner le courrier seul ne donne rien. À [Karn](05-Chapitres.md#la-lettre-de-perrine), seule la restitution retire l’objet et active `souvenir_perrine`. Le garder ne procure aucun avantage. La réplique sur le chien des Roux exige à la fois `souvenir_perrine` et `courrier_examine`. En quittant Perrine, `lettre_perrine` signale qu’Éléonore garde la demande de secours. Le choix du jour 5 de quitter Karn avant cette rencontre n’active aucun de ces deux nouveaux souvenirs.
 
 Dans la fin anticipée **Cinquante couronnes**, le chasseur remet à Berthe, sous pli fermé pour Gaspard, la lettre qui lui a permis de reconnaître l’écriture d’Éléonore. La confirmation retire `lettre_eleonore` de l’inventaire. La lettre des trois disparitions reste chez Ysilde. Si le chasseur a la sacoche, il la confie à Berthe avant de partir. À l’entrée de l’épilogue, `sacoche_perrine` vaut zéro. Ce geste ne déclenche pas `souvenir_perrine`.
 

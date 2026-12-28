@@ -844,36 +844,103 @@ func karn() -> void:
 
 func eleonore() -> void:
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_escalier
-	for i in 6:
+	for i in 12:
 		reset()
-		var paid := i % 3 != 2
+		var paid := i % 3 == 0 or i < 6
+		var offered := i%3==2 and i%2==1
+		var stolen := i in [1,2]
+		var heard := i==4
+		var box := i%4 in [0,2] and not stolen
+		var bag := i%4 in [0,1] or i==2
 		var before := int(story.vars.couronnes)
 		story.vars.merge({"pommes_visite":i%2,"destination_confirmee":i%2,"promesse_ysilde":i%2,
+			"voie_registre":"vol" if stolen else ("confiance" if paid else "negociation"),
+			"fiole_presentee":int(offered),"garcon_entendu":int(heard),
+			"boite_musique":int(box),"sacoche_perrine":int(bag),
 			"registre":int(i%3!=0),"fiole_ysilde":int(i%3==2),"fiole_refusee":int(i%3==1),
 			"solde_abandonne":int(not paid),"issue_marrek":"refus" if i%2 else "delai",
 			"choix_garcon":["","promesse","libre","voyage"][i%4]},true)
 		await play("sept")
+		check(page_text().contains("gardé votre chaise"),"Invitation d’Ysilde")
 		check(page_text().contains("dernier mot")==bool(i%2),"Message d’Ysilde")
-		await play("noms vivant/0/%d vergers" % (i%3))
+		check(page_text().contains("Plus rien")== (not paid),"Accord au manoir")
+		await play("noms")
+		check(page_text().contains("le soir même")==bool(i%4),"Rencontre en cellule")
+		check(page_text().contains("fait sortir")==(i%4==2),"Évasion racontée")
+		check(page_text().contains("derrière la porte")==heard,"Seulement entendu")
+		await play("vivant/0/%d vergers" % (i%3))
 		check(page_text().contains("vraie pomme")==bool(i%2),"Détour à l’étal")
 		await play("vers signature")
 		check(page_text().contains("toute la rue")==bool(i%3),"Héritage établi par le registre")
 		check(page_text().contains("la fiole")==(i%3==2),"Fiole présente")
+		check(page_text().contains("Anselme")==offered,"Refus du médecin")
+		check(page_text().contains("portes avant le remède")==offered,"Ordre du rite")
+		check(page_text().contains("Le livre, j’ai eu du mal")== (i%3==2),"Le livre et la fiole")
 		await play("clocher")
 		if i<3:
 			await play("sa_place")
-		await play("rentrer jardins solde")
+		await play("rentrer")
+		check(page_text().contains("poignet")==(i%3==2),"Motif du retour")
+		await play("jardins")
+		check(page_text().contains("Dix-huit") and not story.vars.get("nuit_18",0),"Sonnerie sans nuit dans les ruines")
+		await play("solde")
+		check(page_text().contains("manquait un")==stolen,"Livre volé")
+		check(page_text().contains("boîte à musique")==box and page_text().contains("sacoche de Perrine")==bag,"Objets confiés à Éléonore")
+		check(not story.vars.boite_musique and not story.vars.sacoche_perrine,"Objets quittent le sac")
+		check(page_text().contains("laissez la fiole")==(i%3==2),"Fiole visible sur le bureau")
+		check(not story.vars.registre and not story.vars.fiole_ysilde,"Inventaire au départ")
+		check(bool(story.vars.get("registre_remis",0))==bool(i%3) and bool(story.vars.get("fiole_remise",0))==(i%3==2),"Dépôt au bureau")
 		check(story.vars.couronnes==before+(150 if paid else 0),"Solde du contrat")
 		story.session._save()
 		check(story.session._load_save() and story.vars.couronnes==before+(150 if paid else 0),"Reprise après règlement")
+		await play("message_colin")
+		check(page_text().contains("quand elle rentrera")==bool(i%2),"Marrek ignore le retour")
+		check(page_text().contains("je m’en occupe")== (heard or i%4 in [1,3]),"Détention connue")
+		check(page_text().contains("Je vais être en retard")==bool(i%2) and page_text().contains("main propre")== (i%2==0),"Colin signalé au capitaine")
+		var notes := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i3_message_colin"))
+		check(not notes.contains("Prévenir Marrek") and not notes.contains("J’en emporte"),"Carnet après départ")
+		check(notes.contains("promis de rendre")==bag and notes.contains("confié la boîte à Éléonore")==box,"Dépôt après reprise")
+		check(not story.vars.get("souvenir_perrine",0) and not story.vars.get("souvenir_isolde",0),"Aucun souvenir anticipé")
 		await play("depart_veyr")
+		check(page_text().contains("Sa chaise") and page_text().contains("fiole dans sa poche")== (i%3==1),"Visite chez Ysilde")
 		check(page_text().contains("insigne")==bool(i%2),"Refus public de Marrek")
 		check(page_text().contains("soupe")==(i%4==1),"Promesse au prisonnier")
 		story.select_choice(0)
 		check(story.get_current_scene_id()=="i3_mercenaire","Fin du contrat")
 		story.session.return_to_choice()
 		check(story.get_current_scene_id()=="i3_rentrer" and story.vars.couronnes==before,"Retour avant paiement")
+		check(bool(story.vars.boite_musique)==box and bool(story.vars.sacoche_perrine)==bag,"Objets restitués avant décision")
+		check(bool(story.vars.registre)==bool(i%3) and bool(story.vars.fiole_ysilde)==(i%3==2) and not story.vars.has("contrat_rempli"),"Inventaire restauré")
 		await play("remonter")
+		if i >= 6:
+			continue
+		var satchel := i%3
+		story.vars.sacoche_perrine = int(satchel != 2)
+		story.vars.courrier_examine = int(i < 3)
+		story.vars.pv = 9
+		await play("perrine courrier")
+		check(story._current_choices.size()==(1 if satchel==2 else 2),"Sacoche disponible")
+		await play("reponse/0/%d" % (satchel%2))
+		check(page_text().contains("bière")== (satchel==0),"La chope rappelle la promesse")
+		check(page_text().contains("Le chien")== (i==0),"Les Roux après lecture et restitution")
+		check(bool(story.vars.sacoche_perrine)==(satchel==1) and bool(story.vars.get("souvenir_perrine",0))==(satchel==0),"Trois sorts de la sacoche")
+		story.session._save()
+		check(story.session._load_save() and story.get_current_scene_id()=="i3_reponse","Reprise devant Perrine")
+		await play("abri dix_huit")
+		check(not page_text().contains("Lise") and story.vars.lettre_perrine==1,"Anonymat au dernier appel")
+		await play("ligne")
+		story.select_choice(0)
+		check(story.get_current_scene_id()=="i3_palier" and story.vars.nuit_18==1,"Chapitre III terminé")
+		story.session._save()
+		check(story.session._load_save() and story._progress.remaining==2,"Reprise avant attribution")
+		story._progress.adjust(1,1)
+		story._progress.adjust(3,1)
+		story._progress.submit()
+		check(story.get_current_scene_id()=="i3_matin_karn" and story.vars.jour==6 and story.vars.pv==9,"Aube sans soin gratuit")
+		var diary := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i3_matin_karn"))
+		check(diary.contains("Dix-huitième appel") and diary.contains("rendu sa sacoche")== (satchel==0) and diary.contains("gardé sa sacoche")== (satchel==1),"Carnet du lendemain")
+		story.session._save()
+		check(story.session._load_save() and story.vars.palier==3 and not story._progress,"Reprise après attribution")
 
 func ravin() -> void:
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_ravin

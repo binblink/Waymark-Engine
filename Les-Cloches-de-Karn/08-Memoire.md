@@ -58,7 +58,7 @@ Le mari se souvient de sa femme parce qu’il se trouvait hors des terres du pac
 
 Le chasseur entre à Karn de son plein gré. Des souvenirs des morts s’imposent à ses sens pendant quelques instants. À leur réveil, les rues reprennent vie. Lorsque la vision se dissipe, le chasseur se souvient à la fois de ce qu’il vient de voir et de ce qu’il savait auparavant. Il peut ainsi assister à des scènes du massacre et confronter ses observations aux archives.
 
-La substitution progressive reste propre aux habitants que les cloches ont appelés. Passer la cinquième nuit dans les ruines ne provoque aucune nouvelle lacune chez le chasseur.
+La substitution progressive reste propre aux habitants que les cloches ont appelés. Passer la cinquième nuit dans les ruines ne provoque aucune nouvelle lacune chez le chasseur. À Karn, les appelés suspendent leur geste entre la première cloche et la fin de la seconde. Depuis la fenêtre au-dessus de la boutique, le chasseur voit le seau de Germain, le balai et le poing levé de Perrine. Chacun reprend ensuite sa tâche. L’idée qu’ils écoutent pour savoir qui les rejoint appartient à Éléonore.
 
 ### Au seuil de la cité
 

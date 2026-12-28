@@ -19,6 +19,7 @@ Un chasseur de primes reçoit cinquante couronnes pour retrouver une jeune femme
 ### Lire et écrire
 
 - [Découpage des chapitres, du premier choix aux six fins](14-Decoupage.md)
+- [Promesses du chasseur et conséquences dans les six fins](15-Promesses-et-fins.md)
 - [Direction, ton et règles de dialogue](01-Direction.md)
 - [Bible visuelle, personnages et continuité des illustrations](Bible-Visuelle/README.md)
 - [Ouverture intégrale](02-Ouverture.md)

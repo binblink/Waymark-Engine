@@ -63,13 +63,13 @@ Dans les épilogues où Isolde retrouve sa liberté et survit, montrer le retour
 
 ### Les retrouvailles dans les catacombes
 
-Le chasseur retrouve Éléonore au jour 5, avant la nuit dans les ruines. Jouer [les sept noms](Personnages/Eleonore.md#dans-les-catacombes). Pour la première fois, le joueur peut entendre de sa bouche pourquoi elle a prévenu le jeune homme et ce qu’elle espère encore sauver. Elle lui explique ce qu’elle a découvert à Karn et pourquoi elle n’a pas pu atteindre sa mère. S’ils restent, la dix-huitième sonnerie les surprend dans les ruines. Au matin, ils poursuivent ensemble jusqu’au clocher.
+Le chasseur retrouve Éléonore au jour 5, avant la nuit dans les ruines. Transmettre l’invitation d’Ysilde et son mot sur la chaise, même si elle a gardé le silence sur la destination d’Éléonore. Jouer [les sept noms](Personnages/Eleonore.md#dans-les-catacombes). Pour la première fois, le joueur peut entendre de sa bouche pourquoi elle a prévenu le jeune homme et ce qu’elle espère encore sauver. Elle lui explique ce qu’elle a découvert à Karn et pourquoi elle n’a pas pu atteindre sa mère. S’ils restent, la dix-huitième sonnerie les surprend dans les ruines. Au matin, ils poursuivent ensemble jusqu’au clocher.
 
 Éléonore lit au chasseur [les quatre vers du premier gardien](03-Intrigue.md#la-libération-des-morts), quels que soient les objets rapportés de Brumeval. S’il possède le registre, il peut lui montrer les noms. S’il a la fiole, il peut identifier le secours promis. Les deux objets restent nécessaires pour accomplir la réparation.
 
 ### Le mercenaire · Rentrer avec Éléonore
 
-Dès les retrouvailles, le chasseur peut proposer de rentrer à Brumeval pour poursuivre les recherches. Cette option reste ouverte jusqu’à un autre dénouement irréversible. Dans les catacombes, Éléonore regarde vers l’escalier. Au clocher, elle regarde sa mère enchaînée.
+Dès les retrouvailles, le chasseur peut proposer de rentrer à Brumeval. Sans le registre, il veut le récupérer au manoir. Si la fiole est restée chez Ysilde, il propose de la chercher. Avec les deux, il montre à Éléonore les marques sur son poignet et propose de chercher du renfort pour franchir le seuil du clocher. Cette option reste ouverte jusqu’à un autre dénouement irréversible. Dans les catacombes, Éléonore regarde vers l’escalier. Au clocher, elle regarde sa mère enchaînée.
 
 > — Vous voulez véritablement que je l’abandonne ici ?
 >
@@ -79,41 +79,17 @@ Dès les retrouvailles, le chasseur peut proposer de rentrer à Brumeval pour po
 >
 > Vous ne trouvez rien à répondre.
 
-Éléonore accepte de rentrer pour reprendre les recherches. Elle guide le chasseur par la brèche et le ravin, hors de vue du parvis. Elle connaît le sentier par lequel elle a quitté le domaine à J−3. Ils évitent ainsi le poste et rejoignent le manoir par les jardins. Le chasseur la ramène à Gaspard et remplit son contrat. Le marchand verse le solde de 150 couronnes, sauf si le chasseur y a renoncé en échange du registre. Le pacte demeure en souffrance et les appels continuent.
+Éléonore accepte de rentrer pour reprendre les recherches. Elle guide le chasseur par la brèche et le ravin, hors de vue du parvis. Dans cet épilogue du jour 5, ils entendent les cloches dans le ravin. Éléonore compte « Dix-huit ». Aucun des deux ne connaît le nom de la personne appelée. Elle connaît le sentier par lequel elle a quitté le domaine à J−3. Ils évitent ainsi le poste et rejoignent le manoir par les jardins. Le chasseur la ramène à Gaspard et remplit son contrat. Le registre et la fiole rapportés restent sur le bureau de Gaspard. Si le chasseur a la boîte à musique ou la sacoche, il les confie à Éléonore pour Isolde et Perrine. Il reconnaît le livre volé le cas échéant. Le marchand verse le solde de 150 couronnes, sauf si le chasseur y a renoncé en échange du registre. Le pacte demeure en souffrance et les appels continuent.
 
 ### La lettre de Perrine
 
-Si le joueur poursuit les recherches, jouer la rencontre entre les catacombes et la nuit dans les ruines. Le retour immédiat avec Éléonore reste possible sans cette scène.
+La [scène jouable](../Ecriture-Karn/03-La-ou-les-morts-attendent/06-Le-courrier-en-souffrance.md) commence au retour des catacombes. Si le chasseur a déjà accepté de raccompagner Éléonore, passer directement au ravin.
 
-> Une femme écrit à genoux devant une maison éventrée. Elle déchire une page de son carnet et se relève. Vous reconnaissez Perrine. Son épaule porte encore la marque de la courroie.
->
-> — Perrine ?
->
-> — Vous devez faire erreur, mademoiselle.
->
-> Elle tend la feuille à Éléonore. L’encre est encore fraîche.
->
-> — Pourriez-vous remettre ceci aux soldats devant les portes ?
->
-> — Une demande de médicaments… Vous n’en avez toujours pas reçu ?
->
-> — On nous avait pourtant promis trois jours.
->
-> Éléonore baisse les yeux.
->
-> — Je suis désolée, Perrine.
->
-> — Ce n’est pas votre faute, mademoiselle.
+Perrine frappe deux fois à une porte, puis une troisième fois avec le pied. Éléonore la reconnaît la première. Perrine lui confie une demande de médicaments adressée aux soldats devant les portes. Sur la feuille, elle a corrigé trois fois le nombre de lits manquants.
 
-Si le chasseur a la sacoche, il peut la lui rendre. Elle frotte du pouce une tache ronde sur le cuir.
+Si le chasseur lui rend sa sacoche, Perrine remarque la tache de bière. La tournée des Roux revient uniquement si le chasseur a aussi lu la feuille avec Berthe. S’il garde la sacoche, Perrine lui conseille d’y mettre le courrier. Si elle est restée à l’auberge, le chasseur lui parle de sa tournée à pied. Dans les trois cas, Éléonore garde la lettre. Elle ne remplace jamais le remède.
 
-> — Vous avez mis du temps à me la rapporter.
->
-> Elle soupire.
->
-> — Quelqu’un a encore posé sa bière dessus.
-
-Elle demande ensuite si les soldats ont répondu. Éléonore garde la lettre. Aucune variante ne remplace la fiole.
+À la tombée du jour, les deux voyageurs se réfugient dans une pièce au-dessus d’une boutique. Ils voient Germain, Perrine et la femme au balai interrompre leur geste le temps des cloches. Le chasseur laisse une ligne vide après Colin. Au matin, Éléonore et lui récitent les sept noms sans ouvrir le carnet. Perrine revient corriger sa lettre une quatrième fois et la rend à Éléonore.
 
 ### La confrontation au seuil du clocher
 
@@ -566,9 +542,9 @@ Les cinq nuits vécues correspondent aux [appels 14 à 18](08-Memoire.md#les-cin
 
 Dans **Cinquante couronnes**, quelques mois après le départ du chasseur, Mortemer fait clouer un nouveau relevé des maisons inoccupées. La couturière inscrit le nom de son fils en bas de chaque exemplaire, avec l’adresse de sa boutique. Ne pas présumer du sort final d’Éléonore.
 
-Dans **Le mercenaire**, Gaspard met sa fille à l’abri au manoir et règle le contrat selon l’accord conclu. Mortemer fait surveiller les issues du domaine. Si Marrek lui a désobéi publiquement, le capitaine remet son ordre à Éléonore avant de rendre son insigne. Les recherches et les appels continuent.
+Dans **Le mercenaire**, Gaspard met sa fille à l’abri au manoir et règle le contrat selon l’accord conclu. Mortemer fait surveiller la grille. Le chasseur repart sans être vu par les jardins. Si Marrek a désobéi publiquement, il vient déposer un papier pour Éléonore sans savoir qu’elle est rentrée. Il découvre les deux voyageurs, apprend de vive voix où est Colin et remet son ordre à Éléonore avant de rendre son insigne. Sinon, Gaspard se charge de remettre au capitaine un mot du chasseur sur Colin. Le lendemain du retour depuis les catacombes, Éléonore retrouve sa chaise chez Ysilde. Elle rapporte la fiole uniquement si le chasseur l’avait refusée. Les recherches et les appels continuent.
 
-**Le mercenaire · Sort du garçon.** Si le chasseur lui avait promis une autre solution, il quitte la région sans avoir tenu parole. Au repas suivant, le garçon demande à Aldren si le chasseur est rentré. « Il est reparti. » Le garçon laisse refroidir sa soupe. La cellule reste fermée. Sans visite, la détention continue à l’insu du chasseur. Si le garçon est déjà libre, sa mère continue de lui apporter ses repas chez la voisine. S’il a accepté le voyage, son départ pour Karn ne vaut toujours pas accord. En cas de retour immédiat du chasseur, le Sonneur bloque l’escalier. En cas de retour depuis le clocher, le garçon refuse ou n’a pas été sollicité. Dans les deux cas, Aldren le ramène sous l’église sans transfert.
+**Le mercenaire · Sort du garçon.** Si le chasseur a pu lui parler du garçon encore détenu, Éléonore promet de s’en occuper. Son intervention éventuelle reste hors champ. Si le chasseur lui avait promis une autre solution, il quitte la région sans avoir tenu parole. Au repas suivant, le garçon demande à Aldren si le chasseur est rentré. « Il est reparti. » Le garçon laisse refroidir sa soupe. La cellule reste fermée. Sans visite, la détention continue à l’insu du chasseur. Si le garçon est déjà libre, sa mère continue de lui apporter ses repas chez la voisine. S’il a accepté le voyage, son départ pour Karn ne vaut toujours pas accord. En cas de retour immédiat du chasseur, le Sonneur bloque l’escalier. En cas de retour depuis le clocher, le garçon refuse ou n’a pas été sollicité. Dans les deux cas, Aldren le ramène sous l’église sans transfert.
 
 Dans **Le Silence de Brumeval**, la substitution frappe aussi le garçon, où qu’il se trouve. S’il est encore sous l’église, montrer sa main qui frappe la porte de la cellule. Il réclame qu’on laisse passer les remèdes. Le doyen descend sur la place pour annoncer la fin du danger. Il ouvre la bouche. Il réclame qu’on lui ouvre les portes de Karn. Garder [le panneau](#le-silence-de-brumeval) en toute dernière image.
 

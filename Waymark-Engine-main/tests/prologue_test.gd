@@ -75,6 +75,13 @@ func _ready() -> void:
 				atlas.pins.i2_fin_visites.pressed.emit()
 				atlas.go.pressed.emit()
 				continue
+			if id == "i3_palier":
+				check(story.vars.palier==2 and story.vars.nuit_18==1 and story.vars.jour==5,"Fin du chapitre III")
+				var progress = story._progress
+				progress.adjust(1,1)
+				progress.adjust(4,1)
+				progress.submit()
+				continue
 			if id == "i2_palier":
 				var progress = story._progress
 				check(story.vars.palier==1 and progress.remaining==2 and story.vars.nuit_17==1,"Fin du chapitre II")
@@ -378,6 +385,19 @@ func _ready() -> void:
 				"i2_hauteurs": choice = 1
 				"i2_offres": choice = 0 if story.vars.get("confiance_gaspard",0) else story._current_choices.size()-2
 				"i2_hommes": choice = story._current_choices.size()-1
+				"i3_courrier":
+					check(story.vars.sacoche_perrine==1-route%2,"Sacoche à Karn")
+					choice = 1 if route%4==0 else 0
+				"i3_matin_karn":
+					var total := 0
+					for key in build.KEYS:
+						total += int(story.vars[key])
+					check(total==28 and story.vars.palier==3 and story.vars.jour==6,"Troisième palier")
+					check(story.vars.lettre_perrine==1 and not prose.contains("Lise"),"Lettre et appel anonyme")
+					if route==2:
+						var before: Dictionary = story.vars.duplicate(true)
+						story.restore({"scene":"i3_palier","vars":before.duplicate(true),"flags":story.flags})
+						check(story.vars == before and story.get_current_scene_id()==id,"Troisième palier unique")
 				"i3_aube":
 					var total := 0
 					for key in build.KEYS:
@@ -594,7 +614,8 @@ func _ready() -> void:
 		check(story.vars.get("convocation_vue") == 1 and bool(story.vars.get("date_convocation",0)) == (route / 2 % 2 == 0),"Convocation")
 		check(bool(story.vars.get("exercice_colin",0)) == (route < 9 or route in [11,12]) and story.vars.destin == (2 if route == 9 else 3),"Colin")
 		check(story.vars.get("temoignage_anselme") == (story.vars.anselme if route < 8 else "reserve"), "Voisine")
-		check(story.vars.get("piste_couturiere") == 1 and story.vars.get("sacoche_perrine") == (0 if departed else 1-route%2), "Sacoche du jour 3")
+		check(story.vars.get("piste_couturiere") == 1 and bool(story.vars.get("sacoche_perrine")) == (not departed and route%4==0), "Sacoche gardée")
+		check(bool(story.vars.get("souvenir_perrine",0)) == (not departed and route%4==2), "Sacoche rendue")
 		check(story.vars.get("contrat_relu") == read_contract,"Contrat")
 		check(story.vars.get("charrette_examinee") == search,"Charrette")
 		check(story.vars.get("anselme") == ["aide","escorte","question","passe"][branch],"Anselme")
@@ -605,7 +626,7 @@ func _ready() -> void:
 		for i in 3:
 			check(bool(story.vars.get(["question_portrait","question_prime","question_karn"][i],0)) == order.has(i),"Question")
 		check(story.vars.get("lettre_eleonore") == int(not departed) and story.vars.get("germain_note") == 1,"Lettre rendue en cas de départ")
-		check(story.vars.get("nuits_payees") == 0 and story.vars.get("jour") == (3 if departed else 5),"Repos")
+		check(story.vars.get("nuits_payees") == 0 and story.vars.get("jour") == (3 if departed else 6),"Repos")
 		check(story.vars.pv == story.vars.pv_max,"Deuxième nuit")
 		check(stayed == (route == 10),"Retour sur la place")
 	layout._page_flip.enabled = false

@@ -2,8 +2,19 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"i3_perrine":"Perrine · les trois coups",
+	"i3_courrier":"Perrine · rendre la sacoche",
+	"perrine_roux":"Perrine · la tournée des Roux",
+	"i3_reponse":"Perrine · la tache sur le cuir",
+	"i3_abri":"Une nuit au-dessus de la boutique",
+	"perrine_berthe":"Perrine · sacoche à l’auberge",
+	"i3_dix_huit":"La dix-huitième nuit",
+	"i3_ligne":"La ligne après Colin",
+	"i3_palier":"Fin du chapitre III · deux points",
+	"i3_matin_karn":"Karn · le matin du jour 6",
 	"i3_sept":"Éléonore · Sept noms",
 	"i3_noms":"Les sept noms du carnet",
+	"noms_libre":"Éléonore · le garçon libéré",
 	"i3_vivant":"Germain · six seaux",
 	"i3_vergers":"Les vergers · la vraie pomme",
 	"i3_vers":"L’inscription du premier gardien",
@@ -12,6 +23,7 @@ const LABELS := {
 	"i3_sa_place":"La relève d’Isolde",
 	"i3_rentrer":"Le mercenaire · solde à payer",
 	"retour_registre":"Le mercenaire · solde cédé",
+	"retour_sans_livre":"Le mercenaire · sans registre",
 	"i3_remonter":"Retour à la lumière",
 	"medecin_manche":"Anselme · la manche et la fiole",
 	"medecin_porte":"Anselme · jusqu’à sa porte",
@@ -143,11 +155,19 @@ func _ready() -> void:
 	if not OS.has_feature("editor"):
 		return
 	states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	states.perrine_roux = states.i3_courrier.duplicate(true)
+	states.perrine_roux.vars.merge({"sacoche_perrine":1,"courrier_examine":1},true)
+	states.perrine_berthe = states.i3_courrier.duplicate(true)
+	states.perrine_berthe.vars.sacoche_perrine = 0
+	states.noms_libre = states.i3_noms.duplicate(true)
+	states.noms_libre.vars.merge({"choix_garcon":"libre","garcon_entendu":0},true)
 	states.i3_rentrer = states.i3_clocher.duplicate(true)
 	states.i3_rentrer.scene = "i3_rentrer"
 	states.i3_rentrer.vars.solde_abandonne = 0
 	states.retour_registre = states.i3_rentrer.duplicate(true)
 	states.retour_registre.vars.merge({"solde_abandonne":1,"registre":1,"voie_registre":"negociation"},true)
+	states.retour_sans_livre = states.i3_rentrer.duplicate(true)
+	states.retour_sans_livre.vars.merge({"registre":0,"voie_registre":"","fiole_ysilde":0,"fiole_refusee":0,"fiole_presentee":0},true)
 	for id in ["i2_moulin","i2_lavoir","i2_aubin","i2_plateau"]:
 		var visit: Dictionary = states.i2_carte.duplicate(true)
 		visit.scene = id

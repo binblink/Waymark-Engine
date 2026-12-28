@@ -78,7 +78,7 @@ Le chasseur arrive l’après-midi du jour 5, avant la dix-huitième nuit. Dix p
 >
 > — Continuez, s’il vous plaît.
 
-Le joueur peut lire jusqu’au bout, lui tendre le carnet ou dire « Vous lui deviez la vérité. Ce qu’ils en ont fait, c’est leur affaire. » Elle prend le temps de parcourir les sept noms dans tous les cas.
+Si le chasseur a rencontré le fils de la couturière, il raconte son enfermement et son silence, puis son évasion le cas échéant. S’il l’a seulement entendu, il s’en tient à l’ordre et à la voix derrière la porte. Le joueur peut lire jusqu’au bout, lui tendre le carnet ou dire « Ce garçon, vous lui deviez la vérité. Ce qu’ils en ont fait, c’est leur affaire. » Elle prend le temps de parcourir les sept noms dans tous les cas.
 
 Éléonore sait que les appelés sont vivants. Elle emprunte sa lampe à la femme qui balaie devant la cathédrale. Le carnet lui apprend le nom de l’homme qu’elle a aidé la veille. Si Ysilde a montré son dernier message, distinguer ce qu’Éléonore espérait alors de ce qu’elle a vu depuis.
 
@@ -136,7 +136,7 @@ Le chasseur lui confie le registre des biens confisqués. Éléonore prononce le
 
 ## Le mercenaire
 
-Éléonore accepte de rentrer avec le chasseur pour poursuivre les recherches à Brumeval. Elle sait ce que chaque nuit de délai coûtera au village. Le chasseur peut lui proposer ce retour dès les catacombes ou devant sa mère au clocher.
+Éléonore accepte de rentrer pour chercher ce qui manque. Si les noms et le remède sont déjà réunis, le Sonneur leur barre encore le passage. Ils vont chercher du renfort. Elle sait ce que chaque nuit de délai coûtera au village. Le chasseur peut lui proposer ce retour dès les catacombes ou devant sa mère au clocher.
 
 ## La dette des Veyr
 
