@@ -35,4 +35,17 @@ Pour les planches de référence, conserver les matières et les proportions ré
 
 ## Prochaines références
 
+### Chapitre III · Quatre sujets proposés
+
+Ces cadrages sont à étudier. Les cinq images restent à produire. Les identifiants renvoient au [jour 5](../../Waymark-Engine-main/story/scenes/jour_cinq.json).
+
+| Priorité | Page | Cadrage et raccords |
+|---|---|---|
+| 1 | Éléonore à la lampe, `i3_sept` | Premier portrait quand elle rallume la lampe derrière l’éboulis. Poussière jusque dans les sourcils. Laisser les marques du poignet sous la manche et les vers hors champ. Établir le visage à partir des références familiales avant les scènes du clocher. |
+| 2 | La rue, `i3_pain` puis `i3_paves` | Deux dessins sur la même construction. Conserver le point de fuite, l’angle du mur et le dessin des pavés. L’étal disparaît et le toit tombe en travers de la rue. Ordonnance hors cadre. Éviter la pièce et la main du chasseur, qui dépendent de sa bourse. |
+| 3 | L’étal, `i3_etal` | Réserver la révélation des cailloux au détour. La pierre ébréchée roule sur la planche, la plus ronde reste sur son carré de toile. Un seul soulier. Ni bâche dépliée ni vraie pomme. |
+| 4 | La fenêtre, `i3_dix_huit` | Depuis l’étage de la boutique, cadrer sous l’avancée du toit. Germain a posé le seau. En face, le balai s’immobilise devant une maison sans toit. Garder hors champ le clocher, Colin, la surface de l’étal et l’épaule de Perrine. La bâche et la sacoche dépendent du parcours. |
+
+### Famille Veyr
+
 Pour les portraits de famille, comparer le père, [Éléonore](../Personnages/Eleonore.md) et [Isolde](../Personnages/Isolde.md). Au clocher, la mère a 54 ans et en paraît 27. Sa fille en a 28. Rendre l’épuisement d’Isolde par son regard et sa posture.

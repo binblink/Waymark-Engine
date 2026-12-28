@@ -2451,7 +2451,7 @@
               }
             ]
           },
-          "text": "Elle soulève le rabat. Elle tire sa feuille de tournée et la retourne.\n« Chez les Roux, faut passer par derrière. »\n« Le chien », dites-vous.\nElle lève les yeux vers vous."
+          "text": "Elle soulève le rabat. Elle tire sa feuille de tournée et la retourne.\n« Chez les Roux, faut passer par derrière. »\n« Le chien », dites-vous.\nElle lève les yeux vers vous.\nVous attendez. Elle rabat le cuir."
         },
         {
           "condition": {
@@ -2508,7 +2508,7 @@
     {
       "id": "i3_dix_huit",
       "heading": "",
-      "text": "En bas, Germain passe avec son seau. À la première cloche, il le pose au milieu de la rue.\nEn face, la femme s’arrête de balayer.\n« Regardez », murmure Éléonore.\nAu bout de la rue, Perrine attend, le poing levé contre une porte.\nLa deuxième cloche sonne.\nUne goutte tombe du bord du seau. Puis une autre.\nQuand le son s’éteint, Perrine frappe. Germain reprend son seau. Le balai racle les pavés.\n« Ils font ça toutes les nuits ? »\nÉléonore hoche la tête.\n« La première fois, j’ai cru qu’ils écoutaient pour savoir qui venait les rejoindre. »",
+      "text": "En bas, Germain passe avec son seau. À la première cloche, il le pose au milieu de la rue.\nVous cherchez le clocher. L’avancée du toit vous le cache.\nLe balai se tait.\nDevant la cathédrale, un petit pied nu s’arrête de se balancer.\n« Regardez », murmure Éléonore.\nAu bout de la rue, Perrine attend, le poing levé contre une porte.\nLa deuxième cloche sonne.\nUne goutte tombe du bord du seau. Puis une autre.\nQuand le son s’éteint, Perrine frappe. Germain reprend son seau. Le balai racle les pavés.\n« Ils font ça toutes les nuits ? »\nÉléonore hoche la tête.\n« La première fois, j’ai cru qu’ils écoutaient pour savoir qui venait les rejoindre. »",
       "choices": [
         {
           "text": "Ouvrir le carnet à la page des disparus.",
@@ -2526,11 +2526,12 @@
     {
       "id": "i3_ligne",
       "heading": "",
-      "text": "Éléonore s’assied à côté de vous sur la paille.\n« Vous pouvez me redire les noms ? »\nVous commencez par Hugues. Elle reprend avec vous à partir de Germain. Quand vous arrivez à Colin, elle se tait.\nSur la ligne suivante, vous écrivez le numéro 18.\n« Vous saurez quoi mettre à côté ? » demande-t-elle.\n« Il faudra retourner chez Ysilde. »\nIl fait trop sombre pour écrire, maintenant. Vous refermez le carnet.\n« Si demain matin j’en oublie un, vous me le direz ? » demandez-vous.\n« Oui, dit Éléonore. Et si c’est moi ? »",
+      "text": "Éléonore s’assied à côté de vous sur la paille.\n« Vous pouvez me redire les noms ? »\nVous commencez par Hugues. Elle reprend avec vous à partir de Germain. Quand vous arrivez à Colin, elle se tait.\nSous Colin, vous écrivez le numéro 18.\n« Vous saurez quoi mettre à côté ? » demande-t-elle.\n« Il faudra retourner chez Ysilde. »\nIl fait trop sombre pour écrire, maintenant. Vous refermez le carnet.\n« Si demain matin j’en oublie un, vous me le direz ? » demandez-vous.\n« Oui, dit Éléonore. Et si c’est moi ? »",
       "choices": [
         {
           "text": "« Je vous le dirai. »",
-          "next": "i3_palier"
+          "next": "i3_palier",
+          "hint": "Au réveil, vous récupérez 50 % de vos PV maximum."
         }
       ]
     },
@@ -2548,6 +2549,13 @@
               "op": "set",
               "var": "jour",
               "value": 6
+            },
+            {
+              "op": "add",
+              "var": "pv",
+              "value": 0.5,
+              "max_var": "pv_max",
+              "fraction_of_max": true
             }
           ]
         }
@@ -2556,7 +2564,7 @@
     {
       "id": "i3_matin_karn",
       "heading": "",
-      "text": "« Hugues. »\nVous ouvrez les yeux. Il fait jour. Éléonore est assise au bord de la fenêtre.\n« Mathilde », dites-vous.\n« Germain. »\n« Anselme. »\n« Perrine. »\n« Aubin. »\n« Colin. »\nLe carnet est resté fermé entre vous deux.\nOn frappe à la porte.\n« Ils ont répondu ? » demande Perrine.\nÉléonore va lui ouvrir.\n« Pas encore. »\n« Alors j’ai le temps. Vous me la prêtez une minute ? »\nÉléonore lui tend la lettre. Perrine s’appuie contre le chambranle, corrige le nombre une quatrième fois et lui rend la feuille.\n« Combien de lits en plus ? » demande Éléonore.\n« En moins, mademoiselle. »",
+      "text": "« Hugues. »\nVous ouvrez les yeux. Il fait jour. Éléonore est assise au bord de la fenêtre.\n« Mathilde », dites-vous.\n« Germain. »\n« Anselme. »\n« Perrine. »\n« Aubin. »\n« Colin. »\nLe carnet est resté fermé entre vous deux.\nOn frappe. Deux coups, puis un troisième en bas de la porte.\n« Ils ont répondu ? » demande Perrine.\nÉléonore va lui ouvrir.\n« Pas encore. »\n« Alors j’ai le temps. Vous me la prêtez une minute ? »\nÉléonore lui tend la lettre. Perrine s’appuie contre le chambranle, corrige le nombre une quatrième fois et lui rend la feuille.\n« Combien de lits en plus ? » demande Éléonore.\n« En moins, mademoiselle. »",
       "choices": [
         {
           "text": "Terminer l’extrait.",

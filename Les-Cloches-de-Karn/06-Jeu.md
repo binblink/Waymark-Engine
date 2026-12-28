@@ -93,6 +93,7 @@ Ces états dépendent uniquement des PV restants. Ils peuvent modifier les passa
 |---|---:|---:|
 | Repas à l’auberge | 5 PV | 3 couronnes |
 | Nuit complète à l’auberge | 50 % des PV maximum | 5 couronnes |
+| Nuit dans les ruines de Karn | 50 % des PV maximum | Gratuit, une seule fois au réveil du jour 6 |
 | Potion de soin | 15 PV | 12 couronnes |
 | Soins chez Ysilde | Retour au maximum | Gratuit, une fois par jour du récit |
 
@@ -101,6 +102,8 @@ Au matin du jour 4, Ysilde propose sa dernière potion de soin pour 12 couronnes
 Au jour 4, la visite de retour après le combat des loups propose le soin d’Ysilde, même en cas de fuite ou de défaite. Une acceptation fixe `soins_ysilde_j4` à 1. Le retour après la patrouille respecte cet état. Les grilles affichent les PV, les potions et le risque de combats successifs. La défaite contre le garde ramène chez Gaspard. Face aux deux hommes de Mortemer, on peut mentir (Éloquence 12), payer huit couronnes, combattre ou les laisser passer. Une fuite ou une défaite leur donne aussi de l’avance.
 
 Les soins ne dépassent jamais les PV maximum. Le repos suit le calendrier du récit. Le joueur ne peut pas ajouter de nuit pour récupérer davantage de PV.
+
+À Karn, annoncer le soin avant le troisième palier. Une fois les deux points validés, ajouter la moitié du nouveau maximum, arrondie comme à l’auberge. Avec 5 PV sur 35, le chasseur se réveille à 23 PV. La reprise au matin ou au seuil du Sonneur ne rejoue pas le repos. Le retour depuis les catacombes passe par le ravin et ne donne aucun soin.
 
 Le chasseur transporte au maximum trois potions de soin. En combat, boire une potion consomme un tour d’action. La fiole destinée aux malades de Karn reste un objet de quête distinct, hors de cette limite.
 

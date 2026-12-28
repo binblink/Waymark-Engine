@@ -58,7 +58,7 @@ Le mari se souvient de sa femme parce qu’il se trouvait hors des terres du pac
 
 Le chasseur entre à Karn de son plein gré. Des souvenirs des morts s’imposent à ses sens pendant quelques instants. À leur réveil, les rues reprennent vie. Lorsque la vision se dissipe, le chasseur se souvient à la fois de ce qu’il vient de voir et de ce qu’il savait auparavant. Il peut ainsi assister à des scènes du massacre et confronter ses observations aux archives.
 
-La substitution progressive reste propre aux habitants que les cloches ont appelés. Passer la cinquième nuit dans les ruines ne provoque aucune nouvelle lacune chez le chasseur. À Karn, les appelés suspendent leur geste entre la première cloche et la fin de la seconde. Depuis la fenêtre au-dessus de la boutique, le chasseur voit le seau de Germain, le balai et le poing levé de Perrine. Chacun reprend ensuite sa tâche. L’idée qu’ils écoutent pour savoir qui les rejoint appartient à Éléonore.
+La substitution progressive reste propre aux habitants que les cloches ont appelés. Passer la cinquième nuit dans les ruines ne provoque aucune nouvelle lacune chez le chasseur. À Karn, les appelés suspendent leur geste entre la première cloche et la fin de la seconde. Depuis la fenêtre au-dessus de la boutique, le chasseur voit le seau de Germain, le pied nu de l’enfant, le balai et le poing levé de Perrine. Chacun reprend ensuite sa tâche. L’idée qu’ils écoutent pour savoir qui les rejoint appartient à Éléonore.
 
 ### Au seuil de la cité
 
@@ -96,7 +96,7 @@ Treize appels ont précédé l’arrivée. Les cinq suivants sont fixes. À chaq
 | 2 · appel 15 | Perrine, habituée de l’auberge, qui porte le courrier des fermes | Elle connaît les chemins comme la messagère envoyée chercher des secours. Elle a renseigné le chasseur sur le marché en journée. Seule leur dernière conversation, hors scène, est perdue. Sa sacoche reste à l’auberge, où Berthe y pose une chope. |
 | 3 · appel 16 | Aubin, le cordonnier qui a proposé de recoudre la botte du chasseur au marché | Son dernier travail rejoint celui d’un père de Karn qui chaussait sa fille pour la fuite. Au gué, Aubin s’avance pieds nus dans le courant. Le chasseur peut le ramener sur la berge. |
 | 4 · appel 17 | Colin, le garde de la grille qui a parlé de sa fille | Comme un soldat des remparts, il a passé la nuit à surveiller une issue. Sa disparition laisse deux bols et un seul homme au poste. |
-| 5 · appel 18 | Lise, la boulangère qui donne au chasseur le pain de son expédition | Elle a partagé ses derniers pains comme une femme de Karn pendant le siège. Le chasseur l’a vue quitter les terres du pacte pour rejoindre sa sœur. Là-bas, elle se lève au milieu de la nuit. Sa sœur se souviendra d’elle. |
+| 5 · appel 18 | Lise, la boulangère qui donne au chasseur le pain de son expédition | Elle a partagé ses derniers pains comme une femme de Karn pendant le siège. Le chasseur l’a vue quitter les terres du pacte pour rejoindre sa sœur. À la tombée du jour, sa sœur et elle vont se mettre à table. Lise se lève et sort pieds nus. Ses souliers restent sous la chaise. Sa sœur se souviendra d’elle. |
 
 Présenter les cinq visages sur le chemin commun, même si le joueur refuse leurs services. Au jour 3, Lise peut aussi être la propriétaire de la maison menacée par les pillards. Elle met ses affaires à l’abri avant son départ au jour 4. Le joueur peut avoir organisé son escorte. Sa sécurité sur la route est acquise, sa vulnérabilité à l’appel demeure.
 

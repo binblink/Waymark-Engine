@@ -78,6 +78,8 @@ Elle soulève le rabat. Elle tire sa feuille de tournée et la retourne.
 
 Elle lève les yeux vers vous.
 
+Vous attendez. Elle rabat le cuir.
+
 *sacoche_perrine = 1*
 
 Vous remontez la courroie sur votre épaule. Perrine suit le geste des yeux.
@@ -132,7 +134,11 @@ Vous regardez la paille.
 
 En bas, Germain passe avec son seau. À la première cloche, il le pose au milieu de la rue.
 
-En face, la femme s’arrête de balayer.
+Vous cherchez le clocher. L’avancée du toit vous le cache.
+
+Le balai se tait.
+
+Devant la cathédrale, un petit pied nu s’arrête de se balancer.
 
 « Regardez », murmure Éléonore.
 
@@ -160,7 +166,7 @@ Quand le son s’éteint, Perrine frappe. Germain reprend son seau. Le balai rac
 
 Vous commencez par Hugues. Elle reprend avec vous à partir de Germain. Quand vous arrivez à Colin, elle se tait.
 
-Sur la ligne suivante, vous écrivez le numéro 18.
+Sous Colin, vous écrivez le numéro 18.
 
 « Vous saurez quoi mettre à côté ? » demande-t-elle.
 
@@ -174,9 +180,11 @@ Il fait trop sombre pour écrire, maintenant. Vous refermez le carnet.
 
 - « Je vous le dirai. » → Fin du chapitre III
 
+*Au réveil, vous récupérez 50 % de vos PV maximum.*
+
 ## Fin du chapitre III
 
-*Attribuer un point au corps et un à l’esprit. Le jour 6 commence après validation.*
+*Attribuer un point au corps et un à l’esprit. Après validation, passer au jour 6 et appliquer le repos une seule fois, sur le nouveau maximum.*
 
 - Continuer. → Les sept noms au réveil · *jour = 6*
 
@@ -200,7 +208,7 @@ Vous ouvrez les yeux. Il fait jour. Éléonore est assise au bord de la fenêtre
 
 Le carnet est resté fermé entre vous deux.
 
-On frappe à la porte.
+On frappe. Deux coups, puis un troisième en bas de la porte.
 
 « Ils ont répondu ? » demande Perrine.
 

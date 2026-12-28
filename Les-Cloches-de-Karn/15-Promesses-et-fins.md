@@ -55,6 +55,8 @@ Les deux relèves arrêtent les appels pendant vingt-sept ans. Les morts restent
 | Promesse ou geste | Le gardien du pacte | Le dernier sonneur | Le Silence | La vérité |
 |---|---|---|---|---|
 | Perrine et Berthe | Bière si la sacoche a été rendue, tabouret sinon. | Mêmes variantes, sans le chasseur à l’auberge. | Aucun retour. | Après le parvis, mêmes variantes. Berthe ne la reconnaît pas. |
+| Lettre de Perrine | Les portes restent closes. Aucun soldat ne la reçoit. | Même règle. | Aucune remise après la rupture. | Après le remède, Éléonore remet la feuille à un soldat sur le parvis. Seule la quatrième correction date du matin. |
+| Souvenir du cordon | La barre reste en place. | Pas d’ouverture. | Pas de treuil. | Au treuil, une phrase selon la pensée choisie, même si le chasseur s’est tu devant Marrek. |
 | Mathilde | Pierre dans la paume seulement si l’étal a été couvert ensemble. | Même geste. | Aucun retour. | Même geste après Perrine. |
 | Anselme | Reconnaissance selon le médaillon montré. | Adapter le point de vue, le chasseur reste au clocher. | Aucune reconnaissance au retour. | Le médecin reçoit le remède après l’ouverture. Il reconnaît ou non le chasseur. |
 | Isolde | Elle respire. Graves séquelles, soins et visites de Gaspard. Deuxième refrain si elle a entendu la boîte. | Même sort. Le carnet du chasseur reste sur la dernière marche. | Incluse dans la substitution. | Au jardin, séquelles et davantage d’autonomie. La berceuse préserve aussi des souvenirs familiaux. |
@@ -80,7 +82,9 @@ Propositions pour les deux relèves et la vérité. Les placer au retour, sans e
 | Dans le jeu actuel | Décision attendue pour la suite |
 |---|---|
 | `sacoche_perrine` indique la possession. | En III.09, seule la remise à Perrine retire le sac et active `souvenir_perrine`. Croiser avec `courrier_examine` pour les Roux. Garder le sac ou l’avoir laissé chez Berthe mène au tabouret. Éléonore garde la lettre dans tous les cas. |
-| `lettre_perrine`, `nuit_18` et `palier` | La lettre reste chez Éléonore. La nuit à Karn ne donne aucun nom à inscrire après Colin. Le palier 3 précède le réveil au jour 6. Le retour depuis les catacombes saute ces trois étapes. |
+| `lettre_perrine` | Éléonore garde la demande de médicaments même si la sacoche est restée à l’auberge. Dans Le mercenaire, aucune remise aux soldats. Au jour 5, ils sont repartis avant de rencontrer Perrine. Au jour 6, les portes restent fermées. |
+| `pensee_cordon` | À [l’ouverture des portes](05-Chapitres.md#le-poids-de-la-vérité--les-grandes-portes), `mains` rappelle la lance, `maladie` le doute, `enfant` l’âge qu’il aurait aujourd’hui. Ne pas décider de son sort. |
+| `nuit_18` et `palier` | La nuit à Karn ne donne aucun nom à inscrire après Colin. Au réveil, le palier 3 validé rend une fois la moitié du nouveau maximum de PV. Le départ depuis les catacombes saute ces étapes. |
 | `pommes_visite` donne la vraie pomme dans le récit d’Éléonore. | Seul `etal_couvert` donne la pierre au retour. |
 | `medaillon` permet de le montrer. | Lire `medaillon_montre_karn` pour la reconnaissance. `fiole_presentee` concerne le refus d’Anselme et ne consomme rien. |
 | `boite_musique` permet de jouer la berceuse. | Seule l’écoute devant Isolde active le futur `souvenir_isolde`. |
@@ -107,4 +111,5 @@ Ces pistes restent des propositions.
 - Sans registre, passer le Sonneur par le duel. Avec les deux objets, tester le duel puis l’apaisement sur deux parties. Vérifier que la fiole est disponible jusqu’au médecin et que la lecture interdit une relève tardive.
 - Rejouer le retour du jour 6 avant et après le Sonneur. Contrôler le sort du garçon, la sonnerie unique, la sacoche et le solde.
 - Croiser refus public ou délai de Marrek avec les deux décisions sur Aldren. Quatre audiences, deux avec l’original de Marrek. Le brouillon de Gaspard est toujours produit.
+- Dans la vérité, jouer les trois pensées du cordon. Vérifier la réplique au treuil et la remise de la lettre de Perrine même sans sacoche. La lettre de la sœur de Lise arrive séparément.
 - Briser les chaînes avec le garçon en cellule, libre puis au clocher. Vérifier le lieu de chacun, les absents, la perte du nom du chasseur et le panneau final.

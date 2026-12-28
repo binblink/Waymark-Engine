@@ -128,7 +128,7 @@ Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils e
 
 ### Le Silence de Brumeval
 
-Avant la rupture, revenir brièvement à la nuit précédente dans la cuisine de la sœur de Lise. Montrer Lise sortir pieds nus pour nourrir les gens du rempart. Ne pas faire parvenir de lettre après la substitution.
+Avant la rupture, revenir brièvement à la veille au soir dans la cuisine de la sœur de Lise. Au moment où elles vont se mettre à table, Lise se lève pour nourrir les gens du rempart. Ses souliers restent sous la chaise. Ne pas faire parvenir de lettre après la substitution.
 
 > La dernière chaîne cède. Isolde s’effondre dans les bras de sa fille.
 >
@@ -337,11 +337,17 @@ Une fois le rituel choisi, enchaîner la lecture, l’ouverture des portes et la
 
 ### Le poids de la vérité · Les grandes portes
 
-> Vous posez les mains sur la barre.
->
-> Il y a quinze ans, vous les aviez gardées sur votre lance.
->
-> Cette fois, vous prenez la chaîne du treuil à deux mains. Maillon après maillon, la barre se soulève.
+> Vous posez les mains sur la barre. Vous revoyez la femme au guichet, son enfant dans les bras.
+
+Une seule pensée revient, selon le [souvenir du cordon](Personnages/Chasseur.md#au-pied-des-remparts). L’aveu à Marrek ne conditionne pas ce passage.
+
+| `pensee_cordon` | Phrase à insérer |
+|---|---|
+| `mains` | Il y a quinze ans, vous aviez gardé les deux mains sur votre lance. |
+| `maladie` | Vous ne savez toujours pas si l’enfant était malade. |
+| `enfant` | S’il a vécu, il a plus de quinze ans. |
+
+> Vous prenez la chaîne du treuil à deux mains. Maillon après maillon, la barre se soulève.
 
 > Dans un grondement de pierre et de métal, les portes de Karn s’ouvrent enfin.
 >
@@ -403,7 +409,21 @@ Un homme de la patrouille avait passé la nuit 17 à son poste extérieur, au-de
 >
 > — Alors donnez-m’en d’autres.
 
-Il va soutenir Colin. D’autres l’imitent. Ils témoigneront de ce qu’ils ont vu et des ordres reçus. Ils ne connaissent pas le secret des tirages. Jouer ensuite [le retour de Perrine](#le-retour-de-perrine).
+Il va soutenir Colin. D’autres l’imitent. Ils témoigneront de ce qu’ils ont vu et des ordres reçus. Ils ne connaissent pas le secret des tirages.
+
+Quand Éléonore les rejoint sur le parvis, après la remise du remède, terminer la tournée de Perrine. La demande date de la veille. Seule la dernière correction est du matin.
+
+> Éléonore tend la feuille à l’un des soldats.
+>
+> « On m’a demandé de vous remettre ça. »
+>
+> Il passe le doigt sur le nombre de lits, corrigé quatre fois.
+>
+> « La dernière correction, elle date de quand ? »
+>
+> « De ce matin. »
+
+Jouer ensuite [le retour de Perrine](#le-retour-de-perrine), que le chasseur ait rendu la sacoche ou non.
 
 ### Le poids de la vérité · Isolde au jardin
 
@@ -550,7 +570,7 @@ Dans **Le Silence de Brumeval**, la substitution frappe aussi le garçon, où qu
 
 **La lettre de la sœur de Lise**, à insérer dans les retours après la dix-huitième nuit, avant la dernière image propre à chaque fin.
 
-> Elle s’est levée pour mettre le pain au four. Je lui ai dit qu’on n’avait plus de farine. Elle m’a répondu que les gens sur le rempart n’avaient rien mangé depuis deux jours. Puis elle est sortie pieds nus.
+> On allait se mettre à table. Elle s’est levée pour mettre le pain au four. Je lui ai dit qu’on n’avait même pas fait de pâte. Elle m’a répondu que les gens sur le rempart n’avaient rien mangé depuis deux jours. Puis elle est sortie. Ses souliers sont restés sous la chaise.
 >
 > Je vous écris son nom de peur que vous ne l’ayez oublié. Lise.
 

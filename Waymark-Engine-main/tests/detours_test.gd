@@ -917,30 +917,39 @@ func eleonore() -> void:
 		var satchel := i%3
 		story.vars.sacoche_perrine = int(satchel != 2)
 		story.vars.courrier_examine = int(i < 3)
-		story.vars.pv = 9
+		var before_rest := 5 if i<4 else int(story.vars.pv_max)-1
+		story.vars.pv = before_rest
 		await play("perrine courrier")
 		check(story._current_choices.size()==(1 if satchel==2 else 2),"Sacoche disponible")
 		await play("reponse/0/%d" % (satchel%2))
 		check(page_text().contains("bière")== (satchel==0),"La chope rappelle la promesse")
 		check(page_text().contains("Le chien")== (i==0),"Les Roux après lecture et restitution")
+		check(page_text().contains("rabat le cuir")== (i==0),"Silence de Perrine")
 		check(bool(story.vars.sacoche_perrine)==(satchel==1) and bool(story.vars.get("souvenir_perrine",0))==(satchel==0),"Trois sorts de la sacoche")
 		story.session._save()
 		check(story.session._load_save() and story.get_current_scene_id()=="i3_reponse","Reprise devant Perrine")
 		await play("abri dix_huit")
 		check(not page_text().contains("Lise") and story.vars.lettre_perrine==1,"Anonymat au dernier appel")
+		check(page_text().contains("petit pied nu") and page_text().contains("vous le cache"),"La fenêtre et le clocher")
 		await play("ligne")
 		story.select_choice(0)
 		check(story.get_current_scene_id()=="i3_palier" and story.vars.nuit_18==1,"Chapitre III terminé")
 		story.session._save()
 		check(story.session._load_save() and story._progress.remaining==2,"Reprise avant attribution")
-		story._progress.adjust(1,1)
+		check(story.vars.pv==before_rest,"Pas de soin avant la nuit")
+		story._progress.adjust(i%2,1)
 		story._progress.adjust(3,1)
 		story._progress.submit()
-		check(story.get_current_scene_id()=="i3_matin_karn" and story.vars.jour==6 and story.vars.pv==9,"Aube sans soin gratuit")
+		var maximum := int(story.vars.pv_max)
+		var restored := mini(maximum,before_rest+roundi(maximum*0.5))
+		check(story.get_current_scene_id()=="i3_matin_karn" and story.vars.jour==6 and story.vars.pv==restored,"Repos après le palier, plafonné aux PV maximum")
 		var diary := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i3_matin_karn"))
 		check(diary.contains("Dix-huitième appel") and diary.contains("rendu sa sacoche")== (satchel==0) and diary.contains("gardé sa sacoche")== (satchel==1),"Carnet du lendemain")
 		story.session._save()
 		check(story.session._load_save() and story.vars.palier==3 and not story._progress,"Reprise après attribution")
+		check(story.vars.pv==restored,"Pas de deuxième soin à la reprise")
+		story.restore({"scene":"i3_palier","vars":story.vars.duplicate(true),"flags":story.flags})
+		check(story.get_current_scene_id()=="i3_matin_karn" and story.vars.pv==restored,"Palier déjà validé, aucun soin supplémentaire")
 
 func ravin() -> void:
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_ravin
