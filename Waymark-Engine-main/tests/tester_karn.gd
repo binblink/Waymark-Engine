@@ -8,7 +8,13 @@ const LABELS := {
 	"i3_poste":"Marrek · au poste",
 	"i3_lisiere":"Marrek · à la lisière",
 	"i3_feuille":"Les oignons",
+	"i3_ravin":"Le ravin · arrivée directe",
+	"ravin_retard":"Le ravin · après les écuries",
+	"i3_chasseuse":"Le ravin · duel",
 	"i3_ordre":"L’ordre de Mortemer",
+	"marrek_copie":"Marrek · copie conservée",
+	"i3_garde_route":"Marrek · combat au poste",
+	"i3_garde_foret":"Marrek · embuscade en forêt",
 	"clocher_vide":"Le clocher vide",
 	"i1_lest":"Tobin · les pierres",
 	"i2_gue":"La cabane à la lisière",
@@ -28,6 +34,7 @@ const LABELS := {
 	"i2_offres":"Le registre · négociation",
 	"i2_doyen":"Mortemer · les mêmes égards",
 	"i2_hommes":"La patrouille · discussion",
+	"patrouille_copie":"La patrouille · copie de l’ordre",
 	"i2_patrouille":"La patrouille · combat",
 	"i2_retour_veyr":"Le retour chez Ysilde",
 	"i2_ligne_vide":"Nuit 17 · la ligne vide",
@@ -131,6 +138,26 @@ func _ready() -> void:
 		if id == "i2_meute":
 			fourth.vars.combat_loups = 1
 		states[id] = fourth
+	states.ravin_retard = states.i3_ravin.duplicate(true)
+	states.ravin_retard.vars.merge({"passage_ecuries":1,"issue_marrek":"arrestation"},true)
+	states.i3_chasseuse = states.i3_ravin.duplicate(true)
+	states.i3_chasseuse.scene = "i3_chasseuse"
+	states.marrek_copie = states.i3_ordre.duplicate(true)
+	states.marrek_copie.vars.merge({"ordre_detention":1,"garcon_entendu":1,"copie_signalee":1,"copie_saisie":0},true)
+	for road in ["route","foret"]:
+		var battle: Dictionary = states.i3_ordre.duplicate(true)
+		battle.scene = "i3_garde_"+road
+		battle.vars.chemin_karn = road
+		battle.vars.issue_marrek = "combat"
+		states[battle.scene] = battle
+	states.patrouille_copie = states.i2_hommes.duplicate(true)
+	var investigator := preload("res://scripts/modules/hunter_build.gd").new()
+	investigator.index = 4
+	var player := investigator.character(states.i2_hommes.vars.nom)
+	player.agilite += 1
+	player.perception += 1
+	states.patrouille_copie.vars.merge(player,true)
+	states.patrouille_copie.vars.merge({"ordre_detention":1,"garcon_entendu":1,"couronnes":12},true)
 	for id in ["i2_livraison","i2_garde_veyr","i2_patrouille"]:
 		var visit: Dictionary = (states.i2_hommes if id=="i2_patrouille" else states.i2_grilles).duplicate(true)
 		visit.scene = id
@@ -172,8 +199,6 @@ func _ready() -> void:
 	negotiation.vars.fer = "aucun"
 	var build = preload("res://scripts/modules/hunter_build.gd").new()
 	build.index = 1
-	for i in build.KEYS.size():
-		build.change(i,1)
 	var hero: Dictionary = build.character(negotiation.vars.nom)
 	hero.couronnes = negotiation.vars.couronnes
 	negotiation.vars.merge(hero,true)
@@ -282,7 +307,7 @@ func _verify(start: String) -> void:
 	bar.hide()
 	await get_tree().process_frame
 	if DisplayServer.get_name() != "headless":
-		await get_tree().create_timer(5.5 if start in ["i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille"] else 1.0).timeout
+		await get_tree().create_timer(5.5 if start in ["i3_chasseuse","i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i3_garde_route","i3_garde_foret"] else 1.0).timeout
 		if start == "i1_bandits" and "--rules" in OS.get_cmdline_user_args():
 			game._combat_panel._open_page(true)
 			await get_tree().process_frame

@@ -290,4 +290,4 @@ Elle trempe votre plume dans l’encrier, écrit la date et vous rend la plume.
 
 Dans votre carnet, sous le nom d’Aubin, vous laissez une ligne vide.
 
-- Poursuivre vers Karn. → Répartir deux points, puis [Les oignons](../03-La-ou-les-morts-attendent/01-Les-oignons.md)
+- Poursuivre vers Karn. → Attribuer un point au corps et un à l’esprit, puis [Les oignons](../03-La-ou-les-morts-attendent/01-Les-oignons.md)

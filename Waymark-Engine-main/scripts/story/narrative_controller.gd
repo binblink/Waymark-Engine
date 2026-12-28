@@ -89,12 +89,13 @@ func restart() -> void:
 			session.ledger.hide()
 		if not _creator:
 			_creator = preload("res://scenes/book/character_creator.gd").new()
+			_creator.custom_unlocked = session != null and session.has_custom_profile()
 			_book.get_parent().add_child(_creator)
 			_creator.completed.connect(_on_created)
 			if session and session.has_saves():
 				if session.has_auto():
-					_creator.button(275,722,410,"Reprendre la partie",session.resume_auto,true)
-				_creator.button(880,722,430,"Charger une sauvegarde",session.open_load)
+					_creator.button(275,734,410,"Reprendre la partie",session.resume_auto,true)
+				_creator.button(880,734,430,"Charger une sauvegarde",session.open_load)
 		return
 	if not preview_id.is_empty():
 		if preview_state.is_empty():
@@ -344,6 +345,7 @@ func _play_scene(scene_id: String) -> void:
 	if scene.get("end", null) != null:
 		_book.hide()
 		if session:
+			session.record_completion(scene.end)
 			_end_screen.set_actions(session.can_return(scene.end),session.has_saves())
 		_end_screen.show_end(scene["end"], vars)
 		return

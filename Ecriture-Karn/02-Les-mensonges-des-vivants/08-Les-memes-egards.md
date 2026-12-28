@@ -133,10 +133,71 @@ Le plus grand vous rejoint.
 
 « Il nous paie pour marcher. » Son camarade regarde du côté du gué.
 
-- Mentir sur la route du sud. → eloquence 12 · réussite, La mauvaise route · échec, Les voitures
-- *couronnes ≥ 8* Acheter une heure d’avance. (8 couronnes) → Une heure
-- Leur barrer le passage. (Combat · les hommes du doyen sont deux) → La patrouille privée
+- Les égarer. → eloquence 12 · réussite, La mauvaise route · échec, Les voitures
+- *ordre_detention = 1* Citer l’ordre. → intelligence 15 · Esprit analytique +2 · Nécessaire d’investigation +2 · réussite, Sur la liste · échec, La copie
+- *couronnes ≥ 8* Acheter une heure pour 8 couronnes. → Une heure
+- Combattre · dialogue possible → La patrouille privée
 - Les laisser prendre de l’avance. → Devant vous
+
+## Sur la liste
+
+« Votre patron tient la liste des disparus. Il y en a un qu’il a fait mettre sous clé lui-même. J’ai recopié l’ordre. »
+
+« Et alors ? »
+
+« S’il vous arrive quelque chose là-haut, il écrira quoi ? »
+
+Le plus grand se tourne vers son compagnon.
+
+« On est sur une liste, nous ? »
+
+L’autre appelle un gamin et lui glisse une pièce.
+
+« Va dire au doyen que le chasseur a une copie de son ordre. Et qu’on attend sa réponse ici. »
+
+Vous avez déjà traversé le gué quand vous les voyez enfin prendre le chemin des ruines.
+
+- Rejoindre Ysilde. → De retour au refuge
+
+## La copie
+
+« Votre patron tient la liste des disparus. Il y en a un qu’il a fait mettre sous clé lui-même. J’ai recopié l’ordre. »
+
+« Et alors ? »
+
+« S’il vous arrive quelque chose là-haut, il écrira quoi ? »
+
+« Je lui poserai la question. »
+
+Le plus grand tend la main.
+
+« Cette copie, vous l’avez sur vous ? »
+
+« Vous me prenez pour un débutant ? »
+
+Son compagnon interpelle un garde à la porte.
+
+« Prévenez le doyen. Le chasseur a recopié son ordre. »
+
+- *couronnes ≥ 8* Acheter une heure d’avance. (8 couronnes) → Une heure
+- Leur barrer le passage. (Dialogue possible · si vous perdez, ils prennent la copie) → La patrouille privée
+- Les laisser prendre de l’avance. → Devant vous
+
+## Marcher
+
+« Il vous paie pour marcher. Pas pour saigner. »
+
+Le grand baisse son arme. Son compagnon hésite, puis fait de même.
+
+Les deux hommes reprennent leur souffle au bord du chemin.
+
+« On est censés passer devant lui », dit le plus grand.
+
+« Eh bien vas-y. »
+
+Vous les laissez se mettre d’accord. Depuis le gué, vous les apercevez enfin qui montent vers Karn. Ils ont perdu du temps. Pas la piste.
+
+- Rejoindre Ysilde. → De retour au refuge
 
 ## Les voitures
 
@@ -151,7 +212,7 @@ Il tend la main.
 Son camarade a déjà quelques pas d’avance.
 
 - *couronnes ≥ 8* Acheter une heure d’avance. (8 couronnes) → Une heure
-- Leur barrer le passage. (Combat · les hommes du doyen sont deux) → La patrouille privée
+- Leur barrer le passage. (Combat · deux hommes · dialogue possible) → La patrouille privée
 - Les laisser prendre de l’avance. → Devant vous
 
 ## La mauvaise route
@@ -210,11 +271,21 @@ Vous les laissez se mettre d’accord. Depuis le gué, vous les apercevez enfin 
 
 Vous vous réveillez dans le fossé de la route du sud. Quelqu’un a pris la peine de vous tirer du chemin.
 
+*copie_saisie = 0*
+
 Vous vérifiez vos affaires. Rien ne manque.
 
-*registre = 1*
+*copie_saisie = 0 et registre = 1*
 
 Même le registre est là. On leur avait dit d’arriver les premiers. Pas de vous fouiller.
+
+*copie_saisie = 1*
+
+Il manque une page au carnet. Celle où vous aviez recopié l’ordre de Mortemer. Un garde passe la porte du village, un papier à la main.
+
+*copie_saisie = 1 et registre = 1*
+
+Le registre, ils l’ont laissé. Ils savaient ce qu’ils cherchaient.
 
 Sur la hauteur, les deux hommes du doyen marchent déjà vers les ruines. Quand vous atteignez le gué, ils ont disparu derrière la crête.
 
@@ -224,6 +295,7 @@ Sur la hauteur, les deux hommes du doyen marchent déjà vers les ruines. Quand 
 
 *Combat.*
 
+- Persuader → Marcher
 - Victoire → Un peu de temps
 - Fuite → Devant vous
 - Défaite → Le fossé

@@ -113,11 +113,11 @@
 
 59. Après un affaissement dû aux pluies, [Tobin](Personnages/Tobin.md) découvre trois cercueils lestés de pierres, sans dépouille et vérifie une quatrième tombe, occupée. L’Église avait simulé les funérailles de trois gardiens successifs pour cacher leur départ au clocher. Leurs pierres permettent de découvrir le cycle de vingt-sept ans avant les révélations d’Aldren.
 
-60. À la [création du personnage](06-Jeu.md#création-du-personnage), le joueur choisit une spécialisation illustrée avec caractéristiques et équipement de départ, puis répartit des points libres. Un profil entièrement personnalisé est également disponible.
+60. Décision révisée le 27 décembre 2026. À la [création](06-Jeu.md#création-du-personnage), le joueur choisit son nom et une spécialisation illustrée. Le souvenir et une phrase sur sa manière de jouer accompagnent ses scores fixes.
 
-61. Les [cinq spécialisations](06-Jeu.md#spécialisations-et-talents-passifs) sont le Vétéran, le Bretteur, le Traqueur, le Diplomate et l’Investigateur. Chacune associe deux points forts, un équipement initial et un talent passif. Le profil personnalisé permet de choisir un seul de ces cinq talents.
+61. Les [cinq spécialisations](06-Jeu.md#spécialisations-et-talents-passifs) sont le Vétéran, le Bretteur, le Traqueur, le Diplomate et l’Investigateur. Chacune associe deux points forts, un équipement initial et un talent passif. Le profil libre permet de choisir un de ces talents après une fin complète, y compris « Le mercenaire ». Le déblocage persiste séparément des sauvegardes. L’abandon au jour 3, les morts au combat et la fin de l’extrait sont exclus.
 
-62. Les [caractéristiques de départ](06-Jeu.md#caractéristiques-de-départ) totalisent 22 points. Chaque spécialisation en préattribue 17 et laisse 5 points libres. Le profil personnalisé répartit les 22 points avec un minimum de 1 et un maximum de 8 par caractéristique, comme les autres profils. Le plafond passe à 10 en cours de partie.
+62. Les [caractéristiques de départ](06-Jeu.md#caractéristiques-de-départ) totalisent 22 points. Chaque spécialisation attribue ces 22 points dès le départ. Le profil personnalisé répartit les 22 points avec un minimum de 1 et un maximum de 8 par caractéristique, comme les autres profils. Le plafond passe à 10 en cours de partie.
 
 63. Les [PV maximum et les états de santé](06-Jeu.md#points-de-vie-et-états-de-santé) dépendent de la Force et des PV restants. Le maximum vaut 20 + (Force × 3). Les seuils de 75 %, 50 %, 25 % et 0 PV délimitent cinq états narratifs sans malus automatique aux caractéristiques.
 
@@ -131,7 +131,7 @@
 
 68. Le joueur dispose de [3 points de destin](06-Jeu.md#points-de-destin) par aventure. Dépenser 1 point permet de relancer une fois un D20 hors combat avec une animation dédiée. Le second résultat est définitif. Seul le résultat retenu produit ses effets.
 
-69. La [progression par chapitre](06-Jeu.md#progression-par-chapitre) accorde 2 points libres à la fin des chapitres I, II et III. Le total passe de 22 à 28 avant le dénouement, avec un plafond de 10 par caractéristique.
+69. La [progression par chapitre](06-Jeu.md#progression-par-chapitre) accorde un point physique et un point mental à la fin des chapitres I, II et III. Le total passe de 22 à 28 avant le dénouement, avec un plafond de 10 par caractéristique.
 
 70. Les six [actions de combat](06-Jeu.md#actions-de-combat) sont l’attaque normale, l’attaque puissante, la défense, l’esquive, l’utilisation d’un objet et la fuite si elle est permise. Certains adversaires humains peuvent aussi être amenés à négocier ou à se rendre en cours de combat.
 
@@ -165,7 +165,7 @@ Les autres propositions du lot 81 à 92 restent à évaluer. Pour le découpage,
 
 - Garder les cinq caractéristiques, le D20 manuel et les preuves acquises en observant ou en croisant des indices. Chaque caractéristique ouvre au moins deux approches dans les [quêtes](12-Quetes-annexes.md).
 - Prévoir l’entraînement facultatif de Colin avant le péage. Remplacer la quête de la corde par une exploration dangereuse et conserver la plaisanterie de Tobin.
-- Garder les nuits fixes et les conséquences locales. Viser trois à cinq heures avec les détours, sans imposer leur résolution.
+- Garder les nuits fixes et les conséquences locales. Viser 2 à 3 heures en ligne directe, 3 à 4 heures pour une première partie classique et 4 à 5 heures en exploration approfondie. Les détours restent facultatifs.
 - Utiliser les [résultats des simulations](13-Equilibrage.md) pour concevoir les rencontres. Attendre les essais en situation avant de changer les dégâts, les talents ou les soins.
 
 ## Révision narrative

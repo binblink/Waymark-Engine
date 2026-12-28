@@ -7,7 +7,8 @@ var chapter: int
 var additions := [0,0,0,0,0]
 var remaining := 2
 var rows := []
-var balance: Label
+var body: Label
+var mind: Label
 var health: Label
 var accept: Button
 
@@ -15,18 +16,22 @@ func _ready() -> void:
 	setup_book()
 	var profile := maxi(0,Build.PROFILES.find(data.profil))
 	art.set_shader_parameter("landscape_region",Vector4((profile%3)/3.0,floorf(profile/3.0)*0.5,1.0/3,0.5))
-	var nameplate := label(270,520,452,65,41,data.nom)
+	var nameplate := label(270,516,452,58,41,data.nom)
 	var font := nameplate.get_theme_font("font")
 	var pt := 41
 	while font.get_string_size(data.nom,HORIZONTAL_ALIGNMENT_LEFT,-1,pt).x > 445 and pt > 16:
 		pt -= 1
 	nameplate.add_theme_font_size_override("font_size",pt)
-	label(270,590,452,44,28,data.profil).add_theme_color_override("font_color",RED)
-	label(270,636,452,44,24,data.talent)
+	label(260,576,472,40,25,data.profil+"  ·  "+data.talent).add_theme_color_override("font_color",RED)
+	label(258,632,476,35,21,"Le corps, ce que vous avez appris à endurer.")
+	label(258,674,476,35,21,"L’esprit, ce que vous avez appris à comprendre.")
 	label(855,112,480,47,26,"FIN DU CHAPITRE " + ["I","II","III"][chapter-1]).add_theme_color_override("font_color",RED)
-	balance = label(850,171,490,58,37)
+	body = label(850,165,490,43,29)
+	mind = label(850,341,490,43,29)
+	for header in [body,mind]:
+		header.add_theme_color_override("font_color",RED)
 	for i in Build.KEYS.size():
-		var y := 260+i*61
+		var y := 215+i*55+(68 if i>=2 else 0)
 		label(880,y,146,42,26,Build.STATS[i]).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		var marks := []
 		for j in 10:
@@ -39,8 +44,20 @@ func _ready() -> void:
 	accept = button(1044,657,265,"Valider et continuer",submit,true)
 	refresh()
 
+func body_full() -> bool:
+	return data.force >= 10 and data.agilite >= 10
+
+func available(i: int) -> bool:
+	var physical: int = additions[0]+additions[1]
+	if remaining <= 0 or additions[i] > 0 or data[Build.KEYS[i]] >= 10:
+		return false
+	# Old saves may already have capped both physical scores.
+	if i < 2:
+		return physical == 0
+	return body_full() or not additions.slice(2).has(1)
+
 func adjust(i: int, delta: int) -> void:
-	if additions[i]+delta < 0 or delta > remaining or data[Build.KEYS[i]]+additions[i]+delta > 10:
+	if delta not in [-1,1] or (delta == 1 and not available(i)) or (delta == -1 and additions[i] == 0):
 		return
 	additions[i] += delta
 	remaining -= delta
@@ -52,7 +69,10 @@ func reset() -> void:
 	refresh()
 
 func refresh() -> void:
-	balance.text = "Répartition terminée" if remaining == 0 else ("1 point à répartir" if remaining == 1 else "2 points à répartir")
+	var physical: int = additions[0]+additions[1]
+	body.text = "Le corps   ·   " + ("Maximum atteint" if body_full() else ("1 point" if physical == 0 else "Point attribué"))
+	var mental: int = remaining - (0 if physical or body_full() else 1)
+	mind.text = "L’esprit   ·   " + ["Point attribué","1 point","2 points"][mental]
 	for i in rows.size():
 		var base := int(data[Build.KEYS[i]])
 		var score := base + int(additions[i])
@@ -61,7 +81,7 @@ func refresh() -> void:
 			row[0][j].color = (INK if j < base else RED) if j < score else Color("51291335")
 		row[1].disabled = additions[i] == 0
 		row[2].text = str(score)
-		row[3].disabled = remaining == 0 or score >= 10
+		row[3].disabled = not available(i)
 	health.text = "PV maximum   ·   %d" % (20+3*(data.force+additions[0]))
 	accept.disabled = remaining != 0
 

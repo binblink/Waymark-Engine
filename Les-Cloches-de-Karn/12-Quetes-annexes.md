@@ -101,9 +101,13 @@ Payer 6 couronnes pour examiner l’original, obtenir de comparer les dates et l
 
 **Jour 5 · Ravin, après Marrek · Métier du chasseur et combat possible.** Sur les deux itinéraires, une ancienne affiche offre 20 couronnes pour la capture d’un déserteur. Un homme qui lui ressemble aide un blessé à remonter du ravin. Une chasseuse de primes a déjà tiré son épée. Elle propose la moitié de la somme pour l’aider à le maîtriser.
 
-Observer les mains du soigneur avant qu’il remette ses gants (Perception 15) ou, avant de descendre, soulever le coin replié de l’avis et lire le signalement. Le déserteur a perdu l’index droit. Le joueur qui a examiné l’avis peut demander à voir la main droite sans jet. Celui qui a réussi son observation peut contester le portrait en montrant le doigt intact. Sans ces indices, on peut encore persuader sa consœur de renoncer (Éloquence 15), s’interposer par les armes ou accepter de l’aider. La chasseuse promet de payer après vérification au bailliage. L’homme est innocent, donc la prime ne sera jamais versée.
+**Une seule observation avant de descendre.** À temps, le chasseur peut observer les mains du soigneur avant qu’il remette ses gants (Perception 15). Après les écuries (`passage_ecuries = 1`), il ne peut plus voir ses mains nues. Le choix « Examiner l’avis » (Perception 18) révèle le coin collé à l’écorce uniquement en cas de réussite. Instinct donne +2 dans les deux cas. Un échec laisse le choix de descendre sans preuve ou de poursuivre vers Karn. L’avis reste sur le pin.
 
-**Retour.** S’il accepte le marché, le chasseur doit choisir, dès que l’erreur apparaît, entre défaire les liens et laisser partir la chasseuse avec l’innocent. Une fuite ou une défaite laisse le captif aux mains de la chasseuse. S’il est sauvé, il termine l’attelle et le blessé se remet debout. Sinon le chasseur entend le blessé appeler son compagnon. Rejoindre les empreintes des appelés sans repasser par le poste. Le joueur peut passer au large dès le début.
+Le déserteur a perdu l’index droit. Après une observation réussie, le chasseur peut signaler le bandage ou demander à voir la main droite sans autre jet. Sans preuve, il peut examiner le portrait découpé (Intelligence 15, +2 pour Esprit analytique et +2 pour le nécessaire d’investigation). Le même bois fendu sert à imprimer trois portraits de suspects différents. Cette découverte permet de remonter décrocher l’avis pour vérifier le signalement, même après un échec de Perception.
+
+On peut aussi persuader sa consœur de renoncer (Éloquence 15), s’interposer par les armes ou accepter de l’aider. La chasseuse promet de payer après vérification au bailliage. L’homme est innocent, donc la prime ne sera jamais versée.
+
+**Retour.** Le jeu conserve `sort_ravin` à la brèche (`ignore`, `sauve`, `livre`, `fuite` ou `defaite`). S’il accepte le marché, le chasseur doit choisir, dès que l’erreur apparaît, entre défaire les liens et laisser partir la chasseuse avec l’innocent. Une fuite ou une défaite laisse le captif aux mains de la chasseuse. S’il est sauvé, il termine l’attelle et le blessé se remet debout. Sinon le chasseur entend le blessé appeler son compagnon. Rejoindre les empreintes des appelés sans repasser par le poste. Le joueur peut passer au large dès le début.
 
 ### 10 · Les pommes rouges — 8 min
 
@@ -119,9 +123,9 @@ Le chasseur peut lui acheter une pomme pour une feuille morte ou s’asseoir pr�
 |---|---|---|
 | Force | Péage, contrepoids, intimidation des pillards | Laissez-passer, trappe, témoignage du voisin |
 | Agilité | Poutre, malle, ressaut | Contrepoids, garde, ronde des bergers |
-| Intelligence | Découpe du fer, comptes du moulin | Gabarit et chutes, initiales et signatures |
+| Intelligence | Découpe du fer, comptes du moulin, gravure du ravin | Gabarit et chutes, initiales et signatures |
 | Éloquence | Vieux clous, reçu, chasseuse | Chercher les chutes, retrouver la copie, examiner le signalement |
-| Perception | Guetteur, pistage, main du soigneur | Talus, traces au ruisseau et au col, coin de l’affiche |
+| Perception | Guetteur, pistage, main du soigneur ou avis selon l’arrivée | Talus, traces au ruisseau et au col, gravures de la chasseuse |
 
 Une preuve dispense de jet seulement après une observation ou un rapprochement effectué par le joueur. Afficher l’action concrète avant de dévoiler ce qu’elle prouve. Si l’information arrive par un jet, conserver le même résultat narratif. Aucun joueur ne doit répéter un jet déjà raté pour pouvoir quitter une scène.
 

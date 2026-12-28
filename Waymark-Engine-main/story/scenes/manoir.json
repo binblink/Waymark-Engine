@@ -39,7 +39,10 @@
                 "var": "voie_registre",
                 "value": "vol"
               }
-            ]
+            ],
+            "bonuses": {
+              "Instinct": 2
+            }
           }
         },
         {
@@ -88,7 +91,7 @@
         {
           "text": "Forcer le passage.",
           "next": "i2_garde_veyr",
-          "hint": "Combat · sortir sans le livre ou être arrêté"
+          "hint": "Combat · dialogue possible · fuite sans le livre"
         }
       ]
     },
@@ -111,7 +114,14 @@
         {
           "text": "Dégainer.",
           "next": "i2_garde_veyr",
-          "hint": "Combat · sortir sans le livre ou être arrêté"
+          "hint": "Combat · dialogue possible · fuite sans le livre",
+          "effects": [
+            {
+              "op": "set",
+              "var": "epouse_vue",
+              "value": 1
+            }
+          ]
         }
       ]
     },
@@ -122,6 +132,35 @@
       "choices": [
         {
           "text": "Quitter le domaine.",
+          "next": "i2_doyen"
+        }
+      ]
+    },
+    {
+      "id": "i2_expulsion",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "epouse_vue",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Le garde jette un coup d’œil à la fenêtre d’en face. Une femme en tablier vous regarde, les bras croisés.\n« C’est ma femme, dit-il. Si je vous laisse filer, je vais en entendre parler. »"
+        },
+        {
+          "condition": {
+            "var": "epouse_vue",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Votre femme regarde toujours ? »\n« Oui. »"
+        },
+        "« Alors mettez-moi dehors. Fort. »\nVous rengainez tous les deux. Il vous empoigne par le col, vous fait traverser la cour et vous pousse dans la rue.\n« Et qu’on vous revoie plus ! »\nIl vous époussette l’épaule avant de refermer la porte."
+      ],
+      "choices": [
+        {
+          "text": "Longer le mur du jardin.",
           "next": "i2_doyen"
         }
       ]
@@ -175,7 +214,7 @@
         "enemy_name": "Le garde des Veyr",
         "player_name": "{nom}",
         "enemy_skill": 3,
-        "enemy_stamina": 15,
+        "enemy_stamina": 20,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -183,14 +222,23 @@
         "defeat_next": "i2_capture_veyr",
         "d20": {
           "enemy": {
-            "pv": 15,
+            "pv": 20,
             "force": 3,
             "agilite": 3,
             "armor": 1,
-            "weapon": 3
+            "weapon": 4
           },
           "recovery": 5,
-          "flee": "i2_cour_veyr"
+          "flee": "i2_cour_veyr",
+          "dialogue": {
+            "*": {
+              "Persuader": {
+                "dc": 12,
+                "next": "i2_expulsion",
+                "success": "Le garde vous fait signe de rengainer."
+              }
+            }
+          }
         }
       }
     },

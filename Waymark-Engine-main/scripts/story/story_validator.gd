@@ -136,6 +136,16 @@ static func _check_d20(rules, ctx: String, scenes: Dictionary, errors: Array[Str
 	if not rules is Dictionary or not rules.get("variants",{}) is Dictionary or not rules.get("dialogue",{}) is Dictionary:
 		errors.append("%s Configuration D20 invalide." % ctx)
 		return
+	var defeat = rules.get("defeat_effects", [])
+	if not defeat is Array:
+		errors.append("%s Liste d’effets de défaite invalide." % ctx)
+	else:
+		for effect in defeat:
+			if not effect is Dictionary:
+				errors.append("%s Effet de défaite invalide." % ctx)
+				continue
+			_check_effects_field([effect], ctx, errors)
+			_check_condition_field(effect.get("condition"), ctx, errors)
 	for enemy in [rules.get("enemy")] + rules.get("variants",{}).values():
 		if not enemy is Dictionary:
 			errors.append("%s Adversaire D20 manquant." % ctx)

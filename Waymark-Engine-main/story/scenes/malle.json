@@ -246,7 +246,7 @@
           ]
         },
         {
-          "text": "Dégainer.",
+          "text": "Dégainer · dialogue possible",
           "next": "i2_pillards"
         },
         {
@@ -279,7 +279,7 @@
           ]
         },
         {
-          "text": "Dégainer.",
+          "text": "Dégainer · dialogue possible",
           "next": "i2_pillards"
         },
         {
@@ -357,8 +357,8 @@
         "enemy_portrait": "res://assets/karn/pillard.png",
         "enemy_name": "Les pillards",
         "player_name": "{nom}",
-        "enemy_skill": 4,
-        "enemy_stamina": 23,
+        "enemy_skill": 5,
+        "enemy_stamina": 26,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -366,11 +366,11 @@
         "defeat_next": "i2_perte",
         "d20": {
           "enemy": {
-            "pv": 23,
+            "pv": 26,
             "force": 3,
-            "agilite": 4,
+            "agilite": 5,
             "armor": 0,
-            "weapon": 3
+            "weapon": 5
           },
           "group": 2,
           "leader_portrait": true,

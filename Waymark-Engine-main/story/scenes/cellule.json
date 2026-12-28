@@ -19,7 +19,10 @@
                 "var": "marche_craque",
                 "value": 1
               }
-            ]
+            ],
+            "bonuses": {
+              "Instinct": 2
+            }
           }
         },
         {

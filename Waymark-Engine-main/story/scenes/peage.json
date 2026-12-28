@@ -183,7 +183,7 @@
           }
         },
         {
-          "text": "Dégainer. Défaite non mortelle.",
+          "text": "Dégainer.",
           "next": "i1_bandits",
           "effects": [
             {
@@ -191,7 +191,8 @@
               "var": "fin_peage",
               "value": "combat"
             }
-          ]
+          ],
+          "hint": "Trois hommes · dialogue possible · défaite non mortelle"
         },
         {
           "text": "Renoncer et rentrer.",
@@ -249,7 +250,7 @@
           }
         },
         {
-          "text": "Dégainer. Défaite non mortelle.",
+          "text": "Dégainer.",
           "next": "i1_bandits",
           "effects": [
             {
@@ -257,7 +258,8 @@
               "var": "fin_peage",
               "value": "combat"
             }
-          ]
+          ],
+          "hint": "Trois hommes · dialogue possible · défaite non mortelle"
         },
         {
           "text": "Renoncer et rentrer.",
@@ -398,8 +400,8 @@
         "enemy_portrait": "res://assets/karn/peager.png",
         "enemy_name": "Les hommes du péage",
         "player_name": "{nom}",
-        "enemy_skill": 4,
-        "enemy_stamina": 30,
+        "enemy_skill": 5,
+        "enemy_stamina": 33,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -407,11 +409,11 @@
         "defeat_next": "i1_revers",
         "d20": {
           "enemy": {
-            "pv": 30,
+            "pv": 33,
             "force": 3,
-            "agilite": 4,
-            "armor": 1,
-            "weapon": 3
+            "agilite": 5,
+            "armor": 0,
+            "weapon": 5
           },
           "group": 3,
           "leader_portrait": true,

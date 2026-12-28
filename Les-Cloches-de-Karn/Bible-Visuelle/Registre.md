@@ -79,6 +79,17 @@ Propositions intégrées en combat, à valider par l’auteur.
 - [Le garde des Veyr](../../Waymark-Engine-main/assets/karn/garde_veyr.png) dans [les archives](../../Waymark-Engine-main/assets/karn/archives_veyr.png) · [i2_garde_veyr](../../Apercus/Grimoire/lecture_i2_garde_veyr.png). Bonnet rouille, barbe grise, livrée verte bordée de galon doré. Les cahiers ont été ramassés. La table reste à l’écart de l’allée. La fenêtre et la porte ouverte donnent sur la cour des porteurs. Les caisses laissent le passage libre.
 - [Le plus grand des deux hommes](../../Waymark-Engine-main/assets/karn/patrouilleur.png) de Mortemer à [la porte sud](../../Waymark-Engine-main/assets/karn/porte_sud.png) · [i2_patrouille](../../Apercus/Grimoire/lecture_i2_patrouille.png). Cheveux noirs courts, moustache fine, cape bleue et fermoir en métal blanc. L’effectif est indiqué au-dessus des actions. Vue depuis la route en direction du village, herse levée, muret où les deux hommes peuvent s’asseoir. Le gué est derrière le spectateur.
 
+## Jour 5 · La tête mise à prix
+
+Propositions intégrées, en attente de validation artistique. [La chasseuse](../../Waymark-Engine-main/assets/karn/chasseuse.png) est détourée sur fond transparent, tournée vers la gauche de l’image, tresse relevée, cicatrice sur la joue gauche et écharpe bleue. Dans [le ravin](../../Waymark-Engine-main/assets/karn/ravin.png), le lacet sur la gauche rejoint le pin hors cadre. Le blessé et son compagnon restent à l’écart du duel. [Aperçu en combat](../../Apercus/Grimoire/lecture_i3_chasseuse.png).
+
+## Jour 5 · La garde de Brumeval
+
+Trois propositions intégrées au combat, en attente de validation artistique. Le [jeune garde](../../Waymark-Engine-main/assets/karn/garde_poste.png) représente les deux hommes de la patrouille. Marrek reste en retrait.
+
+- [Au poste](../../Waymark-Engine-main/assets/karn/poste_route.png), les deux bols restent près des marches. La cour donne accès aux écuries. [Aperçu en combat](../../Apercus/Grimoire/lecture_i3_garde_route.png).
+- [À la lisière](../../Waymark-Engine-main/assets/karn/poste_foret.png), les sapins masquent la manœuvre du second garde. [Aperçu en combat](../../Apercus/Grimoire/lecture_i3_garde_foret.png).
+
 ## Jour 3 · Deux planches proposées en jeu le 27 décembre 2026
 
 - [Ysilde et les fiches](../../Waymark-Engine-main/assets/karn/livre/ysilde.png) · [i2_lit](../../Apercus/Grimoire/lecture_i2_lit.png). Profil gauche, nez légèrement busqué, tempes argentées, longue tresse brune, robe bleu ardoise et tablier de toile. Le coude reste visible. Une partie du mur au pied du lit suffit. Ysilde retient une fiche pendant que le chasseur rattrape celle d’Anselme hors champ. Quatorze fiches récentes au total. Perrine n’a pas encore la sienne. L’ancien papier et la sacoche restent hors cadre.

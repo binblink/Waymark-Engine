@@ -196,7 +196,7 @@
       "text": "Deux hommes quittent le porche d’en face et vous emboîtent le pas. À la porte sud, vous vous arrêtez. Eux aussi.\n« Vous pouvez marcher à côté. À cette distance, vous allez finir par me monter sur les talons. »\nLe plus grand vous rejoint.\n« Monsieur de Mortemer voudrait qu’on arrive avant vous. Vous avez une idée de l’endroit où elle est passée ? »\n« C’est lui qui vous paie ? »\n« Il nous paie pour marcher. » Son camarade regarde du côté du gué.",
       "choices": [
         {
-          "text": "Mentir sur la route du sud.",
+          "text": "Les égarer.",
           "roll": {
             "dice": "1d20",
             "stat": "eloquence",
@@ -205,6 +205,81 @@
             "failure_next": "i2_mefiance"
           }
         },
+        {
+          "text": "Citer l’ordre.",
+          "condition": {
+            "var": "ordre_detention",
+            "op": "eq",
+            "value": 1
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "copie_signalee",
+              "value": 1
+            }
+          ],
+          "roll": {
+            "dice": "1d20",
+            "stat": "intelligence",
+            "difficulty": 15,
+            "bonuses": {
+              "Esprit analytique": 2,
+              "Nécessaire d’investigation": 2
+            },
+            "success_next": "i2_liste_doyen",
+            "failure_next": "i2_page_reclamee"
+          }
+        },
+        {
+          "text": "Acheter une heure pour 8 couronnes.",
+          "next": "i2_dessous_table",
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 8
+          },
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "text": "Combattre · dialogue possible",
+          "next": "i2_patrouille"
+        },
+        {
+          "text": "Les laisser prendre de l’avance.",
+          "next": "i2_avance_doyen"
+        }
+      ]
+    },
+    {
+      "id": "i2_liste_doyen",
+      "heading": "",
+      "text": "« Votre patron tient la liste des disparus. Il y en a un qu’il a fait mettre sous clé lui-même. J’ai recopié l’ordre. »\n« Et alors ? »\n« S’il vous arrive quelque chose là-haut, il écrira quoi ? »\nLe plus grand se tourne vers son compagnon.\n« On est sur une liste, nous ? »\nL’autre appelle un gamin et lui glisse une pièce.\n« Va dire au doyen que le chasseur a une copie de son ordre. Et qu’on attend sa réponse ici. »\nVous avez déjà traversé le gué quand vous les voyez enfin prendre le chemin des ruines.",
+      "choices": [
+        {
+          "text": "Rejoindre Ysilde.",
+          "next": "i2_retour_veyr",
+          "effects": [
+            {
+              "op": "set",
+              "var": "patrouille",
+              "value": "retard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2_page_reclamee",
+      "heading": "",
+      "text": "« Votre patron tient la liste des disparus. Il y en a un qu’il a fait mettre sous clé lui-même. J’ai recopié l’ordre. »\n« Et alors ? »\n« S’il vous arrive quelque chose là-haut, il écrira quoi ? »\n« Je lui poserai la question. »\nLe plus grand tend la main.\n« Cette copie, vous l’avez sur vous ? »\n« Vous me prenez pour un débutant ? »\nSon compagnon interpelle un garde à la porte.\n« Prévenez le doyen. Le chasseur a recopié son ordre. »",
+      "choices": [
         {
           "text": "Acheter une heure d’avance.",
           "next": "i2_dessous_table",
@@ -225,11 +300,29 @@
         {
           "text": "Leur barrer le passage.",
           "next": "i2_patrouille",
-          "hint": "Combat · les hommes du doyen sont deux"
+          "hint": "Dialogue possible · si vous perdez, ils prennent la copie"
         },
         {
           "text": "Les laisser prendre de l’avance.",
           "next": "i2_avance_doyen"
+        }
+      ]
+    },
+    {
+      "id": "i2_marcheurs",
+      "heading": "",
+      "text": "« Il vous paie pour marcher. Pas pour saigner. »\nLe grand baisse son arme. Son compagnon hésite, puis fait de même.\nLes deux hommes reprennent leur souffle au bord du chemin.\n« On est censés passer devant lui », dit le plus grand.\n« Eh bien vas-y. »\nVous les laissez se mettre d’accord. Depuis le gué, vous les apercevez enfin qui montent vers Karn. Ils ont perdu du temps. Pas la piste.",
+      "choices": [
+        {
+          "text": "Rejoindre Ysilde.",
+          "next": "i2_retour_veyr",
+          "effects": [
+            {
+              "op": "set",
+              "var": "patrouille",
+              "value": "retard"
+            }
+          ]
         }
       ]
     },
@@ -258,7 +351,7 @@
         {
           "text": "Leur barrer le passage.",
           "next": "i2_patrouille",
-          "hint": "Combat · les hommes du doyen sont deux"
+          "hint": "Combat · deux hommes · dialogue possible"
         },
         {
           "text": "Les laisser prendre de l’avance.",
@@ -347,14 +440,56 @@
       "id": "i2_revers",
       "heading": "",
       "text": [
-        "Vous vous réveillez dans le fossé de la route du sud. Quelqu’un a pris la peine de vous tirer du chemin.\nVous vérifiez vos affaires. Rien ne manque.",
+        "Vous vous réveillez dans le fossé de la route du sud. Quelqu’un a pris la peine de vous tirer du chemin.",
         {
           "condition": {
-            "var": "registre",
+            "var": "copie_saisie",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous vérifiez vos affaires. Rien ne manque."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "copie_saisie",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "Même le registre est là. On leur avait dit d’arriver les premiers. Pas de vous fouiller."
+        },
+        {
+          "condition": {
+            "var": "copie_saisie",
             "op": "eq",
             "value": 1
           },
-          "text": "Même le registre est là. On leur avait dit d’arriver les premiers. Pas de vous fouiller."
+          "text": "Il manque une page au carnet. Celle où vous aviez recopié l’ordre de Mortemer. Un garde passe la porte du village, un papier à la main."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "copie_saisie",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "Le registre, ils l’ont laissé. Ils savaient ce qu’ils cherchaient."
         },
         "Sur la hauteur, les deux hommes du doyen marchent déjà vers les ruines. Quand vous atteignez le gué, ils ont disparu derrière la crête."
       ],
@@ -385,8 +520,8 @@
         "enemy_portrait": "res://assets/karn/patrouilleur.png",
         "enemy_name": "Les hommes du doyen",
         "player_name": "{nom}",
-        "enemy_skill": 4,
-        "enemy_stamina": 20,
+        "enemy_skill": 5,
+        "enemy_stamina": 30,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -394,18 +529,49 @@
         "defeat_next": "i2_revers",
         "d20": {
           "enemy": {
-            "pv": 20,
+            "pv": 30,
             "force": 3,
-            "agilite": 4,
-            "armor": 1,
-            "weapon": 3
+            "agilite": 5,
+            "armor": 0,
+            "weapon": 6
           },
           "recovery": 5,
           "group": 2,
           "leader_portrait": true,
           "group_singular": "homme",
           "group_plural": "hommes",
-          "flee": "i2_avance_doyen"
+          "flee": "i2_avance_doyen",
+          "dialogue": {
+            "*": {
+              "Persuader": {
+                "dc": 12,
+                "next": "i2_marcheurs",
+                "success": "Le plus grand baisse son arme."
+              }
+            }
+          },
+          "defeat_effects": [
+            {
+              "op": "set",
+              "var": "ordre_detention",
+              "value": 0,
+              "condition": {
+                "var": "copie_signalee",
+                "op": "eq",
+                "value": 1
+              }
+            },
+            {
+              "op": "set",
+              "var": "copie_saisie",
+              "value": 1,
+              "condition": {
+                "var": "copie_signalee",
+                "op": "eq",
+                "value": 1
+              }
+            }
+          ]
         }
       }
     }

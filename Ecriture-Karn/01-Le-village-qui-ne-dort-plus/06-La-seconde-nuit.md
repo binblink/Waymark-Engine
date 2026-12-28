@@ -205,11 +205,11 @@ Vous refermez lentement le carnet.
 
 « Merde. »
 
-→ Deux points libres
+→ Le corps et l’esprit
 
-## Deux points libres
+## Le corps et l’esprit
 
-Fin du chapitre I. Le joueur répartit deux points sans dépasser dix par caractéristique. La validation consomme la nuit déjà payée et applique le repos sur les PV maximum mis à jour.
+Fin du chapitre I. Le joueur attribue un point physique et un point mental sans dépasser dix par caractéristique. La validation consomme la nuit déjà payée et applique le repos sur les PV maximum mis à jour.
 
 - Continuer. → Chapitre II · Le rond de bière
 

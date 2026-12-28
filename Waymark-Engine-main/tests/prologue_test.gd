@@ -28,7 +28,6 @@ func _ready() -> void:
 	story.session.preview = true
 	story.session.file_path = "user://test_prologue_%d.json" % Time.get_ticks_usec()
 	var build = load("res://scripts/modules/hunter_build.gd").new()
-	build.allocations[0][1] += build.remaining()
 	for route in 16:
 		if route:
 			layout._page_flip.enabled = false
@@ -90,6 +89,8 @@ func _ready() -> void:
 				progress.reset()
 				progress.adjust(2,1)
 				progress.adjust(4,1)
+				check(progress.remaining==1 and progress.additions[4]==0,"Un seul point mental")
+				progress.adjust(1,1)
 				progress.submit()
 				continue
 			if id == "i1_palier":
@@ -97,7 +98,7 @@ func _ready() -> void:
 				check(progress != null and progress.remaining == 2 and progress.accept.disabled, "Palier disponible")
 				progress.adjust(0,1)
 				progress.submit()
-				check(story.vars.force == 6 and not story.vars.has("palier"), "Pas de validation partielle")
+				check(story.vars.force == 7 and not story.vars.has("palier"), "Pas de validation partielle")
 				if route == 0:
 					story.session._save()
 					check(story.session._load_save(), "Reprise du palier")
@@ -107,12 +108,13 @@ func _ready() -> void:
 				progress.adjust(1,1)
 				progress.adjust(1,1)
 				progress.adjust(1,1)
-				check(progress.rows[1][3].disabled and progress.additions[1] == 2, "Plafond de dix")
+				check(progress.rows[1][3].disabled and progress.additions[1] == 1 and progress.rows[0][3].disabled, "Un seul point physique")
 				if route%2:
 					progress.adjust(1,-1)
 					progress.adjust(0,1)
+				progress.adjust(3,1)
 				progress.accept.pressed.emit()
-				check(story.vars.get("palier") == 1 and story.vars.pv_max == 38+3*(route%2), "PV et palier")
+				check(story.vars.get("palier") == 1 and story.vars.pv_max == 41+3*(route%2), "PV et palier")
 				continue
 			if id == "i1_carte":
 				if route == 9:
@@ -267,7 +269,7 @@ func _ready() -> void:
 					check(prose.contains("rallumez la bougie") and prose.contains("aucun souvenir"), "Lecture du carnet à la bougie")
 					check(spread._body.get_parsed_text().begins_with("Demain, dormir chez Ysilde."),"Billet entier à droite")
 					check(journal.contains("dormir chez Ysilde") and not story.vars.has("palier"), "Note avant le palier")
-					check(story.vars.pv == ([25,20][route%2] if route >= 14 else 38),"Premier repos")
+					check(story.vars.pv == ([27,22][route%2] if route >= 14 else 41),"Premier repos")
 				"i2_matin_trois":
 					choice = route%2
 					var sum := 0
@@ -556,6 +558,14 @@ func _ready() -> void:
 				spread._choices.get_child(choice).pressed.emit()
 				if not story._pending_roll.is_empty():
 					var trial = story.session.get_child(-1)
+					if id in ["i3_avis","i3_partage"]:
+						await trial.landed(1 if route%2 else 20)
+						trial.keep.pressed.emit()
+						continue
+					if id in ["i3_ordre","i3_ressemblance"]:
+						await trial.landed(20)
+						trial.keep.pressed.emit()
+						continue
 					if id in ["i1_pression","i1_passage"]:
 						await trial.landed(18 if gate in [1,3] and route != 9 else 2)
 						check(trial.keep.visible and trial.fate.visible,"Destin à la grille")

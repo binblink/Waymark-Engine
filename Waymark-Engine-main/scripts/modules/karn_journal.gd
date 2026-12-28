@@ -140,7 +140,9 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Chez Lise","text":malle[v.malle_lise]+("\n\nElle est partie chez sa sœur." if v.get("lise_partie",0) else "")})
 	if v.get("garcon_entendu",0):
 		result.append({"title":"Sous l’église","text":"Le fils de la couturière est vivant. Je l’ai entendu derrière la porte. Mortemer a signé l’ordre de l’enfermer."})
-	if v.get("ordre_detention",0):
+	if v.get("copie_saisie",0):
+		result.append({"title":"La page arrachée","text":"Les hommes du doyen ont emporté ma copie de l’ordre. Il me reste ma parole."})
+	elif v.get("ordre_detention",0):
 		result.append({"title":"Copié sous l’église","text":"Garder le garçon sous clé. Porter son nom au relevé des disparus.\n\nThéobald de Mortemer"})
 	if v.get("choix_garcon","") is String and not str(v.get("choix_garcon","")).is_empty():
 		var boy := {"libre":"Il est sorti. Il retrouvera sa mère ce soir.","promesse":"Je lui ai promis de chercher un autre moyen de faire taire les cloches.","voyage":"Il ira à Karn avec Aldren. Il s’est réservé le droit de refuser."}
@@ -187,7 +189,7 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 	if v.get("destination_confirmee",0):
 		result.append({"title":"Le dernier mot d’Éléonore","text":"Ysilde me l’a confirmé. Éléonore est partie à Karn dans l’espoir de ramener les appelés."})
 	if v.get("appel_colin",0):
-		result.append({"title":"Dix-septième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin. Et maintenant Colin.\n\nSa fille lui a fait une tresse de laine jaune. Il la porte au poignet."})
+		result.append({"title":"Dix-septième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin. Et maintenant Colin.\n\nSa fille lui a fait une tresse de laine jaune. Il la porte au poignet."+("\n\nSans oignons." if v.has("issue_marrek") else "")})
 	elif v.get("noms_copies",0)==6:
 		result.append({"title":"Du onzième au seizième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin.\n\nRetrouver Éléonore à Karn."})
 	return result

@@ -194,7 +194,10 @@
             "stat": "intelligence",
             "difficulty": 12,
             "success_next": "i2_emprunt",
-            "failure_next": "i2_somme"
+            "failure_next": "i2_somme",
+            "bonuses": {
+              "Esprit analytique": 2
+            }
           }
         },
         {

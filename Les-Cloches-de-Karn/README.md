@@ -10,7 +10,7 @@ Un chasseur de primes reçoit cinquante couronnes pour retrouver une jeune femme
 
 ### Repères
 
-**Retenu ensemble** — Le titre et le point de départ des Cloches de Karn, la fantasy sombre et mystérieuse des illustrations du grimoire, le chasseur de primes au nom personnalisable, le sarcasme et l’humour noir par touches. L’aventure vise 3 à 5 heures selon les détours, avec des combats, du marchandage aux dés et des solutions par le dialogue. La durée reste à chronométrer.
+**Retenu ensemble** — Le titre et le point de départ des Cloches de Karn, la fantasy sombre et mystérieuse des illustrations du grimoire, le chasseur de primes au nom personnalisable, le sarcasme et l’humour noir par touches. L’aventure vise 2 à 3 heures en ligne directe, 3 à 4 heures pour une première partie classique et 4 à 5 heures en exploration approfondie, avec des combats, du marchandage aux dés et des solutions par le dialogue. La durée reste à chronométrer.
 
 **Trame arrêtée** — Le passé du chasseur, les cinq appels vécus et le pari du clocher structurent désormais la trame principale. Les noms secondaires et les dialogues restent des propositions d’écriture. Voir [les huit décisions narratives](07-Atelier.md#révision-narrative) et [le calendrier](05-Chapitres.md#calendrier-de-travail).
 

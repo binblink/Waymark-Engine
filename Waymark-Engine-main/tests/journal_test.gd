@@ -14,7 +14,6 @@ func _ready() -> void:
 	var panel = game._combat_panel
 	var book = game._book
 	var build = load("res://scripts/modules/hunter_build.gd").new()
-	build.allocations[0][1] += build.remaining()
 	story.session.preview = true
 	story._on_created(build.character("Aloïs"))
 	story.vars.merge({"ennemi":"goblin","adversaire":"Gobelin","lieu":"cave"},true)

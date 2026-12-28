@@ -52,7 +52,7 @@ func play(path: String) -> void:
 			check(false,"Attendu "+target)
 			return
 		visited[target] = true
-		if target in ["i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i2_carte_quatre",prefix+"carte"]:
+		if target in ["i3_chasseuse","i3_garde_route","i3_garde_foret","i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i2_carte_quatre",prefix+"carte"]:
 			continue
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -71,6 +71,21 @@ func play(path: String) -> void:
 			check(spread._plate.visible and spread._plate.size.x==562,"Planche en pleine taille")
 		if target == "i2_offres":
 			check(page_text().contains("premier de la liste") == (story.vars.get("offres_reprises",0)==0),"Première offre uniquement")
+		if target == "i3_gants":
+			var late := bool(story.vars.get("passage_ecuries",0))
+			check(page_text().contains("C’est tout lui")==late and page_text().contains("trouver un appui")!=late,"Échec adapté à l’arrivée")
+			check(story._current_choices.size()==2 and not page_text().contains("index"),"Aucune seconde observation après échec")
+		if target == "i3_signalement":
+			check(page_text().contains("collé à l’écorce") and page_text().contains("Index"),"Signalement après réussite")
+		if target == "i3_index":
+			check(page_text().contains("remue l’index") and page_text().contains("Elle remonte le sentier"),"Preuve visible et départ de la chasseuse")
+		if target == "i3_attelle":
+			var assisted: bool = story.vars.get("preuve_ravin")=="gravure"
+			check(page_text().contains("La chasseuse serre")==assisted and page_text().contains("Vous passez la bande")!=assisted,"Qui termine l’attelle")
+		if target == "i3_breche":
+			var skipped: bool = story.vars.sort_ravin=="ignore"
+			check(page_text().contains("appelle encore")==skipped and page_text().contains("du pin")!=skipped,"Raccord après le ravin")
+			check(page_text().contains("votre poignet"),"La laine de Colin")
 		if target == "i2_doyen":
 			check(page_text().contains("De la lecture") == bool(story.vars.get("registre",0)),"Mortemer et le registre")
 		if target == "i2_mur_soir":
@@ -101,6 +116,14 @@ func _ready() -> void:
 	layout = game._book._layout
 	layout._page_flip.enabled = false
 	story.session.file_path = "user://detours_test_%d.json" % Time.get_ticks_usec()
+	if "--ravin" in OS.get_cmdline_user_args():
+		await ravin()
+		finish()
+		return
+	if "--marrek" in OS.get_cmdline_user_args():
+		await marrek()
+		finish()
+		return
 	if "--manoir" in OS.get_cmdline_user_args():
 		await manor()
 		finish()
@@ -220,6 +243,8 @@ func _ready() -> void:
 	await lise()
 	await day_four()
 	await manor()
+	await marrek()
+	await ravin()
 	finish()
 
 func finish() -> void:
@@ -429,8 +454,73 @@ func day_four() -> void:
 		check(story.vars.pv==story.vars.pv_max and story.vars.soins_ysilde_j4==1,"Soins du jour 4")
 		check(not layout._atlas.actions.has("i2_enclos"),"Pas de deuxième chasse")
 
+func persuade_manor(expected: String) -> void:
+	var arena = game._combat_panel.hunter
+	var duel = arena.duel
+	check(duel.available("Dialogue"),"Parole disponible")
+	var miss = duel.resolve("Persuader",1)
+	check(miss.replies == 1 and not duel.available("Persuader"),"Échec sans deuxième tentative")
+	duel.reset()
+	duel.resolve("Persuader",20)
+	check(duel.destination == expected,"Destination de persuasion")
+	arena.leave(duel.destination)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(layout._spread.continuation.is_empty(),"Dialogue sur une double page")
+
 func manor() -> void:
+	var checks := {
+		"i2_plateau":["agilite","Instinct"], "i2_rayons":["agilite","Instinct"],
+		"i2_empreinte":["perception","Instinct"], "i2_glissade":["perception","Instinct"],
+		"i2_registre":["intelligence","Esprit analytique"], "i2_huile":["eloquence","Marchandage"],
+		"i2_hommes":["intelligence","Esprit analytique"]
+	}
+	for id in checks:
+		var found := false
+		for option in StoryLoader.get_scene(id).choices:
+			var roll: Dictionary = option.get("roll",{})
+			if roll.get("stat") == checks[id][0]:
+				found = roll.get("bonuses",{}).get(checks[id][1]) == 2
+		check(found,"Bonus de talent "+id)
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i2_grilles
+	for direct in [true,false]:
+		reset()
+		await play("livraison rayons surpris/1 " + ("garde_veyr" if direct else "sommation/1 garde_veyr"))
+		await persuade_manor("i2_expulsion")
+		check(page_text().contains("tablier")==direct and not story.vars.get("registre",0),"Épouse et expulsion")
+		await play("doyen")
+	for outcome in ["liste","defaite","accord","sans_livre","silence"]:
+		reset()
+		story.vars.ordre_detention = 1
+		story.vars.talent = "Esprit analytique"
+		story.vars.intelligence = 7
+		story.vars.accessoire = "Nécessaire d’investigation"
+		await play("livraison rayons " + ("surpris/1 sortie_vide/20" if outcome=="sans_livre" else "vol_veyr/20") + " doyen ordre_ecrit hommes")
+		if outcome == "liste":
+			await play("liste_doyen/4 retour_veyr")
+		else:
+			if outcome != "silence":
+				await play("page_reclamee/3")
+				check(not page_text().contains("\\n"),"Retours à la ligne du dialogue")
+			await play("patrouille")
+			if outcome=="accord":
+				await persuade_manor("i2_marcheurs")
+			else:
+				await resolve_manor("défaite",2)
+			await play("retour_veyr")
+		var seized: bool = outcome in ["defaite","sans_livre"]
+		check(bool(story.vars.get("copie_signalee",0)) == (outcome!="silence"),"Révélation de la copie")
+		check(bool(story.vars.get("ordre_detention",0)) != seized and bool(story.vars.get("copie_saisie",0)) == seized,"Sort de la copie")
+		check(bool(story.vars.get("registre",0)) == (outcome!="sans_livre"),"Sort du registre")
+		story.session._save()
+		reset()
+		check(story.session._load_save() and bool(story.vars.get("ordre_detention",0)) != seized,"Reprise de la preuve")
+		story._play_scene("i3_ordre")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		check(page_text().contains("la page que ses hommes") == seized,"Saisie connue de Marrek")
+		check(page_text().contains("copié un ordre") == (outcome in ["liste","accord"]),"Copie recherchée")
+		check(layout._spread.continuation.is_empty(),"Ordre sur une double page")
 	for via in ["confiance","preuve","negociation","persuasion","intimidation","sans"]:
 		reset()
 		story.vars.grille_ouverte = int(via=="preuve")
@@ -529,3 +619,130 @@ func resolve_manor(action: String, count: int) -> void:
 		arena.end_duel()
 		story.select_choice(0)
 	await get_tree().process_frame
+
+func marrek() -> void:
+	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_tresse
+	for road in ["route","foret"]:
+		for route in ["preuve","colin","confidence","parole","capture","victoire","reddition","depot","depot_echec"]:
+			reset()
+			story.vars.merge({"chemin_karn":road,"aide_colin":int(route=="colin"),"confidence_marrek":int(route=="confidence"),
+				"ordre_detention":int(route=="preuve"),"copie_saisie":int(route=="capture"),"copie_signalee":int(route in ["preuve","capture"]),
+				"perception":7 if route=="victoire" else 5,"agilite":5,"registre":1,"fiole_ysilde":1,"boite_musique":1},true)
+			await play("ordre")
+			check(story._current_choices.size()==(3 if route=="preuve" else 2),"Preuve disponible uniquement si conservée")
+			var outcome := "combat"
+			match route:
+				"preuve":
+					await play("refus_public ravin")
+					outcome = "refus"
+				"colin","confidence":
+					await play("delai")
+					check(page_text().contains("rapport hier") == (route=="colin"),"Rapport du gué signé la veille")
+					await play("ravin")
+					check(page_text().contains("oignons"),"Colin au ravin")
+					outcome = "delai"
+				"parole":
+					await play("retrait/20 ravin")
+					outcome = "retrait"
+				_:
+					var failed: bool = route in ["capture","depot_echec"]
+					await play("arrestation/1/0" if failed else "arrestation/0/1")
+					check(page_text().contains("trier mes ordres")==failed,"Refus uniquement après échec")
+					check(page_text().contains("Il se tourne vers ses hommes")==failed,"Geste de Marrek uniquement après échec")
+					if route.begins_with("depot"):
+						var before: int = story.vars.pv
+						await play("ecuries")
+						check(story.vars.pv==before and page_text().contains("mordre") and not page_text().contains("connaissance"),"Arrestation volontaire sans blessure")
+						check(page_text().contains("souche") == (road=="foret"),"Remise de l’épée au bon endroit")
+						await play("ravin")
+						outcome = "arrestation"
+					else:
+						await play("garde_"+road)
+						var arena = game._combat_panel.hunter
+						var duel = arena.duel
+						check(duel.opening == (road=="foret" and route!="victoire"),"Initiative de la garde")
+						if route=="reddition":
+							duel.foe.pv = 6
+							duel.resolve("Reddition",20)
+							arena.leave(duel.destination)
+						else:
+							if route=="victoire": duel.foe.pv = 0
+							else: story.vars.pv = 0
+							arena.end_duel()
+							story.select_choice(0)
+						await get_tree().process_frame
+						await get_tree().process_frame
+						check(layout._spread.continuation.is_empty(),"Sortie du combat")
+						if route=="capture":
+							check(story.vars.pv==5 and page_text().contains("loquet"),"Évasion par les écuries")
+						await play("ravin")
+			check(story.vars.get("issue_marrek")==outcome and story.vars.registre and story.vars.boite_musique and story.vars.fiole_ysilde,"Issue et effets conservés")
+			check(bool(story.vars.get("passage_ecuries",0)) == (route in ["capture","depot","depot_echec"]),"Retard au ravin uniquement après passage par les écuries")
+			check(story.vars.noms_copies==7,"Sept noms au ravin")
+
+func ravin() -> void:
+	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_ravin
+	var paths := {
+		"gants/1 partage gravure/4 verification attelle":"sauve",
+		"gants/1 partage parole_ravin/20 attelle":"sauve",
+		"gants/1 partage liens delier attelle":"sauve",
+		"gants/1":"ignore",
+		"partage gravure/4 verification attelle":"sauve",
+		"partage ressemblance/3 parole_ravin/20 attelle":"sauve",
+		"partage ressemblance/1 refus_ravin/1 captif":"livre",
+		"partage refus_ravin/1 liens delier attelle":"sauve",
+		"partage liens captif":"livre",
+		"partage liens delier attelle":"sauve",
+		"partage chasseuse":"victoire",
+		"partage refus_ravin/1 chasseuse":"defaite",
+		"partage ressemblance/1 chasseuse":"fuite"
+	}
+	for late in [0,1]:
+		reset()
+		story.vars.merge({"passage_ecuries":late,"perception":7,"talent":"Instinct"},true)
+		await play("avis")
+		var observation: Dictionary = story._current_choices[0]
+		check(observation.text==("Examiner l’avis." if late else "Observer ses mains."),"Indice caché avant le jet")
+		var success := "signalement/9" if late else "doigts/6"
+		await play(success+" partage index attelle breche")
+		check(story.vars.sort_ravin=="sauve","Réussite au seuil avec Instinct")
+		reset()
+		story.vars.merge({"passage_ecuries":late,"perception":7,"talent":"Instinct"},true)
+		await play("avis gants/8 breche" if late else "avis gants/5 breche")
+		for path in paths:
+			reset()
+			story.vars.passage_ecuries = late
+			story.vars.merge({"intelligence":7,"talent":"Esprit analytique","accessoire":"Nécessaire d’investigation"},true)
+			var money: int = story.vars.couronnes
+			await play("avis")
+			check(story._current_choices.size()==3,"Une seule observation au ravin")
+			await play(path)
+			var outcome: String = paths[path]
+			if path.ends_with("chasseuse"):
+				if story.get_current_scene_id()!="i3_chasseuse": return
+				var arena = game._combat_panel.hunter
+				var duel = arena.duel
+				if outcome=="fuite":
+					duel.resolve("Fuite",20)
+					arena.leave(duel.destination)
+				else:
+					if outcome=="victoire": duel.foe.pv = 0
+					else: story.vars.pv = 0
+					arena.end_duel()
+					story.select_choice(0)
+				await get_tree().process_frame
+				await get_tree().process_frame
+				check(layout._spread.continuation.is_empty(),"Sortie du duel du ravin")
+				if outcome=="victoire":
+					await play("attelle")
+					outcome = "sauve"
+				if outcome=="defaite": check(story.vars.pv==5,"Défaite non mortelle")
+			await play("breche")
+			check(story.vars.get("sort_ravin")==outcome and story.vars.couronnes==money,"Issue du ravin sans prime")
+			if late and path=="partage liens captif":
+				story.session._save()
+				story.vars.clear()
+				check(story.session._load_save() and story.vars.passage_ecuries and story.vars.sort_ravin=="livre","Reprise au rempart")
+	reset()
+	await play("breche")
+	check(story.vars.sort_ravin=="ignore","Détour facultatif")

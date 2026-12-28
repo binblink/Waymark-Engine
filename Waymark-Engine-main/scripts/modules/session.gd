@@ -231,6 +231,24 @@ func return_to_choice() -> void:
 		story.restore(checkpoint.duplicate(true))
 
 
+# Independent of the manual, automatic and ending-choice snapshots.
+func unlock_path() -> String:
+	return file_path.get_basename() + "_profiles.cfg"
+
+func has_custom_profile() -> bool:
+	var config := ConfigFile.new()
+	return config.load(unlock_path()) == OK and config.get_value("profiles","custom",false) == true
+
+func record_completion(ending: Dictionary) -> void:
+	if preview or not options.get("character_creation",false) or not ending.get("complete_adventure",false):
+		return
+	if ending.get("type","") in ["death","chapter"] or has_custom_profile():
+		return
+	var config := ConfigFile.new()
+	config.set_value("profiles","custom",true)
+	if config.save(unlock_path()) != OK:
+		push_error("Impossible d’enregistrer le déblocage du profil libre.")
+
 func enter(scene: Dictionary) -> void:
 	reading = not scene.has("combat") and not scene.has("end")
 	if sheet:

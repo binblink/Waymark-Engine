@@ -163,7 +163,7 @@ La dernière marche est haute. Pour la descendre, ils vont devoir soulever la ma
 - « Posez ça doucement. Je tiens à vos doigts. » → force 12 · réussite, Le seuil · échec, Les couteaux
 - Tirer la malle quand ils la soulèvent. → agilite 12 · réussite, Le seuil · échec, La bourse
 - Appeler la garde. → La bourse
-- Dégainer. → Les pillards
+- Dégainer · dialogue possible → Les pillards
 - M’écarter. → Brumeval, jour 3
 
 ## Les couteaux
@@ -179,7 +179,7 @@ Un couteau apparaît. Puis un deuxième.
 Vous entendez un volet claquer derrière vous. Les gardes sont à l’autre bout de la place, à portée de voix.
 
 - Appeler la garde. → La bourse
-- Dégainer. → Les pillards
+- Dégainer · dialogue possible → Les pillards
 - Les laisser reprendre la malle. → Brumeval, jour 3
 
 ## Le seuil

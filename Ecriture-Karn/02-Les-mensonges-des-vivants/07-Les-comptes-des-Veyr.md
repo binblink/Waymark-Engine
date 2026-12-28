@@ -70,7 +70,7 @@ La porte de la cour est encore ouverte.
 
 - Le suivre chez Gaspard. → Le couvercle
 - Négocier ma sortie. → eloquence 12 · réussite, Le seuil · échec, La dernière sommation
-- Forcer le passage. (Combat · sortir sans le livre ou être arrêté) → Le garde des Veyr
+- Forcer le passage. (Combat · dialogue possible · fuite sans le livre) → Le garde des Veyr
 
 ## La dernière sommation
 
@@ -85,7 +85,7 @@ Il désigne la fenêtre d’en face. Une femme en tablier vous regarde, les bras
 « Elle m’a envoyé vous chercher. »
 
 - Me rendre. → Le couvercle
-- Dégainer. (Combat · sortir sans le livre ou être arrêté) → Le garde des Veyr
+- Dégainer. (Combat · dialogue possible · fuite sans le livre) → Le garde des Veyr
 
 ## Le seuil
 
@@ -102,6 +102,30 @@ Quand vous passez enfin la porte de la cour, il vérifie sous votre manteau.
 Il n’y a rien.
 
 - Quitter le domaine. → Les mêmes égards
+
+## À la porte
+
+*epouse_vue = 0*
+
+Le garde jette un coup d’œil à la fenêtre d’en face. Une femme en tablier vous regarde, les bras croisés.
+
+« C’est ma femme, dit-il. Si je vous laisse filer, je vais en entendre parler. »
+
+*epouse_vue = 1*
+
+« Votre femme regarde toujours ? »
+
+« Oui. »
+
+« Alors mettez-moi dehors. Fort. »
+
+Vous rengainez tous les deux. Il vous empoigne par le col, vous fait traverser la cour et vous pousse dans la rue.
+
+« Et qu’on vous revoie plus ! »
+
+Il vous époussette l’épaule avant de refermer la porte.
+
+- Longer le mur du jardin. → Les mêmes égards
 
 ## Sous la table
 
@@ -143,6 +167,7 @@ Deux mains vous aident à vous relever. Le garde vous conduit jusqu’au salon.
 
 *Combat.*
 
+- Persuader → À la porte
 - Victoire → Sous la table
 - Fuite → Dans la cour
 - Défaite → Le tapis

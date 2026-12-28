@@ -3,7 +3,15 @@ extends RefCounted
 const STATS := ["Force", "Agilité", "Intelligence", "Éloquence", "Perception"]
 const KEYS := ["force", "agilite", "intelligence", "eloquence", "perception"]
 const PROFILES := ["Le Vétéran", "Le Bretteur", "Le Traqueur", "Le Diplomate", "L’Investigateur", "Profil libre"]
-const BASE := [[6,3,2,2,4], [4,6,2,3,2], [3,4,2,2,6], [2,2,4,6,3], [2,2,6,3,4], [1,1,1,1,1]]
+const BASE := [[7,4,3,3,5], [5,7,3,4,3], [4,5,3,3,7], [3,3,5,7,4], [3,3,7,4,5], [1,1,1,1,1]]
+const STYLES := [
+	"Vous encaissez, puis vous frappez fort.",
+	"Vous esquivez et vous rendez le coup.",
+	"Vous repérez les pièges et vous voyez venir les coups.",
+	"Vous parlez avant de frapper. Parfois pendant.",
+	"Vous cherchez la faille. L’épée, c’est après.",
+	"Choisissez vos points forts, votre talent et votre équipement."
+]
 const TALENTS := ["Endurci", "Riposte", "Instinct", "Marchandage", "Esprit analytique"]
 const EFFECTS := [
 	"Vous encaissez moins de dégâts.",
@@ -18,8 +26,8 @@ const KITS := [
 	["Épée", "Nécessaire d’investigation"]
 ]
 const MEMORIES := [
-	"À la dernière charge, vous avez tenu le pont jusqu’à la nuit. Le capitaine a eu la médaille. Vous avez gardé le pont.",
-	"Votre maître disait que la première touche décidait du duel. Il a changé d’avis le jour où vous avez esquivé la sienne.",
+	"À la dernière charge, vous avez tenu le pont jusqu’à la nuit. Le capitaine a eu la médaille. Vous avez gardé le pont.",
+	"Votre maître disait que la première touche décidait du duel. Il a changé d’avis le jour où vous avez esquivé la sienne.",
 	"Le déserteur avait effacé ses traces dans la neige. Son chien, lui, était ravi de vous montrer le chemin.",
 	"Une fois, vous avez négocié la reddition d’une garnison autour d’un pichet de vin. On vous doit encore le prix du pichet.",
 	"Le prévôt avait un témoin, un mobile et une confession. Vous aviez une lettre datée du lendemain du meurtre.",
@@ -38,6 +46,8 @@ func remaining() -> int:
 	return left
 
 func change(stat: int, delta: int) -> void:
+	if index != CUSTOM:
+		return
 	var target := int(allocations[index][stat]) + delta
 	if target >= BASE[index][stat] and target <= 8 and delta <= remaining():
 		allocations[index][stat] = target

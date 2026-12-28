@@ -6,6 +6,9 @@ var build := Build.new()
 var hunter := LineEdit.new()
 var title: Label
 var memory: Label
+var custom_unlocked := false
+var reset_button: Button
+var style: Label
 var balance: Label
 var talent: Label
 var effect: Label
@@ -21,7 +24,10 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color",RED)
 	button(260,521,48,"‹",turn.bind(-1))
 	button(682,521,48,"›",turn.bind(1))
-	memory = label(276,573,438,135,25)
+	style = label(267,560,456,63,22)
+	style.add_theme_color_override("font_color",RED)
+	style.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	memory = label(267,628,456,90,22)
 	memory.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label(865,102,460,35,22,"L E S   C L O C H E S   D E   K A R N").add_theme_color_override("font_color",RED)
 	hunter.placeholder_text = "Nom du chasseur"
@@ -57,14 +63,14 @@ func _ready() -> void:
 		var glyph := "‹" if delta < 0 else "›"
 		selectors.append(button(x,497,45,glyph,cycle.bind(delta,true)))
 		selectors.append(button(x,583,45,glyph,cycle.bind(delta,false)))
-	button(875,663,147,"Réinitialiser",reset)
+	reset_button = button(875,663,147,"Réinitialiser",reset)
 	sign_button = button(1039,663,273,"Signer le contrat",submit,true)
 	refresh()
 
 
 func turn(delta: int) -> void:
 	pages.flip(func():
-		build.index = posmod(build.index+delta,Build.PROFILES.size())
+		build.index = posmod(build.index+delta,Build.PROFILES.size() if custom_unlocked else Build.CUSTOM)
 		refresh())
 
 func adjust(i: int, delta: int) -> void:
@@ -90,13 +96,19 @@ func refresh() -> void:
 	art.set_shader_parameter("landscape_region",Vector4((p%3)/3.0,floorf(p/3.0)*0.5,1.0/3,0.5))
 	title.text = Build.PROFILES[p]
 	memory.text = Build.MEMORIES[p]
+	style.text = Build.STYLES[p]
+	var custom := p == Build.CUSTOM
+	reset_button.visible = custom
+	sign_button.position.x = 1039 if custom else 958
 	var left := build.remaining()
-	balance.text = "%d point%s à répartir    ·    %d PV" % [left,"s" if left > 1 else "",build.health()]
+	balance.text = "%d point%s à répartir    ·    %d PV" % [left,"s" if left > 1 else "",build.health()] if custom else "%d points de vie" % build.health()
 	for i in rows.size():
 		var row: Array = rows[i]
 		var score: int = build.allocations[p][i]
 		for j in 8:
 			row[0][j].color = (INK if j < Build.BASE[p][i] else RED) if j < score else Color("51291335")
+		row[1].visible = custom
+		row[3].visible = custom
 		row[1].disabled = score == Build.BASE[p][i]
 		row[2].text = str(score)
 		row[3].disabled = left == 0 or score == 8
@@ -110,5 +122,5 @@ func refresh() -> void:
 
 func submit() -> void:
 	var data := build.character(hunter.text)
-	if not data.is_empty():
+	if not data.is_empty() and (build.index != Build.CUSTOM or custom_unlocked):
 		completed.emit(data)

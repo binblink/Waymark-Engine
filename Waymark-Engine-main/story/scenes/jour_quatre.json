@@ -345,7 +345,10 @@
             "stat": "eloquence",
             "difficulty": 9,
             "success_next": "i2_double_paie",
-            "failure_next": "i2_prix_ferme"
+            "failure_next": "i2_prix_ferme",
+            "bonuses": {
+              "Marchandage": 2
+            }
           }
         },
         {
@@ -677,7 +680,10 @@
                 "var": "repere_aubin",
                 "value": 1
               }
-            ]
+            ],
+            "bonuses": {
+              "Instinct": 2
+            }
           },
           "condition": {
             "var": "piste_ratee",
@@ -804,7 +810,10 @@
                 "var": "repere_aubin",
                 "value": 1
               }
-            ]
+            ],
+            "bonuses": {
+              "Instinct": 2
+            }
           },
           "condition": {
             "var": "piste_ratee",

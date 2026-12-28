@@ -9,28 +9,50 @@
 3. Conserver les valeurs actuelles pour la première version jouable. Tester en priorité les profils qui arrivent au Sonneur sans la fiole et les enchaînements de combats sans repos.
 4. Conserver le prix des potions et le soin quotidien d’Ysilde. Faire apparaître les occasions d’achat avant le départ vers Karn, où elle ne pourra plus soigner le chasseur.
 
-## Jour 4 · Du manoir à la porte sud
+## Du péage à la garde de Brumeval
 
-La difficulté dépend de la situation et des ressources que le joueur a gardées. Le garde des Veyr a 15 PV et 3 en Agilité. À égalité, le chasseur agit en premier. Les deux hommes du doyen partagent 20 PV, ont 4 en Agilité et jouent une seule fois par tour. Le chasseur conserve ses blessures entre les deux rencontres. Il peut boire une potion depuis sa fiche. Même après un mensonge raté, il peut laisser passer les hommes ou les payer s’il lui reste huit couronnes.
+La difficulté est fixe. Une rencontre dangereuse pour le Diplomate doit laisser une autre voie compréhensible avant de dégainer. La défaite a des conséquences dans le récit. Conserver les différences entre profils et vérifier les combats à la suite, avec les PV réellement restants. Aucun taux de réussite uniforme à atteindre.
 
-Le marchand demande six couronnes pour l’original, mais montrer seulement une partie du reçu lui coûte peu (Éloquence 9). Dégager le registre à temps reste une épreuve moyenne (Agilité 12). Gaspard hésite à confier un livre qui peut ruiner les siens. Le convaincre en évoquant l’accès du clerc demande 12 en Éloquence au total. L’intimider chez lui demande 15 en Force au total. Les voies par la preuve, la confiance et le contrat restent ouvertes selon le parcours.
+### Adversaires jouables
 
-Depuis le dossier du projet, lancer `godot --headless --path . --script res://tests/day_four_balance.gd`. Les valeurs viennent des scènes jouables. Chaque colonne mesure les victoires sur 3 000 essais à pleine santé au départ, en attaque normale, équipement initial. Un point par caractéristique à la création puis deux en Perception à la fin du chapitre I. Le script teste aussi une répartition sans renfort physique.
+Chaque groupe partage ses PV et agit une seule fois par tour. Tous ont 3 en Force. Au péage et chez Lise, les hommes ont la même arme et la même Agilité. Les loups gardent leurs valeurs initiales.
 
-| Profil | Garde seul | Patrouille seule | Les deux sans soin | Les deux avec une potion entre eux | Loups puis les deux sans soin |
-|---|---:|---:|---:|---:|---:|
-| Vétéran | 100 % | 100 % | 99,8 % | 100 % | 98,9 % |
-| Bretteur | 100 % | 99,8 % | 99,1 % | 99,8 % | 92,4 % |
-| Traqueur | 97,4 % | 88,4 % | 63,6 % | 83,9 % | 32,8 % |
-| Diplomate et Investigateur | 89,6 % | 57,2 % | 23,5 % | 45,9 % | 3,0 % |
+| Rencontre | PV | Arme | Agilité | Armure | Vétéran | Bretteur | Traqueur | Diplomate et Investigateur |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Péage | 33 | 5 | 5 | 0 | 93,0 % | 89,7 % | 40,1 % | 12,5 % |
+| Pillards | 26 | 5 | 5 | 0 | 98,9 / 98,3 % | 97,4 / 97,9 % | 70,4 / 69,0 % | 28,4 / 34,0 % |
+| Loups | 19 | 3 | 4 | 0 | 100 / 100 % | 99,9 / 99,7 % | 97,2 / 97,4 % | 81,5 / 88,7 % |
+| Garde | 20 | 4 | 3 | 1 | 100 / 100 % | 99,5 / 99,6 % | 95,7 / 91,0 % | 84,6 / 74,7 % |
+| Patrouille | 30 | 6 | 5 | 0 | 90,0 / 95,4 % | 94,3 / 90,9 % | 58,4 / 45,0 % | 17,7 / 16,6 % |
+| Gardes de Marrek au poste | 28 | 5 | 5 | 1 | 96,5 / 98,8 / 99,1 % | 98,5 / 96,5 / 96,8 % | 76,3 / 76,7 / 62,3 % | 36,6 / 32,2 / 40,6 % |
+| Gardes de Marrek en forêt | 28 | 5 | 5 | 1 | 96,5 / 97,3 / 97,5 % | 95,9 / 93,1 / 93,1 % | 76,3 / 76,7 / 62,3 % | 36,6 / 32,2 / 29,3 % |
+| Chasseuse du ravin | 28 | 6 | 6 | 1 | 87,4 / 89,6 / 95,5 % | 93,5 / 88,7 / 90,9 % | 46,0 / 58,6 / 42,9 % | 21,3 / 17,4 / 14,5 % |
 
-Les taux sont arrondis. Le soin complet d’Ysilde après les loups permet de repartir à pleine santé. Une défaite contre le garde mène à Gaspard et une défaite contre la patrouille laisse de l’avance au doyen. Le récit continue dans les deux cas.
+Depuis le dossier du projet, lancer `godot --headless --path . --script res://tests/day_four_balance.gd`. Godot lit les scènes jouables. Chaque valeur mesure 3 000 essais à pleine santé au départ, en attaque normale, équipement initial. Le péage se joue avec les 22 points fixes. Après le chapitre I, les deux valeurs correspondent respectivement à **Force puis Agilité** comme choix physique. Dans les deux cas, le point mental va en Éloquence. Les valeurs sont arrondies.
+
+Pour Marrek et la chasseuse, après deux chapitres, lire **Force deux fois / une de chaque / Agilité deux fois**. Les deux points mentaux vont en Éloquence. Au poste, l’Agilité départage les adversaires. En forêt, le chasseur agit en premier à partir de 6 en Perception. Le Traqueur a déjà 7. Investir en Perception peut donc modifier les résultats des autres profils. Pour isoler ces essais, ajouter `-- --jour5` à la commande.
+
+Même après un échec en Éloquence, poser son épée permet de poursuivre sans perte de PV. Les taux ci-dessus mesurent uniquement les victoires à l’épée.
+
+### Jour 4 · Enchaînements réussis
+
+| Profil | Garde puis patrouille | Avec une potion entre eux | Avec persuasion sans soin | Loups puis les deux sans soin ni parole |
+|---|---:|---:|---:|---:|
+| Vétéran | 82,5 / 91,4 % | 89,4 / 95,2 % | 91,9 / 95,3 % | 74,1 / 86,7 % |
+| Bretteur | 85,3 / 79,9 % | 93,2 / 89,8 % | 95,4 / 93,8 % | 78,1 / 65,1 % |
+| Traqueur | 33,7 / 22,2 % | 51,8 / 37,2 % | 76,0 / 70,9 % | 16,3 / 11,1 % |
+| Diplomate | 5,7 / 3,3 % | 12,9 / 9,3 % | 81,8 / 79,9 % | 0,9 / 0,8 % |
+| Investigateur | 5,7 / 3,3 % | 12,9 / 9,3 % | 64,3 / 61,3 % | 0,9 / 0,8 % |
+
+La colonne avec persuasion mesure une tentative au premier tour du joueur dans chaque rencontre, suivie d’attaques normales si le jet échoue. Une trêve compte comme une réussite. Elle permet de quitter les archives sans le livre. Les autres colonnes ne comptent que les victoires à l’épée. Une capture ou un revers laisse la partie continuer. Le soin d’Ysilde après les loups permet de repartir à pleine santé.
+
+Le reçu est facile à négocier (Éloquence 9), l’infiltration requiert Agilité 12 et l’intimidation de Gaspard chez lui demande Force 15. Une observation précise, une preuve ou une bonne réplique doit aussi pouvoir changer l’issue d’une rencontre. Ne pas répéter le même argument après un échec.
 
 ## Simulation de 60 000 duels
 
 Godot 4.7.1, avec le créateur de personnage et le résolveur D20 du projet. Depuis le répertoire contenant project.godot, lancer `godot --headless --path . --script tests/karn_balance.gd`. Les lignes séparées par des points-virgules correspondent au CSV. Les lignes précédées d’un dièse résument les épreuves hors combat.
 
-Chaque spécialisation investit un point libre dans chacune des cinq caractéristiques. Le profil libre, volontairement optimisé pour le duel, prend 8 en Force et en Agilité, 2 ailleurs, le nécessaire du Vétéran et Riposte. Tous partent à pleine santé avec 22 points de caractéristiques, avant progression.
+Chaque spécialisation utilise ses 22 points fixes. Le profil libre, réservé aux parties après une fin complète et volontairement optimisé pour le duel, prend 8 en Force et en Agilité, 2 ailleurs, le nécessaire du Vétéran et Riposte. Tous partent à pleine santé avec 22 points de caractéristiques, avant progression.
 
 Le groupe témoin de trois ennemis partage 30 PV et une seule action. Force 3, arme 3, Agilité 4, armure 1 ou 4, initiative ordinaire, 35 % de frappes puissantes. Ces adversaires servent de référence pour les essais. Aucun ennemi du récit n’a été modifié.
 
@@ -53,16 +75,17 @@ Pour chaque profil et chaque armure, chaque stratégie est rejouée avec les mê
 
 **Profil libre.** Son score cumule répartition, arme, armure et talent. Avant de restreindre le choix de talent, comparer des personnages de mêmes caractéristiques, puis vérifier ce que coûte la spécialisation martiale en enquête. Les profils diplomatiques n’utilisent ici aucun de leurs moyens de terminer un affrontement par la parole.
 
-## Les 14 épreuves des détours
+## Les 16 épreuves des détours
 
-Pour chaque profil, le test énumère les 20 faces de chaque jet proposé dans la [répartition des approches](12-Quetes-annexes.md#répartition-des-approches). L’aperçu du reçu est facile au seuil de 9. Les 11 épreuves moyennes ont un seuil de 12. Les deux difficiles concernent la Perception et l’Éloquence dans le ravin, au seuil de 15. Aucun bonus circonstanciel, preuve, point de destin ou progression.
+Pour chaque profil, le test énumère les 20 faces de chaque jet proposé dans la [répartition des approches](12-Quetes-annexes.md#répartition-des-approches). L’aperçu du reçu est facile au seuil de 9. Les 11 épreuves moyennes ont un seuil de 12. Les trois difficiles concernent la Perception, l’Intelligence et l’Éloquence dans le ravin, au seuil de 15. Après les écuries, examiner l’avis (Perception 18) remplace l’observation des mains. Le tableau compte les deux variantes séparément, sans bonus, preuve, point de destin ni progression.
 
-| Profil | Couples épreuve et face réussis sur 280 |
+| Profil | Couples épreuve et face réussis sur 320 |
 |---|---:|
-| Vétéran, Bretteur, Traqueur | 186 chacun |
-| Diplomate | 184 |
-| Investigateur | 182 |
-| Libre optimisé | 187 |
+| Vétéran et Investigateur | 203 chacun |
+| Bretteur | 201 |
+| Traqueur | 205 |
+| Diplomate | 202 |
+| Libre optimisé | 200 |
 
 Ces nombres évaluent la répartition des options. Plusieurs sont exclusives. En partie, observer quelles solutions le joueur repère et choisit. Donner au Traqueur l’occasion d’utiliser Instinct sur les pistes et à l’Investigateur celle d’utiliser Esprit analytique sur les comptes. Une preuve déjà obtenue reste suffisante.
 
@@ -84,4 +107,4 @@ Au combat, la potion est consommée dans 942 duels sur 1 000 par le Diplomate co
 
 ## Première séance de jeu à chronométrer
 
-Relever le temps passé au jour 2, le premier combat rencontré et les choix payants refusés faute d’argent. Essayer un parcours direct, un diplomatique et un exploratoire. Pour chaque rencontre, noter les actions, le résultat, les PV avant et après, les potions et les options pacifiques repérées. Viser quatre à sept actions pour un combat ordinaire, puis examiner les valeurs extrêmes par profil. La durée de 3 à 5 heures reste une hypothèse.
+Relever le temps passé au jour 2, le premier combat rencontré et les choix payants refusés faute d’argent. Essayer un parcours direct, un diplomatique et un exploratoire. Pour chaque rencontre, noter les actions, le résultat, les PV avant et après, les potions et les options pacifiques repérées. Viser quatre à sept actions pour un combat ordinaire, puis examiner les valeurs extrêmes par profil. Durées à vérifier en partie complète, de 2 à 3 heures en ligne directe, 3 à 4 heures pour une première partie classique et 4 à 5 heures en exploration approfondie.

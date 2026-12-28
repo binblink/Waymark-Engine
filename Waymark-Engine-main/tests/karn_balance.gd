@@ -7,7 +7,7 @@ const Check = preload("res://scenes/book/hunter_check.gd")
 # Alternative paths in quest order, not a series of mandatory rolls.
 const CHECKS := [["perception",12],["force",12],["eloquence",12],["intelligence",12],
 	["intelligence",12],["agilite",12],["force",12],["agilite",12],["force",12],
-	["perception",12],["agilite",12],["eloquence",9],["perception",15],["eloquence",15]]
+	["perception",12],["agilite",12],["eloquence",9],["perception",15],["perception",18],["intelligence",15],["eloquence",15]]
 const RUNS := 1000
 const POLICIES := ["Attaque", "Puissante", "Garde", "Esquive", "Potion"]
 
@@ -20,9 +20,6 @@ func _initialize() -> void:
 			build.allocations[profile] = [8,8,2,2,2]
 			build.custom_talent = 1
 			build.custom_kit = 0
-		else:
-			for stat in 5:
-				build.change(stat,1)
 		assert(build.remaining() == 0)
 		var hero := build.character("Test")
 		var successes := 0
@@ -30,6 +27,7 @@ func _initialize() -> void:
 			for face in range(1,21):
 				successes += int(Check.succeeds(face,hero[check[0]],check[1]))
 		print("# %s : %d / %d" % [hero.profil,successes,CHECKS.size()*20])
+		if "--checks" in OS.get_cmdline_user_args(): continue
 		for armor in [1,4]:
 			var rules := {"group":3,"enemy":{"pv":30,"force":3,"weapon":3,"agilite":4,"armor":armor}}
 			for policy in POLICIES:

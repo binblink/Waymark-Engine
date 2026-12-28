@@ -4,7 +4,9 @@
 
 Le [découpage scène par scène](14-Decoupage.md) précise les transitions, les indices accessibles selon le parcours et les coupures de chapitre. Les textes de fin ci-dessous servent de référence pour la rédaction.
 
-## Première partie visée · 3 à 5 heures selon les détours
+## Durée visée
+
+Prévoir 2 à 3 heures en ligne directe, 3 à 4 heures pour une première partie classique et 4 à 5 heures en exploration approfondie.
 
 Le tableau conserve la première estimation de la trame principale seule (2 h 20). Les durées seront réévaluées après l’écriture des scènes complémentaires.
 

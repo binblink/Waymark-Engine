@@ -221,7 +221,1059 @@
       "id": "i3_ordre",
       "heading": "",
       "text": [
-        "Marrek se tourne vers ses hommes.\n« Vous avez entendu ? »\nDeux gardes acquiescent. Le plus jeune fait un pas pour vous laisser passer.\n« Restez où vous êtes », dit le capitaine.\nIl vous tend un second papier. Celui-ci porte la signature de Mortemer.\nArrêter le chasseur de primes. Saisir tous les documents en sa possession. Intercepter Éléonore Veyr à son retour.\nTout accès à Karn est interdit à la garde. Risque de contagion.\n« Et vous avez reçu ça quand ? » demandez-vous.\n« Ce matin. »\n« Et qui va le chercher si vous m’arrêtez ? »"
+        "Marrek se tourne vers ses hommes.\n« Vous avez entendu ? »\nDeux gardes acquiescent. Le plus jeune fait un pas pour vous laisser passer.\n« Restez où vous êtes », dit le capitaine.\nIl vous tend un second papier. Celui-ci porte la signature de Mortemer.\nArrêter le chasseur de primes. Saisir tous les documents en sa possession. Intercepter Éléonore Veyr à son retour.\nTout accès à Karn est interdit à la garde. Risque de contagion.\n« Et vous avez reçu ça quand ? » demandez-vous.\n« Ce matin. »",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "copie_signalee",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "copie_saisie",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "« Ses hommes lui ont fait passer un mot hier soir, ajoute Marrek. Il paraît que vous avez copié un ordre du conseil. Il y tient beaucoup. »"
+        },
+        {
+          "condition": {
+            "var": "copie_saisie",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Le doyen a déjà la page que ses hommes vous ont prise, ajoute Marrek. Il veut le reste. »"
+        },
+        "« Et qui va chercher Colin si vous m’arrêtez ? »"
+      ],
+      "choices": [
+        {
+          "text": "Montrer la copie à ses hommes.",
+          "next": "i3_refus_public",
+          "condition": {
+            "var": "ordre_detention",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Demander une demi-heure.",
+          "next": "i3_delai",
+          "condition": {
+            "or": [
+              {
+                "var": "aide_colin",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "confidence_marrek",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "Défendre ma cause.",
+          "condition": {
+            "and": [
+              {
+                "var": "aide_colin",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "confidence_marrek",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "roll": {
+            "dice": "1d20",
+            "stat": "eloquence",
+            "difficulty": 12,
+            "success_next": "i3_retrait",
+            "failure_next": "i3_arrestation",
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "refus_marrek",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "Forcer le passage.",
+          "next": "i3_arrestation",
+          "hint": "Combat non mortel · reddition possible"
+        }
+      ]
+    },
+    {
+      "id": "i3_refus_public",
+      "heading": "",
+      "text": "Vous ouvrez le carnet à la page copiée sous l’église.\n« Lisez ça tout haut, capitaine. »\nMarrek passe le carnet au plus jeune.\n« Garder le garçon sous clé. Porter son nom au relevé des disparus. »\nLe garde s’arrête.\n« La signature aussi », dit Marrek.\n« Théobald de Mortemer. »\nVous montrez la feuille de service.\n« Deux noms. Deux bols. Demain, si le doyen vous dit que Colin n’a jamais été de la garde, vous signez ? »\nLe jeune garde vous rend le carnet. Marrek plie l’ordre d’arrestation et le glisse dans sa poche.\n« Vous êtes témoins tous les deux. J’ai reçu cet ordre et je refuse de l’exécuter. »\n« Qu’est-ce qu’on dit au doyen ? » demande le jeune.\n« Mot pour mot ce que je viens de dire. »",
+      "choices": [
+        {
+          "text": "Prendre le sentier du ravin.",
+          "next": "i3_ravin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_marrek",
+              "value": "refus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_delai",
+      "heading": "",
+      "text": [
+        "« Laissez-moi une demi-heure, capitaine. »\nIl regarde de nouveau le nom de Colin.",
+        {
+          "condition": {
+            "var": "aide_colin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« La nuit du gué, j’aurais pu le laisser se débrouiller tout seul. »\n« J’ai signé le rapport hier, dit Marrek. Votre nom, j’ai pas eu besoin de le lire deux fois. »"
+        },
+        {
+          "condition": {
+            "var": "aide_colin",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Vous m’avez demandé ce qu’ils étaient devenus, les gens derrière la porte que je gardais. »\n« Vous m’avez dit que vous en saviez rien. »\n« Vous voulez faire la même réponse à sa fille ? »"
+        },
+        "Le capitaine déplie l’ordre. Il l’éloigne un peu pour mieux voir.\n« Vous avez une demi-heure. »\n« Et après ? »\n« Après, j’aurai terminé de lire mes ordres. »"
+      ],
+      "choices": [
+        {
+          "text": "Prendre le sentier du ravin.",
+          "next": "i3_ravin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_marrek",
+              "value": "delai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_retrait",
+      "heading": "",
+      "text": "« Vous avez deux hommes, capitaine. Vous les envoyez à Karn ? »\n« C’est interdit. Vous venez de le lire. »\n« Moi, je suis pas de la garde. »\nMarrek relit la dernière ligne.\n« On va commencer les recherches au village, dit-il à ses hommes. Les granges, les remises, les puits. Par deux. »\nLe plus jeune vous désigne du menton.\n« Et lui ? »\n« Il connaît le chemin. »",
+      "choices": [
+        {
+          "text": "Prendre le sentier du ravin.",
+          "next": "i3_ravin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_marrek",
+              "value": "retrait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_arrestation",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "refus_marrek",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« J’ai perdu un homme cette nuit, dit Marrek. C’est pas le jour pour trier mes ordres. »\nIl se tourne vers ses hommes."
+        },
+        "« Prenez-lui son arme, ordonne le capitaine. Je le veux vivant. »",
+        {
+          "condition": {
+            "var": "chemin_karn",
+            "op": "eq",
+            "value": "route"
+          },
+          "text": "Marrek repose son bol. Les deux gardes descendent les marches. Le plus jeune manque de renverser la soupe de Colin.\n« Attention ! » crie le capitaine.\nLe garde regarde le bol. Puis il vous regarde.\n« C’est pour moi qu’il disait ça, vous croyez ? »"
+        },
+        {
+          "condition": {
+            "var": "chemin_karn",
+            "op": "eq",
+            "value": "foret"
+          },
+          "text": "Marrek ramène son cheval sur le bas-côté. Le plus jeune garde avance seul. Son camarade a disparu derrière les sapins.\n« Posez votre épée sur la souche. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "chemin_karn",
+                "op": "eq",
+                "value": "foret"
+              },
+              {
+                "var": "perception",
+                "op": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "text": "Une branche se redresse à votre droite. L’autre garde essaie de vous prendre à revers. Vous pivotez avant qu’il sorte du bois."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Dégainer.",
+          "next": "i3_garde_route",
+          "condition": {
+            "var": "chemin_karn",
+            "op": "eq",
+            "value": "route"
+          },
+          "hint": "Combat non mortel · reddition possible",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_marrek",
+              "value": "combat"
+            }
+          ]
+        },
+        {
+          "text": "Dégainer.",
+          "next": "i3_garde_foret",
+          "condition": {
+            "var": "chemin_karn",
+            "op": "eq",
+            "value": "foret"
+          },
+          "hint": "Combat non mortel · reddition possible",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_marrek",
+              "value": "combat"
+            }
+          ]
+        },
+        {
+          "text": "Poser mon épée.",
+          "next": "i3_ecuries",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_marrek",
+              "value": "arrestation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_garde_route",
+      "combat": {
+        "background": "res://assets/karn/poste_route.png",
+        "player_portrait": "res://assets/karn/chasseur_duel.png",
+        "enemy_portrait": "res://assets/karn/garde_poste.png",
+        "enemy_name": "La garde de Brumeval",
+        "player_name": "{nom}",
+        "enemy_skill": 5,
+        "enemy_stamina": 28,
+        "player_skill_var": "agilite",
+        "player_stamina_var": "pv",
+        "player_luck_var": "destin",
+        "victory_next": "i3_passage_force",
+        "defeat_next": "i3_ecuries",
+        "d20": {
+          "enemy": {
+            "pv": 28,
+            "force": 3,
+            "agilite": 5,
+            "armor": 1,
+            "weapon": 5
+          },
+          "group": 2,
+          "leader_portrait": true,
+          "group_singular": "garde",
+          "group_plural": "gardes",
+          "recovery": 5,
+          "dialogue": {
+            "*": {
+              "Reddition": {
+                "dc": 9,
+                "next": "i3_treve",
+                "success": "Le dernier garde baisse son arme."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "i3_garde_foret",
+      "combat": {
+        "background": "res://assets/karn/poste_foret.png",
+        "player_portrait": "res://assets/karn/chasseur_duel.png",
+        "enemy_portrait": "res://assets/karn/garde_poste.png",
+        "enemy_name": "La garde de Brumeval",
+        "player_name": "{nom}",
+        "enemy_skill": 5,
+        "enemy_stamina": 28,
+        "player_skill_var": "agilite",
+        "player_stamina_var": "pv",
+        "player_luck_var": "destin",
+        "victory_next": "i3_passage_force",
+        "defeat_next": "i3_ecuries",
+        "d20": {
+          "enemy": {
+            "pv": 28,
+            "force": 3,
+            "agilite": 5,
+            "armor": 1,
+            "weapon": 5
+          },
+          "group": 2,
+          "leader_portrait": true,
+          "group_singular": "garde",
+          "group_plural": "gardes",
+          "recovery": 5,
+          "initiative": "ambush",
+          "detection": 6,
+          "dialogue": {
+            "*": {
+              "Reddition": {
+                "dc": 9,
+                "next": "i3_treve",
+                "success": "Le dernier garde baisse son arme."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "i3_passage_force",
+      "heading": "",
+      "text": "Le plus jeune est assis par terre, les deux mains sur le nez. Son camarade cherche son épée. Vous avez le pied dessus.\nMarrek s’approche. Vous levez votre lame.\n« Écartez-vous », dit-il.\nIl passe devant vous et s’accroupit près du blessé.\n« Lâche ton nez. Fais voir. »\nVous reculez de quelques pas. Personne ne vous suit.",
+      "choices": [
+        {
+          "text": "Prendre le sentier du ravin.",
+          "next": "i3_ravin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_marrek",
+              "value": "combat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_treve",
+      "heading": "",
+      "text": "« Vous croyez qu’il va vous payer une pension, le doyen ? »\nLe dernier garde baisse sa lame.\n« Pour ça, faudrait déjà qu’il nous paie la solde. »\nIl aide son camarade à se relever.\n« On lui dit qu’on l’a perdu, capitaine ? »\nMarrek vous regarde rengainer.\n« Attendez au moins qu’il soit parti. »",
+      "choices": [
+        {
+          "text": "Prendre le sentier du ravin.",
+          "next": "i3_ravin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_marrek",
+              "value": "combat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_ecuries",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "issue_marrek",
+                "op": "eq",
+                "value": "arrestation"
+              },
+              {
+                "var": "chemin_karn",
+                "op": "eq",
+                "value": "route"
+              }
+            ]
+          },
+          "text": "Vous tendez votre épée au plus jeune. Il la prend à deux mains, comme si elle allait mordre."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "issue_marrek",
+                "op": "eq",
+                "value": "arrestation"
+              },
+              {
+                "var": "chemin_karn",
+                "op": "eq",
+                "value": "foret"
+              }
+            ]
+          },
+          "text": "Vous posez votre épée sur la souche. Le plus jeune la ramasse à deux mains, comme si elle allait mordre.\nVous redescendez au village entre les deux gardes."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "issue_marrek",
+                "op": "eq",
+                "value": "combat"
+              },
+              {
+                "var": "chemin_karn",
+                "op": "eq",
+                "value": "foret"
+              }
+            ]
+          },
+          "text": "Vous reprenez connaissance en travers de la selle de Marrek. Jusqu’au village, vous avez tout le loisir de compter les cailloux de l’ancienne route."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "issue_marrek",
+                "op": "eq",
+                "value": "combat"
+              },
+              {
+                "var": "chemin_karn",
+                "op": "eq",
+                "value": "route"
+              }
+            ]
+          },
+          "text": "Quand vous rouvrez les yeux, les marches du poste sont à hauteur de votre nez."
+        },
+        "Au poste, on vous assied sur un banc. Vos affaires s’entassent à côté de vous.\nUn homme du conseil arrive en courant.\n« Le doyen le veut sous l’église. Tout de suite. »\n« Il vous a donné un ordre écrit ? » demande Marrek.\n« Je viens de vous le donner. »\n« J’ai dû mal voir. Venez, on va lui en demander un. »\nIl fait sortir les deux gardes avec le messager. Marrek soulève le loquet de la porte qui donne sur la cour. Il vous regarde une seconde, puis il rejoint les autres.\nVous attendez que leurs pas s’éloignent. Vous reprenez vos affaires et sortez par les écuries."
+      ],
+      "choices": [
+        {
+          "text": "Prendre le sentier du ravin.",
+          "next": "i3_ravin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "passage_ecuries",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_ravin",
+      "heading": "",
+      "text": "Au bord du sentier, une empreinte de pied nu se découpe dans la boue. Une autre la recouvre à moitié.\nVous ouvrez le carnet à la dernière ligne. Sous le nom de Colin, vous ajoutez deux mots.\nSans oignons.\nPlus bas, quelqu’un appelle à l’aide.",
+      "choices": [
+        {
+          "text": "Regarder en contrebas.",
+          "next": "i3_avis"
+        },
+        {
+          "text": "Suivre les empreintes.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "ignore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_avis",
+      "heading": "",
+      "text": [
+        "« Hé ! Là-haut ! Vous pouvez descendre ? »\nUn homme assis dans les cailloux, juste en dessous de vous, vous fait de grands signes. Sa jambe droite part de travers. Un autre, à genoux, lui cale deux bouts de bois le long du mollet.\nUne femme à l’écharpe bleue tient la pointe de son épée sous le menton du second.",
+        "« Elle veut l’emmener ! crie le blessé. J’aimerais bien qu’il finisse ! »\nAu départ du lacet, un vieil avis de recherche pend à un pin. Vingt couronnes pour un déserteur. Le nez cassé, la barbe en pointe. Vous levez les yeux du portrait.\nÀ cette distance, vous auriez aussi tiré votre épée.",
+        {
+          "condition": {
+            "var": "passage_ecuries",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Le barbu a déjà remis ses gants. Une bande de toile pend de l’attelle."
+        },
+        {
+          "condition": {
+            "var": "passage_ecuries",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Le barbu a les mains nues. Il tend le bras vers ses gants."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Examiner l’avis.",
+          "condition": {
+            "var": "passage_ecuries",
+            "op": "eq",
+            "value": 1
+          },
+          "roll": {
+            "dice": "1d20",
+            "stat": "perception",
+            "difficulty": 18,
+            "bonuses": {
+              "Instinct": 2
+            },
+            "success_next": "i3_signalement",
+            "failure_next": "i3_gants"
+          }
+        },
+        {
+          "text": "Observer ses mains.",
+          "condition": {
+            "var": "passage_ecuries",
+            "op": "eq",
+            "value": 0
+          },
+          "roll": {
+            "dice": "1d20",
+            "stat": "perception",
+            "difficulty": 15,
+            "bonuses": {
+              "Instinct": 2
+            },
+            "success_next": "i3_doigts",
+            "failure_next": "i3_gants"
+          }
+        },
+        {
+          "text": "Descendre.",
+          "next": "i3_partage",
+          "effects": [
+            {
+              "op": "set",
+              "var": "preuve_ravin",
+              "value": "aucune"
+            }
+          ]
+        },
+        {
+          "text": "Poursuivre vers Karn.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "ignore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_signalement",
+      "heading": "",
+      "text": "Un coin est resté collé à l’écorce. Vous le dépliez du bout de l’ongle.\nSigne particulier. Index de la main droite perdu au siège de Valcreux.\nEn bas, la femme vous a repéré.\n« Si vous cherchez le prix, c’est écrit en gros ! »",
+      "choices": [
+        {
+          "text": "Descendre.",
+          "next": "i3_partage",
+          "effects": [
+            {
+              "op": "set",
+              "var": "preuve_ravin",
+              "value": "avis"
+            }
+          ]
+        },
+        {
+          "text": "Poursuivre vers Karn.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "ignore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_doigts",
+      "heading": "",
+      "text": "Le blessé agrippe la manche de son compagnon. Le barbu lui desserre les doigts un à un. Vous voyez très bien sa main droite.\nCinq doigts. Un bout de toile rouge autour de l’index.\nIl enfile ses gants.\nLe vent soulève le bas de l’affiche. Sous le portrait, une ligne vous saute aux yeux.\nIl manque au déserteur l’index droit.",
+      "choices": [
+        {
+          "text": "Descendre.",
+          "next": "i3_partage",
+          "effects": [
+            {
+              "op": "set",
+              "var": "preuve_ravin",
+              "value": "main"
+            }
+          ]
+        },
+        {
+          "text": "Poursuivre vers Karn.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "ignore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_gants",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "passage_ecuries",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Le temps de trouver un appui pour vous pencher, il a remis ses gants.\n« Vous attendez qu’elle le perce ? » crie le blessé."
+        },
+        {
+          "condition": {
+            "var": "passage_ecuries",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Le nez cassé, la barbe en pointe, vingt couronnes. Vous regardez le barbu. C’est tout lui."
+        },
+        "Le blessé essaie de se relever. Les deux bouts de bois glissent dans le gravier.\n« Laissez-moi au moins lui attacher ça », dit le barbu.\nLa pointe de l’épée le suit quand il se baisse."
+      ],
+      "choices": [
+        {
+          "text": "Descendre.",
+          "next": "i3_partage",
+          "effects": [
+            {
+              "op": "set",
+              "var": "preuve_ravin",
+              "value": "aucune"
+            }
+          ]
+        },
+        {
+          "text": "Poursuivre vers Karn.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "ignore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_partage",
+      "heading": "",
+      "text": "Vous descendez les lacets. Le blessé vous tend le bout de la bande.\n« Tenez ça. Là, sans tirer. »\nVous voilà à genoux dans le gravier.\n« Vous êtes du métier ? » demande la femme.\n« Pour les jambes, non. »\nElle sort de sa poche un portrait découpé. Le même que sur le pin.\n« Pour lui. Aidez-moi à lui lier les mains et on partage. Dix couronnes chacun, dès que le bailli aura vérifié que c’est le bon. »\nLe barbu regarde la lame sous son menton.\n« On pourrait peut-être vérifier ici ? »",
+      "choices": [
+        {
+          "text": "Lui demander d’enlever son gant droit.",
+          "next": "i3_index",
+          "condition": {
+            "var": "preuve_ravin",
+            "op": "eq",
+            "value": "avis"
+          }
+        },
+        {
+          "text": "Signaler le bandage à l’index droit.",
+          "next": "i3_index",
+          "condition": {
+            "var": "preuve_ravin",
+            "op": "eq",
+            "value": "main"
+          }
+        },
+        {
+          "text": "Examiner le portrait découpé.",
+          "condition": {
+            "var": "preuve_ravin",
+            "op": "eq",
+            "value": "aucune"
+          },
+          "roll": {
+            "dice": "1d20",
+            "stat": "intelligence",
+            "difficulty": 15,
+            "bonuses": {
+              "Esprit analytique": 2,
+              "Nécessaire d’investigation": 2
+            },
+            "success_next": "i3_gravure",
+            "failure_next": "i3_ressemblance"
+          }
+        },
+        {
+          "text": "La convaincre de le laisser partir.",
+          "condition": {
+            "var": "preuve_ravin",
+            "op": "eq",
+            "value": "aucune"
+          },
+          "roll": {
+            "dice": "1d20",
+            "stat": "eloquence",
+            "difficulty": 15,
+            "success_next": "i3_parole_ravin",
+            "failure_next": "i3_refus_ravin"
+          }
+        },
+        {
+          "text": "M’interposer, l’épée à la main.",
+          "next": "i3_chasseuse",
+          "hint": "Combat · fuite possible"
+        },
+        {
+          "text": "Accepter le marché.",
+          "next": "i3_liens"
+        }
+      ]
+    },
+    {
+      "id": "i3_index",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "preuve_ravin",
+            "op": "eq",
+            "value": "avis"
+          },
+          "text": "« Enlevez votre gant droit, dites-vous au barbu. »"
+        },
+        {
+          "condition": {
+            "var": "preuve_ravin",
+            "op": "eq",
+            "value": "main"
+          },
+          "text": "« Vous avez un bandage à l’index droit, dites-vous au barbu. Montrez-lui. »"
+        },
+        "Il retire le gant avec les dents et remue l’index.\n« Votre déserteur a perdu l’index droit, dites-vous. C’est marqué au bas de l’avis. Le bas de votre avis, vous en avez fait quoi ? »\nLa chasseuse retourne le portrait.\nElle regarde la garde de son épée. Une bande de papier dépasse sous la lanière de cuir.\n« La poignée avait du jeu. »\nElle rengaine.\n« Vingt couronnes. J’en avais déjà dépensé la moitié. »\nElle remonte le sentier."
+      ],
+      "choices": [
+        {
+          "text": "Tenir la bande.",
+          "next": "i3_attelle"
+        }
+      ]
+    },
+    {
+      "id": "i3_gravure",
+      "heading": "",
+      "text": "Une ligne blanche part du col et remonte jusqu’à l’oreille. Vous l’avez déjà vue.\n« Vous avez d’autres avis sur vous ? »\nLa chasseuse en tire deux de sa poche. Vous posez les trois portraits sur votre genou.\n« Un incendiaire, un déserteur et un voleur de cochons. Ils ont tous la même cicatrice ? »\nElle se penche.\n« C’est le bois de l’imprimeur qui est fendu, dites-vous. Il se sert de la même tête pour les trois. »\n« Et moi qui le suis depuis deux jours. »\nElle baisse son épée.",
+      "choices": [
+        {
+          "text": "Vérifier le signalement sur le pin.",
+          "next": "i3_verification"
+        }
+      ]
+    },
+    {
+      "id": "i3_verification",
+      "heading": "",
+      "text": "Vous remontez jusqu’au pin et décrochez l’avis. Quand vous revenez, la chasseuse a pris votre place au bout de la bande.\nVous lisez le signalement tout haut. Le déserteur a perdu l’index droit.\nLe barbu enlève son gant et lui montre le sien.\n« Bon, dit-elle. Vous me dites quand je dois serrer ? »",
+      "choices": [
+        {
+          "text": "Aider à finir l’attelle.",
+          "next": "i3_attelle",
+          "effects": [
+            {
+              "op": "set",
+              "var": "preuve_ravin",
+              "value": "gravure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_ressemblance",
+      "heading": "",
+      "text": "Vous inclinez le portrait. Le barbu penche la tête du même côté.\n« Alors ? » demande la chasseuse.\nVous aimeriez bien pouvoir lui dire qu’elle se trompe.\n« C’est le nez, hein ? dit le barbu. J’aurais dû le faire remettre en place. »",
+      "choices": [
+        {
+          "text": "La convaincre de le laisser partir.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "eloquence",
+            "difficulty": 15,
+            "success_next": "i3_parole_ravin",
+            "failure_next": "i3_refus_ravin"
+          }
+        },
+        {
+          "text": "M’interposer, l’épée à la main.",
+          "next": "i3_chasseuse",
+          "hint": "Combat · fuite possible"
+        },
+        {
+          "text": "Accepter le marché.",
+          "next": "i3_liens"
+        }
+      ]
+    },
+    {
+      "id": "i3_parole_ravin",
+      "heading": "",
+      "text": "« Vous le livrez au bailli, dites-vous. Moi, je vous suis avec son ami. »\n« Pourquoi ? »\n« Pour qu’il explique au bailli dans quel état vous l’avez laissé. »\nLe blessé se soulève sur les coudes.\n« J’ai vu son visage, si ça peut aider. »\nLa chasseuse range son portrait et rengaine.\n« Gardez les vingt couronnes. »\nElle remonte le sentier.",
+      "choices": [
+        {
+          "text": "Aider le barbu.",
+          "next": "i3_attelle"
+        }
+      ]
+    },
+    {
+      "id": "i3_refus_ravin",
+      "heading": "",
+      "text": "« Si vous emmenez cet homme, dites-vous, vous laissez un blessé au fond d’un ravin. »\n« Je le laisse avec vous. »\nLa chasseuse détache une corde de sa ceinture.\nLe blessé vous attrape le poignet.\n« Dites-moi que vous savez faire une attelle. »",
+      "choices": [
+        {
+          "text": "M’interposer, l’épée à la main.",
+          "next": "i3_chasseuse",
+          "hint": "Combat · fuite possible"
+        },
+        {
+          "text": "Accepter le marché.",
+          "next": "i3_liens"
+        },
+        {
+          "text": "La laisser l’emmener.",
+          "next": "i3_captif"
+        }
+      ]
+    },
+    {
+      "id": "i3_liens",
+      "heading": "",
+      "text": "Vous lâchez la bande, prenez la corde que vous tend la chasseuse et faites le tour des poignets du barbu.\n« Pas si serré, dit-il. J’ai déjà assez mal au doigt. »\nVous desserrez la corde et lui retirez le gant droit. Il a les cinq doigts. Une bande de toile rouge entoure l’index.\n« Vous avez gardé le signalement ? » demandez-vous à la chasseuse.\n« Attendez. »\nElle défait la lanière autour de la poignée de son épée et déplie un bout de papier.\n« Index droit manquant. »\nElle regarde la main que vous tenez.\n« C’est au bailli de trancher. »\n« Quoi, exactement ? » demande le barbu.",
+      "choices": [
+        {
+          "text": "Défaire les liens.",
+          "next": "i3_delier"
+        },
+        {
+          "text": "La laisser partir avec lui.",
+          "next": "i3_captif"
+        }
+      ]
+    },
+    {
+      "id": "i3_delier",
+      "heading": "",
+      "text": "Vous défaites le nœud. La chasseuse ouvre la bouche. Vous lui mettez le bout de papier dans la main.\n« Allez-y. Montrez ça au bailli. »\nElle ramasse sa corde et s’en va.\nVous tendez la main au barbu. Il se relève tout seul.",
+      "choices": [
+        {
+          "text": "Ramasser la bande.",
+          "next": "i3_attelle",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lie_ravin",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_chasseuse",
+      "combat": {
+        "background": "res://assets/karn/ravin.png",
+        "player_portrait": "res://assets/karn/chasseur_duel.png",
+        "enemy_portrait": "res://assets/karn/chasseuse.png",
+        "enemy_name": "La chasseuse de primes",
+        "player_name": "{nom}",
+        "enemy_skill": 6,
+        "enemy_stamina": 28,
+        "player_skill_var": "agilite",
+        "player_stamina_var": "pv",
+        "player_luck_var": "destin",
+        "victory_next": "i3_desarmee",
+        "defeat_next": "i3_revers_ravin",
+        "d20": {
+          "enemy": {
+            "pv": 28,
+            "force": 3,
+            "agilite": 6,
+            "armor": 1,
+            "weapon": 6
+          },
+          "recovery": 5,
+          "flee": "i3_fuite_ravin"
+        }
+      }
+    },
+    {
+      "id": "i3_desarmee",
+      "heading": "",
+      "text": "L’épée de la chasseuse tombe dans le gravier. Le blessé pose son bon pied dessus.\n« Vous voulez bien lever le pied ? » demande-t-elle.\n« Quand j’aurai deux jambes. »\nElle s’assied sur une pierre pour attendre.",
+      "choices": [
+        {
+          "text": "Aider à finir l’attelle.",
+          "next": "i3_attelle"
+        }
+      ]
+    },
+    {
+      "id": "i3_attelle",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "lie_ravin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Je peux faire quelque chose ? » demandez-vous.\n« Les nœuds, ça a l’air d’aller. »"
+        },
+        {
+          "condition": {
+            "var": "preuve_ravin",
+            "op": "eq",
+            "value": "gravure"
+          },
+          "text": "Le barbu ajuste les deux morceaux de bois. La chasseuse serre quand il le lui dit. Le blessé la fait recommencer deux fois.\n« Ça ira ? » demande-t-elle.\nIl hoche la tête. Elle repart."
+        },
+        {
+          "condition": {
+            "var": "preuve_ravin",
+            "op": "neq",
+            "value": "gravure"
+          },
+          "text": "Le barbu ajuste les deux morceaux de bois. Vous passez la bande dessous et il termine l’attelle."
+        },
+        "Vous passez un bras du blessé autour de votre cou. Le barbu le soutient de l’autre côté. Il fait trois pas sur une jambe, suspendu à vos épaules.\n« On va y arriver », dit le barbu.\nAu premier tournant, le blessé s’arrête.\n« Vous l’avez entendue, vous ? »\n« Qui ? » demandez-vous.\n« Ma jambe. Je crois qu’elle est pas d’accord. »\nVous les aidez à remonter jusqu’au sentier."
+      ],
+      "choices": [
+        {
+          "text": "Reprendre la piste.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "sauve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_captif",
+      "heading": "",
+      "text": "La chasseuse pousse son prisonnier devant elle. Au premier tournant, le blessé appelle son compagnon.\n« Reste assis ! lui crie le barbu. Je reviens ! »\nVous terminez l’attelle comme vous pouvez. Le temps de hisser le blessé jusqu’au pin, le sentier est vide.\n« Il a dit qu’il revenait », vous dit le blessé.\nVous lui taillez une béquille dans une branche basse.",
+      "choices": [
+        {
+          "text": "Reprendre la piste.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "livre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_revers_ravin",
+      "heading": "",
+      "text": "Quelqu’un vous pince le lobe de l’oreille.\n« Vous aussi, je vais devoir vous laisser là ? »\nLe blessé a rampé jusqu’à vous. Plus haut, la chasseuse entraîne le barbu, les mains liées. Le blessé l’appelle.\nSa voix lui revient de l’autre côté du ravin.\nVous vous redressez. À vous deux, vous arrivez à fixer l’attelle et à remonter jusqu’au sentier.",
+      "choices": [
+        {
+          "text": "Reprendre la piste.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "defaite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_fuite_ravin",
+      "heading": "",
+      "text": "Vous remontez le lacet en courant. La chasseuse ne vous suit pas.\nÀ mi-pente, vous vous retournez. Elle a déjà passé la corde aux poignets du barbu. Le blessé appelle son compagnon.\nVous les laissez passer et redescendez aider le blessé à remonter.",
+      "choices": [
+        {
+          "text": "Reprendre la piste.",
+          "next": "i3_breche",
+          "effects": [
+            {
+              "op": "set",
+              "var": "sort_ravin",
+              "value": "fuite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_breche",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "sort_ravin",
+            "op": "eq",
+            "value": "ignore"
+          },
+          "text": "Vous suivez les traces de pieds nus. Derrière vous, l’homme appelle encore deux fois."
+        },
+        {
+          "condition": {
+            "var": "sort_ravin",
+            "op": "neq",
+            "value": "ignore"
+          },
+          "text": "Vous retrouvez les traces de pieds nus de l’autre côté du pin."
+        },
+        "Au bout du sentier, entre deux sapins, vous apercevez les grandes portes de Karn. Des hommes attendent sur le parvis.\nAucune empreinte ne va jusqu’à eux.\nVous suivez la piste au ras du rempart. Derrière un éboulis, un pan de mur a cédé. Il faut se mettre de côté pour passer.\nSur une pierre, à hauteur de votre poignet, un fil de laine jaune reste accroché.\nVous revoyez le pouce de Marrek sur la feuille de service.\nDeux noms pour la relève de ce matin."
       ],
       "choices": [
         {

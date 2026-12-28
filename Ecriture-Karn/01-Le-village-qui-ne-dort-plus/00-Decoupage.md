@@ -138,7 +138,7 @@ Perrine rentre de tournée. Elle dessert la cabane d’Ysilde et connaît le che
 
 **À ne pas jouer.** Après le souper, Perrine révèle la protection de la cabane. Le chasseur écrit lui-même la note et monte se coucher. L’appel 15 emporte Perrine. Seuls cet échange et le geste d’écrire lui échappent.
 
-Reprendre [le réveil existant](../../Les-Cloches-de-Karn/09-Refuge.md#le-réveil) sans dé, nouvelle voix ni explication. Il reconnaît son écriture. Réserver le rappel de la promesse du verre au matin. Le dernier mot du passage ferme le chapitre. Attendre que le joueur tourne la page avant de lui attribuer les deux points libres du palier. Le total passe à 24.
+Reprendre [le réveil existant](../../Les-Cloches-de-Karn/09-Refuge.md#le-réveil) sans dé, nouvelle voix ni explication. Il reconnaît son écriture. Réserver le rappel de la promesse du verre au matin. Le dernier mot du passage ferme le chapitre. Attendre que le joueur tourne la page avant de lui attribuer un point physique et un point mental. Le total passe à 24.
 
 **Chapitre II, matin du jour 3.** La chope sur la sacoche, le couvert et le prénom que Berthe conserve alors que le visage lui manque. Examiner le courrier laisse encore le choix de prendre ou de laisser la sacoche. Puis la cabane, les quinze fiches, la lettre des trois disparitions et la décision de rester ou d’abandonner le contrat.
 

@@ -12,7 +12,9 @@ Un chasseur de primes au nom personnalisable. Des combats, du marchandage avec j
 
 Le joueur nomme le chasseur puis feuillette les spécialisations dans le grimoire. Chaque page associe une illustration à un court souvenir de sa vie de soldat ou de chasseur de primes. Elle indique les caractéristiques et l’équipement de départ du profil.
 
-Après avoir choisi une spécialisation, le joueur répartit 5 points supplémentaires entre les cinq caractéristiques. Il peut aussi créer un profil entièrement personnalisé en choisissant lui-même la répartition initiale et l’équipement de départ.
+Les cinq spécialisations sont prêtes à jouer. Une phrase décrit la manière de jouer chacune. Le joueur choisit son nom, son profil puis signe le contrat.
+
+Après une fin complète de l’aventure, y compris « Le mercenaire », le profil libre devient disponible pour les parties suivantes. Le déblocage est enregistré localement, séparément des sauvegardes. « Cinquante couronnes », les morts au combat, la fin de l’extrait et les aperçus ne le débloquent jamais. Les futures fins complètes porteront `complete_adventure: true` dans leur objet `end`, avec un type distinct de `death` et de `chapter`. Aucune de ces fins n’est encore jouable.
 
 Les profils racontent différentes facettes du même protagoniste. La puissance des talents et des équipements reste à équilibrer.
 
@@ -34,19 +36,19 @@ Avec le profil personnalisé, le joueur choisit librement **un seul talent parmi
 
 | Profil | Force | Agilité | Intelligence | Éloquence | Perception |
 |---|---:|---:|---:|---:|---:|
-| Vétéran | 6 | 3 | 2 | 2 | 4 |
-| Bretteur | 4 | 6 | 2 | 3 | 2 |
-| Traqueur | 3 | 4 | 2 | 2 | 6 |
-| Diplomate | 2 | 2 | 4 | 6 | 3 |
-| Investigateur | 2 | 2 | 6 | 3 | 4 |
+| Vétéran | 7 | 4 | 3 | 3 | 5 |
+| Bretteur | 5 | 7 | 3 | 4 | 3 |
+| Traqueur | 4 | 5 | 3 | 3 | 7 |
+| Diplomate | 3 | 3 | 5 | 7 | 4 |
+| Investigateur | 3 | 3 | 7 | 4 | 5 |
 
-Chaque spécialisation totalise 17 points avant les 5 points libres. Tous les profils commencent avec **22 points au total**. Le profil personnalisé peut partir de 1 partout, ce qui laisse 17 points à répartir librement.
+Tous les profils commencent avec **22 points au total**. Le profil personnalisé peut partir de 1 partout, ce qui laisse 17 points à répartir librement.
 
 Chaque caractéristique doit rester entre 1 et 8 à la création. En cours de partie, le plafond passe à 10.
 
 ### Progression par chapitre
 
-À la fin de chacun des trois premiers chapitres, le joueur répartit librement 2 points entre ses cinq caractéristiques, dans la limite de 10 par caractéristique. Chaque palier est accordé une seule fois, quel que soit le chemin emprunté. Il ne dépend ni des combats remportés ni des jets réussis.
+À la fin de chacun des trois premiers chapitres, le joueur ajoute **un point au corps** (Force ou Agilité) et **un point à l’esprit** (Intelligence, Éloquence ou Perception), sans dépasser 10. Les anciens personnages conservent leurs scores. Si les deux caractéristiques physiques sont déjà à 10, choisir deux caractéristiques mentales différentes. Chaque palier est accordé une seule fois, quel que soit le chemin emprunté. Il ne dépend ni des combats remportés ni des jets réussis.
 
 | Étape | Total après répartition |
 |---|---:|
@@ -303,7 +305,13 @@ Le joueur lance son D20. La fuite réussit si **1d20 + Agilité du chasseur ≥ 
 | Échec ordinaire | Le chasseur perd son tour et reste en combat. |
 | 1 naturel | Le chasseur reste en combat et l’adversaire bénéficie d’une attaque gratuite. |
 
+### Talents hors combat
+
+Le bonus de talent vaut +2 sur les épreuves prévues. Instinct aide à observer le fossé, à suivre Aldren, à repérer la descente des loups et à retirer le registre discrètement. Marchandage sert à la forge et devant le marchand d’huile. Esprit analytique aide à découper le fer, à retracer les versements au moulin et à exploiter la contradiction de l’ordre de détention. Les deux approches de la piste des loups donnent le même bonus. Le nécessaire d’investigation et les vêtements conservent leurs effets propres.
+
 ### Dialogue contextuel
+
+Au jour 4, Persuader (Éloquence 12) permet de se faire expulser sans le livre par le garde ou de retarder les deux hommes à la porte sud. Un échec coûte un tour. La tentative est unique par combat. Le garde peut sauver la face devant sa femme même après avoir refusé une sortie discrète.
 
 Le dialogue est une septième action réservée aux adversaires capables de comprendre le chasseur. Chaque rencontre détermine quelles options sont disponibles et les conséquences narratives de chaque issue.
 
@@ -379,11 +387,11 @@ Chaque ligne décrit une situation possible. Les chemins se rejoignent après la
 | Jour 3 · Maison de Lise, facultatif | Des pillards comptent sur l’oubli des voisins pour vider la maison. | Les affronter, les faire fuir en appelant la garde ou citer Lise et ce qu’elle a laissé dans la maison. S’ils partent, rendre ses affaires à Lise. Elle pourra les emporter en quittant le village. |
 | Nuit 3 · Gué | Un appelé risque de se noyer. | [Secourir Aubin](08-Memoire.md#au-gué) par une intervention ou une preuve. La scène utilise les choix narratifs. Aucun tour de combat contre un civil. Aider Colin est consigné dans son rapport. |
 | Jour 4 · Manoir, voie de l’infiltration | Un garde surprend le chasseur dans les archives. | Se rendre, parlementer ou combattre pour s’échapper. En cas d’arrestation, revenir devant Gaspard avec les autres approches encore disponibles. Aucune septième méthode d’obtention du registre. |
-| Jour 4 · Sortie du domaine | Les hommes du doyen cherchent à retrouver Éléonore avant le chasseur. | Les égarer en invoquant les voitures de la route du sud, les soudoyer ou les affronter. Mortemer soupçonne déjà Karn. Un revers donne de l’avance aux hommes du doyen. Même retardés, ils sont devant les grandes portes à la nuit 17. Ils surveillent les sorties avec interdiction d’entrer. Les empreintes des appelés mènent à la brèche dans tous les cas. |
-| Jour 5 · Poste ou lisière | Marrek doit décider ce que vaut un ordre qui met ses soldats en danger. | [Confrontation avec Marrek](Personnages/Marrek.md#le-poste-de-garde--jour-5). Preuves, confiance, persuasion ou combat. Une capture offre une sortie narrative. |
+| Jour 4 · Sortie du domaine | Les hommes du doyen cherchent à retrouver Éléonore avant le chasseur. | Les égarer en invoquant les voitures de la route du sud, citer la copie de l’ordre (Intelligence 15, +2 pour Esprit analytique et +2 pour le nécessaire d’investigation, cumulables), les soudoyer ou les affronter. Mortemer soupçonne déjà Karn. Un revers donne de l’avance aux hommes du doyen. Même retardés, ils sont devant les grandes portes à la nuit 17. Ils surveillent les sorties avec interdiction d’entrer. Les empreintes des appelés mènent à la brèche dans tous les cas. |
+| Jour 5 · Poste ou lisière | Marrek doit décider ce que vaut un ordre qui met ses soldats en danger. | [Confrontation avec Marrek](Personnages/Marrek.md#le-poste-de-garde--jour-5). La variable `issue_marrek` retient le refus public (`refus`), la demi-heure (`delai`), le retrait (`retrait`), l’arrestation volontaire (`arrestation`) ou l’affrontement (`combat`). Au poste, initiative normale. En forêt, le Traqueur détecte la manœuvre du second garde dès le départ grâce à ses 7 en Perception. Tout personnage avec au moins 6 agit le premier. Poser son épée avant le combat préserve les PV. Après une défaite, le chasseur reprend connaissance avec 5 PV. Dans les deux cas, il reprend ses affaires et fuit par les écuries. |
 | Jour 6 · Seuil du clocher | Comprendre qui appelle à l’aide. | Apaiser le Sonneur avant le duel ou le vaincre. Les deux réponses sont développées ci-dessous. |
 
-**Suivi minimal.** Mémoriser le secours au gué, la confidence militaire et la découverte de l’ordre de détention. Dans le tiroir de l’antichambre sous l’église, accessible par le dialogue ou l’infiltration, le chasseur peut lire sur le billet signé du doyen « Garder le garçon sous clé. Porter son nom au relevé des disparus. » Il peut en recopier les mots dans son carnet. Au poste, la feuille de service se lit sur place. Conserver une seule issue pour Marrek, parmi refus public, délai, retrait et affrontement. Seul le refus public de Marrek fait de lui un témoin à l’audience. Les hommes de la patrouille privée témoignent séparément. Aucun compteur de loyauté ni pilote de compagnon.
+**Suivi minimal.** Mémoriser le secours au gué, la confidence militaire et la découverte de l’ordre de détention. Dans le tiroir de l’antichambre sous l’église, accessible par le dialogue ou l’infiltration, le chasseur peut lire sur le billet signé du doyen « Garder le garçon sous clé. Porter son nom au relevé des disparus. » Il peut en recopier les mots dans son carnet. Au poste, la feuille de service se lit sur place. Conserver une seule issue pour Marrek, parmi refus public, délai, retrait, arrestation volontaire et affrontement. À la sortie des écuries, mémoriser séparément `passage_ecuries = 1` après une arrestation volontaire ou une défaite. Une victoire ou la reddition des gardes laisse le chasseur libre de partir aussitôt. Seul le refus public de Marrek fait de lui un témoin à l’audience. Les hommes de la patrouille privée témoignent séparément. Aucun compteur de loyauté ni pilote de compagnon.
 
 **Parcours sans combat.** Éviter les détours, obtenir le registre par la confiance ou le troquer contre le solde, égarer la patrouille, revoir Ysilde, utiliser le rapport du gué auprès de Marrek et présenter le remède au Sonneur. Avoir décliné une quête annexe ne ferme jamais cette voie.
 
@@ -416,7 +424,7 @@ Après la vision, nommer les personnes menacées, y compris le chasseur, Isolde,
 - Une preuve convaincante peut dispenser d’un jet. Une promesse tenue peut changer le prix demandé.
 - Un crochetage raté attire un garde. Une défaite peut entraîner une capture ou la perte d’un objet. Réserver la mort aux risques que le joueur peut comprendre.
 
-L’aventure vise 3 à 5 heures selon les détours. Le [découpage des dix détours](12-Quetes-annexes.md) propose quatre rencontres où le combat est évitable, dont la charrette et la maison de Lise déjà comptées ci-dessus. Prévoir un entraînement facultatif avant le péage, hors progression et sans dépense. Les [simulations de combat et de budget](13-Equilibrage.md) servent à choisir les ennemis et les occasions de se soigner. Les règles de dégâts restent inchangées.
+L’aventure vise 2 à 3 heures en ligne directe, 3 à 4 heures pour une première partie classique et 4 à 5 heures en exploration approfondie. Le [découpage des dix détours](12-Quetes-annexes.md) propose quatre rencontres où le combat est évitable, dont la charrette et la maison de Lise déjà comptées ci-dessus. Prévoir un entraînement facultatif avant le péage, hors progression et sans dépense. Les [simulations de combat et de budget](13-Equilibrage.md) servent à choisir les ennemis et les occasions de se soigner. Les règles de dégâts restent inchangées.
 
 ## Appartenance et carnet
 

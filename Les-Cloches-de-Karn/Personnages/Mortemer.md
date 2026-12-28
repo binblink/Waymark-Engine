@@ -34,6 +34,8 @@ Gaspard doit vendre des ouvrages pour financer ses recherches. L’inventaire du
 
 Le clerc apporte la note au doyen avant toute intervention du joueur, même en cas d’infiltration. Mortemer sait enfin qui a prévenu le garçon. Il soupçonne Karn. Le prisonnier a tenu sa langue.
 
+À la porte sud, si le chasseur cite l’ordre de détention, les hommes le signalent au doyen même si le jet échoue. Il sait désormais que le chasseur a copié le billet. Il peut soupçonner que celui-ci vient du tiroir d’Aldren. Cela ne lui apprend pas qui a pu aider le garçon à s’évader. Si le garçon est encore sous clé, Mortemer le laisse chez Aldren. Il donne la priorité à Éléonore. Déplacer en public un garçon officiellement disparu risquerait de le faire reconnaître. Le départ éventuel avec Aldren reste une décision distincte.
+
 À la sortie du domaine, le doyen attend le chasseur. Il lui propose de remettre la jeune femme à la garde du conseil dès qu’il l’aura retrouvée. Il lui promet qu’elle sera traitée avec les mêmes égards que le garçon. Le sens de la formule dépend de ce que le joueur sait déjà.
 
 **Si la seconde fraude est connue**, permettre d’accuser Théobald.
