@@ -120,8 +120,13 @@ func _ready() -> void:
 		await economy()
 		finish()
 		return
+	if "--eleonore" in OS.get_cmdline_user_args():
+		await eleonore()
+		finish()
+		return
 	if "--karn" in OS.get_cmdline_user_args():
 		await karn()
+		await eleonore()
 		finish()
 		return
 	if "--ravin" in OS.get_cmdline_user_args():
@@ -255,6 +260,7 @@ func _ready() -> void:
 	await marrek()
 	await ravin()
 	await karn()
+	await eleonore()
 	finish()
 
 func economy() -> void:
@@ -835,6 +841,39 @@ func karn() -> void:
 		check(bool(story.vars.get("medaillon_montre_karn",0))==shown and bool(story.vars.fiole_presentee)==offered,"Souvenir et fiole indépendants")
 		var book := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i3_escalier"))
 		check(book.contains("Les pommes rouges")== (i%3!=0) and book.contains("couvert l’étal")== (i%3==2),"Trace facultative de l’étal")
+
+func eleonore() -> void:
+	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_escalier
+	for i in 6:
+		reset()
+		var paid := i % 3 != 2
+		var before := int(story.vars.couronnes)
+		story.vars.merge({"pommes_visite":i%2,"destination_confirmee":i%2,"promesse_ysilde":i%2,
+			"registre":int(i%3!=0),"fiole_ysilde":int(i%3==2),"fiole_refusee":int(i%3==1),
+			"solde_abandonne":int(not paid),"issue_marrek":"refus" if i%2 else "delai",
+			"choix_garcon":["","promesse","libre","voyage"][i%4]},true)
+		await play("sept")
+		check(page_text().contains("dernier mot")==bool(i%2),"Message d’Ysilde")
+		await play("noms vivant/0/%d vergers" % (i%3))
+		check(page_text().contains("vraie pomme")==bool(i%2),"Détour à l’étal")
+		await play("vers signature")
+		check(page_text().contains("toute la rue")==bool(i%3),"Héritage établi par le registre")
+		check(page_text().contains("la fiole")==(i%3==2),"Fiole présente")
+		await play("clocher")
+		if i<3:
+			await play("sa_place")
+		await play("rentrer jardins solde")
+		check(story.vars.couronnes==before+(150 if paid else 0),"Solde du contrat")
+		story.session._save()
+		check(story.session._load_save() and story.vars.couronnes==before+(150 if paid else 0),"Reprise après règlement")
+		await play("depart_veyr")
+		check(page_text().contains("insigne")==bool(i%2),"Refus public de Marrek")
+		check(page_text().contains("soupe")==(i%4==1),"Promesse au prisonnier")
+		story.select_choice(0)
+		check(story.get_current_scene_id()=="i3_mercenaire","Fin du contrat")
+		story.session.return_to_choice()
+		check(story.get_current_scene_id()=="i3_rentrer" and story.vars.couronnes==before,"Retour avant paiement")
+		await play("remonter")
 
 func ravin() -> void:
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_ravin

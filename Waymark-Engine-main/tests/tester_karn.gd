@@ -2,6 +2,17 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"i3_sept":"Éléonore · Sept noms",
+	"i3_noms":"Les sept noms du carnet",
+	"i3_vivant":"Germain · six seaux",
+	"i3_vergers":"Les vergers · la vraie pomme",
+	"i3_vers":"L’inscription du premier gardien",
+	"i3_signature":"Le premier signataire",
+	"i3_clocher":"Le choix d’Éléonore",
+	"i3_sa_place":"La relève d’Isolde",
+	"i3_rentrer":"Le mercenaire · solde à payer",
+	"retour_registre":"Le mercenaire · solde cédé",
+	"i3_remonter":"Retour à la lumière",
 	"medecin_manche":"Anselme · la manche et la fiole",
 	"medecin_porte":"Anselme · jusqu’à sa porte",
 	"medecin_route":"Anselme · sans médaillon ni fiole",
@@ -132,6 +143,11 @@ func _ready() -> void:
 	if not OS.has_feature("editor"):
 		return
 	states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	states.i3_rentrer = states.i3_clocher.duplicate(true)
+	states.i3_rentrer.scene = "i3_rentrer"
+	states.i3_rentrer.vars.solde_abandonne = 0
+	states.retour_registre = states.i3_rentrer.duplicate(true)
+	states.retour_registre.vars.merge({"solde_abandonne":1,"registre":1,"voie_registre":"negociation"},true)
 	for id in ["i2_moulin","i2_lavoir","i2_aubin","i2_plateau"]:
 		var visit: Dictionary = states.i2_carte.duplicate(true)
 		visit.scene = id

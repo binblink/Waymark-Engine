@@ -211,10 +211,15 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 			doctor += "\n\nIl m’a reconnu en voyant l’oiseau. Ça n’a duré qu’un instant."
 		result.append({"title":"Le médecin de Karn","text":doctor})
 	if v.get("colin_rempart",0) or scene == "i3_releve":
-		result.append({"title":"Sur le rempart","text":"J’ai retrouvé Colin. Il attend la relève. Colin porte toujours la tresse de sa fille. Prévenir Marrek."})
+		result.append({"title":"Sur le rempart","text":"J’ai retrouvé Colin. Il porte toujours la tresse de sa fille. Il attend la relève. Prévenir Marrek."})
 	if v.get("pommes_visite",0):
 		var stall := "Une petite fille avec une seule chaussure vend des cailloux rouges. Elle dit que ce sont des pommes."
 		if v.get("etal_couvert",0):
 			stall += "\n\nOn a couvert l’étal ensemble. Elle a gardé la plus belle dans sa main."
 		result.append({"title":"Les pommes rouges","text":stall})
+	if v.get("eleonore_retrouvee",0) or scene == "i3_sept":
+		var reunion := "J’ai retrouvé Éléonore sous la cathédrale. Elle en avait compté cinq. J’ai sept noms dans mon carnet."
+		if v.get("vers_lus",0) or scene == "i3_signature":
+			reunion += "\n\nRendre leurs noms aux morts de Karn. Ouvrir les portes. Apporter le remède."
+		result.append({"title":"Sept noms","text":reunion})
 	return result

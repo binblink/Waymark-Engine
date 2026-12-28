@@ -1439,7 +1439,7 @@
             "op": "eq",
             "value": "aide"
           },
-          "text": "La première fois aussi, il s’était accroché à votre manche."
+          "text": "La première fois aussi, il avait mis du temps à vous lâcher."
         },
         {
           "condition": {
@@ -1687,10 +1687,420 @@
       "text": "Vous descendez sous la cathédrale. L’escalier tourne deux fois avant de déboucher dans une galerie. De chaque côté, des niches creusées dans la pierre montent jusqu’au plafond.\nQuelque part sur votre gauche, on gratte le mur. Le bruit s’arrête quand vous posez le pied sur la dernière marche.\n« Éléonore ? »\nUne lumière apparaît au ras du sol, derrière un éboulis.\n« Qui vous envoie ? »\nUne voix de femme.\nVous faites un pas de côté pour mieux la voir. La lampe s’éteint.",
       "choices": [
         {
+          "text": "« Votre père. »",
+          "next": "i3_sept"
+        }
+      ]
+    },
+    {
+      "id": "i3_sept",
+      "heading": "",
+      "text": [
+        "« Il vous paie combien ? »\n« Moins que prévu si vous restez ici. »\nDans le noir, un petit rire vous répond.\n« Alors vous allez être déçu. »\nVous entendez battre le briquet. La lampe se rallume. Éléonore se lève derrière les pierres. Elle a de la poussière jusque dans les sourcils.",
+        {
+          "condition": {
+            "var": "destination_confirmee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Ysilde m’a montré votre dernier mot. Vous pensiez qu’ils étaient encore en vie. »"
+        },
+        {
+          "condition": {
+            "var": "destination_confirmee",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Pourquoi venir ici toute seule ? »\n« On avait la preuve qu’un des disparus respirait encore. Je me suis dit que les autres aussi, peut-être. »"
+        },
+        "Elle pose la lampe sur une pierre.\n« Combien, depuis que je suis partie ? J’en ai compté cinq. »\n« Sept. »\nElle ferme les yeux.\n« Je connais leurs noms ? »\n« Certains. »\n« Alors dites-les-moi. »"
+      ],
+      "choices": [
+        {
+          "text": "Ouvrir le carnet.",
+          "next": "i3_noms",
+          "effects": [
+            {
+              "op": "set",
+              "var": "eleonore_retrouvee",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_noms",
+      "heading": "",
+      "text": "« Hugues. Mathilde. Germain. Anselme, l’apothicaire. Perrine… »\nÉléonore vous prend le poignet.\n« C’est elle qui portait mes lettres à Ysilde. »\nVous attendez.\n« La dernière fois, elle m’a demandé si elle devait attendre une réponse. Je lui ai dit que je serais partie avant son retour. »\nElle desserre les doigts.\n« J’ai dit au fils de la couturière ce qui l’attendait s’il prenait la place de ma mère. Lui, il a pu choisir. Perrine, qu’est-ce qu’on lui a demandé ? »\nÉléonore baisse les yeux.\n« Continuez, s’il vous plaît. »",
+      "choices": [
+        {
+          "text": "« Aubin. Et cette nuit, Colin. »",
+          "next": "i3_vivant",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lecture_noms",
+              "value": "voix"
+            }
+          ]
+        },
+        {
+          "text": "Lui tendre le carnet.",
+          "next": "i3_vivant",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lecture_noms",
+              "value": "silence"
+            }
+          ]
+        },
+        {
+          "text": "« Vous lui deviez la vérité. »",
+          "next": "i3_vivant",
+          "effects": [
+            {
+              "op": "set",
+              "var": "lecture_noms",
+              "value": "verite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_vivant",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "lecture_noms",
+            "op": "eq",
+            "value": "voix"
+          },
+          "text": "Éléonore vous demande le carnet. Elle reprend la liste depuis le début."
+        },
+        {
+          "condition": {
+            "var": "lecture_noms",
+            "op": "eq",
+            "value": "silence"
+          },
+          "text": "Elle lit tout bas. Vous l’entendez buter sur le nom de Perrine, puis viennent Aubin et Colin."
+        },
+        {
+          "condition": {
+            "var": "lecture_noms",
+            "op": "eq",
+            "value": "verite"
+          },
+          "text": "« Ce qu’ils en ont fait, c’est leur affaire. »\n« Et les deux autres ? »\nVous lui passez le carnet. Elle lit les sept noms."
+        },
+        "Elle remonte la page. Son pouce s’arrête sur le mot « Vivant ».\n« Germain, c’est celui qui porte de l’eau ? »\n« Oui. Il croit que sa maison brûle. »\n« Je sais. Hier, on a vidé six seaux. »\nElle rapproche la page de la lampe.\n« Germain. J’ai passé la moitié de la matinée avec lui et j’ai pas réussi à lui faire dire son nom. »"
+      ],
+      "choices": [
+        {
+          "text": "« Et qu’est-ce qu’ils mangent, tous ces gens ? »",
+          "next": "i3_vergers"
+        }
+      ]
+    },
+    {
+      "id": "i3_vergers",
+      "heading": "",
+      "text": [
+        "« Il reste des pommes et des poires dans les vergers. Certains vont les cueillir. Pour les autres, je laisse des fruits et de l’eau là où je les vois passer. »",
+        {
+          "condition": {
+            "var": "pommes_visite",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Il y a une petite sur la place, dites-vous. Elle vend des cailloux. »\n« À la petite, j’ai laissé une vraie pomme. Elle l’a rangée avec les autres. »"
+        },
+        "Vous lui indiquez où trouver Anselme et Colin.\n« L’un attend un convoi devant les portes. L’autre attend la relève sur le rempart. »\nÉléonore garde le doigt sur le nom de Perrine.\n« Si c’était à refaire, je le dirais encore à ce garçon. »\nDu bout de l’ongle, elle a fait un petit trou dans le papier.\n« Je ne sais pas comment je vais dire ça à Perrine. »"
+      ],
+      "choices": [
+        {
+          "text": "« Qu’est-ce que vous avez trouvé ici ? »",
+          "next": "i3_vers"
+        }
+      ]
+    },
+    {
+      "id": "i3_vers",
+      "heading": "",
+      "text": "Éléonore ramasse la lampe.\n« Baissez la tête. »\nVous passez derrière l’éboulis. À ras du sol, elle a dégagé quatre lignes gravées dans la pierre.\n« Avec la pluie, tout ce pan de mur s’est écroulé. Deux jours que je gratte là-dessous avec mon couteau. Tenez, lisez. »\nQue leurs noms soient rendus aux oubliés.\nQue leurs portes soient ouvertes.\nQue leur parvienne enfin le secours promis.\nAlors seulement les cloches se tairont.\n« Quels noms ? » demandez-vous.\n« Tous ceux qu’on a enfermés ici. Il faut les appeler, leur ouvrir les portes et leur apporter ce qu’on leur avait promis. »",
+      "choices": [
+        {
+          "text": "Lui montrer la copie de l’ordonnance.",
+          "next": "i3_signature"
+        }
+      ]
+    },
+    {
+      "id": "i3_signature",
+      "heading": "",
+      "text": [
+        "« Ils promettaient de livrer les remèdes dans les trois jours. »\n« Qui a signé ? » demande Éléonore.\n« Regardez le premier nom. »\nElle baisse les yeux.\n« Veyr. »",
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous ouvrez le registre à la page où son nom revient six fois.\n« Votre famille a hérité de toute la rue. »\n« Attendez. Là, à gauche… Ce sont les anciens propriétaires ? »\n« Et tous ceux qui vivaient avec eux. Même les enfants. »\nElle tourne une page, puis une autre.\n« Vous les avez tous ? »"
+        },
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Elle retourne la feuille.\n« Vous avez les noms de ceux qui ont signé. Moi, il me faut ceux des gens qui sont restés derrière ces portes. »\n« Je sais. »\n« Et le remède ? »"
+        },
+        {
+          "condition": {
+            "var": "fiole_ysilde",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Oui. Et j’ai même le remède. »\nVous sortez la fiole.\n« C’est Ysilde qui l’a préparé. »\nÉléonore écarte la lampe pour mieux voir le flacon.\n« Tout ça tient dans votre poche ? »\n« Le livre, j’ai eu du mal. »"
+        },
+        {
+          "condition": {
+            "var": "fiole_refusee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Oui. Et Ysilde avait le remède. Je l’ai laissé chez elle. »"
+        },
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Je n’ai rien à vous donner. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "« Et votre mère ? »",
+          "next": "i3_clocher",
+          "effects": [
+            {
+              "op": "set",
+              "var": "vers_lus",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_clocher",
+      "heading": "",
+      "text": [
+        "« Elle est là-haut. L’escalier du clocher part de la nef. J’ai pas pu poser le pied sur la première marche. »\n« Qu’est-ce qui vous en empêche ? »\n« Le Sonneur. Il se met en travers. J’ai essayé de me glisser sous son bras. »\nElle vous montre son poignet. Les marques de doigts en font le tour.\n« Et si vous arriviez jusqu’à elle, qu’est-ce que vous feriez ? »\n« Je lui dirais que c’est moi. Je lui laisserais le temps de me reconnaître. »",
+        {
+          "condition": {
+            "var": "promesse_ysilde",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous repensez à la promesse faite à Ysilde."
+        },
+        "« Et vous, qu’est-ce que vous voulez ? »\n« La sortir de là. »"
+      ],
+      "choices": [
+        {
+          "text": "« Vous avez pensé à prendre sa place ? »",
+          "next": "i3_sa_place"
+        },
+        {
+          "text": "Chercher ensemble un moyen de monter.",
+          "next": "i3_remonter"
+        },
+        {
+          "text": "Proposer de rentrer à Brumeval.",
+          "next": "i3_rentrer"
+        }
+      ]
+    },
+    {
+      "id": "i3_sa_place",
+      "heading": "",
+      "text": "« Mon père a passé vingt-sept ans à chercher quelqu’un pour la remplacer. Vous croyez que j’y ai jamais pensé ? »\nElle frotte son poignet.\n« Et puis on sait même pas si elle survivrait à la relève. »\n« Vous avez peur de finir comme elle ? »\n« Chaque fois que je ferme les yeux. J’ai dit à ce garçon qu’il avait le droit de refuser. J’essaie de croire que ça vaut aussi pour moi. »",
+      "choices": [
+        {
+          "text": "Chercher ensemble un moyen de monter.",
+          "next": "i3_remonter"
+        },
+        {
+          "text": "Proposer de rentrer à Brumeval.",
+          "next": "i3_rentrer"
+        }
+      ]
+    },
+    {
+      "id": "i3_remonter",
+      "heading": "",
+      "text": "« On va déjà aller voir cet escalier, dites-vous. »\nÉléonore se baisse pour ramasser son couteau. De la lame, il ne reste plus qu’un bout de fer arrondi.\n« Il faudra que j’en rachète un. »\n« Vous y teniez ? »\n« Il est à mon père. Il s’en sert pour ouvrir son courrier. »\nElle vous précède dans l’escalier. En haut, elle protège la flamme du creux de la main.\n« Avant d’entrer, il faut que je rende la lampe. La dame me compte l’huile. »",
+      "choices": [
+        {
           "text": "Terminer l’extrait.",
           "next": "i3_extrait"
         }
       ]
+    },
+    {
+      "id": "i3_rentrer",
+      "heading": "",
+      "text": [
+        "« Votre père a de quoi vous aider. Rentrez avec moi. »\nÉléonore regarde vers l’escalier.\n« Vous voulez vraiment que je l’abandonne ici ? »\n« Je veux que vous reveniez avec une solution. Votre mère a déjà attendu vingt-sept ans. Elle peut attendre quelques jours de plus. »\n« Et les villageois ? Combien disparaîtront pendant ce temps ? »\nVous ne trouvez rien à répondre.\nÉléonore replie ses notes.\n« D’accord. Mais vous direz à mon père, devant moi, que je repars dès qu’on a trouvé. Vous me le promettez ? »",
+        {
+          "condition": {
+            "var": "solde_abandonne",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous avez déjà cédé les cent cinquante couronnes du contrat contre le registre."
+        }
+      ],
+      "choices": [
+        {
+          "text": "« Non. Restons ici. »",
+          "next": "i3_remonter"
+        },
+        {
+          "text": "Donner votre parole et la raccompagner.",
+          "next": "i3_jardins",
+          "hint": "Vous quitterez la région. L’aventure s’arrête ici."
+        }
+      ],
+      "ending_choice": true
+    },
+    {
+      "id": "i3_jardins",
+      "heading": "",
+      "text": "« Promis. »\nVous rendez la lampe à la femme au balai. Pendant qu’elle vérifie le niveau d’huile, Éléonore range dans sa poche ce qui reste du couteau de son père.\nVous repassez la brèche et redescendez par le ravin. Les hommes de Mortemer peuvent attendre longtemps devant les grandes portes.\nBien avant le poste, Éléonore quitte le chemin.\n« Par ici. En partant, j’avais accroché ma jupe à… »\nElle dégage un bout de tissu d’une épine.\n« Voilà. »\nLe sentier débouche dans les jardins des Veyr. Gaspard vous voit de sa fenêtre. Quand il arrive en bas, il tient encore sa serviette à la main.\n« Papa, je repars. »\nIl la prend dans ses bras.\n« Tu pourrais au moins me laisser le temps de te dire bonjour. »",
+      "choices": [
+        {
+          "text": "Tenir parole devant Gaspard.",
+          "next": "i3_solde",
+          "effects": [
+            {
+              "op": "add",
+              "var": "couronnes",
+              "value": 150,
+              "condition": {
+                "var": "solde_abandonne",
+                "op": "eq",
+                "value": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ending_path": true
+    },
+    {
+      "id": "i3_solde",
+      "heading": "",
+      "text": [
+        "« Dès que vous aurez trouvé comment faire sortir votre femme de là, votre fille y retourne. C’est convenu. »\nGaspard tire une seconde chaise devant son bureau.\n« Alors on s’y met tout de suite. »",
+        {
+          "condition": {
+            "var": "solde_abandonne",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Il compte cent cinquante couronnes et vous fait signer le reçu."
+        },
+        {
+          "condition": {
+            "var": "solde_abandonne",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Il ouvre le tiroir de sa caisse.\n« On avait dit le registre, lui rappelez-vous. »\nIl referme le tiroir."
+        },
+        "En repartant, vous croisez deux hommes du conseil à la grille. Par la haie, vous en voyez un troisième au bout du sentier. Mortemer fait surveiller les sorties.",
+        {
+          "condition": {
+            "var": "issue_marrek",
+            "op": "eq",
+            "value": "refus"
+          },
+          "text": "Marrek arrive à pied. Il vous demande si vous avez retrouvé Colin.\n« Sur le rempart de Karn. Il attend la relève. »\nLe capitaine regarde les hommes à la grille.\n« Je vais être en retard. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Quitter la vallée.",
+          "next": "i3_depart_veyr"
+        }
+      ],
+      "ending_path": true
+    },
+    {
+      "id": "i3_depart_veyr",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "issue_marrek",
+            "op": "eq",
+            "value": "refus"
+          },
+          "text": "Avant de rendre son insigne, Marrek remet à Éléonore l’ordre signé de Mortemer."
+        },
+        {
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "promesse"
+          },
+          "text": "Sous l’église, au repas suivant, le fils de la couturière demande à Aldren si le chasseur est rentré.\n« Il est reparti. »\nLe garçon laisse refroidir sa soupe."
+        },
+        {
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "libre"
+          },
+          "text": "La couturière traverse la cour avec une assiette couverte. Chez la voisine, son fils lui ouvre avant qu’elle ait frappé."
+        },
+        {
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "voyage"
+          },
+          "text": "Le lendemain, Aldren emmène le garçon à Karn. Le Sonneur leur barre l’escalier. Le soir, le garçon retrouve sa cellule."
+        },
+        "Les soirs suivants, au manoir, Gaspard et sa fille travaillent côte à côte. Quand les cloches sonnent, Éléonore se lève et trace un trait sur la boiserie, près de la fenêtre.\nUn soir, Gaspard lui tend un couteau neuf.\n« Tu vas te couper avec ce qui reste du mien. »"
+      ],
+      "choices": [
+        {
+          "text": "Refermer le livre.",
+          "next": "i3_mercenaire"
+        }
+      ],
+      "ending_path": true
+    },
+    {
+      "id": "i3_mercenaire",
+      "text": "",
+      "end": {
+        "type": "victory",
+        "title": "Le mercenaire",
+        "eyebrow": "Fin",
+        "return_choice": "i3_rentrer",
+        "complete_adventure": true
+      }
     },
     {
       "id": "i3_extrait",

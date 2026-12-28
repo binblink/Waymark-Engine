@@ -58,11 +58,7 @@ Le chasseur arrive l’après-midi du jour 5, avant la dix-huitième nuit. Dix p
 
 **Page du carnet.** Reprendre les trois fiches du mur d’Ysilde pour les appels 11 à 13. Dans l’ordre, Hugues, Mathilde, Germain, puis Anselme le vieil apothicaire, Perrine, Aubin et Colin. Le nom d’Anselme figure sur le mur même si le chasseur a poursuivi sa route sans lui parler.
 
-> — Combien ?
->
-> — Pardon ?
->
-> — Depuis que je suis partie. Combien de personnes ont disparu ?
+> — Combien, depuis que je suis partie ? J’en ai compté cinq.
 >
 > — Sept.
 >
@@ -95,6 +91,10 @@ Le joueur peut lire jusqu’au bout, lui tendre le carnet ou dire « Vous lui de
 > « Et qu’est-ce qu’ils mangent, tous ces gens ? »
 >
 > « Il reste des pommes et des poires dans les vergers. Certains vont les cueillir. Pour les autres, je laisse des fruits et de l’eau là où je les vois passer. »
+
+Si le chasseur s’est arrêté à l’étal, il lui parle de la petite qui vend des cailloux. Éléonore répond sans la nommer.
+
+> « À la petite, j’ai laissé une vraie pomme. Elle l’a rangée avec les autres. »
 
 Le chasseur lui indique aussi où il a retrouvé Anselme et Colin. Éléonore revient au nom de celle qui portait ses lettres.
 

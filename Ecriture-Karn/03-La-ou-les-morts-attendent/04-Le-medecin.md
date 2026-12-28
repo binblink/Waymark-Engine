@@ -22,7 +22,7 @@ La dernière fois que vous l’avez vu, il cherchait qui l’avait appelé aprè
 
 *anselme = aide*
 
-La première fois aussi, il s’était accroché à votre manche.
+La première fois aussi, il avait mis du temps à vous lâcher.
 
 *anselme = escorte*
 
@@ -295,4 +295,4 @@ Une voix de femme.
 
 Vous faites un pas de côté pour mieux la voir. La lampe s’éteint.
 
-- Terminer l’extrait. → Fin de l’extrait
+- « Votre père. » → [Sept noms](05-Sept-noms.md)

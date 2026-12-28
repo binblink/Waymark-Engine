@@ -14,7 +14,7 @@ Le joueur nomme le chasseur puis feuillette les spécialisations dans le grimoir
 
 Les cinq spécialisations sont prêtes à jouer. Une phrase décrit la manière de jouer chacune. Le joueur choisit son nom, son profil puis signe le contrat.
 
-Après une fin complète de l’aventure, y compris « Le mercenaire », le profil libre devient disponible pour les parties suivantes. Le déblocage est enregistré localement, séparément des sauvegardes. « Cinquante couronnes », les morts au combat, la fin de l’extrait et les aperçus ne le débloquent jamais. Les futures fins complètes porteront `complete_adventure: true` dans leur objet `end`, avec un type distinct de `death` et de `chapter`. Aucune de ces fins n’est encore jouable.
+Après une fin complète de l’aventure, y compris « Le mercenaire », le profil libre devient disponible pour les parties suivantes. Le déblocage est enregistré localement, séparément des sauvegardes. « Cinquante couronnes », les morts au combat, la fin de l’extrait et les aperçus ne le débloquent jamais. Les fins complètes portent `complete_adventure: true` dans leur objet `end`, avec un type distinct de `death` et de `chapter`. « Le mercenaire » est jouable depuis les catacombes. Revenir au choix restaure le contrat avant paiement. Le profil libre reste acquis.
 
 Les profils racontent différentes facettes du même protagoniste. La puissance des talents et des équipements reste à équilibrer.
 
