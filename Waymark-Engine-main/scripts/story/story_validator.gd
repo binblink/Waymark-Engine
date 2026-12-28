@@ -145,7 +145,6 @@ static func _check_d20(rules, ctx: String, scenes: Dictionary, errors: Array[Str
 				errors.append("%s Effet de défaite invalide." % ctx)
 				continue
 			_check_effects_field([effect], ctx, errors)
-			_check_condition_field(effect.get("condition"), ctx, errors)
 	for enemy in [rules.get("enemy")] + rules.get("variants",{}).values():
 		if not enemy is Dictionary:
 			errors.append("%s Adversaire D20 manquant." % ctx)
@@ -190,7 +189,7 @@ static func _check_condition_field(cond, ctx: String, errors: Array[String]) -> 
 	elif cond.has("flag"):
 		pass
 	elif cond.has("var"):
-		if not cond.has("op") or not cond.has("value"):
+		if not cond.has("op") or not _has_operand(cond):
 			errors.append("%s: condition 'var' incomplète (op/value manquant)." % ctx)
 		elif not VALID_CONDITION_OPS.has(cond["op"]):
 			errors.append("%s: opérateur de condition inconnu '%s'." % [ctx, cond["op"]])
@@ -198,12 +197,19 @@ static func _check_condition_field(cond, ctx: String, errors: Array[String]) -> 
 		errors.append("%s: nœud de condition non reconnu." % ctx)
 
 
+static func _has_operand(node: Dictionary) -> bool:
+	if not node.has("value_var"):
+		return node.has("value")
+	return not node.has("value") and node.value_var is String and not node.value_var.strip_edges().is_empty()
+
+
 static func _check_effects_field(effects, ctx: String, errors: Array[String]) -> void:
 	if effects == null:
 		return
 	for eff in effects:
+		_check_condition_field(eff.get("condition"), ctx, errors)
 		var op = eff.get("op", "")
 		if not VALID_EFFECT_OPS.has(op):
 			errors.append("%s: opérateur d'effet inconnu '%s'." % [ctx, op])
-		elif str(eff.get("var", "")).strip_edges().is_empty() or not eff.has("value"):
+		elif str(eff.get("var", "")).strip_edges().is_empty() or not _has_operand(eff) or (op != "sub" and eff.has("value_var")):
 			errors.append("%s: effet '%s' incomplet (var/value manquant)." % [ctx, op])

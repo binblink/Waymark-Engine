@@ -47,7 +47,7 @@ Vous reconnaissez les deux hommes du péage. Le bouclé aussi vous a reconnu.
 
 « On peut en reparler quand on aura posé ça ? »
 
-*peage = libre et fin_peage ≠ soin et fin_peage ≠ dispute et fin_peage ≠ 0*
+*peage = libre et fin_peage ≠ soin et fin_peage ≠ dispute et fin_peage ≠ 0 et caisse_peage ≠ gardee*
 
 Vous reconnaissez le frère de l’homme au bonnet jaune et celui qui surveillait les pâtures.
 
@@ -61,7 +61,7 @@ L’homme aux cheveux bouclés se retourne.
 
 « Celui qui nous a mis au chômage ? »
 
-*peage = libre et fin_peage = 0*
+*peage = libre et fin_peage = 0 et caisse_peage ≠ gardee*
 
 Vous reconnaissez les deux hommes du péage qui accompagnaient le chef. Le bouclé vous a reconnu aussi.
 
@@ -79,7 +79,7 @@ Son complice aux cheveux bouclés se racle la gorge.
 
 « J’espérais bien. »
 
-*fin_peage = dispute*
+*fin_peage = dispute et caisse_peage ≠ gardee*
 
 Vous reconnaissez les deux hommes du péage qui accompagnaient le chef.
 
@@ -88,6 +88,12 @@ Vous reconnaissez les deux hommes du péage qui accompagnaient le chef.
 Son complice aux cheveux bouclés soupire.
 
 « Tu veux vraiment qu’on en reparle ? »
+
+*caisse_peage = gardee*
+
+Vous reconnaissez les deux hommes du péage. Le frère du chef donne un coup de coude au bouclé.
+
+« Tiens. Celui qui a gardé notre caisse. »
 
 Vous posez la main sur le couvercle.
 
@@ -154,13 +160,17 @@ Vous vous plantez au pied du perron.
 
 « Posez ça. »
 
+*caisse_peage = gardee*
+
+« Vous avez gardé nos vingt-quatre couronnes, et c’est nous les voleurs ? » réplique le frère du chef.
+
 L’homme du bas recule encore d’un pas. Vous voyez sa main glisser sous le couvercle, tout près de la bourse.
 
 « Faudrait vous décider, dit le bouclé. Vous aidez ou vous nous laissez passer ? »
 
 La dernière marche est haute. Pour la descendre, ils vont devoir soulever la malle ensemble.
 
-- « Posez ça doucement. Je tiens à vos doigts. » → force 12 · réussite, Le seuil · échec, Les couteaux
+- « Vous tenez à vos doigts ? » → force 12 · réussite, Le seuil · échec, Les couteaux
 - Tirer la malle quand ils la soulèvent. → agilite 12 · réussite, Le seuil · échec, La bourse
 - Appeler la garde. → La bourse
 - Dégainer · dialogue possible → Les pillards
@@ -174,7 +184,7 @@ Les deux hommes ont maintenant les mains libres.
 
 Un couteau apparaît. Puis un deuxième.
 
-« Les doigts de qui ? » demande le bouclé.
+« Et vous, aux vôtres ? » demande le bouclé.
 
 Vous entendez un volet claquer derrière vous. Les gardes sont à l’autre bout de la place, à portée de voix.
 

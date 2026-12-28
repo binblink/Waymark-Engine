@@ -236,9 +236,7 @@ func end_duel() -> void:
 	else:
 		if not won:
 			duel.hero.pv = maxi(1,duel.config.get("recovery",1))
-			for effect in duel.config.get("defeat_effects",[]):
-				if ConditionEvaluator.is_visible(effect,{},duel.hero):
-					EffectRunner.apply_effects([effect],duel.hero)
+			EffectRunner.apply_effects(duel.config.get("defeat_effects",[]),duel.hero)
 		panel.open_journal("victoire" if won else "défaite",lost_hp,duel.hero.pv_max,leave.bind(target))
 
 func load_game() -> void:

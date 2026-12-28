@@ -64,7 +64,28 @@ Vous retrouvez dans votre carnet les mots du signet d’Éléonore.
 
 Ysilde vous explique le chemin. Depuis le marché, monter jusqu’au parvis. Prendre la rue qui longe le mur de l’église. Au bout, deux grilles en fer.
 
+- Préparer votre sac avant de partir. → La dernière potion
+
+## La dernière potion
+
+Vous allez prendre votre sac. Une fiole dépasse de la poche de côté.
+
+« C’est pour moi ? »
+
+« C’est pour vous montrer qu’elle rentre », dit Ysilde.
+
+Elle la retire et la pose sur la table.
+
+« Douze couronnes. C’est la dernière. »
+
+« Je croyais que vous soigniez les gens pour rien. »
+
+« Les soins, c’est gratuit. Les fioles, je les vends. »
+
+Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+
 - Retourner à Brumeval. → Le départ de Lise
+- *potion_ysilde_j4 = 0 et couronnes ≥ 12 et potions < 3* Acheter la potion et partir (12 couronnes). → Le départ de Lise
 
 ## Le départ de Lise
 
@@ -618,7 +639,14 @@ La cheminée d’Ysilde fume encore. Vous pouvez passer chez elle pour vous fair
 
 Vous vérifiez ce qu’il vous reste dans votre sac. Une fois chez les Veyr, si les choses tournent mal, vous devrez vous débrouiller avec ça.
 
+*potion_ysilde_j4 = 0*
+
+Il restait une potion chez Ysilde ce matin. Elle en demandait douze couronnes.
+
+Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+
 - *soins_ysilde_j4 = 0 et combat_loups = 1* Demander des soins à Ysilde. (Tous les PV · une fois aujourd’hui) → Chez Ysilde
+- *potion_ysilde_j4 = 0 et couronnes ≥ 12 et potions < 3* Acheter la potion (12 couronnes). → La chaussette
 - Revenir directement au marché. → Brumeval, jour 4
 
 ## Chez Ysilde
@@ -633,8 +661,38 @@ Elle examine vos mains.
 
 « Surtout pas. »
 
-Quand vous repartez, vous avez retrouvé vos forces.
+Vous avez retrouvé vos forces.
 
+*potion_ysilde_j4 = 0*
+
+« Il vous reste la potion de ce matin ? »
+
+« Douze couronnes, dit Ysilde. Ça aussi, ça n’a pas changé. »
+
+Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+
+- Traverser le gué et revenir au marché. → Brumeval, jour 4
+- *potion_ysilde_j4 = 0 et couronnes ≥ 12 et potions < 3* Acheter la potion (12 couronnes). → La chaussette
+
+## La chaussette
+
+*soins_ysilde_j4 = 0*
+
+Vous frappez à la porte de la cabane. Ysilde vous ouvre, de la farine jusqu’aux coudes.
+
+Vous comptez douze couronnes sur la table. Ysilde vous tend la fiole.
+
+« Vous avez de quoi l’envelopper ? »
+
+Vous lui montrez une chaussette de rechange.
+
+« Elle est propre », précisez-vous.
+
+Ysilde vous prend la fiole des mains, vérifie le bouchon et vous la rend.
+
+Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+
+- *soins_ysilde_j4 = 0 et combat_loups = 1* Demander des soins à Ysilde. (Tous les PV · une fois aujourd’hui) → Chez Ysilde
 - Traverser le gué et revenir au marché. → Brumeval, jour 4
 
 ## La rue de l’église

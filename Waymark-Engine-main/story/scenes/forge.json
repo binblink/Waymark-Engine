@@ -316,7 +316,34 @@
           },
           "text": "Vous racontez avoir croisé la livraison. L’apprentie vous écoute jusqu’au bout.\n« Elle était de quelle couleur, la mule ? »\nLe maître vous coupe la parole.\n« Ça suffit. Retourne au travail. »\nElle renoue son tablier sans vous quitter des yeux."
         },
-        "Un client vous cède sa place devant le comptoir. Il reste quelques articles à vendre."
+        "Un client vous cède sa place devant le comptoir. Il reste quelques articles à vendre.",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "epee_achetee",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "arme",
+                "op": "neq",
+                "value": "Épée longue"
+              },
+              {
+                "var": "fer",
+                "op": "eq",
+                "value": "deux"
+              }
+            ]
+          },
+          "text": "« Il vous a évité deux remboursements, dit l’apprentie. Vous pouvez bien lui enlever huit couronnes sur l’épée. »\nLe maître vous regarde.\n« Cinquante-deux au lieu de soixante. Ça vous va ? »"
+        }
       ],
       "choices": [
         {
@@ -326,17 +353,45 @@
       ]
     },
     {
+      "id": "i1_retour_forge",
+      "heading": "",
+      "text": [
+        "Vous poussez la porte de la forge. Le maître vous fait signe de passer directement au comptoir.",
+        {
+          "condition": {
+            "var": "fer",
+            "op": "eq",
+            "value": "mensonge"
+          },
+          "text": "« Vous avez retrouvé la couleur de la mule ? » demande l’apprentie.\nLe forgeron fait mine de ne pas l’entendre."
+        },
+        {
+          "condition": {
+            "var": "fer",
+            "op": "neq",
+            "value": "mensonge"
+          },
+          "text": "L’apprentie travaille à l’enclume. Elle vous salue de la tête sans perdre la cadence."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Voir ce qu’il reste à vendre.",
+          "next": "i1_etabli"
+        }
+      ]
+    },
+    {
       "id": "i1_etabli",
       "heading": "",
       "text": [
-        "Sur le comptoir, une épée longue et trois emplacements pour des fioles. La marque de l’herboriste est gravée sur le bois.\n« Douze couronnes la potion, dit le maître. Soixante l’épée. »\nBourse : {couronnes} couronnes. Potions : {potions} sur 3. La nuit au Sanglier est déjà payée.",
         {
           "condition": {
-            "var": "prix_fer",
+            "var": "epee_achetee",
             "op": "eq",
-            "value": "fixe"
+            "value": 0
           },
-          "text": "Vous avez déjà discuté du prix de l’épée."
+          "text": "À côté des potions, une épée longue repose sur le comptoir. La marque de l’herboriste est gravée sur le bois."
         },
         {
           "condition": {
@@ -344,8 +399,97 @@
             "op": "eq",
             "value": 1
           },
-          "text": "L’épée longue est à votre ceinture."
-        }
+          "text": "L’épée longue est à votre ceinture. Il reste les potions de l’herboriste."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "epee_achetee",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "arme",
+                "op": "neq",
+                "value": "Épée longue"
+              },
+              {
+                "var": "fer",
+                "op": "neq",
+                "value": "deux"
+              }
+            ]
+          },
+          "text": "« Soixante couronnes pour l’épée », dit le forgeron."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "epee_achetee",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "arme",
+                "op": "neq",
+                "value": "Épée longue"
+              },
+              {
+                "var": "fer",
+                "op": "eq",
+                "value": "deux"
+              }
+            ]
+          },
+          "text": "Pour l’épée, le maître demande cinquante-deux couronnes, remise déduite."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "arme",
+                "op": "neq",
+                "value": "Épée longue"
+              }
+            ]
+          },
+          "text": "Dégâts avant armure : {degats_actuels} → {degats_offre}."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "epee_achetee",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": "fixe"
+              }
+            ]
+          },
+          "text": "Le maître vous garde l’épée pour {tarif} couronnes jusqu’à la fermeture."
+        },
+        "Une potion coûte 12 couronnes. Votre chambre au Sanglier est déjà payée.\nBourse : {couronnes} couronnes. Potions : {potions} sur 3."
       ],
       "choices": [
         {
@@ -379,6 +523,96 @@
           }
         },
         {
+          "text": "Payer l’épée (52 couronnes).",
+          "next": "i1_etabli",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 52
+            },
+            {
+              "op": "set",
+              "var": "arme",
+              "value": "Épée longue"
+            },
+            {
+              "op": "set",
+              "var": "epee_achetee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "arme",
+                "op": "neq",
+                "value": "Épée longue"
+              },
+              {
+                "var": "fer",
+                "op": "eq",
+                "value": "deux"
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 52
+              }
+            ]
+          }
+        },
+        {
+          "text": "Payer l’épée (60 couronnes).",
+          "next": "i1_etabli",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 60
+            },
+            {
+              "op": "set",
+              "var": "arme",
+              "value": "Épée longue"
+            },
+            {
+              "op": "set",
+              "var": "epee_achetee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "prix_fer",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "arme",
+                "op": "neq",
+                "value": "Épée longue"
+              },
+              {
+                "var": "fer",
+                "op": "neq",
+                "value": "deux"
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 60
+              }
+            ]
+          }
+        },
+        {
           "text": "Négocier le prix de l’épée.",
           "roll": {
             "dice": "1d20",
@@ -395,6 +629,16 @@
                 "op": "set",
                 "var": "tarif",
                 "value": 45
+              },
+              {
+                "op": "sub",
+                "var": "tarif",
+                "value": 8,
+                "condition": {
+                  "var": "fer",
+                  "op": "eq",
+                  "value": "deux"
+                }
               }
             ],
             "failure_effects": [
@@ -402,6 +646,16 @@
                 "op": "set",
                 "var": "tarif",
                 "value": 60
+              },
+              {
+                "op": "sub",
+                "var": "tarif",
+                "value": 8,
+                "condition": {
+                  "var": "fer",
+                  "op": "eq",
+                  "value": "deux"
+                }
               }
             ],
             "critical_success_effects": [
@@ -409,6 +663,16 @@
                 "op": "set",
                 "var": "tarif",
                 "value": 35
+              },
+              {
+                "op": "sub",
+                "var": "tarif",
+                "value": 8,
+                "condition": {
+                  "var": "fer",
+                  "op": "eq",
+                  "value": "deux"
+                }
               }
             ],
             "critical_failure_effects": [
@@ -416,6 +680,16 @@
                 "op": "set",
                 "var": "tarif",
                 "value": 70
+              },
+              {
+                "op": "sub",
+                "var": "tarif",
+                "value": 8,
+                "condition": {
+                  "var": "fer",
+                  "op": "eq",
+                  "value": "deux"
+                }
               }
             ]
           },
@@ -470,7 +744,8 @@
             }
           ]
         }
-      ]
+      ],
+      "compare_weapon": "Épée longue"
     },
     {
       "id": "i1_offre",
@@ -508,17 +783,49 @@
           },
           "text": "« Soixante-dix, maintenant. Et je vous déconseille de continuer à discuter. » Le maître décroche l’étiquette et la retourne."
         },
-        "Vous soupesez l’épée longue. L’équilibre est bon. Vous avez {couronnes} couronnes. Votre chambre est déjà payée."
+        {
+          "condition": {
+            "var": "tarif",
+            "op": "eq",
+            "value": 27
+          },
+          "text": "« Vingt-sept, dit le maître. Et si quelqu’un vous demande, vous l’avez achetée ailleurs. »"
+        },
+        {
+          "condition": {
+            "var": "tarif",
+            "op": "eq",
+            "value": 37
+          },
+          "text": "Le forgeron passe l’ongle sur une rayure du pommeau.\n« Trente-sept. Pour le pommeau. La lame, elle, est impeccable. »"
+        },
+        {
+          "condition": {
+            "var": "tarif",
+            "op": "eq",
+            "value": 52
+          },
+          "text": "« Cinquante-deux. La petite a déjà négocié pour vous. »"
+        },
+        {
+          "condition": {
+            "var": "tarif",
+            "op": "eq",
+            "value": 62
+          },
+          "text": "« Soixante-dix », tranche le maître.\nL’apprentie lève les yeux de son ouvrage.\n« Moins huit, ajoute-t-il. Soixante-deux. »"
+        },
+        "Vous soupesez l’épée longue. L’équilibre est bon.\nDégâts avant armure : {degats_actuels} → {degats_offre}.\nPrix : {tarif} couronnes. Bourse : {couronnes} couronnes."
       ],
       "choices": [
         {
-          "text": "Acheter et équiper (35 couronnes).",
+          "text": "Acheter et équiper ({tarif} couronnes).",
           "next": "i1_etabli",
           "effects": [
             {
               "op": "sub",
               "var": "couronnes",
-              "value": 35
+              "value_var": "tarif"
             },
             {
               "op": "set",
@@ -534,119 +841,19 @@
           "condition": {
             "and": [
               {
-                "var": "tarif",
+                "var": "epee_achetee",
                 "op": "eq",
-                "value": 35
+                "value": 0
+              },
+              {
+                "var": "tarif",
+                "op": "gt",
+                "value": 0
               },
               {
                 "var": "couronnes",
                 "op": "gte",
-                "value": 35
-              }
-            ]
-          }
-        },
-        {
-          "text": "Acheter et équiper (45 couronnes).",
-          "next": "i1_etabli",
-          "effects": [
-            {
-              "op": "sub",
-              "var": "couronnes",
-              "value": 45
-            },
-            {
-              "op": "set",
-              "var": "arme",
-              "value": "Épée longue"
-            },
-            {
-              "op": "set",
-              "var": "epee_achetee",
-              "value": 1
-            }
-          ],
-          "condition": {
-            "and": [
-              {
-                "var": "tarif",
-                "op": "eq",
-                "value": 45
-              },
-              {
-                "var": "couronnes",
-                "op": "gte",
-                "value": 45
-              }
-            ]
-          }
-        },
-        {
-          "text": "Acheter et équiper (60 couronnes).",
-          "next": "i1_etabli",
-          "effects": [
-            {
-              "op": "sub",
-              "var": "couronnes",
-              "value": 60
-            },
-            {
-              "op": "set",
-              "var": "arme",
-              "value": "Épée longue"
-            },
-            {
-              "op": "set",
-              "var": "epee_achetee",
-              "value": 1
-            }
-          ],
-          "condition": {
-            "and": [
-              {
-                "var": "tarif",
-                "op": "eq",
-                "value": 60
-              },
-              {
-                "var": "couronnes",
-                "op": "gte",
-                "value": 60
-              }
-            ]
-          }
-        },
-        {
-          "text": "Acheter et équiper (70 couronnes).",
-          "next": "i1_etabli",
-          "effects": [
-            {
-              "op": "sub",
-              "var": "couronnes",
-              "value": 70
-            },
-            {
-              "op": "set",
-              "var": "arme",
-              "value": "Épée longue"
-            },
-            {
-              "op": "set",
-              "var": "epee_achetee",
-              "value": 1
-            }
-          ],
-          "condition": {
-            "and": [
-              {
-                "var": "tarif",
-                "op": "eq",
-                "value": 70
-              },
-              {
-                "var": "couronnes",
-                "op": "gte",
-                "value": 70
+                "value_var": "tarif"
               }
             ]
           }
@@ -655,7 +862,8 @@
           "text": "Reposer l’épée.",
           "next": "i1_etabli"
         }
-      ]
+      ],
+      "compare_weapon": "Épée longue"
     }
   ]
 }

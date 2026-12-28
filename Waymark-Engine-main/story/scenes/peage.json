@@ -85,7 +85,7 @@
       "id": "i1_dispute",
       "heading": "",
       "text": "« Mes quatre couronnes ? Il m’a dit que personne était passé hier ! »\nIl dévale le talus avant vous. Vous le retrouvez au pied de la barrière, une main dans la poche de son frère et l’autre sur sa gorge. Le troisième homme essaie de les séparer.\nVous rendez le reçu à la femme aux chaises.\n« C’était vrai ? » demande-t-elle.\n« Pour les quatre couronnes ? J’en sais rien. »\nSon mari a déjà défait le premier nœud. Les autres voyageurs s’occupent du reste.",
-      "next": "i1_route_libre"
+      "next": "i1_caisse"
     },
     {
       "id": "i1_patures",
@@ -146,7 +146,7 @@
     {
       "id": "i1_barriere",
       "heading": "",
-      "text": "L’homme au bonnet jaune empoche l’argent d’une famille. Au tournant, un autre homme fait les cent pas. Un troisième surveille les pâtures.\n« Pour les deux avec les chaises, c’est huit de plus », dit le chef.\n« Ils ont déjà payé. »\n« Jusqu’ici. Après, c’est mon frère. »\n« Et vous vous parlez, des fois ? »\nIl siffle. Les deux autres le rejoignent.\n« On peut régler ça entre nous. Donnez-moi les huit et je leur fais passer les deux postes. »",
+      "text": "L’homme au bonnet jaune range les huit couronnes d’une famille dans une caisse sous le tréteau. Au tournant, un autre homme fait les cent pas. Un troisième surveille les pâtures.\n« Pour les deux avec les chaises, c’est huit de plus », dit le chef.\n« Ils ont déjà payé. »\n« Jusqu’ici. Après, c’est mon frère. »\n« Et vous vous parlez, des fois ? »\nIl siffle. Les deux autres le rejoignent.\n« On peut régler ça entre nous. Donnez-moi les huit et je leur fais passer les deux postes. »",
       "choices": [
         {
           "text": "Lui faire lever la barrière.",
@@ -271,12 +271,64 @@
       "id": "i1_menace_route",
       "heading": "",
       "text": "« Vous allez démonter cette barrière. »\nLe chef rit. Vous empoignez la perche à deux mains et tirez d’un coup sec. Le tréteau de gauche lui tombe sur le pied.\nLe rire s’arrête.\n« Je vous laisse faire le côté droit ? » proposez-vous.\nIl se tourne vers son frère. Vous prenez le temps de leur faire défaire les nœuds, poser les ridelles sur le bas-côté et rouler les cordes.\n« Et maintenant ? » demande le plus jeune.\n« Maintenant, vous rentrez chez vous. »",
-      "next": "i1_route_libre"
+      "next": "i1_caisse"
+    },
+    {
+      "id": "i1_caisse",
+      "heading": "",
+      "text": "Une petite caisse a basculé dans l’herbe, au pied de la barrière. Un marchand de sel qui arrive en sens inverse descend de son siège pour vous aider à ramasser les pièces.\n« Vingt-quatre, dit-il. C’est à qui ? »\nTrois mains se lèvent. Trois reçus, chacun marqué de huit traits.\n« Celui-là, c’est d’hier », dit la femme aux chaises en vous tendant le sien.\nLe marchand verse les pièces dans vos mains.\n« Vous prenez combien, vous, pour dégager la route ? »",
+      "choices": [
+        {
+          "text": "Rendre huit couronnes à chaque famille.",
+          "next": "i1_route_libre",
+          "effects": [
+            {
+              "op": "set",
+              "var": "caisse_peage",
+              "value": "rendue"
+            }
+          ]
+        },
+        {
+          "text": "Garder les vingt-quatre couronnes.",
+          "next": "i1_route_libre",
+          "effects": [
+            {
+              "op": "set",
+              "var": "caisse_peage",
+              "value": "gardee"
+            },
+            {
+              "op": "add",
+              "var": "couronnes",
+              "value": 24
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "i1_route_libre",
       "heading": "",
-      "text": "La route est dégagée. Dans l’autre sens, un marchand de sel peut enfin monter au village.\nVous retenez les deux derniers cochers. L’un a une chaîne, l’autre une paire de mules. Ensemble, vous tirez la charrette au cuivre de son trou et vous la ramenez à Brumeval, ridelles comprises.\nSon propriétaire vient la chercher à la porte du bourg. Il passe la main sur le siège, du côté où sa femme s’asseyait.\n« Je vais pouvoir la ramener à la maison », dit-il.\nIl reste là, la main sur la planche.",
+      "text": [
+        {
+          "condition": {
+            "var": "caisse_peage",
+            "op": "eq",
+            "value": "rendue"
+          },
+          "text": "Vous faites trois piles sur le siège du marchand. La femme aux chaises recompte la sienne.\n« C’est la première fois qu’on me rend de l’argent sur cette route. »"
+        },
+        {
+          "condition": {
+            "var": "caisse_peage",
+            "op": "eq",
+            "value": "gardee"
+          },
+          "text": "« Vingt-quatre. »\nVous serrez le cordon de votre bourse. Le marchand remonte sur son siège. La femme aux chaises vous laisse son reçu."
+        },
+        "La route est dégagée. Un chariot chargé de sel remonte vers le village.\nVous retenez les deux derniers cochers. L’un a une chaîne, l’autre une paire de mules. Ensemble, vous tirez la charrette au cuivre de son trou et vous la ramenez à Brumeval, ridelles comprises.\nSon propriétaire vient la chercher à la porte du bourg. Il passe la main sur le siège, du côté où sa femme s’asseyait.\n« Je vais pouvoir la ramener à la maison », dit-il.\nIl reste là, la main sur la planche."
+      ],
       "choices": [
         {
           "text": "Revenir sur la place.",
@@ -389,8 +441,8 @@
     {
       "id": "i1_debande",
       "heading": "",
-      "text": "Les hommes du péage ont lâché la route. Les voyageurs restent à leur place, comme s’ils attendaient que quelqu’un leur donne la permission.\nLe premier à bouger, c’est le mari de la femme aux chaises. Il pose le pied sur une des ridelles, tire son couteau et coupe la corde. Le bois tombe à plat.\n« Vous savez à qui c’est ? » vous demande-t-il.\n« Oui. Et j’aimerais bien lui rapporter les deux. »\nIl vous aide à dégager la deuxième. Derrière vous, un cocher claque de la langue. La file s’ébranle.",
-      "next": "i1_route_libre"
+      "text": "Les hommes du péage ont lâché la route. Les voyageurs restent à leur place, comme s’ils attendaient que quelqu’un leur donne la permission.\nLe premier à bouger, c’est le mari de la femme aux chaises. Il pose le pied sur une des ridelles, tire son couteau et coupe la corde. Le bois tombe à plat.\n« Vous savez à qui c’est ? » vous demande-t-il.\n« Oui. Et j’aimerais bien lui rapporter les deux. »\nIl vous aide à dégager la deuxième. Derrière vous, un cocher claque de la langue. Les chevaux s’avancent de quelques pas.",
+      "next": "i1_caisse"
     },
     {
       "id": "i1_bandits",

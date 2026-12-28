@@ -93,6 +93,10 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Le signet d’Éléonore", "text":"Traité sur les morts, rendu à l’église avant son départ. Sur le signet, de sa main :\n\n« Père a dépensé une fortune pour retrouver un homme capable de parler aux morts. Il aurait peut-être dû commencer par écouter les vivants. »"})
 	if v.has("peage"):
 		var report := {"libre":"La route est libre. On a rapporté la charrette à son propriétaire.","patures":"Les familles ont pris le chemin des pâtures. Les hommes du péage sont toujours là.","couple":"Huit couronnes pour faire passer le couple. La file n’a pas bougé.","defaite":"J’ai repris connaissance dans le fossé. La femme aux chaises m’a rendu ce carnet.","bloque":"Le couple est rentré au Sanglier. La route est toujours barrée."}
+		if v.get("caisse_peage") == "gardee":
+			report.libre += " J’ai gardé les vingt-quatre couronnes."
+		elif v.get("caisse_peage") == "rendue":
+			report.libre += " J’ai rendu huit couronnes à chacune des trois familles."
 		result.append({"title":"Le péage", "text":report[v.peage]})
 	if v.has("fer"):
 		var order := {"deux":"Les deux commandes seront prêtes.","gonds":"Les gonds seront prêts. Le muletier a repris son argent.","fers":"L’homme aux gonds a repris son argent. Les mules auront leurs fers.","mensonge":"Cinq couronnes pour faire porter le chapeau à l’apprentie. J’ai pris l’argent.","aucun":"J’ai laissé le maître régler ses comptes."}
@@ -192,4 +196,25 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Dix-septième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin. Et maintenant Colin.\n\nSa fille lui a fait une tresse de laine jaune. Il la porte au poignet."+("\n\nSans oignons." if v.has("issue_marrek") else "")})
 	elif v.get("noms_copies",0)==6:
 		result.append({"title":"Du onzième au seizième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin.\n\nRetrouver Éléonore à Karn."})
+	if scene in ["i3_paves","i3_empreintes","i3_cordon"] or v.has("pensee_cordon"):
+		var decree := "« Aucun habitant de Karn ne sera abandonné. » Trois jours pour livrer les remèdes. Le premier nom sous la promesse, c’est Veyr."
+		if scene != "i3_paves" and v.get("registre",0):
+			decree += "\n\nLes Veyr ont hérité de toute la rue."
+		result.append({"title":"L’ordonnance de Karn","text":decree})
+		if scene != "i3_paves":
+			result.append({"title":"Germain, charpentier","text":"Vivant.\n\nLes carreaux bleus aux coudes. C’était bien lui. Je lui ai parlé des lunettes. Il m’a demandé de remercier sa femme.\n\nIl ne reconnaît plus son nom."})
+	if v.has("fiole_presentee") or scene == "i3_medecin":
+		var doctor := "Anselme est aux grandes portes. Il attend un convoi de remèdes."
+		if v.get("fiole_presentee",0):
+			doctor += "\n\nIl a refusé la fiole d’Ysilde. La lui rapporter quand les portes s’ouvriront."
+		if v.get("medaillon_montre_karn",0):
+			doctor += "\n\nIl m’a reconnu en voyant l’oiseau. Ça n’a duré qu’un instant."
+		result.append({"title":"Le médecin de Karn","text":doctor})
+	if v.get("colin_rempart",0) or scene == "i3_releve":
+		result.append({"title":"Sur le rempart","text":"J’ai retrouvé Colin. Il attend la relève. Colin porte toujours la tresse de sa fille. Prévenir Marrek."})
+	if v.get("pommes_visite",0):
+		var stall := "Une petite fille avec une seule chaussure vend des cailloux rouges. Elle dit que ce sont des pommes."
+		if v.get("etal_couvert",0):
+			stall += "\n\nOn a couvert l’étal ensemble. Elle a gardé la plus belle dans sa main."
+		result.append({"title":"Les pommes rouges","text":stall})
 	return result

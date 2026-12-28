@@ -953,6 +953,15 @@
           }
         },
         {
+          "text": "Revenir au comptoir",
+          "next": "i1_retour_forge",
+          "condition": {
+            "var": "forge_finie",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
           "text": "Rejoindre le moulin",
           "next": "i1_moulin",
           "condition": {

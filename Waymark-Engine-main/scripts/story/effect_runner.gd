@@ -6,8 +6,10 @@ extends RefCounted
 ## apply_templates ported from Maeve's one-liner using Godot's built-in
 ## String.format().
 
-static func apply_effects(effects: Array, vars: Dictionary) -> void:
+static func apply_effects(effects: Array, vars: Dictionary, flags: Dictionary = {}) -> void:
 	for effect in effects:
+		if not ConditionEvaluator.is_visible(effect, flags, vars):
+			continue
 		var op = effect.get("op", "")
 		match op:
 			"set":
@@ -24,7 +26,8 @@ static func apply_effects(effects: Array, vars: Dictionary) -> void:
 				else:
 					vars[key] = current + amount
 			"sub":
-				var remaining = vars.get(effect["var"], 0) - effect["value"]
+				var cost = vars[effect.value_var] if effect.has("value_var") else effect["value"]
+				var remaining = vars.get(effect["var"], 0) - cost
 				vars[effect["var"]] = max(remaining,effect.min) if effect.has("min") else remaining
 			_:
 				push_warning("EffectRunner: op d'effet inconnu: '%s'" % op)

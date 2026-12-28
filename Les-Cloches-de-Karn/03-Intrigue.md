@@ -12,11 +12,13 @@ Les archives royales parlent d’une épidémie. L’Église évoque un châtime
 
 ## Les trois jours promis
 
-L’épidémie gagne les quartiers de Karn plus vite que les apothicaires ne préparent le remède. Les dirigeants demandent aux habitants de fermer les portes et d’attendre. Dans une vision, le chasseur voit placarder leur ordonnance. Il retrouvera les mêmes noms dans le livre des confiscations s’il le possède.
+L’épidémie gagne les quartiers de Karn plus vite que les apothicaires ne préparent le remède. Les dirigeants demandent aux habitants de fermer les portes et d’attendre. Dans une vision, le chasseur voit placarder leur ordonnance. **Le premier signataire est un Veyr.** Quand la rue redevient déserte, le chasseur recopie les signatures de mémoire dans son carnet.
 
 > Les premières réserves de médicaments seront acheminées dans un délai de trois jours.
 >
 > Aucun habitant de Karn ne sera abandonné.
+
+Dans les [catacombes](Personnages/Eleonore.md#dans-les-catacombes), le chasseur dit à Éléonore quel nom figure en tête des signatures. S’il a le registre des confiscations, il peut aussi lui montrer les six mentions du nom Veyr sur une même page. Sa famille a hérité de toute la rue. Sans le registre, le chasseur connaît la promesse et son signataire, mais ignore ce que les Veyr ont reçu.
 
 Sous prétexte de préparer les doses à l’extérieur, les dirigeants font sortir par un passage de service les apothicaires, les ingrédients et les réserves. Ils emmènent leurs familles, font murer le passage et gardent le traitement pour leurs proches. La pénurie initiale était réelle. Ils auraient pu continuer à produire et revenir.
 

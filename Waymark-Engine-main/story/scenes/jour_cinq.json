@@ -1277,6 +1277,416 @@
       ],
       "choices": [
         {
+          "text": "Se glisser entre les pierres.",
+          "next": "i3_pain"
+        }
+      ]
+    },
+    {
+      "id": "i3_pain",
+      "heading": "",
+      "text": "Un enfant vous bouscule en courant. Le talon de son sabot vous écrase deux orteils.\n« Pardon ! »\nIl est déjà au bout de la rue.\nÇa sent le pain chaud.\nDevant vous, un homme debout sur un escabeau cloue une feuille au mur. Une marchande se penche par-dessus son étal pour lire avec vous.\nLes premières réserves de médicaments seront acheminées dans un délai de trois jours.\nAucun habitant de Karn ne sera abandonné.\nSous les signatures, l’homme plante un dernier clou.\n« Trois jours, dit la marchande. En comptant aujourd’hui ? »\nL’homme replie son escabeau et s’en va sans répondre.\nLa marchande vous voit regarder ses pains.\n« Celui du dessus, je viens de le sortir. Vous voulez goûter ? »",
+      "choices": [
+        {
+          "text": "Acheter le pain encore chaud.",
+          "next": "i3_paves",
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 1
+          }
+        },
+        {
+          "text": "Accepter un morceau.",
+          "next": "i3_paves",
+          "condition": {
+            "var": "couronnes",
+            "op": "eq",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "i3_paves",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 1
+          },
+          "text": "Vous tendez une pièce.\nElle tombe sur les pavés.\nVous vous baissez pour la ramasser. Elle a roulé entre les côtes d’un squelette."
+        },
+        {
+          "condition": {
+            "var": "couronnes",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Elle casse le pain en deux. Vous tendez la main.\nVos doigts se referment sur du vide.\nÀ vos pieds, entre deux pavés, une touffe d’herbe pousse à travers les côtes d’un squelette."
+        },
+        "Il y en a toute une rangée au pied du rempart.\nVous cherchez l’enfant au bout de la rue. Un toit s’est effondré en travers du chemin.\nPlus d’étal. Plus d’odeur de pain.\nVous passez le doigt sur le mur, là où l’homme vient de planter son clou. La pierre s’effrite.",
+        {
+          "condition": {
+            "var": "couronnes",
+            "op": "gte",
+            "value": 1
+          },
+          "text": "Vous récupérez votre pièce."
+        },
+        "Vous vous rappelez chaque mot de l’ordonnance. Même les noms en bas.\nVous sortez votre carnet et les écrivez dans l’ordre, de gauche à droite.\nLe premier, vous le connaissez bien. Veyr.\nAu moment de refermer le carnet, vous remarquez que vous avez laissé une place en bas de la page.\nJuste assez pour le nom de la marchande."
+      ],
+      "next": "i3_empreintes"
+    },
+    {
+      "id": "i3_empreintes",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "registre",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous ouvrez le registre des confiscations. Le nom de Veyr revient six fois sur la même page.\nLa famille de Gaspard a hérité de toute la rue."
+        },
+        "Un homme en chemise de nuit traverse la rue pieds nus. Il porte un seau à deux mains.\n« Vous pouvez m’aider ? »\nVous l’aidez à vider le seau sur des pierres noircies. De l’eau froide vous coule dans la manche.\n« Encore deux comme ça et on sauve la maison. »\nAux deux coudes, des pièces à carreaux bleus.\n« Germain ? »\n« Qui ça ? »\n« Votre femme a vos lunettes. Elle m’a demandé de vous le dire. »\n« Elle est gentille. Vous la remercierez. »\nIl repart vers la fontaine.\nVous fermez les yeux. Quand vous les rouvrez, il est toujours là.\nSes pas mouillent les pavés.\nDans votre carnet, à côté de « Germain, charpentier », vous ajoutez un mot.\nVivant."
+      ],
+      "choices": [
+        {
+          "text": "Rejoindre les grandes portes.",
+          "next": "i3_cordon"
+        }
+      ]
+    },
+    {
+      "id": "i3_cordon",
+      "heading": "",
+      "text": "À l’entrée de la cour, vous longez le poste de garde. Une main passe entre les barreaux du guichet, la paume ouverte sur le rebord.\nIl ne reste que les os.\nVous avez déjà vu cela.\nIl y a quinze ans. Une autre ville. Une autre porte.\nUne femme vous a tendu son enfant à travers les barreaux.\nElle ne vous a pas demandé de la laisser sortir. Seulement de le prendre.\n« Personne ne passe. »\nVous avez gardé les mains sur votre lance.\nVous vous souvenez encore du nom de votre capitaine.\nVous n’avez jamais demandé celui de l’enfant.",
+      "choices": [
+        {
+          "text": "J’aurais dû tendre les mains.",
+          "next": "i3_cour",
+          "effects": [
+            {
+              "op": "set",
+              "var": "pensee_cordon",
+              "value": "mains"
+            }
+          ]
+        },
+        {
+          "text": "Je ne savais pas si l’enfant était malade.",
+          "next": "i3_cour",
+          "effects": [
+            {
+              "op": "set",
+              "var": "pensee_cordon",
+              "value": "maladie"
+            }
+          ]
+        },
+        {
+          "text": "Je me demande ce qu’il est devenu.",
+          "next": "i3_cour",
+          "effects": [
+            {
+              "op": "set",
+              "var": "pensee_cordon",
+              "value": "enfant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_cour",
+      "heading": "",
+      "text": "De l’eau vous coule encore le long du bras.\nVous retroussez votre manche et traversez la cour de Karn.\nUne grosse barre en travers des battants empêche d’ouvrir les portes. Une chaîne fixée au milieu de la barre passe sur une poulie et redescend jusqu’au tambour d’un treuil.\nUne seconde chaîne pend à côté, en boucle. Vous tirez dessus. Une petite roue dentée en entraîne une plus grande. Le tambour tourne. La première chaîne se tend. Le bois craque.\nVous relâchez tout de suite.\nDe l’autre côté, un homme demande à son voisin s’il a entendu quelque chose.\nVous attendez sa réponse.\n« Quoi donc ? »",
+      "choices": [
+        {
+          "text": "S’éloigner du treuil.",
+          "next": "i3_medecin"
+        }
+      ]
+    },
+    {
+      "id": "i3_medecin",
+      "heading": "",
+      "text": [
+        "« Vous apportez les remèdes ? »\nUn vieil homme vous retient par le bras. Une manche de son manteau brun lui couvre la main. L’autre s’arrête au poignet.\nVous reconnaissez Anselme, l’apothicaire de Brumeval.",
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "passe"
+          },
+          "text": "Sur la route du sud, il avait levé la main à votre passage. Vous aviez continué votre chemin."
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "question"
+          },
+          "text": "La dernière fois que vous l’avez vu, il cherchait qui l’avait appelé après la deuxième cloche."
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "aide"
+          },
+          "text": "La première fois aussi, il s’était accroché à votre manche."
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "escorte"
+          },
+          "text": "Vous l’avez laissé devant chez lui. Vous avez même attendu qu’il tourne la clé."
+        },
+        "« Anselme ? »\nIl se penche pour regarder derrière vous.\n« Combien de voitures ? »\n« Quelles voitures ? »\n« Celles du convoi. J’ai deux salles pleines et plus rien à donner aux malades. »"
+      ],
+      "choices": [
+        {
+          "text": "Lui tendre la fiole d’Ysilde.",
+          "next": "i3_convoi",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fiole_presentee",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "fiole_ysilde",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "« Le convoi n’est pas là. »",
+          "next": "i3_convoi",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fiole_presentee",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_convoi",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "fiole_presentee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Je n’ai que ça. »\nVous lui tendez la fiole d’Ysilde. Il vous repousse doucement la main.\n« Gardez-la au sec. »\n« Vous n’en voulez pas ? »\nIl regarde les grandes portes.\n« Pas avant qu’elles s’ouvrent. On commencera par les enfants. »\nVous rangez la fiole."
+        },
+        {
+          "condition": {
+            "var": "fiole_presentee",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Vous êtes sûr ? » demande Anselme.\n« J’ai vu des hommes devant les portes, mais aucune voiture. Ils attendent peut-être le reste du convoi au bas de la côte. »\nAnselme s’assied sur une marche.\n« Vous croyez ? »\nVous hésitez.\n« D’ici, on ne voit pas le bas de la côte. »"
+        },
+        "Au-dessus de vous, quelqu’un marche sur le rempart.\n« Le soldat, là-haut, dit Anselme. Il a promis de me prévenir dès qu’il verrait les voitures. »"
+      ],
+      "choices": [
+        {
+          "text": "Lui montrer le médaillon.",
+          "next": "i3_oiseau",
+          "effects": [
+            {
+              "op": "set",
+              "var": "medaillon_montre_karn",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "var": "medaillon",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Lever les yeux vers le rempart.",
+          "next": "i3_releve"
+        }
+      ]
+    },
+    {
+      "id": "i3_oiseau",
+      "heading": "",
+      "text": [
+        "Vous sortez le médaillon de votre poche. Anselme passe le pouce sur l’oiseau d’étain. Le bout de l’aile accroche sa peau.",
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "aide"
+          },
+          "text": "« Vous avez réussi à la faire partir ? »\n« Quoi donc ? »\nIl vous montre le coude.\n« La boue. J’aurais pas dû frotter. »"
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "escorte"
+          },
+          "text": "« Vous m’avez raccompagné. »\n« Oui. »\n« Jusqu’à ma porte. »\nIl sourit.\n« J’ai dû vous le demander une bonne dizaine de fois. »"
+        },
+        "« Anselme, regardez-moi. Vous savez où vous êtes ? »\nIl ouvre la bouche. Les pas s’arrêtent au-dessus de vous.\nAnselme vous rend le médaillon.\n« Si le convoi arrive pendant ma tournée, faites-moi appeler. Je suis le médecin. »"
+      ],
+      "choices": [
+        {
+          "text": "Lever les yeux vers le rempart.",
+          "next": "i3_releve"
+        }
+      ]
+    },
+    {
+      "id": "i3_releve",
+      "heading": "",
+      "text": [
+        "Un homme pieds nus fait les cent pas sur le rempart. À chaque tour, il s’accroupit derrière le parapet pour jeter un œil sur la route.\nUne tresse de laine jaune lui serre le poignet. La laine s’effiloche.",
+        {
+          "condition": {
+            "var": "colin_blesse",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Un bandage sale lui enveloppe la main."
+        },
+        "Vous ouvrez la bouche pour l’appeler. De l’autre côté des portes, un homme tousse.\nVous lancez un gravillon contre le mur. Colin se retourne.\nVous lui faites signe de descendre. Il secoue la tête.\n« J’attends la relève », dit-il tout bas.\nVous cherchez l’escalier qui monte de la cour. Il en reste trois marches.\nQuand vous relevez la tête, Colin a repris sa ronde."
+      ],
+      "choices": [
+        {
+          "text": "Prendre la rue de la cathédrale.",
+          "next": "i3_pommes",
+          "effects": [
+            {
+              "op": "set",
+              "var": "colin_rempart",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_pommes",
+      "heading": "",
+      "text": "Devant la cathédrale, une femme balaie le seuil d’une maison sans toit. Elle vous laisse passer puis ramène soigneusement la poussière dans la rue.\n« Vous avez vu une jeune femme passer par ici ? »\n« Celle qui m’emprunte ma lampe ? »\nElle désigne du manche de son balai l’entrée des catacombes, au pied de la cathédrale.\n« Elle y est depuis ce matin. Elle va encore me brûler toute mon huile. »\nUne petite fille assise derrière un étal effondré vous fait signe. Elle a sept ans, à peu près. Elle a perdu une chaussure. Son pied nu se balance sous la planche.\n« Mes dernières pommes, monsieur. Après, je ferme. »",
+      "choices": [
+        {
+          "text": "Voir ce qu’elle vend.",
+          "next": "i3_etal",
+          "effects": [
+            {
+              "op": "set",
+              "var": "pommes_visite",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Descendre dans les catacombes.",
+          "next": "i3_escalier"
+        }
+      ]
+    },
+    {
+      "id": "i3_etal",
+      "heading": "",
+      "text": "Elle fait rouler un caillou peint en rouge sur une planche inclinée. Vous le rattrapez de justesse.\n« Celle-là, il faut la manger aujourd’hui. Elle est un peu tapée. »\nVous la retournez. Il manque un éclat d’un côté.\n« Et celle-ci ? »\nVous montrez la plus ronde, posée à part sur un carré de toile.\n« Elle est réservée. »\nVous gardez le caillou ébréché au creux de la main.\n« C’est combien ? »\n« Une feuille. Les jaunes, je les prends aussi. »",
+      "choices": [
+        {
+          "text": "Payer avec une feuille morte.",
+          "next": "i3_pepins",
+          "effects": [
+            {
+              "op": "set",
+              "var": "pommes_choix",
+              "value": "achat"
+            }
+          ]
+        },
+        {
+          "text": "Attendre la cliente avec elle.",
+          "next": "i3_cliente",
+          "effects": [
+            {
+              "op": "set",
+              "var": "pommes_choix",
+              "value": "attente"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3_pepins",
+      "heading": "",
+      "text": "Vous ramassez une feuille morte coincée entre deux planches. Elle l’examine à la lumière du jour.\n« Vous avez pas plus petit ? »\nVous faites mine de fouiller vos poches.\n« J’ai bien une moitié de feuille. »\n« Non, gardez-la. Je vais vous rendre la monnaie. »\nElle compte trois gravillons dans votre paume.\n« Des pépins ? »\n« Plantez-les. Dans six ans, vous aurez des pommes. »\n« Et d’ici là ? »\n« D’ici là, vous venez chez moi. »\nElle sourit. Il lui manque une dent de devant.\nElle pousse les gravillons du bout de l’index pour vous montrer comment les espacer. Puis elle pose sa main à plat contre la vôtre.",
+      "next": "i3_mains"
+    },
+    {
+      "id": "i3_cliente",
+      "heading": "",
+      "text": "Vous reposez le caillou et vous vous asseyez à côté d’elle. Chaque fois que la femme au balai passe devant l’étal, la petite lève les yeux.\n« C’est pour elle, la belle pomme ? »\n« Non, c’est pour ma mère. Elle passe en rentrant du travail. »\n« Elle travaille où ? »\n« Chez le boulanger. C’est lui qui a fait le gâteau pour mon mariage. »\nVous tournez la tête vers elle.\n« Votre mariage ? »\nElle baisse les yeux vers ses mains. Son pouce frotte la base de son annulaire.",
+      "next": "i3_mains"
+    },
+    {
+      "id": "i3_mains",
+      "heading": "",
+      "text": "« Ce ne sont pas mes mains. »\nElle écarte les doigts.\n« Elles sont beaucoup trop petites. »\nElle lève les yeux vers vous.\n« Qu’est-ce que j’ai fait de cette enfant ? »\nVous vous penchez vers elle.\n« Vous m’entendez ? »\nElle hoche la tête. Vous attendez.\n« Vous voulez un sac pour les pommes ? »\nUn caillou roule jusqu’au bord de l’étal. Vous l’arrêtez du bout du doigt.\n« Il faut que je ferme, dit-elle. Vous pouvez tenir l’autre bout ? »\nElle tire une vieille bâche de dessous les planches.",
+      "choices": [
+        {
+          "text": "L’aider à couvrir l’étal.",
+          "next": "i3_bache",
+          "effects": [
+            {
+              "op": "set",
+              "var": "etal_couvert",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Descendre dans les catacombes.",
+          "next": "i3_escalier"
+        }
+      ]
+    },
+    {
+      "id": "i3_bache",
+      "heading": "",
+      "text": "Vous tirez chacun de votre côté. Au milieu, la bâche fait une bosse.\n« Attendez. »\nElle se glisse dessous. Vous voyez ses pieds dépasser, puis le bout de son nez.\n« Là, vous pouvez. »\nVous lestez la bâche avec deux grosses pierres. La petite essaie de vous aider d’une seule main.\n« Vous avez oublié d’en ranger une », dites-vous.\nElle serre contre elle le caillou rond.\n« Si elle arrive maintenant, on n’aura pas besoin de tout défaire. »",
+      "choices": [
+        {
+          "text": "Descendre dans les catacombes.",
+          "next": "i3_escalier"
+        }
+      ]
+    },
+    {
+      "id": "i3_escalier",
+      "heading": "",
+      "text": "Vous descendez sous la cathédrale. L’escalier tourne deux fois avant de déboucher dans une galerie. De chaque côté, des niches creusées dans la pierre montent jusqu’au plafond.\nQuelque part sur votre gauche, on gratte le mur. Le bruit s’arrête quand vous posez le pied sur la dernière marche.\n« Éléonore ? »\nUne lumière apparaît au ras du sol, derrière un éboulis.\n« Qui vous envoie ? »\nUne voix de femme.\nVous faites un pas de côté pour mieux la voir. La lampe s’éteint.",
+      "choices": [
+        {
           "text": "Terminer l’extrait.",
           "next": "i3_extrait"
         }

@@ -79,8 +79,11 @@ func test(action: String) -> Vector2i:
 		return Vector2i(foe.agilite - (4 if heavy else 0),8+hero.agilite)
 	return Vector2i(hero.agilite - (4 if action == "Puissante" else 0),8+foe.agilite)
 
+static func weapon_damage(strength: int, weapon: String) -> int:
+	return strength + WEAPONS.get(weapon,2)
+
 func damage(enemy: bool, power := false, factor := 1.0, counter := false) -> int:
-	var base: int = foe.force + foe.weapon if enemy else hero.force + WEAPONS.get(hero.arme,2)
+	var base: int = foe.force + foe.weapon if enemy else weapon_damage(hero.force,hero.arme)
 	var armor: int = ARMOUR.get(hero.get("armure",""),0) + int(hero.talent == "Endurci") if enemy else foe.get("armor",0)
 	var raw := ceilf(base * 0.5) if counter else base * (1.5 if power else 1.0) * factor
 	var amount := maxi(1,ceili((raw - armor) * (0.30 if enemy and guard else 1.0)))

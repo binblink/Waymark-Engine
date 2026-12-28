@@ -2,6 +2,18 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"medecin_manche":"Anselme · la manche et la fiole",
+	"medecin_porte":"Anselme · jusqu’à sa porte",
+	"medecin_route":"Anselme · sans médaillon ni fiole",
+	"i3_releve":"Colin · le rempart",
+	"i3_pommes":"Les pommes rouges",
+	"i3_escalier":"L’entrée des catacombes",
+	"i1_caisse":"Péage · les trois reçus",
+	"forge_remise":"Forge · remise du Traqueur",
+	"forge_comptant":"Forge · acheter sans jet",
+	"i3_empreintes":"Karn · l’homme au seau",
+	"malle_caisse":"Lise · la caisse gardée",
+	"potion_gue":"Ysilde · les douze couronnes des loups",
 	"i2_palier":"Fin du chapitre II · deux points",
 	"i3_aube":"Jour 5 · le refuge",
 	"i3_chemins":"Le choix de la route",
@@ -11,6 +23,7 @@ const LABELS := {
 	"i3_ravin":"Le ravin · arrivée directe",
 	"ravin_retard":"Le ravin · après les écuries",
 	"i3_chasseuse":"Le ravin · duel",
+	"i3_pain":"Karn · au seuil de la ville",
 	"i3_ordre":"L’ordre de Mortemer",
 	"marrek_copie":"Marrek · copie conservée",
 	"i3_garde_route":"Marrek · combat au poste",
@@ -142,6 +155,17 @@ func _ready() -> void:
 	states.ravin_retard.vars.merge({"passage_ecuries":1,"issue_marrek":"arrestation"},true)
 	states.i3_chasseuse = states.i3_ravin.duplicate(true)
 	states.i3_chasseuse.scene = "i3_chasseuse"
+	states.i3_pain = states.i3_ravin.duplicate(true)
+	states.i3_pain.scene = "i3_pain"
+	states.i3_pain.vars.sort_ravin = "ignore"
+	for key in ["medecin_manche","medecin_porte","medecin_route"]:
+		var doctor: Dictionary = states.i3_cour.duplicate(true)
+		doctor.scene = "i3_medecin"
+		doctor.vars.anselme = {"medecin_manche":"aide","medecin_porte":"escorte","medecin_route":"passe"}[key]
+		doctor.vars.medaillon = int(key!="medecin_route")
+		doctor.vars.fiole_ysilde = int(key=="medecin_manche")
+		doctor.vars.fiole_refusee = 1-doctor.vars.fiole_ysilde
+		states[key] = doctor
 	states.marrek_copie = states.i3_ordre.duplicate(true)
 	states.marrek_copie.vars.merge({"ordre_detention":1,"garcon_entendu":1,"copie_signalee":1,"copie_saisie":0},true)
 	for road in ["route","foret"]:
@@ -203,6 +227,25 @@ func _ready() -> void:
 	hero.couronnes = negotiation.vars.couronnes
 	negotiation.vars.merge(hero,true)
 	states.forge_marche = negotiation
+	states.i1_caisse = states.carte_souper.duplicate(true)
+	states.i1_caisse.scene = "i1_caisse"
+	states.i1_caisse.vars.fin_peage = "dispute"
+	states.forge_remise = negotiation.duplicate(true)
+	build.index = 2
+	states.forge_remise.scene = "i1_offre"
+	states.forge_remise.vars.merge(build.character(negotiation.vars.nom),true)
+	states.forge_remise.vars.merge({"fer":"deux","solution_fer":"gabarit","couronnes":37,"tarif":37,"prix_fer":"fixe"},true)
+	states.forge_comptant = states.forge_remise.duplicate(true)
+	states.forge_comptant.scene = "i1_etabli"
+	states.forge_comptant.vars.erase("tarif")
+	states.forge_comptant.vars.erase("prix_fer")
+	states.forge_comptant.vars.merge({"couronnes":61,"peage":"libre","fin_peage":"dispute","caisse_peage":"gardee"},true)
+	states.malle_caisse = states.i2_perron.duplicate(true)
+	states.malle_caisse.vars.merge({"peage":"libre","fin_peage":"dispute","caisse_peage":"gardee"},true)
+	states.malle_caisse.vars.couronnes += 24
+	states.potion_gue = states.i2_carte_quatre.duplicate(true)
+	states.potion_gue.scene = "i2_retour_loups"
+	states.potion_gue.vars.merge({"combat_loups":1,"sort_loups":"abattus","couronnes":12,"potions":0,"pv":14},true)
 	var overlay := CanvasLayer.new()
 	overlay.layer = 120
 	add_child(overlay)

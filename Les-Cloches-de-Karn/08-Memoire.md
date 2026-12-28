@@ -62,21 +62,9 @@ La substitution progressive reste propre aux habitants que les cloches ont appel
 
 ### Au seuil de la cité
 
-> Les grandes portes sont condamnées. Un peu plus loin, vous vous glissez entre les pierres d’une brèche dans les remparts.
->
-> Un enfant vous bouscule en courant.
->
-> Une marchande vous interpelle depuis son étal.
->
-> L’odeur du pain chaud flotte dans l’air.
->
-> Puis vous clignez des yeux.
->
-> L’enfant a disparu.
->
-> La marchande aussi.
->
-> Devant vous, une rangée de squelettes repose au pied des murailles.
+Dans [Une ville en plein jour](../Ecriture-Karn/03-La-ou-les-morts-attendent/03-Une-ville-en-plein-jour.md), commencer directement par l’enfant qui bouscule le chasseur. Il porte des sabots. Le joueur agit à l’étal avant de découvrir les squelettes. L’ordonnance a disparu mais le chasseur peut encore en recopier les signatures de mémoire.
+
+Au souper du jour 2, la femme de Germain décrit les coudes de sa chemise de nuit rapiécés avec son tablier à carreaux bleus. À Karn, le chasseur reconnaît ainsi le charpentier, treizième appelé, et tient sa promesse au sujet des lunettes. Germain ne reconnaît plus son nom. Il laisse des empreintes humides et reste là quand le chasseur rouvre les yeux. Le chasseur inscrit « vivant » à côté du nom de Germain dans son carnet. L’eau froide dans la manche relie la rencontre au présent après le souvenir du cordon.
 
 ## L’étranger qui devient l’un des leurs
 
@@ -164,7 +152,7 @@ Les morts ne provoquent pas les appels et ne choisissent pas leurs hôtes. La pl
 
 > — Ce ne sont pas mes mains…
 
-La femme observe ses doigts avec une terreur grandissante.
+Dans le corps de Mathilde, la marchande écarte les doigts. Cet instant appartient au détour des [pommes rouges](12-Quetes-annexes.md#10--les-pommes-rouges--8-min).
 
 > — Elles sont beaucoup trop petites.
 
@@ -183,6 +171,8 @@ Le vieil homme rencontré sur la route vous sourit, épuisé.
 Cette question donne au joueur un premier indice sur le secours attendu. Elle prendra tout son sens au moment de la [libération des morts](03-Intrigue.md#la-libération-des-morts). Le médaillon aide le vieil homme à retrouver ses propres souvenirs. La livraison des remèdes, elle, concerne toute la cité.
 
 Le vieil apothicaire revit les souvenirs d’un médecin de Karn qui guettait en vain l’arrivée des remèdes.
+
+Si le chasseur lui tend la fiole d’Ysilde, Anselme la refuse tant que les portes sont fermées. Il veut commencer par les enfants. Le chasseur conserve le remède dans tous les parcours où il l’avait emporté. Sur le rempart, il reconnaît Colin à la tresse de laine jaune. Le garde attend la relève et reprend sa ronde. Le carnet garde la trace de ces deux rencontres.
 
 ### Le médaillon
 

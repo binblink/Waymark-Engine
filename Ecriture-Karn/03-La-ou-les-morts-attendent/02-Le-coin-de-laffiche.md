@@ -370,4 +370,4 @@ Vous revoyez le pouce de Marrek sur la feuille de service.
 
 Deux noms pour la relève de ce matin.
 
-- Terminer l’extrait. → Fin de l’extrait
+- Se glisser entre les pierres. → [Une ville en plein jour](03-Une-ville-en-plein-jour.md)

@@ -113,7 +113,10 @@ func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 	_pin("post","Poste de garde",Vector2(926,185),"La cour des recrues, en haut des marches.")
 	var outcomes := {"libre":"La barrière est tombée. La route est libre.","couple":"Huit couronnes pour le couple. Les autres attendent.","patures":"Les familles ont pris le chemin des pâtures."}
 	_pin("i1_peage","Route du sud",Vector2(978,609),"Le couple a déjà payé. Ça peut mal tourner.",outcomes.get(state.get("peage",""),"Le péage tient toujours."))
-	_pin("i1_forge","Forge",Vector2(475,370),"Au bout des étals rouges. Demander les prix.", "Les deux commandes seront prêtes." if state.get("fer","") == "deux" else "J’ai quitté la forge.")
+	if actions.has("i1_retour_forge"):
+		_pin("i1_retour_forge","Forge",Vector2(475,370),"Repasser au comptoir avant le souper.")
+	else:
+		_pin("i1_forge","Forge",Vector2(475,370),"Au bout des étals rouges. Demander les prix.")
 	_pin("i1_moulin","Moulin",Vector2(1268,490),"Traverser le pont pour voir la meunière.","Deux alliances. À qui appartient la plus grande ?")
 	for key in ["i1_parvis","i1_grille",inn]:
 		if actions.has(key) or key == "inn":
@@ -200,7 +203,7 @@ func _select(key: String) -> void:
 	_update()
 	strokes.clear()
 	length = 0.0
-	var route = {"i2_enclos":"i2_fin_visites","i2_hauteurs":"i1_parvis","i1_derniere":"inn","i2_moulin":"i1_moulin","i2_plateau":"i1_parvis"}.get(key,key)
+	var route = {"i1_retour_forge":"i1_forge","i2_enclos":"i2_fin_visites","i2_hauteurs":"i1_parvis","i1_derniere":"inn","i2_moulin":"i1_moulin","i2_plateau":"i1_parvis"}.get(key,key)
 	for section in ROUTES[route]:
 		var line := PackedVector2Array()
 		for point in section:

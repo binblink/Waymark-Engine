@@ -21,14 +21,7 @@
           },
           "text": "Les hommes du péage vont quitter la route."
         },
-        {
-          "condition": {
-            "var": "forge_finie",
-            "op": "eq",
-            "value": 0
-          },
-          "text": "La forge ferme ce soir."
-        }
+        "La forge ferme à l’heure du souper."
       ],
       "choices": [
         {
@@ -54,11 +47,36 @@
       "text": [
         {
           "condition": {
-            "var": "peage",
-            "op": "eq",
-            "value": "libre"
+            "and": [
+              {
+                "var": "peage",
+                "op": "eq",
+                "value": "libre"
+              },
+              {
+                "var": "caisse_peage",
+                "op": "eq",
+                "value": 0
+              }
+            ]
           },
           "text": "Un tonneau de sel encombre l’entrée du Sanglier. Berthe le fait rouler contre le mur.\n« Le marchand m’a dit à qui je le devais. Merci. »"
+        },
+        {
+          "condition": {
+            "var": "caisse_peage",
+            "op": "eq",
+            "value": "gardee"
+          },
+          "text": "Un tonneau de sel encombre l’entrée du Sanglier. Berthe le fait rouler contre le mur.\n« Le marchand dit que la route est libre. »\n« C’est vrai. »\n« Il dit aussi que ça a coûté vingt-quatre couronnes. »"
+        },
+        {
+          "condition": {
+            "var": "caisse_peage",
+            "op": "eq",
+            "value": "rendue"
+          },
+          "text": "Un tonneau de sel encombre l’entrée du Sanglier. Berthe le fait rouler contre le mur.\n« Le marchand m’a dit que vous aviez rendu l’argent aux familles. »\nElle vous essuie une trace de sel sur la manche.\n« Vous avez bien fait. »"
         },
         {
           "condition": {
@@ -93,7 +111,7 @@
           },
           "text": "Le couple est rentré. La femme vous voit chercher une place et pousse vers vous la chaise qu’elle vous refusait hier."
         },
-        "Berthe tire un tabouret à la table des habitués. Le même qu’hier, au même endroit.\nVous n’avez pas encore eu le temps de vous asseoir qu’une femme vous met un paquet dans les mains.\n« C’est pour Germain. »\n« Je l’ai pas retrouvé, madame. »\n« Je sais. C’est ses lunettes. Il les a laissées sur le rebord de la fenêtre. Il voit rien de près sans elles. »\nVous jetez un coup d’œil à Berthe.\n« C’est sa femme », vous dit-elle.\nLa femme du charpentier reprend le paquet. Elle défait le nœud, vérifie que les lunettes sont bien dedans et le refait.\n« Si vous le voyez, dites-lui que je les ai. »\n« Je lui dirai. »\nElle s’éloigne. Un homme attend déjà derrière elle, son bonnet à la main."
+        "Berthe tire un tabouret à la table des habitués. Le même qu’hier, au même endroit.\nVous n’avez pas encore eu le temps de vous asseoir qu’une femme vous met un paquet dans les mains.\n« C’est pour Germain. »\n« Je l’ai pas retrouvé, madame. »\n« Je sais. C’est ses lunettes. Il les a laissées sur le rebord de la fenêtre. Il voit rien de près sans elles. »\nVous jetez un coup d’œil à Berthe.\n« C’est sa femme », vous dit-elle.\nLa femme du charpentier reprend le paquet. Elle défait le nœud, vérifie que les lunettes sont bien dedans et le refait.\n« J’ai repris les coudes de sa chemise de nuit avec mon tablier à carreaux bleus. Si vous le voyez, dites-lui que j’ai ses lunettes. »\n« Je lui dirai. »\nElle s’éloigne. Un homme attend déjà derrière elle, son bonnet à la main."
       ],
       "next": "i1_tournee"
     },

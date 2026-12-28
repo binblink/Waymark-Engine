@@ -6,6 +6,14 @@ Ouvre le project.godot de ce dossier. Si Story Editor est absent, vérifie que l
 
 Ouvre `res://Tester_Karn.tscn` et appuie sur **F6** pour lancer la scène courante. Le test commence sur la carte du jour 2. La liste en haut à droite donne accès au péage, au combat, à la forge et au moulin avec les affaires du marché. Pour essayer le marchandage, choisis « Forge · négocier une épée ». Ce départ simule un Bretteur muni d’une rapière, car le Vétéran possède déjà une épée longue. **F3** reprend le point de départ sélectionné avec ses choix d’origine. **F2** masque ou réaffiche les commandes. **F5** lance toujours la partie normale.
 
+Pour vérifier l’économie sans refaire les chapitres, utilise **Péage · les trois reçus**, **Forge · remise du Traqueur**, **Lise · la caisse gardée** et **Ysilde · les douze couronnes des loups**. Ces départs simulent les conditions utiles. La remise met le Traqueur devant une offre à 37 couronnes avec exactement 37 en poche. Au gué, le chasseur peut payer la potion et se faire soigner dans les deux ordres.
+
+**Forge · acheter sans jet** place le Traqueur devant le comptoir avec 61 couronnes et les deux commandes sauvées. Il peut payer 52 couronnes ou tenter de négocier. **Karn · l’homme au seau** ouvre directement la rencontre avec Germain.
+
+Pour essayer la rencontre à Karn, commence par **Anselme · la manche et la fiole**, **Anselme · jusqu’à sa porte** ou **Anselme · sans médaillon ni fiole**. Le second départ conserve le médaillon et laisse le remède chez Ysilde. **Colin · le rempart**, **Les pommes rouges** et **L’entrée des catacombes** permettent de reprendre plus loin. La commande `godot --headless --path . res://tests/detours_test.tscn -- --karn` vérifie les variantes et la reprise.
+
+Le test ciblé des achats se lance avec `godot --headless --path . res://tests/detours_test.tscn -- --economie`.
+
 Le test ciblé des détours des jours 2 à 4 se lance avec `godot --headless --path . res://tests/detours_test.tscn`. Il part du marché et vérifie aussi la reprise de sauvegarde et le lendemain.
 
 Le lanceur fonctionne dans Godot et désactive la sauvegarde de la partie. Les points de départ proviennent de parcours joués par le test du prologue. Chaque entrée correspond à une première arrivée dans la scène sur un parcours donné. Changer d’entrée remplace donc les choix en cours. Pour tester une conséquence précise, lance la scène du choix puis joue la suite.
@@ -44,6 +52,14 @@ En partie normale, **Reprendre la partie** charge l’enregistrement automatique
 ## Ajouter une indication sous un choix
 
 Dans le JSON du choix, ajoute le champ facultatif `"hint": "Puissante · dégâts × 1,5"` à côté de `"text": "Frapper fort"`. Le grimoire affiche cette indication en plus petit et en doré sur la deuxième ligne du bouton. Elle ne modifie aucun jet. La difficulté affichée tient déjà compte de `roll.modifier`. Pour vérifier le résultat, ouvre `Tester_Karn.tscn`, lance **F6** et sélectionne **Colin · attaque**.
+
+## Conserver une offre dans le JSON
+
+Dans `story/scenes/forge.json`, le jet fixe `tarif`. Une `condition` sur l’effet suivant applique la remise quand les deux commandes sont sauvées. Les effets se lisent dans l’ordre. Le résultat critique remplace le prix ordinaire avant d’appliquer sa propre remise.
+
+Pour comparer la bourse au tarif, utilise `{"var":"couronnes","op":"gte","value_var":"tarif"}`. Pour déduire ce même montant à l’achat, utilise `{"op":"sub","var":"couronnes","value_var":"tarif"}`. La clé `value_var` remplace `value`. Si le tarif manque, la comparaison échoue et le bouton reste caché.
+
+Dans une scène de Karn, `"compare_weapon": "Épée longue"` permet d’afficher `{degats_actuels}` et `{degats_offre}` dans le récit. Ces valeurs reprennent la Force et l’arme du combat avant réduction par l’armure.
 
 ## Tester un dé ou un combat
 

@@ -116,6 +116,14 @@ func _ready() -> void:
 	layout = game._book._layout
 	layout._page_flip.enabled = false
 	story.session.file_path = "user://detours_test_%d.json" % Time.get_ticks_usec()
+	if "--economie" in OS.get_cmdline_user_args():
+		await economy()
+		finish()
+		return
+	if "--karn" in OS.get_cmdline_user_args():
+		await karn()
+		finish()
+		return
 	if "--ravin" in OS.get_cmdline_user_args():
 		await ravin()
 		finish()
@@ -129,10 +137,10 @@ func _ready() -> void:
 		finish()
 		return
 	var routes := {
-		"peage recu collecteur dispute route_libre carte":"libre",
+		"peage recu collecteur dispute caisse route_libre carte":"libre",
 		"peage patures/20 pre_libre carte":"patures",
 		"peage sifflet/1 barriere refus_route/1 passage_paye carte":"couple",
-		"peage barriere menace_route/20 route_libre carte":"libre",
+		"peage barriere menace_route/20 caisse route_libre carte":"libre",
 		"peage recu collecteur repli carte":"bloque"
 	}
 	for path in routes:
@@ -226,7 +234,7 @@ func _ready() -> void:
 	duel.resolve("Attaque",20)
 	check(duel.foe.pv == 0,"Victoire")
 	arena.leave(duel.config.victory_next)
-	await play("route_libre carte")
+	await play("caisse route_libre carte")
 	reset()
 	story.vars.couronnes = 2
 	await play("peage barriere bandits")
@@ -238,6 +246,7 @@ func _ready() -> void:
 	await play("carte")
 	check(story.vars.couronnes == 0 and story.vars.get("peage") == "defaite","Perte plafonnée")
 	check(str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i1_carte")).contains("femme aux chaises"),"Carnet rendu après la défaite")
+	await economy()
 	await day_three()
 	await church()
 	await lise()
@@ -245,7 +254,95 @@ func _ready() -> void:
 	await manor()
 	await marrek()
 	await ravin()
+	await karn()
 	finish()
+
+func economy() -> void:
+	var states: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	base = states.carte_souper
+	for price in [52,60]:
+		reset()
+		story.vars.merge({"couronnes":price,"arme":"Épée courte","force":4},true)
+		await play("forge commandes chutes gabarit forge_issue etabli" if price==52 else "forge commandes etabli")
+		check(page_text().contains("7 → 9"),"Comparer sans négocier")
+		check(story._current_choices[1].text.contains(str(price)),"Prix ferme au comptoir")
+		await play("etabli/0/1 carte retour_forge etabli")
+		check(story.vars.couronnes==0 and story.vars.arme=="Épée longue" and not story.vars.get("prix_fer",0),"Prix ferme sans jet")
+		check(story._current_choices.size()==1,"Aucun second achat d’épée")
+	for face in [1,2,18,20]:
+		reset()
+		story.vars.merge({"couronnes":37,"arme":"Épée courte","force":4},true)
+		await play("forge commandes chutes gabarit forge_issue etabli offre/"+str(face))
+		var price: int = {1:62,2:52,18:37,20:27}[face]
+		check(story.vars.tarif==price and page_text().contains("7 → 9"),"Remise unique et dégâts du Traqueur")
+		check(story._current_choices.size()==(2 if price<=37 else 1),"Prix accessible ou non")
+		await play("etabli carte")
+		if price<=37:
+			check(story.vars.couronnes==37-price and story.vars.arme=="Épée longue","Achat au prix négocié")
+			await play("retour_forge etabli")
+			check(not page_text().contains("repose sur le comptoir"),"Épée déjà vendue")
+			continue
+		await play("peage recu collecteur dispute caisse route_libre/0/1 carte")
+		check(story.vars.couronnes==61 and story.vars.caisse_peage=="gardee","Trois reçus")
+		story.session._save()
+		story.vars.clear()
+		check(story.session._load_save(),"Retour au comptoir après sauvegarde")
+		await play("retour_forge etabli")
+		for option in story._current_choices:
+			check(not option.has("roll"),"Pas de seconde négociation")
+		await play("offre")
+		check(story.vars.tarif==price and story._current_choices.size()==(2 if price==52 else 1),"Prix conservé")
+		await play("etabli carte derniere souper")
+		check(page_text().contains("vingt-quatre") and story.vars.couronnes==(9 if price==52 else 61),"Berthe et le marchand de sel")
+	reset()
+	story.vars.merge({"couronnes":37,"arme":"Épée"},true)
+	await play("forge commandes etabli offre/2 etabli carte peage barriere menace_route/20 caisse route_libre/0/1 carte retour_forge etabli offre etabli")
+	check(story.vars.couronnes==1 and story.vars.arme=="Épée longue","Achat à soixante après intimidation")
+	reset()
+	await play("forge commandes acompte forge_issue etabli carte retour_forge")
+	check(page_text().contains("couleur de la mule") and story.vars.couronnes==base.vars.couronnes+5,"Mensonge payé une seule fois")
+	reset()
+	await play("peage barriere bandits")
+	var arena = game._combat_panel.hunter
+	arena.duel.resolve("Persuader",20)
+	arena.leave(arena.duel.destination)
+	await play("caisse route_libre carte derniere souper")
+	check(story.vars.caisse_peage=="rendue" and story.vars.couronnes==base.vars.couronnes and page_text().contains("rendu l’argent"),"Remboursement après persuasion")
+	base = states.i2_perron
+	reset()
+	story.vars.merge({"peage":"libre","fin_peage":"dispute","caisse_peage":"gardee","tampon_lise":1},true)
+	await play("malle")
+	check(page_text().contains("notre caisse") and not page_text().contains("les voleurs"),"Les pillards reconnaissent le chasseur")
+	await play("barrer")
+	check(page_text().contains("les voleurs") and page_text().contains("vingt-quatre"),"Reproche après interception")
+	base = states.i2_matin_quatre
+	for stock in [[24,0],[11,0],[12,3]]:
+		reset()
+		story.vars.merge({"couronnes":stock[0],"potions":stock[1]},true)
+		await play("bibliotheque fiole_quatre")
+		check(story._current_choices.size()==(2 if stock==[24,0] else 1),"Prix et capacité chez Ysilde")
+		if stock==[24,0]:
+			await play("voiture/0/1 marches_quatre prime carte_quatre")
+			story.session._save()
+			story.vars.clear()
+			check(story.session._load_save(),"Reprise après achat du matin")
+			await play("enclos abandon_loups retour_loups")
+			check(story.vars.couronnes==12 and story.vars.potions==1 and story._current_choices.size()==1,"Fiole du matin")
+	base = states.i2_carte_quatre
+	for before in [true,false]:
+		reset()
+		story.vars.merge({"couronnes":0,"potions":0},true)
+		await play("enclos empreinte meute")
+		arena = game._combat_panel.hunter
+		arena.duel.foe.pv = 0
+		arena.end_duel()
+		story.select_choice(0)
+		await play("retour_loups")
+		await play("achat_gue soins_quatre" if before else "soins_quatre achat_gue")
+		story.session._save()
+		story.vars.clear()
+		check(story.session._load_save() and story._current_choices.size()==1,"Stock unique après reprise")
+		check(story.vars.potion_ysilde_j4 and story.vars.soins_ysilde_j4 and story.vars.couronnes==0 and story.vars.potions==1,"Prime dépensée, soin gratuit distinct")
 
 func finish() -> void:
 	DirAccess.remove_absolute(story.session.file_path)
@@ -386,7 +483,7 @@ func day_four() -> void:
 		story.vars.bottes_vues = i%2
 		await play("bibliotheque")
 		check(page_text().contains("Au clocher") == (i<3 or i==5),"Manoir selon le garçon")
-		await play("voiture")
+		await play("fiole_quatre voiture")
 		check(page_text().contains("signalement") == (i in [2,5,6]),"Reconnaître les voleurs")
 		check(page_text().contains("hommes du péage") == (i in [5,6]),"Péage seulement après confrontation")
 		check(page_text().contains("banquettes") == (i in [0,5]),"Fouille après évasion")
@@ -679,6 +776,65 @@ func marrek() -> void:
 			check(story.vars.get("issue_marrek")==outcome and story.vars.registre and story.vars.boite_musique and story.vars.fiole_ysilde,"Issue et effets conservés")
 			check(bool(story.vars.get("passage_ecuries",0)) == (route in ["capture","depot","depot_echec"]),"Retard au ravin uniquement après passage par les écuries")
 			check(story.vars.noms_copies==7,"Sept noms au ravin")
+
+func karn() -> void:
+	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_ravin
+	for i in 3:
+		reset()
+		var money := 0 if i == 1 else 12
+		story.vars.merge({"couronnes":money,"registre":int(i==0)},true)
+		await play("breche pain")
+		var journal = preload("res://scripts/modules/karn_journal.gd")
+		check(not str(journal.entries(story.vars,"i3_pain")).contains("ordonnance de Karn"),"Carnet sans révélation anticipée")
+		check(story._current_choices.size()==1 and story._current_choices[0].text.begins_with("Acheter" if money else "Accepter"),"Geste à l’étal")
+		await play("paves")
+		check(not str(journal.entries(story.vars,"i3_paves")).contains("Vivant."),"Germain inconnu à l’entrée de Karn")
+		check(page_text().contains("pièce")==bool(money) and story.vars.couronnes==money,"Bourse intacte")
+		await play("empreintes")
+		check(page_text().contains("carreaux bleus") and page_text().contains("Votre femme a vos lunettes"),"Promesse à Germain")
+		check(page_text().strip_edges().ends_with("Vivant."),"Dernier mot de la rencontre")
+		check(page_text().contains("confiscations") == (i==0),"Comparaison avec le registre")
+		await play("cordon cour/0/"+str(i))
+		check(story.vars.get("pensee_cordon")==["mains","maladie","enfant"][i],"Pensée au rempart")
+		var notes := str(journal.entries(story.vars,"i3_cour"))
+		check(notes.contains("Germain, charpentier") and notes.contains("Vivant."),"Germain vivant dans le carnet")
+		check(notes.contains("ordonnance de Karn") and notes.contains("toute la rue")== (i==0),"Signatures au carnet")
+	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_cour
+	for i in 12:
+		reset()
+		var origin: String = ["aide","escorte","question","passe"][i%4]
+		var bird := i%4 < 2
+		var flask := i<8
+		var offered := i<4
+		var shown := bird and (i<4 or i>=8)
+		story.vars.colin_blesse = i%2
+		story.vars.aide_colin = 1-i%2
+		story.vars.merge({"anselme":origin,"medaillon":int(bird),"fiole_ysilde":int(flask),"fiole_refusee":int(not flask),"couronnes":0},true)
+		await play("medecin")
+		check(story._current_choices.size()==1+int(flask),"Proposition de la fiole")
+		await play("convoi/0/"+str(int(flask and not offered)))
+		check(page_text().contains("au sec")==offered and story._current_choices.size()==1+int(bird),"Refus de la fiole et médaillon facultatif")
+		if shown:
+			await play("oiseau")
+			check(page_text().contains("La boue") == (origin=="aide") and page_text().contains("ma porte")== (origin=="escorte"),"Souvenir du prologue")
+		await play("releve")
+		check(page_text().contains("tresse de laine jaune"),"Colin retrouvé")
+		check(page_text().contains("bandage sale")==bool(i%2),"Blessure de Colin au gué")
+		check(page_text().contains("gravillon") and not page_text().contains("Colin !"),"Ne pas alerter la patrouille")
+		await play("pommes")
+		if i%3!=0:
+			await play("etal "+("pepins" if i%2 else "cliente")+" mains")
+			check(page_text().contains("trop petites") and not page_text().contains("Mathilde"),"Lucidité à l’étal")
+			if i%3==2:
+				await play("bache")
+		await play("escalier")
+		story.session._save()
+		story.vars.clear()
+		check(story.session._load_save() and story.get_current_scene_id()=="i3_escalier","Reprise aux catacombes")
+		check(bool(story.vars.medaillon)==bird and bool(story.vars.fiole_ysilde)==flask and story.vars.couronnes==0,"Objets conservés")
+		check(bool(story.vars.get("medaillon_montre_karn",0))==shown and bool(story.vars.fiole_presentee)==offered,"Souvenir et fiole indépendants")
+		var book := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i3_escalier"))
+		check(book.contains("Les pommes rouges")== (i%3!=0) and book.contains("couvert l’étal")== (i%3==2),"Trace facultative de l’étal")
 
 func ravin() -> void:
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_ravin

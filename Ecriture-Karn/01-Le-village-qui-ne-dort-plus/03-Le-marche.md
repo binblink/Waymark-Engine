@@ -634,6 +634,8 @@ Vous redescendez sur la place.
 - Monter au parvis → Le parvis
 - Rejoindre la grille → La grille
 - Retrouver Colin pour l’exercice → La relève (si décliné au marché et encore disponible)
+- Entrer à la forge → [Les deux commandes](Detours-jour-2.md#les-deux-commandes) à la première visite
+- Revenir au comptoir → [Le retour à la forge](Detours-jour-2.md#le-retour-à-la-forge) jusqu’au souper
 - Rentrer au Sanglier → [La dernière tournée](06-La-seconde-nuit.md#la-dernière-tournée) après les deux visites
 
 ## Le parvis

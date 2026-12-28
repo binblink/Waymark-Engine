@@ -26,20 +26,38 @@ Si vous rentrez maintenant, il sera trop tard pour la leçon avec Colin.
 
 Les hommes du péage vont quitter la route.
 
-*forge_finie = 0*
-
-La forge ferme ce soir.
+La forge ferme à l’heure du souper.
 
 - Rentrer au Sanglier pour la soirée. → Les lunettes
 - Rester sur la place. → La carte
 
 ## Les lunettes
 
-*peage = libre*
+*peage = libre et caisse_peage = 0*
 
 Un tonneau de sel encombre l’entrée du Sanglier. Berthe le fait rouler contre le mur.
 
 « Le marchand m’a dit à qui je le devais. Merci. »
+
+*caisse_peage = gardee*
+
+Un tonneau de sel encombre l’entrée du Sanglier. Berthe le fait rouler contre le mur.
+
+« Le marchand dit que la route est libre. »
+
+« C’est vrai. »
+
+« Il dit aussi que ça a coûté vingt-quatre couronnes. »
+
+*caisse_peage = rendue*
+
+Un tonneau de sel encombre l’entrée du Sanglier. Berthe le fait rouler contre le mur.
+
+« Le marchand m’a dit que vous aviez rendu l’argent aux familles. »
+
+Elle vous essuie une trace de sel sur la manche.
+
+« Vous avez bien fait. »
 
 *peage = couple*
 
@@ -71,7 +89,7 @@ Vous jetez un coup d’œil à Berthe.
 
 La femme du charpentier reprend le paquet. Elle défait le nœud, vérifie que les lunettes sont bien dedans et le refait.
 
-« Si vous le voyez, dites-lui que je les ai. »
+« J’ai repris les coudes de sa chemise de nuit avec mon tablier à carreaux bleus. Si vous le voyez, dites-lui que j’ai ses lunettes. »
 
 « Je lui dirai. »
 

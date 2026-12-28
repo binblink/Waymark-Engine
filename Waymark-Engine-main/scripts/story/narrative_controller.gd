@@ -182,7 +182,7 @@ func select_choice(index: int) -> void:
 		session.add_child(check)
 		return
 
-	EffectRunner.apply_effects(choice.get("effects", []), vars)
+	EffectRunner.apply_effects(choice.get("effects", []), vars, flags)
 	if not str(choice.get("flag","")).is_empty():
 		flags[choice["flag"]] = true
 	if choice.has("roll"):
@@ -204,13 +204,13 @@ func _hunter_check(choice: Dictionary) -> bool:
 func _finish_check(success: bool, face: int, choice: Dictionary) -> void:
 	var roll := _pending_roll
 	_pending_roll = {}
-	EffectRunner.apply_effects(choice.get("effects",[]),vars)
+	EffectRunner.apply_effects(choice.get("effects",[]),vars, flags)
 	if choice.get("flag","") != "":
 		flags[choice.flag] = true
 	var branch := "success" if success else "failure"
-	EffectRunner.apply_effects(roll.get(branch+"_effects",[]),vars)
+	EffectRunner.apply_effects(roll.get(branch+"_effects",[]),vars, flags)
 	if face in [1,20]:
-		EffectRunner.apply_effects(roll.get("critical_"+branch+"_effects",[]),vars)
+		EffectRunner.apply_effects(roll.get("critical_"+branch+"_effects",[]),vars, flags)
 	_play_scene(roll[branch+"_next"])
 
 
@@ -303,10 +303,10 @@ func _on_dice_rolled(result: int) -> void:
 	var success := DiceRollResolver.resolve_check(result, stat_value, roll.get("difficulty", 0))
 
 	if success:
-		EffectRunner.apply_effects(roll.get("success_effects", []), vars)
+		EffectRunner.apply_effects(roll.get("success_effects", []), vars, flags)
 		_play_scene(roll.get("success_next", ""))
 	else:
-		EffectRunner.apply_effects(roll.get("failure_effects", []), vars)
+		EffectRunner.apply_effects(roll.get("failure_effects", []), vars, flags)
 		_play_scene(roll.get("failure_next", ""))
 
 
@@ -333,7 +333,7 @@ func _play_scene(scene_id: String) -> void:
 		_progress.chapter = chapter
 		_progress.confirmed.connect(func(scores: Dictionary):
 			vars.merge(scores,true)
-			EffectRunner.apply_effects(transition.get("effects",[]),vars)
+			EffectRunner.apply_effects(transition.get("effects",[]),vars, flags)
 			_play_scene(transition.next)
 		, CONNECT_ONE_SHOT)
 		_book.get_parent().add_child(_progress)
@@ -370,6 +370,12 @@ func refresh_reading() -> void:
 func _render_reading(scene: Dictionary) -> void:
 	_book.show()
 	var text := _resolve_text(scene.get("text", ""))
+	if scene.has("compare_weapon"):
+		const Duel = preload("res://scripts/combat/hunter_duel.gd")
+		text = text.format({
+			"degats_actuels": Duel.weapon_damage(vars.force, vars.arme),
+			"degats_offre": Duel.weapon_damage(vars.force, scene.compare_weapon)
+		})
 	var illustration := StoryArt.texture(scene.get("illustration"), vars)
 	var character := StoryArt.texture(scene.get("character"), vars)
 	var handwritten := ""

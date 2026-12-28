@@ -35,6 +35,8 @@ Les durées visent une première lecture avec décisions. Elles excluent les sc�
 
 Depuis le fossé, repérer un second guetteur (Perception 12) pour prévenir les familles et leur indiquer le chemin des pâtures. En cas d’échec, le guetteur bloque le sentier des pâtures. Autre piste, examiner le laissez-passer du couple et sa mention « jusqu’à la sortie de la vallée », puis emprunter le talus, obtenir du deuxième collecteur son prix pour la route entière et lui annoncer qu’un rival encaisse déjà à sa place. Chacun croit l’autre en train de garder sa part. Les familles profitent de la dispute pour lever la barrière. Plus vite, payer 8 couronnes pour le couple, intimider le premier groupe (Force 12) ou combattre. Un échec laisse la possibilité de battre en retraite.
 
+**La caisse.** La dispute, l’intimidation, la victoire et les sorties négociées du combat donnent accès à la caisse. Trois familles présentent chacune un reçu de huit couronnes. Le marchand de sel assiste au partage. Le chasseur rend les 24 couronnes (`caisse_peage = rendue`) ou les garde (`gardee`). Berthe en a entendu parler le soir même. Aucun accès après le soin du chef, le passage par les pâtures, le paiement du couple, la fuite, la défaite ou le retrait.
+
 **Retour.** Si les familles passent par les pâtures, les hommes restent devant une barrière déserte. Si le péage tombe, les charrettes reprennent la route et Berthe reçoit enfin son tonneau de sel. Si le chasseur ne paie que pour le couple, leur table est vide mais la file demeure. Sinon ils remettent leur départ.
 
 **Témoignage commun, indépendant du détour.** La charrette à roue cerclée de cuivre appartient au survivant. Dans l’extrait jouable, les hommes du péage ont gardé le cheval au pré la journée et l’ont ramené à la charrette le soir. Dès la tombée de la nuit, les hommes du péage rentrent se mettre au sec. Le chasseur ne les a donc pas vus la veille, qu’il ait examiné la roue ou contourné la charrette. Le mari a récupéré son cheval au matin du jour 2 en payant le fourrage. Le foin frais est visible sur la route si on examine la charrette. Les bandits ont récupéré les ridelles après son départ à pied avec sa femme. Au marché du jour 2, le chasseur peut décrire la charrette aperçue la veille. Sinon le mari décrit lui-même la roue et explique pourquoi ils ont continué à pied. Seule sa femme a entendu l’appel à deux jours de marche. Le couple de l’auberge est une autre famille.
@@ -47,7 +49,7 @@ Le muletier doit partir à l’aube du jour 3 avec ses mules ferrées. S’il li
 
 Faire restituer un acompte au client de son choix, négocier le rachat de vieux clous aux muletiers (Éloquence 12) ou calculer comment découper les chutes (Intelligence 12). Chacune des deux réussites sauve les deux commandes. Sans jet, comparer le gabarit au bon de livraison. Chaque bande de dix pouces, une fois redressée, suffit pour un gond de neuf pouces, boucle comprise. Une tentative ratée ferme cette approche seule. Le maître propose aussi 5 couronnes pour accuser l’apprentie.
 
-**Retour.** Au matin du jour 3, montrer les gonds neufs ou entendre les sabots ferrés, les deux si chacun a obtenu son dû. Si le chasseur a accepté l’argent, l’apprentie réclame sa paie devant les clients et quitte la forge. Sans intervention, les commandes restent en souffrance. L’achat ordinaire d’équipement conserve ses tarifs et son jet unique.
+**Retour.** Au matin du jour 3, montrer les gonds neufs ou entendre les sabots ferrés, les deux si chacun a obtenu son dû. Si le chasseur a accepté l’argent, l’apprentie réclame sa paie devant les clients et quitte la forge. Sans intervention, les commandes restent en souffrance. Le comptoir reste accessible jusqu’au souper du jour 2. Le maître accorde huit couronnes de remise sur l’épée si les deux commandes sont sauvées. Le prix fixé par le jet unique reste valable à chaque retour.
 
 ### 3 · Les deux alliances — 15 min
 
@@ -115,6 +117,8 @@ On peut aussi persuader sa consœur de renoncer (Éloquence 15), s’interposer 
 
 Le chasseur peut lui acheter une pomme pour une feuille morte ou s’asseoir près d’elle. Si on joue, elle rend la monnaie en pépins de pierre. Si on attend, elle explique que sa cliente est sa mère. C’est un souvenir de Karn. Rien ne permet d’en déduire le sort de la mère de Mathilde à Brumeval.
 
+Dans les deux branches, la marchande découvre que ses mains sont trop petites et s’inquiète du sort de l’enfant. Puis elle propose un sac pour les pommes. Ne pas prononcer le nom de Mathilde. Le joueur peut faire le lien grâce à la chaussure manquante, à son âge et aux pommes rouges. La visite est notée dans `pommes_visite`, la manière de l’aborder dans `pommes_choix`. Seule l’aide à la fermeture fixe `etal_couvert` à 1.
+
 **Retour.** Si le chasseur s’est arrêté, il peut aider l’enfant à recouvrir son étal avant de repartir. Dans ce cas seulement, dans les deux relèves et la vérité, ajouter une seule image au retour des appelés. Mathilde garde au creux de sa paume la pierre qu’elle réservait. La pierre reste un objet ordinaire. Dans le Silence, aucun retour. Dans le Mercenaire, le souvenir de l’étal reste dans le carnet.
 
 ## Répartition des approches
@@ -177,7 +181,7 @@ Le carnet conserve le détail du tampon. **Reprendre le marché** termine la con
 
 La scène [La maison de Lise](../Ecriture-Karn/02-Les-mensonges-des-vivants/03-La-maison-de-Lise.md) se joue une seule fois après la rencontre avec la couturière, avant le premier accès à la carte du jour 3. Passer son chemin laisse aux hommes le temps de partir avec la malle. Lise est toujours au fournil. Le voisin doute de sa mémoire parce qu’il ne retrouve plus son nom. Personne n’a oublié la boulangère.
 
-Si le péage a été levé ou si le chasseur a perdu le combat du péage, le frère du chef et l’homme qui surveillait les pâtures portent la malle. Le chef au poignet bandé reste absent. La potion, la dispute et l’expulsion donnent des retrouvailles différentes. Si la cause manque dans une ancienne sauvegarde, garder la reconnaissance sans en préciser le motif. Après une défaite, le bouclé reconnaît l’homme du fossé. Dans les autres cas sans levée du péage, les pillards sont des inconnus.
+Si le péage a été levé ou si le chasseur a perdu le combat du péage, le frère du chef et l’homme qui surveillait les pâtures portent la malle. Le chef au poignet bandé reste absent. Si le chasseur a gardé la caisse, le frère du chef le reconnaît à la malle. Il ne lui reproche les vingt-quatre couronnes que si le chasseur leur barre le passage. Sinon, la potion, la dispute et l’expulsion donnent des retrouvailles différentes. Si la cause manque dans une ancienne sauvegarde, garder la reconnaissance sans en préciser le motif. Après une défaite, le bouclé reconnaît l’homme du fossé. Dans les autres cas sans levée du péage, les pillards sont des inconnus.
 
 | Intervention | Conséquence |
 | --- | --- |

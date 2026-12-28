@@ -58,6 +58,10 @@ Le village sert de point de retour pendant la première moitié de l’aventure.
 
 Après [le souvenir du cordon](Personnages/Chasseur.md#au-pied-des-remparts), montrer la cour et son treuil. Les battants ne s’ouvrent que dans « Le poids de la vérité ».
 
+Le guichet donne sur l’intérieur de la cour, au poste de garde. Les hommes sur le parvis extérieur ne peuvent pas voir la main entre les barreaux. Le treuil comporte deux chaînes. Celle qu’on tire à la main forme une boucle. Elle entraîne les roues dentées et le tambour sur lequel s’enroule la chaîne de levage fixée à la barre.
+
+Depuis la cour, le chasseur voit Colin sur la face intérieure du rempart. Le parapet cache le garde aux hommes de Mortemer, dont son frère. Le chasseur attire son attention avec un gravillon et lui fait signe de descendre. Aucun nom ne doit porter jusqu’au parvis.
+
 La cathédrale conserve la mémoire publique de la cité. Le passage par les catacombes précède la confrontation au seuil du clocher.
 
 ### Les catacombes

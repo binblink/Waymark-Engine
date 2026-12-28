@@ -96,6 +96,8 @@ Ces états dépendent uniquement des PV restants. Ils peuvent modifier les passa
 | Potion de soin | 15 PV | 12 couronnes |
 | Soins chez Ysilde | Retour au maximum | Gratuit, une fois par jour du récit |
 
+Au matin du jour 4, Ysilde propose sa dernière potion de soin pour 12 couronnes. Elle reste disponible au retour du sentier des bergers, même sans combat. Le stock `potion_ysilde_j4` passe à 1 dès l’achat. Il faut une place libre et douze couronnes. Acheter et recevoir les soins gratuits sont indépendants, dans les deux ordres.
+
 Au jour 4, la visite de retour après le combat des loups propose le soin d’Ysilde, même en cas de fuite ou de défaite. Une acceptation fixe `soins_ysilde_j4` à 1. Le retour après la patrouille respecte cet état. Les grilles affichent les PV, les potions et le risque de combats successifs. La défaite contre le garde ramène chez Gaspard. Face aux deux hommes de Mortemer, on peut mentir (Éloquence 12), payer huit couronnes, combattre ou les laisser passer. Une fuite ou une défaite leur donne aussi de l’avance.
 
 Les soins ne dépassent jamais les PV maximum. Le repos suit le calendrier du récit. Le joueur ne peut pas ajouter de nuit pour récupérer davantage de PV.
@@ -147,18 +149,18 @@ Pour un seuil de 15, sans bonus ni malus, chaque point de caractéristique ajout
 |---|---:|---:|---:|---:|---:|
 | Réussite | 35 % | 45 % | 55 % | 70 % | 80 % |
 
-### Achat d’une épée · exemple d’équilibrage
+### Achat d’une épée à la forge
 
-Prix affiché de 60 couronnes pour une avance de 50. Une seule tentative par offre. Une relance de destin fait partie de cette tentative. Seul le résultat définitif détermine le prix et la réaction du marchand. La réussite permet un achat autrement inaccessible en début de partie.
+Les deux nuits sont déjà réglées. L’apprentie obtient huit couronnes de réduction si les deux commandes sont sauvées (`fer = deux`). Le Vétéran possède déjà l’épée longue. Pour les autres, comparer les dégâts de base avant armure, Force comprise, avec les deux armes.
 
-| Résultat | Offre |
-|---|---|
-| Réussite critique | 35 couronnes et une confidence |
-| Réussite | 45 couronnes |
-| Échec | 60 couronnes |
-| Échec critique | 70 couronnes, marchand vexé |
+| Jet d’Éloquence 12 | Prix ordinaire | Avec remise |
+|---|---:|---:|
+| Réussite critique | 35 | 27 |
+| Réussite | 45 | 37 |
+| Échec | 60 | 52 |
+| Échec critique | 70 | 62 |
 
-Le joueur reste libre de refuser. Les prix et les conséquences propres à cette négociation restent à équilibrer.
+Avant tout jet, le joueur peut payer directement 60 couronnes ou 52 avec la remise. Après négociation, seule la nouvelle offre reste accessible. Une relance de destin fait partie de l’unique tentative. Seul le résultat définitif détermine `tarif`. On peut reposer l’épée puis revenir au comptoir jusqu’au souper. La carte conserve le même trajet et la quête des deux commandes ne se rejoue pas. Une offre déjà fixée dans une ancienne sauvegarde conserve son prix.
 
 ### Rencontre témoin · Trois bandits
 

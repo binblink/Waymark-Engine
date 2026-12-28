@@ -71,24 +71,33 @@
           "condition": {
             "and": [
               {
-                "var": "peage",
-                "op": "eq",
-                "value": "libre"
+                "and": [
+                  {
+                    "var": "peage",
+                    "op": "eq",
+                    "value": "libre"
+                  },
+                  {
+                    "var": "fin_peage",
+                    "op": "neq",
+                    "value": "soin"
+                  },
+                  {
+                    "var": "fin_peage",
+                    "op": "neq",
+                    "value": "dispute"
+                  },
+                  {
+                    "var": "fin_peage",
+                    "op": "neq",
+                    "value": 0
+                  }
+                ]
               },
               {
-                "var": "fin_peage",
+                "var": "caisse_peage",
                 "op": "neq",
-                "value": "soin"
-              },
-              {
-                "var": "fin_peage",
-                "op": "neq",
-                "value": "dispute"
-              },
-              {
-                "var": "fin_peage",
-                "op": "neq",
-                "value": 0
+                "value": "gardee"
               }
             ]
           },
@@ -98,14 +107,23 @@
           "condition": {
             "and": [
               {
-                "var": "peage",
-                "op": "eq",
-                "value": "libre"
+                "and": [
+                  {
+                    "var": "peage",
+                    "op": "eq",
+                    "value": "libre"
+                  },
+                  {
+                    "var": "fin_peage",
+                    "op": "eq",
+                    "value": 0
+                  }
+                ]
               },
               {
-                "var": "fin_peage",
-                "op": "eq",
-                "value": 0
+                "var": "caisse_peage",
+                "op": "neq",
+                "value": "gardee"
               }
             ]
           },
@@ -121,11 +139,28 @@
         },
         {
           "condition": {
-            "var": "fin_peage",
-            "op": "eq",
-            "value": "dispute"
+            "and": [
+              {
+                "var": "fin_peage",
+                "op": "eq",
+                "value": "dispute"
+              },
+              {
+                "var": "caisse_peage",
+                "op": "neq",
+                "value": "gardee"
+              }
+            ]
           },
           "text": "Vous reconnaissez les deux hommes du péage qui accompagnaient le chef.\n« C’est lui, dit le frère du chef. Celui qui m’a fait croire que mon frère me volait. »\nSon complice aux cheveux bouclés soupire.\n« Tu veux vraiment qu’on en reparle ? »"
+        },
+        {
+          "condition": {
+            "var": "caisse_peage",
+            "op": "eq",
+            "value": "gardee"
+          },
+          "text": "Vous reconnaissez les deux hommes du péage. Le frère du chef donne un coup de coude au bouclé.\n« Tiens. Celui qui a gardé notre caisse. »"
         },
         "Vous posez la main sur le couvercle.\n« Où vous allez avec ça ? »\n« La dame est partie, dit le bouclé. On porte ses affaires à sa sœur. »\nUn manche de bois blanc dépasse du linge. À la fenêtre, le vieux attend votre réaction."
       ],
@@ -212,10 +247,21 @@
     {
       "id": "i2_barrer",
       "heading": "",
-      "text": "Vous vous plantez au pied du perron.\n« Posez ça. »\nL’homme du bas recule encore d’un pas. Vous voyez sa main glisser sous le couvercle, tout près de la bourse.\n« Faudrait vous décider, dit le bouclé. Vous aidez ou vous nous laissez passer ? »\nLa dernière marche est haute. Pour la descendre, ils vont devoir soulever la malle ensemble.",
+      "text": [
+        "Vous vous plantez au pied du perron.\n« Posez ça. »",
+        {
+          "condition": {
+            "var": "caisse_peage",
+            "op": "eq",
+            "value": "gardee"
+          },
+          "text": "« Vous avez gardé nos vingt-quatre couronnes, et c’est nous les voleurs ? » réplique le frère du chef."
+        },
+        "L’homme du bas recule encore d’un pas. Vous voyez sa main glisser sous le couvercle, tout près de la bourse.\n« Faudrait vous décider, dit le bouclé. Vous aidez ou vous nous laissez passer ? »\nLa dernière marche est haute. Pour la descendre, ils vont devoir soulever la malle ensemble."
+      ],
       "choices": [
         {
-          "text": "« Posez ça doucement. Je tiens à vos doigts. »",
+          "text": "« Vous tenez à vos doigts ? »",
           "roll": {
             "dice": "1d20",
             "stat": "force",
@@ -265,7 +311,7 @@
     {
       "id": "i2_couteaux",
       "heading": "",
-      "text": "La malle tombe sur les pavés. Vous retirez votre pied juste à temps.\nLes deux hommes ont maintenant les mains libres.\nUn couteau apparaît. Puis un deuxième.\n« Les doigts de qui ? » demande le bouclé.\nVous entendez un volet claquer derrière vous. Les gardes sont à l’autre bout de la place, à portée de voix.",
+      "text": "La malle tombe sur les pavés. Vous retirez votre pied juste à temps.\nLes deux hommes ont maintenant les mains libres.\nUn couteau apparaît. Puis un deuxième.\n« Et vous, aux vôtres ? » demande le bouclé.\nVous entendez un volet claquer derrière vous. Les gardes sont à l’autre bout de la place, à portée de voix.",
       "choices": [
         {
           "text": "Appeler la garde.",

@@ -91,17 +91,18 @@ Ces nombres évaluent la répartition des options. Plusieurs sont exclusives. En
 
 ## Budget avant le manoir
 
-Calculs sur les prix de conception, sans remise de talent, butin ou prime annexe. Le solde de 150 couronnes arrive trop tard pour financer ces choix et peut être abandonné en échange du registre. Deux nuits payées à l’auberge représentent ici une hypothèse de budget. Préserver les deux nuits du récit même si le joueur est à sec.
+Sur l’avance de 50 couronnes, Berthe encaisse immédiatement les deux nuits. Il reste 40 couronnes sans repas et 37 avec le ragoût. À la forge, le prix reste valable jusqu’au souper. Le solde de 150 couronnes arrive trop tard pour financer les achats.
 
-| Exemple de dépenses sur les 50 couronnes | Total | Reste |
+| Parcours avec le ragoût | Calcul | Reste |
 |---|---:|---:|
-| Deux nuits, deux repas, une potion, péage du couple et reçu | 10 + 6 + 12 + 8 + 6 = 42 | 8 |
-| Deux nuits, deux repas, deux potions et le reçu | 10 + 6 + 24 + 6 = 46 | 4 |
-| Deux nuits et trois potions | 10 + 36 = 46 | 4 |
-| Deux nuits et l’épée au tarif négocié ordinaire | 10 + 45 = 55 | Il manque 5 |
-| Deux nuits et l’épée au tarif critique | 10 + 35 = 45 | 5 |
+| Trois potions | 37 − 36 | 1 |
+| Deux commandes sauvées, négociation réussie | 37 − 37 | 0 |
+| Négociation critique sans remise | 37 − 35 | 2 |
+| Caisse gardée, négociation ratée sans remise | 37 + 24 − 60 | 1 |
+| Caisse gardée, épée négociée avec remise et deux potions | 37 + 24 − 37 − 24 | 0 |
+| Épée à 37 puis prime des loups dépensée chez Ysilde | 37 − 37 + 12 − 12 | 0 |
 
-Le marchandage de l’épée à 45 couronnes devient un piège si la seconde nuit payante est obligatoire. Indiquer le coût du lit avant l’achat. Piste à tester si le chasseur est à sec, Berthe lui laisse sa chambre en échange de bois à rentrer. Il se couche trop tard pour récupérer les PV d’une nuit complète. Sa paillasse, son carnet et la scène de l’oubli restent identiques.
+La prime des deux loups permet d’acheter la dernière potion au gué si elle n’a pas été achetée le matin. On peut aussi conserver huit couronnes pour la patrouille. La limite reste de trois potions sur soi.
 
 Au combat, la potion est consommée dans 942 duels sur 1 000 par le Diplomate contre l’armure 1, contre 207 pour le Vétéran. Le soin gratuit d’Ysilde ne peut pas interrompre un duel. Les simulations montrent donc une utilité tactique. La volonté de payer, le nombre de retours à la cabane et l’intérêt des repas restent à mesurer dans le récit jouable.
 

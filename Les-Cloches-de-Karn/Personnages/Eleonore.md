@@ -84,13 +84,41 @@ Le chasseur arrive l’après-midi du jour 5, avant la dix-huitième nuit. Dix p
 
 Le joueur peut lire jusqu’au bout, lui tendre le carnet ou dire « Vous lui deviez la vérité. Ce qu’ils en ont fait, c’est leur affaire. » Elle prend le temps de parcourir les sept noms dans tous les cas.
 
+Éléonore sait que les appelés sont vivants. Elle emprunte sa lampe à la femme qui balaie devant la cathédrale. Le carnet lui apprend le nom de l’homme qu’elle a aidé la veille. Si Ysilde a montré son dernier message, distinguer ce qu’Éléonore espérait alors de ce qu’elle a vu depuis.
+
+> Son pouce s’arrête sur le mot « Vivant », à côté du nom de Germain.
+>
+> « Je l’ai aidé à porter de l’eau, dites-vous. Il croit que sa maison brûle. »
+>
+> « Je sais. Hier, on a vidé six seaux. »
+>
+> « Et qu’est-ce qu’ils mangent, tous ces gens ? »
+>
+> « Il reste des pommes et des poires dans les vergers. Certains vont les cueillir. Pour les autres, je laisse des fruits et de l’eau là où je les vois passer. »
+
+Le chasseur lui indique aussi où il a retrouvé Anselme et Colin. Éléonore revient au nom de celle qui portait ses lettres.
+
 > — Si c’était à refaire, je lui dirais encore.
 >
 > Son pouce reste posé sur le nom de Perrine.
 >
 > — Je ne sais pas comment je vais dire ça à Perrine.
 
-Elle se tourne vers l’inscription. Elle explique ce qu’elle a trouvé puis accompagne le chasseur jusqu’à sa mère. Son remords et le droit du jeune homme à refuser coexistent. Aucun dialogue ne lui attribue le pouvoir d’arrêter les appels à elle seule.
+Elle se tourne vers l’inscription. Elle explique ce qu’elle a trouvé. Au moment de parler du secours promis, le chasseur ouvre son carnet à la page de l’ordonnance.
+
+> « Ils promettaient de livrer les remèdes dans les trois jours. »
+>
+> « Qui a signé ? » demande Éléonore.
+>
+> « Regardez le premier nom. »
+>
+> Elle baisse les yeux.
+>
+> « Veyr. »
+
+Si le chasseur a le registre, il l’ouvre à la page des six mentions de Veyr et lui montre la rue dont sa famille a hérité. Sinon, s’en tenir à la signature recopiée. Cet échange précède la décision de repartir ou de rester.
+
+Si le chasseur reste, Éléonore l’accompagne jusqu’à sa mère. Son remords et le droit du jeune homme à refuser coexistent. Aucun dialogue ne lui attribue le pouvoir d’arrêter les appels à elle seule.
 
 ## À qui appartient le choix
 

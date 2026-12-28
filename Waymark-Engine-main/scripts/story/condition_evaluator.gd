@@ -43,7 +43,9 @@ static func eval_condition_node(cond: Dictionary, flags: Dictionary, vars: Dicti
 
 	if cond.has("var"):
 		var val = vars.get(cond["var"], 0)
-		var target = cond["value"]
+		if cond.has("value_var") and not vars.has(cond.value_var):
+			return false
+		var target = vars[cond.value_var] if cond.has("value_var") else cond["value"]
 		# Unset variables default to zero, including before a text outcome exists.
 		if (val is String) != (target is String):
 			return cond["op"] == "neq"

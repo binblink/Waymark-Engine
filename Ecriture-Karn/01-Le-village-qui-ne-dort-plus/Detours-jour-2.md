@@ -88,7 +88,7 @@ Vous rendez le reçu à la femme aux chaises.
 
 Son mari a déjà défait le premier nœud. Les autres voyageurs s’occupent du reste.
 
-→ La route libre
+→ La caisse
 
 ### Le fossé
 
@@ -146,7 +146,7 @@ La femme aux chaises vous attend toujours, assise sur l’une d’elles.
 
 ### La barrière
 
-L’homme au bonnet jaune empoche l’argent d’une famille. Au tournant, un autre homme fait les cent pas. Un troisième surveille les pâtures.
+L’homme au bonnet jaune range les huit couronnes d’une famille dans une caisse sous le tréteau. Au tournant, un autre homme fait les cent pas. Un troisième surveille les pâtures.
 
 « Pour les deux avec les chaises, c’est huit de plus », dit le chef.
 
@@ -202,11 +202,40 @@ Il se tourne vers son frère. Vous prenez le temps de leur faire défaire les n�
 
 « Maintenant, vous rentrez chez vous. »
 
-→ La route libre
+→ La caisse
+
+### La caisse
+
+Une petite caisse a basculé dans l’herbe, au pied de la barrière. Un marchand de sel qui arrive en sens inverse descend de son siège pour vous aider à ramasser les pièces.
+
+« Vingt-quatre, dit-il. C’est à qui ? »
+
+Trois mains se lèvent. Trois reçus, chacun marqué de huit traits.
+
+« Celui-là, c’est d’hier », dit la femme aux chaises en vous tendant le sien.
+
+Le marchand verse les pièces dans vos mains.
+
+« Vous prenez combien, vous, pour dégager la route ? »
+
+- Rendre huit couronnes à chaque famille. → La route libre
+- Garder les vingt-quatre couronnes. → La route libre
 
 ### La route libre
 
-La route est dégagée. Dans l’autre sens, un marchand de sel peut enfin monter au village.
+*caisse_peage = rendue*
+
+Vous faites trois piles sur le siège du marchand. La femme aux chaises recompte la sienne.
+
+« C’est la première fois qu’on me rend de l’argent sur cette route. »
+
+*caisse_peage = gardee*
+
+« Vingt-quatre. »
+
+Vous serrez le cordon de votre bourse. Le marchand remonte sur son siège. La femme aux chaises vous laisse son reçu.
+
+La route est dégagée. Un chariot chargé de sel remonte vers le village.
 
 Vous retenez les deux derniers cochers. L’un a une chaîne, l’autre une paire de mules. Ensemble, vous tirez la charrette au cuivre de son trou et vous la ramenez à Brumeval, ridelles comprises.
 
@@ -281,9 +310,9 @@ Le premier à bouger, c’est le mari de la femme aux chaises. Il pose le pied s
 
 « Oui. Et j’aimerais bien lui rapporter les deux. »
 
-Il vous aide à dégager la deuxième. Derrière vous, un cocher claque de la langue. La file s’ébranle.
+Il vous aide à dégager la deuxième. Derrière vous, un cocher claque de la langue. Les chevaux s’avancent de quelques pas.
 
-→ La route libre
+→ La caisse
 
 ### Le combat
 
@@ -509,27 +538,67 @@ Elle renoue son tablier sans vous quitter des yeux.
 
 Un client vous cède sa place devant le comptoir. Il reste quelques articles à vendre.
 
+*epee_achetee = 0 et prix_fer = 0 et arme ≠ Épée longue et fer = deux*
+
+« Il vous a évité deux remboursements, dit l’apprentie. Vous pouvez bien lui enlever huit couronnes sur l’épée. »
+
+Le maître vous regarde.
+
+« Cinquante-deux au lieu de soixante. Ça vous va ? »
+
 - Voir les prix. → Le comptoir
+
+### Le retour à la forge
+
+Vous poussez la porte de la forge. Le maître vous fait signe de passer directement au comptoir.
+
+*fer = mensonge*
+
+« Vous avez retrouvé la couleur de la mule ? » demande l’apprentie.
+
+Le forgeron fait mine de ne pas l’entendre.
+
+*fer ≠ mensonge*
+
+L’apprentie travaille à l’enclume. Elle vous salue de la tête sans perdre la cadence.
+
+- Voir ce qu’il reste à vendre. → Le comptoir
 
 ### Le comptoir
 
-Sur le comptoir, une épée longue et trois emplacements pour des fioles. La marque de l’herboriste est gravée sur le bois.
+*epee_achetee = 0*
 
-« Douze couronnes la potion, dit le maître. Soixante l’épée. »
-
-Bourse : {couronnes} couronnes. Potions : {potions} sur 3. La nuit au Sanglier est déjà payée.
-
-*prix_fer = fixe*
-
-Vous avez déjà discuté du prix de l’épée.
+À côté des potions, une épée longue repose sur le comptoir. La marque de l’herboriste est gravée sur le bois.
 
 *epee_achetee = 1*
 
-L’épée longue est à votre ceinture.
+L’épée longue est à votre ceinture. Il reste les potions de l’herboriste.
 
-- Une potion (12 couronnes). → Le comptoir *(potions < 3 et couronnes ≥ 12)*
-- Négocier le prix de l’épée. *eloquence 12* → Le prix de l’épée ou Le prix de l’épée *(prix_fer = 0 et arme ≠ Épée longue)*
-- Revoir l’offre à {tarif} couronnes. → Le prix de l’épée *(prix_fer = fixe et epee_achetee = 0)*
+*epee_achetee = 0 et prix_fer = 0 et arme ≠ Épée longue et fer ≠ deux*
+
+« Soixante couronnes pour l’épée », dit le forgeron.
+
+*epee_achetee = 0 et prix_fer = 0 et arme ≠ Épée longue et fer = deux*
+
+Pour l’épée, le maître demande cinquante-deux couronnes, remise déduite.
+
+*prix_fer = 0 et arme ≠ Épée longue*
+
+Dégâts avant armure : {degats_actuels} → {degats_offre}.
+
+*epee_achetee = 0 et prix_fer = fixe*
+
+Le maître vous garde l’épée pour {tarif} couronnes jusqu’à la fermeture.
+
+Une potion coûte 12 couronnes. Votre chambre au Sanglier est déjà payée.
+
+Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+
+- *potions < 3 et couronnes ≥ 12* Une potion (12 couronnes). → Le comptoir
+- *prix_fer = 0 et arme ≠ Épée longue et fer = deux et couronnes ≥ 52* Payer l’épée (52 couronnes). → Le comptoir
+- *prix_fer = 0 et arme ≠ Épée longue et fer ≠ deux et couronnes ≥ 60* Payer l’épée (60 couronnes). → Le comptoir
+- *prix_fer = 0 et arme ≠ Épée longue* Négocier le prix de l’épée. *Éloquence 12* → Le prix de l’épée
+- *prix_fer = fixe et epee_achetee = 0* Revoir l’offre à {tarif} couronnes. → Le prix de l’épée
 - Revenir sur la place. → La carte
 
 ### Le prix de l’épée
@@ -550,12 +619,35 @@ Le maître secoue la tête. « Soixante. Si vous voulez moins cher, il y a un b
 
 « Soixante-dix, maintenant. Et je vous déconseille de continuer à discuter. » Le maître décroche l’étiquette et la retourne.
 
-Vous soupesez l’épée longue. L’équilibre est bon. Vous avez {couronnes} couronnes. Votre chambre est déjà payée.
+*tarif = 27*
 
-- Acheter et équiper (35 couronnes). → Le comptoir *(tarif = 35 et couronnes ≥ 35)*
-- Acheter et équiper (45 couronnes). → Le comptoir *(tarif = 45 et couronnes ≥ 45)*
-- Acheter et équiper (60 couronnes). → Le comptoir *(tarif = 60 et couronnes ≥ 60)*
-- Acheter et équiper (70 couronnes). → Le comptoir *(tarif = 70 et couronnes ≥ 70)*
+« Vingt-sept, dit le maître. Et si quelqu’un vous demande, vous l’avez achetée ailleurs. »
+
+*tarif = 37*
+
+Le forgeron passe l’ongle sur une rayure du pommeau.
+
+« Trente-sept. Pour le pommeau. La lame, elle, est impeccable. »
+
+*tarif = 52*
+
+« Cinquante-deux. La petite a déjà négocié pour vous. »
+
+*tarif = 62*
+
+« Soixante-dix », tranche le maître.
+
+L’apprentie lève les yeux de son ouvrage.
+
+« Moins huit, ajoute-t-il. Soixante-deux. »
+
+Vous soupesez l’épée longue. L’équilibre est bon.
+
+Dégâts avant armure : {degats_actuels} → {degats_offre}.
+
+Prix : {tarif} couronnes. Bourse : {couronnes} couronnes.
+
+- *epee_achetee = 0 et tarif > 0 et couronnes ≥ tarif* Acheter et équiper ({tarif} couronnes). → Le comptoir
 - Reposer l’épée. → Le comptoir
 
 ## Les deux alliances

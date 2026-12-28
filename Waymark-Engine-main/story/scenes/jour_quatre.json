@@ -38,6 +38,20 @@
       ],
       "choices": [
         {
+          "text": "Préparer votre sac avant de partir.",
+          "next": "i2_fiole_quatre"
+        }
+      ]
+    },
+    {
+      "id": "i2_fiole_quatre",
+      "heading": "",
+      "text": [
+        "Vous allez prendre votre sac. Une fiole dépasse de la poche de côté.\n« C’est pour moi ? »\n« C’est pour vous montrer qu’elle rentre », dit Ysilde.\nElle la retire et la pose sur la table.\n« Douze couronnes. C’est la dernière. »\n« Je croyais que vous soigniez les gens pour rien. »\n« Les soins, c’est gratuit. Les fioles, je les vends. »",
+        "Bourse : {couronnes} couronnes. Potions : {potions} sur 3."
+      ],
+      "choices": [
+        {
           "text": "Retourner à Brumeval.",
           "next": "i2_voiture",
           "effects": [
@@ -47,6 +61,51 @@
               "value": 1
             }
           ]
+        },
+        {
+          "text": "Acheter la potion et partir (12 couronnes).",
+          "next": "i2_voiture",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 12
+            },
+            {
+              "op": "add",
+              "var": "potions",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "potion_ysilde_j4",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "jour_quatre",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "potion_ysilde_j4",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 12
+              },
+              {
+                "var": "potions",
+                "op": "lt",
+                "value": 3
+              }
+            ]
+          }
         }
       ]
     },
@@ -1069,7 +1128,15 @@
           },
           "text": "La cheminée d’Ysilde fume encore. Vous pouvez passer chez elle pour vous faire soigner avant de traverser."
         },
-        "Vous vérifiez ce qu’il vous reste dans votre sac. Une fois chez les Veyr, si les choses tournent mal, vous devrez vous débrouiller avec ça."
+        "Vous vérifiez ce qu’il vous reste dans votre sac. Une fois chez les Veyr, si les choses tournent mal, vous devrez vous débrouiller avec ça.",
+        {
+          "condition": {
+            "var": "potion_ysilde_j4",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Il restait une potion chez Ysilde ce matin. Elle en demandait douze couronnes.\nBourse : {couronnes} couronnes. Potions : {potions} sur 3."
+        }
       ],
       "choices": [
         {
@@ -1106,6 +1173,46 @@
           ]
         },
         {
+          "text": "Acheter la potion (12 couronnes).",
+          "next": "i2_achat_gue",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 12
+            },
+            {
+              "op": "add",
+              "var": "potions",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "potion_ysilde_j4",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "potion_ysilde_j4",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 12
+              },
+              {
+                "var": "potions",
+                "op": "lt",
+                "value": 3
+              }
+            ]
+          }
+        },
+        {
           "text": "Revenir directement au marché.",
           "next": "i2_carte_quatre"
         }
@@ -1114,8 +1221,113 @@
     {
       "id": "i2_soins_quatre",
       "heading": "",
-      "text": "Ysilde vous fait asseoir sur le banc, devant la cabane. Elle a encore les manches retroussées et les mains pleines de farine.\n« Vous allez me laisser le temps de faire mon pain ? »\n« Je peux le pétrir pendant que vous vous occupez de moi. »\nElle examine vos mains.\n« Surtout pas. »\nQuand vous repartez, vous avez retrouvé vos forces.",
+      "text": [
+        "Ysilde vous fait asseoir sur le banc, devant la cabane. Elle a encore les manches retroussées et les mains pleines de farine.\n« Vous allez me laisser le temps de faire mon pain ? »\n« Je peux le pétrir pendant que vous vous occupez de moi. »\nElle examine vos mains.\n« Surtout pas. »\nVous avez retrouvé vos forces.",
+        {
+          "condition": {
+            "var": "potion_ysilde_j4",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Il vous reste la potion de ce matin ? »\n« Douze couronnes, dit Ysilde. Ça aussi, ça n’a pas changé. »\nBourse : {couronnes} couronnes. Potions : {potions} sur 3."
+        }
+      ],
       "choices": [
+        {
+          "text": "Traverser le gué et revenir au marché.",
+          "next": "i2_carte_quatre"
+        },
+        {
+          "text": "Acheter la potion (12 couronnes).",
+          "next": "i2_achat_gue",
+          "effects": [
+            {
+              "op": "sub",
+              "var": "couronnes",
+              "value": 12
+            },
+            {
+              "op": "add",
+              "var": "potions",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "potion_ysilde_j4",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "var": "potion_ysilde_j4",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "couronnes",
+                "op": "gte",
+                "value": 12
+              },
+              {
+                "var": "potions",
+                "op": "lt",
+                "value": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i2_achat_gue",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "soins_ysilde_j4",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Vous frappez à la porte de la cabane. Ysilde vous ouvre, de la farine jusqu’aux coudes."
+        },
+        "Vous comptez douze couronnes sur la table. Ysilde vous tend la fiole.\n« Vous avez de quoi l’envelopper ? »\nVous lui montrez une chaussette de rechange.\n« Elle est propre », précisez-vous.\nYsilde vous prend la fiole des mains, vérifie le bouchon et vous la rend.",
+        "Bourse : {couronnes} couronnes. Potions : {potions} sur 3."
+      ],
+      "choices": [
+        {
+          "text": "Demander des soins à Ysilde.",
+          "next": "i2_soins_quatre",
+          "condition": {
+            "and": [
+              {
+                "var": "soins_ysilde_j4",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "combat_loups",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "hint": "Tous les PV · une fois aujourd’hui",
+          "effects": [
+            {
+              "op": "set",
+              "var": "soins_ysilde_j4",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "pv",
+              "value": 1,
+              "max_var": "pv_max",
+              "fraction_of_max": true
+            }
+          ]
+        },
         {
           "text": "Traverser le gué et revenir au marché.",
           "next": "i2_carte_quatre"
