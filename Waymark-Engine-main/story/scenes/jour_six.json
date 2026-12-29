@@ -175,7 +175,7 @@
       "id": "i4_meche",
       "heading": "",
       "text": [
-        "Éléonore attend.\nIsolde tire sur une fine chaîne d’argent qui lui passe autour du poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.\nÉléonore vient s’agenouiller près de sa mère. Elle cherche quelque chose des yeux, au creux de son col.\nDu bout de l’ongle, elle dégage un fil pris dans la couture. Il tient ensemble quelques cheveux fins, presque blancs dans la lumière.",
+        "Éléonore attend.\nIsolde tire sur une fine chaîne d’argent fixée à son poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.\nÉléonore vient s’agenouiller près de sa mère. Elle cherche quelque chose des yeux, au creux de son col.\nDu bout de l’ongle, elle dégage un fil pris dans la couture. Il tient ensemble quelques cheveux fins, presque blancs dans la lumière.",
         {
           "condition": {
             "var": "entretien_veyr",
@@ -283,7 +283,7 @@
       "id": "i4_tirage",
       "heading": "",
       "text": [
-        "« Trop tard, répond Aldren. Une fois qu’on a présenté quelqu’un au clocher, on ne peut plus tirer un autre nom. C’est ici qu’il nous a dit non. »\n« Et pour Ysilde ? »\n« On n’avait pas encore quitté Brumeval quand Isolde a exigé qu’on recommence. »\n« Et cette fois-là, c’est le nom de maman qui est sorti », dit Éléonore.",
+        "« Trop tard, répond Aldren. Une fois qu’on a présenté quelqu’un au clocher, on ne peut plus tirer un autre nom. C’est en bas de cet escalier qu’il nous a dit non. »\n« Et pour Ysilde ? »\n« On n’avait pas encore quitté Brumeval quand Isolde a exigé qu’on recommence. »\n« Et cette fois-là, c’est le nom de maman qui est sorti », dit Éléonore.",
         {
           "condition": {
             "var": "seconde_fraude",
@@ -890,13 +890,8 @@
       "id": "i4_lise",
       "heading": "",
       "ending_path": true,
-      "text": "Quelques jours plus tard, Berthe apporte une lettre au manoir.\n« C’est de la sœur de la boulangère. J’ai pensé que vous voudriez savoir. »\nÉléonore la lit debout, dans l’entrée.\nOn venait de se mettre à table. Elle s’est levée pour mettre le pain au four. Je lui ai dit qu’on n’avait même pas fait de pâte. Elle m’a répondu que les gens sur le rempart n’avaient rien mangé depuis deux jours. Puis elle est sortie. Ses souliers sont restés sous la chaise.\nJe vous écris son nom de peur que vous ne l’ayez oublié. Lise.\nÉléonore retourne au bureau de son père. Sur la boiserie, près de la fenêtre, elle a gravé un trait chaque soir depuis son retour. Juste avant le premier, elle grave le nom de Lise.\nUn soir, Gaspard lui tend un couteau neuf.\n« Tu vas te couper avec ce qui reste du mien. »",
-      "choices": [
-        {
-          "text": "Refermer le livre.",
-          "next": "i4_mercenaire"
-        }
-      ]
+      "text": "Quelques jours plus tard, Berthe apporte une lettre au manoir.\n« C’est de la sœur de la boulangère. J’ai pensé que vous voudriez savoir. »\nÉléonore la lit debout, dans l’entrée.\nOn venait de se mettre à table. Elle s’est levée pour mettre le pain au four. Je lui ai dit qu’on n’avait même pas fait de pâte. Elle m’a répondu que les gens sur le rempart n’avaient rien mangé depuis deux jours. Puis elle est sortie. Ses souliers sont restés sous la chaise.\nJe vous écris son nom de peur que vous ne l’ayez oublié. Lise.",
+      "next": "i3_boiserie"
     },
     {
       "id": "i4_mercenaire",

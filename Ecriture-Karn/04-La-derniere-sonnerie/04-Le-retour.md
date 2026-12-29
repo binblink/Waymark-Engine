@@ -74,6 +74,10 @@ On venait de se mettre à table. Elle s’est levée pour mettre le pain au four
 
 Je vous écris son nom de peur que vous ne l’ayez oublié. Lise.
 
+→ Le nom de Lise
+
+## Le nom de Lise
+
 Éléonore retourne au bureau de son père. Sur la boiserie, près de la fenêtre, elle a gravé un trait chaque soir depuis son retour. Juste avant le premier, elle grave le nom de Lise.
 
 Un soir, Gaspard lui tend un couteau neuf.

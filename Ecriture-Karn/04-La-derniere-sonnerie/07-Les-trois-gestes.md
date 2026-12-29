@@ -59,6 +59,10 @@ Quelqu’un d’autre lit le troisième nom.
 
 Vous avez déjà descendu dix marches quand Isolde vous rappelle.
 
+→ La barre
+
+## La barre
+
 « Monsieur ? »
 
 « Oui ? »
@@ -70,10 +74,6 @@ Vous avez déjà descendu dix marches quand Isolde vous rappelle.
 Vous l’entendez rire.
 
 « Tu vois, ma fille ? Lui aussi, il les entend. »
-
-→ La barre
-
-## La barre
 
 Toute la ville récite ses noms. Par-dessus, les deux cloches sonnent sans s’arrêter.
 
@@ -98,6 +98,10 @@ Le premier maillon vous échappe. Vous reprenez plus haut, de tout votre poids. 
 Elle dégage enfin les battants.
 
 Vous poussez.
+
+→ Les portes de Karn
+
+## Les portes de Karn
 
 De l’autre côté, un homme laisse tomber sa lance. Les autres reculent.
 

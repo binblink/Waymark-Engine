@@ -48,7 +48,7 @@ Ce soir-là, la couturière va chercher son fils chez la voisine. Ils traversent
 
 Trois jours plus tard, la couturière ferme boutique. Elle emporte ses tissus, ses aiguilles et son fils.
 
-Pour la première fois depuis longtemps, elle n’oublie rien.
+Elle n’oublie rien.
 
 - Aller à l’église. → Deux chaises · *garcon_rentre = 1*
 
@@ -149,7 +149,7 @@ Il replie le papier.
 
 Il pousse la porte.
 
-Pour la première fois depuis qu’on vous a confié ce contrat, c’est lui qu’il faut suivre.
+Il entre le premier.
 
 → Tous les billets
 
@@ -161,7 +161,7 @@ Le même nom sur chaque billet. Celui d’Isolde.
 
 Une femme se lève.
 
-« Et le jour où on a tiré mon père ? »
+« Et le jour où on a tiré mon père ? »
 
 Personne ne sait lui répondre. Une autre main se lève.
 
@@ -217,17 +217,31 @@ On la retrouve au jardin, assise à côté du puits. Elle s’est habillée tout
 
 « Je voulais voir ce qui avait poussé. »
 
-En quelques semaines, Isolde a retrouvé ses cinquante-quatre ans. Il y a des jours où elle a encore besoin qu’on l’aide à manger. Mais elle retrouve le chemin du jardin.
+En quelques semaines, Isolde a retrouvé ses cinquante-quatre ans. Il y a des jours où elle a encore besoin qu’on l’aide à manger. Mais elle retrouve seule le jardin.
 
-La première fois qu’Ysilde lui demande comment elle fait, Isolde lui montre une série de petites marques sur le mur du couloir.
+Isolde montre à Ysilde les petites marques sur le mur du couloir.
 
 « C’est vous qui les avez faites ? »
 
-« Oui. Et dites à la fille qui passe avec son seau de ne plus me les laver. »
+« Oui, et dites à la fille qui passe avec son seau de ne plus me les laver. »
+
+Tobin est venu avec une brouette. Contre le mur du jardin, il a déposé une pierre.
+
+→ La pierre de Tobin
+
+## La pierre de Tobin
+
+Isolde Veyr, épouse aimée et mère dévouée.
+
+« Je savais pas trop quoi en faire », dit-il.
+
+Isolde relit son nom.
+
+« Laissez-la là. Il y a des matins où ça peut servir. »
 
 *souvenir_isolde = 1*
 
-Quand Éléonore vient l’y rejoindre, Isolde lui fait de la place.
+Isolde fait de la place à Éléonore.
 
 « Tu ne dormais jamais, petite. »
 
@@ -237,7 +251,7 @@ Sa fille s’assied près d’elle.
 
 *souvenir_isolde ≠ 1*
 
-Quand Éléonore vient l’y rejoindre, Isolde lui fait de la place.
+Isolde fait de la place à Éléonore.
 
 « Ah, c’est vous. J’espérais bien que vous passeriez. Rappelez-moi votre prénom ? »
 

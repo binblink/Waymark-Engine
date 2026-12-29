@@ -22,4 +22,4 @@ Pour tester un passage directement, ouvrir [Tester_Karn.tscn](Waymark-Engine-mai
 - [Guide de l’éditeur](Waymark-Engine-main/STORY-EDITOR.md)
 - [Aperçus du grimoire et des combats](Apercus/)
 
-**Attention aux révélations.** Les [manuscrits](Ecriture-Karn/) et la [bible narrative et visuelle](Les-Cloches-de-Karn/README.md) dévoilent les mystères et les six fins. Ils couvrent aussi des passages encore en préparation.
+**Attention aux révélations.** Les [manuscrits](Ecriture-Karn/) et la [bible narrative et visuelle](Les-Cloches-de-Karn/README.md) dévoilent les mystères et les six fins.

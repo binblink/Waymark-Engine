@@ -97,7 +97,7 @@ Après une victoire en combat, jouer [La dernière supplication](Personnages/Son
 
 ### L’arrivée du successeur
 
-Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils empruntent le passage des fondateurs et attendent en bas de l’escalier. Ils rejoignent le chasseur une fois le Sonneur vaincu ou apaisé. Jouer alors [la confrontation devant Isolde](Personnages/Successeur.md#face-à-isolde). La venue du jeune homme laisse les autres dénouements ouverts. Quand le chasseur connaît le trucage, Éléonore regarde Aldren après avoir appris que tous les billets portaient le nom de sa mère. Sans cette preuve, le garçon interroge le prêtre. Le chasseur répond à sa demande de le regarder en face en lui proposant d’abord d’écouter ce qu’ils ont trouvé.
+Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils empruntent le passage des fondateurs et attendent en bas de l’escalier. Ils rejoignent le chasseur une fois le Sonneur vaincu ou apaisé. Jouer alors [la confrontation devant Isolde](Personnages/Successeur.md#face-à-isolde). La venue du jeune homme laisse les autres dénouements ouverts. Aldren situe le premier refus au pied de l’escalier. Le garçon découvre Isolde en haut pour la première fois au jour 6. Quand le chasseur connaît le trucage, Éléonore regarde Aldren après avoir appris que tous les billets portaient le nom de sa mère. Sans cette preuve, le garçon interroge le prêtre. Le chasseur répond à sa demande de le regarder en face en lui proposant d’abord d’écouter ce qu’ils ont trouvé.
 
 [Au bilan](../Ecriture-Karn/04-La-derniere-sonnerie/03-Ce-qui-manque.md), Éléonore précise être redescendue dans les catacombes pendant la nuit. Le bas de l’inscription restait enterré sous les quatre vers du jour 5. Si un mort répond, personne ne pourra plus remplacer sa mère. Anselme attend le remède devant les grandes portes. Sans les deux objets réunis, la relève est le moyen d’arrêter les appels aujourd’hui.
 
@@ -317,6 +317,8 @@ Jouer dans les deux relèves et dans la fin de vérité. Berthe a passé les nui
 >
 > — Asseyez-vous donc. On trouvera bien de quoi vous faire une place.
 
+Dans les deux relèves et dans la vérité, l’homme à la charrette retrouve sa femme près du feu du Sanglier. Il sort les souliers de sa besace. Elle tend un pied et lui rappelle qu’elle lui avait dit de les laisser. Le soir, le tanneur vient chercher Mathilde. Berthe a bourré de laine les chaussons trop grands. La pierre dans la paume de Mathilde dépend toujours du détour à l’étal.
+
 ### Le poids de la vérité · La voix des morts
 
 Une fois le rituel choisi, enchaîner la lecture, l’ouverture des portes et la remise de la fiole sans autre décision du joueur. Les chaînes restent en place pendant les deux premières étapes. Avant qu’Éléonore lise, le chasseur s’adresse à la cité.
@@ -439,7 +441,7 @@ Jouer ensuite [le retour de Perrine](#le-retour-de-perrine), que le chasseur ait
 
 ### Le poids de la vérité · Isolde au jardin
 
-La libération progressive a épargné à Isolde le choc du transfert. Elle vieillit et garde de lourdes séquelles. Elle apprend à retrouver seule le chemin du jardin. Sans la berceuse, elle y accueille Éléonore comme une visiteuse familière et lui redemande son prénom. Si la mélodie a été jouée, elle garde certains souvenirs de famille.
+La libération progressive a épargné à Isolde le choc du transfert. Elle vieillit et garde de lourdes séquelles. Elle apprend à retrouver seule le chemin du jardin. Tobin lui apporte en brouette la pierre du cimetière. L’inscription reprend mot pour mot celle que le chasseur a lue au cimetière au jour 2. Isolde lui demande de la laisser contre le mur. « Il y a des matins où ça peut servir. » Sans la berceuse, elle y accueille Éléonore comme une visiteuse familière et lui redemande son prénom. Si la mélodie a été jouée, elle garde certains souvenirs de famille.
 
 > — Tu ne dormais jamais, petite.
 >
@@ -451,11 +453,9 @@ La libération progressive a épargné à Isolde le choc du transfert. Elle viei
 
 Une fois les morts libérés, la relève n’a plus lieu d’être. Si le garçon est toujours détenu, que le chasseur ait ignoré la cellule ou lui ait promis une autre solution, Aldren ouvre lui-même la cellule et le ramène à sa mère avant de se présenter au chasseur. Si le garçon est venu au clocher, il rentre avec les autres et ouvre lui-même la porte à Aldren chez sa mère. Il l’invite à entrer et laisse la porte ouverte. S’il s’était évadé, la couturière le retrouve chez la voisine. Ils traversent la place deux fois au vu des gardes. Après ce qu’il a subi sous l’église, il ne veut plus vivre à Brumeval. Sa mère choisit de partir avec lui.
 
-> La couturière ferma boutique trois jours plus tard.
+> Trois jours plus tard, la couturière ferme boutique. Elle emporte ses tissus, ses aiguilles et son fils.
 >
-> Elle emporta ses tissus, ses aiguilles et son fils.
->
-> Pour la première fois depuis longtemps, elle n’oublia rien.
+> Elle n’oublie rien.
 
 **Si le chasseur lui avait fait une promesse**, insérer à la sortie de l’église, avant le départ de la couturière et de son fils.
 
@@ -479,7 +479,7 @@ Après la [confrontation avec Aldren](Personnages/Aldren.md#le-jugement-du-chass
 
 ### Le poids de la vérité · La dette des Veyr
 
-Éléonore pose le registre des biens confisqués devant son père. Elle lui demande de rendre les richesses que leur famille a prises aux habitants de Karn.
+Dans cette fin, le registre n’est pas déposé sur le bureau à l’arrivée au manoir. C’est le soir des comptes qu’Éléonore pose le registre des biens confisqués devant son père. Elle lui demande de rendre les richesses que leur famille a prises aux habitants de Karn.
 
 > — Tu sais ce que cela va nous coûter, Éléonore ?
 >
@@ -503,7 +503,7 @@ Gaspard accepte. Ensemble, ils consacrent une partie de leur fortune à la recon
 >
 > — Ma fille sait ce que j’ai fait.
 >
-> Il pousse la porte.
+> Il pousse la porte. Il entre le premier.
 
 Devant les familles, il établit la provenance du grand livre et produit [l’ordre de Mortemer](Personnages/Gaspard.md#le-papier-quil-a-gardé). Lire [l’audience du doyen](Personnages/Mortemer.md#après-les-cloches), même si le chasseur a épargné Aldren. Le conseil est suspendu. Les hommes qui ont ordonné l’enfermement répondent de leurs actes. La libération des morts a déjà eu lieu.
 

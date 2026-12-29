@@ -3,7 +3,15 @@
     {
       "id": "i1_aldren",
       "heading": "",
-      "text": "Un vieux prêtre est assis à une table, près de la porte. Il tient un livre ouvert à bout de bras.\n« Frère Aldren ? »\n« Un instant. »\nIl rapproche le livre de son nez, soupire et vous le tend.\n« Vous arrivez à lire le nom, là, en bas ? »\n« Jeanne Roussel. »\n« Merci. Je lui ai déjà réclamé ce livre deux fois. Il était sous ma chaise. »\nIl raye une ligne dans son registre.\n« Et vous, qu’est-ce que vous cherchez ? »\n« Pour commencer, vos cloches. J’en ai entendu deux hier soir. »\nAldren repose sa plume.\n« Celle d’ici, on l’a descendue il y a vingt-sept ans. »",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/aldren.png",
+      "text": "Un vieux prêtre est assis à une table, près de la porte. Il tient un livre ouvert à bout de bras.\n« Frère Aldren ? »\n« Un instant. »\nIl rapproche le livre de son nez, soupire et vous le tend.\n« Vous arrivez à lire le nom, là, en bas ? »\n« Jeanne Roussel. »",
+      "next": "i1_question_cloche"
+    },
+    {
+      "id": "i1_question_cloche",
+      "heading": "",
+      "text": "« Merci. Je lui ai déjà réclamé ce livre deux fois. Il était sous ma chaise. »\nIl raye une ligne dans son registre.\n« Et vous, qu’est-ce que vous cherchez ? »\n« Pour commencer, vos cloches. J’en ai entendu deux hier soir. »\nAldren repose sa plume.\n« Celle d’ici, on l’a descendue il y a vingt-sept ans. »",
       "choices": [
         {
           "text": "« Qui a donné l’ordre ? »",

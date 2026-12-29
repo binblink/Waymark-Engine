@@ -54,7 +54,7 @@ La femme tourne la tête.
 
 Éléonore attend.
 
-Isolde tire sur une fine chaîne d’argent qui lui passe autour du poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.
+Isolde tire sur une fine chaîne d’argent fixée à son poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.
 
 Éléonore vient s’agenouiller près de sa mère. Elle cherche quelque chose des yeux, au creux de son col.
 
@@ -175,7 +175,7 @@ Le garçon tend la main pour l’aider, puis la laisse retomber.
 
 ## Le tirage
 
-« Trop tard, répond Aldren. Une fois qu’on a présenté quelqu’un au clocher, on ne peut plus tirer un autre nom. C’est ici qu’il nous a dit non. »
+« Trop tard, répond Aldren. Une fois qu’on a présenté quelqu’un au clocher, on ne peut plus tirer un autre nom. C’est en bas de cet escalier qu’il nous a dit non. »
 
 « Et pour Ysilde ? »
 

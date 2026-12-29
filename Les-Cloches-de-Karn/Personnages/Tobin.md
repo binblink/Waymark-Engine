@@ -1,5 +1,9 @@
 # Tobin
 
+
+## La pierre rendue à Isolde
+
+Dans [Le poids de la vérité](../../Ecriture-Karn/04-La-derniere-sonnerie/10-Le-poids-de-la-verite.md#au-jardin), Tobin apporte la pierre tombale en brouette au jardin des Veyr. Isolde y lit son nom. Elle veut la garder contre le mur pour les matins où il lui échappe. Cette visite précède les deux variantes de l’échange avec Éléonore.
 [Distribution](../README.md#distribution) · [Intrigue](../03-Intrigue.md)
 
 **Fossoyeur · Vieil homme · Cimetière**

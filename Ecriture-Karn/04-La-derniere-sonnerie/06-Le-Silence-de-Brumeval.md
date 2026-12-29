@@ -94,10 +94,6 @@ Vous connaissez vos ordres.
 
 « Personne ne passe. »
 
-→ Les quatre lettres
-
-## Les quatre lettres
-
 À Brumeval, le doyen descend sur la place. Il a préparé quelques mots pour annoncer aux familles que le danger est passé.
 
 Il monte sur la première marche du poste. Il se racle la gorge.
@@ -111,6 +107,10 @@ Une femme laisse tomber son panier.
 Elle se met à crier avec lui.
 
 Le lendemain, à la même heure, ils sont encore là.
+
+→ Les quatre lettres
+
+## Les quatre lettres
 
 Quelques mois plus tard, un voyageur s’arrêta devant le panneau qui indiquait Brumeval.
 

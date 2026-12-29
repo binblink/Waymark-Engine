@@ -82,7 +82,7 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Le cimetière", "text":graves})
 	if v.get("confidence_marrek",0):
 		result.append({"title":"Le capitaine Marrek", "text":"Je lui ai parlé du cordon de quarantaine. Il m’a demandé ce qu’ils étaient devenus. J’aimerais bien le savoir."})
-	if v.get("cloche_date",0) or scene == "i1_aldren":
+	if v.get("cloche_date",0) or scene == "i1_question_cloche":
 		var bell := "La cloche de Brumeval a été descendue il y a 27 ans. D’où venaient les sonneries sur la route ?"
 		if scene == "i1_cloche" or v.get("entretien_aldren",0) or signet:
 			bell += "\n\nUne cathédrale dans les ruines de Karn, d’après Aldren."

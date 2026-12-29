@@ -8,6 +8,7 @@
 |---|---|---|
 | [Chasseur](Personnages/Chasseur.md) | [Planche de référence](Personnages/Chasseur.png) pour le récit, la création et les combats | Validée le 23 décembre 2026 |
 | [Anselme](Personnages/Anselme.md) | [Portrait de référence](../../Waymark-Engine-main/assets/karn/anselme.png) et [planche](Personnages/Anselme.png) | Validée le 23 décembre 2026 |
+| [Aldren](Personnages/Aldren.md) | [Le livre emprunté](../../Waymark-Engine-main/assets/karn/livre/aldren.png) | Validé le 29 décembre 2026 |
 | [Berthe](Personnages/Berthe.md) | [Planche de l’aubergiste](Personnages/Berthe.png) | Validée le 23 décembre 2026 |
 | [Mortemer](Personnages/Mortemer.md) | [Planche du doyen](Personnages/Mortemer.png) | Validée le 23 décembre 2026 |
 | [Gaspard](Personnages/Gaspard.md) | [Planche du marchand](Personnages/Gaspard.png) | Validée le 23 décembre 2026 |
@@ -51,6 +52,10 @@ Le [registre](Registre.md#jour-5--karn) relie les originaux aux pages du grimoir
 ### Chapitre IV · La nef et le clocher
 
 Les [deux lavis et le duel](Registre.md#jour-6--le-sonneur-et-isolde) ont été retenus pour le jeu le 29 décembre 2026. Pour le Sonneur, conserver les quatre bras et le voile dans les deux cadrages. Pour Isolde, reprendre les traits et le regard de la planche mère et fille.
+
+### Les fins
+
+Le 29 décembre 2026, l’auteur a validé neuf dessins, dont [Aldren et les lettres](Registre.md#léglise-et-le-manoir), la boiserie commune aux deux retours du Mercenaire et les [six illustrations des fins](Registre.md#les-fins). Les variantes sont accessibles dans `Tester_Karn.tscn`. Aucun texte lisible dans les nouveaux dessins, à l’exception des deux noms propres du panneau final.
 
 ### Famille Veyr
 

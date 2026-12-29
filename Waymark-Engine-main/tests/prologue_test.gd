@@ -198,7 +198,7 @@ func _ready() -> void:
 				await get_tree().process_frame
 				check(spread._heading.visible == (id in ["p_route","p_titre"]),id + " titre")
 				check(spread._chapter.visible == spread._heading.visible,id + " chapitre")
-				check(spread._plate.visible == (id in ["p_route","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_isolde"]), id + " illustration")
+				check(spread._plate.visible == (id in ["p_route","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_isolde","i4_portes","i4_pierre","i4_tresse","i1_aldren","i2_lettres"]), id + " illustration")
 				check(spread._arrow.visible == story._in_continue_mode, id + " flèche")
 				check(not spread._body.scroll_active and not spread._left.scroll_active, id + " défilement")
 				var overflow = spread._body.get_content_height() - spread._body.size.y
@@ -238,8 +238,15 @@ func _ready() -> void:
 			if id == "p_porte":
 				check(not spread._body.get_parsed_text().begins_with("lanterne s’arrête."), "Phrase de la lanterne coupée")
 			if spread._left.visible and not spread._plate.visible and spread.is_linear:
-				# The two short passages frame the matching full-page views of Karn.
-				if id in ["i3_rue","i3_ordonnance"]:
+				# Short turns preserve a reveal on the facing illustration.
+				if id in ["i2_gardienne","i4_retour_colin"]:
+					var turn := story_text(spread)
+					if id == "i2_gardienne":
+						check(turn.ends_with("Aucune n’est cachetée."), "Le tiroir s’ouvre avant la planche")
+					else:
+						check(turn.contains("civière") and not turn.contains("tresse jaune"), "La petite attend au poste")
+					check(spread._left.get_content_height() >= 300 and spread._body.get_content_height() >= 150, id + " page trop courte")
+				elif id in ["i3_rue","i3_ordonnance"]:
 					var ending := "un dernier clou." if id == "i3_rue" else "le nom de la marchande."
 					check(spread._body.get_parsed_text().ends_with(ending), id + " point de coupe")
 					check(spread._left.get_content_height() >= 300 and spread._body.get_content_height() >= 150, id + " page trop courte")
@@ -443,7 +450,11 @@ func _ready() -> void:
 					check(story.vars.get("rapport_gue") == 1 and story.vars.aide_colin == int(route%4 != 3),"Rapport de Colin")
 				"i2_releve":
 					check(prose.contains("nom de son fils") and not story.vars.sacoche_perrine and not story.vars.get("souvenir_perrine",0), "Épilogue de la couturière")
-				"i1_aldren": choice = route / 2 % 2
+				"i1_aldren":
+					check(not journal.contains("descendue il y a 27 ans"),"La date attend la réponse d’Aldren")
+				"i1_question_cloche":
+					check(journal.contains("descendue il y a 27 ans"),"La date est inscrite dans le carnet")
+					choice = route / 2 % 2
 				"i1_etriers":
 					check(route/2%2 == 1 and prose.contains("étriers") and spread._plate.visible,"Clocher visible après la montée uniquement")
 				"i1_cloche":

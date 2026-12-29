@@ -2,6 +2,10 @@ extends Node
 
 const GAME := preload("res://scenes/story/game_demo.tscn")
 const LABELS := {
+	"i1_aldren":"Frère Aldren · le livre",
+	"i2_lettres":"Gaspard · les vingt-sept lettres",
+	"i3_boiserie":"Le mercenaire · les traits",
+	"boiserie_lise":"Le mercenaire · le nom de Lise",
 	"i3_perrine":"Perrine · les trois coups",
 	"i3_courrier":"Perrine · rendre la sacoche",
 	"perrine_roux":"Perrine · la tournée des Roux",
@@ -33,7 +37,13 @@ const LABELS := {
 	"i4_tirage":"Le tirage · la preuve",
 	"i4_regard":"Regarder le garçon en face",
 	"i4_solde_haut":"La mèche · retour du clocher",
+	"i4_poignets":"Le gardien du pacte · les poignets",
+	"i4_tresse":"Colin · la tresse jaune",
+	"i4_pierre":"Isolde · le jardin",
 	"i4_lecture":"Les noms de Karn",
+	"i4_portes":"Le poids de la vérité · les portes",
+	"i4_marche":"Le dernier sonneur · le chasseur",
+	"i4_panneau":"Le Silence de Brumeval · le panneau",
 	"i4_jugement":"Le jugement d’Aldren",
 	"i4_metier":"La dernière page du chasseur",
 	"i4_retour":"Le mercenaire · jour 6",
@@ -229,6 +239,19 @@ func _ready() -> void:
 	states.i4_garcon.vars.merge({"choix_garcon":"voyage","rencontre_garcon":1},true)
 	states.clocher_complet = states.i4_choix.duplicate(true)
 	states.clocher_complet.vars.merge({"choix_garcon":"voyage","rencontre_garcon":1,"registre":1,"fiole_ysilde":1},true)
+	states.i4_poignets = states.clocher_complet.duplicate(true)
+	states.i4_poignets.scene = "i4_poignets"
+	EffectRunner.apply_effects(StoryLoader.get_scene("i4_seul").choices[0].effects,states.i4_poignets.vars,states.i4_poignets.flags)
+	states.i4_marche = states.i4_choix.duplicate(true)
+	states.i4_marche.scene = "i4_marche"
+	states.i4_marche.vars.fin_karn = "sonneur"
+	EffectRunner.apply_effects(StoryLoader.get_scene("i4_serment").choices[0].effects,states.i4_marche.vars,states.i4_marche.flags)
+	states.i4_lecture_carnet = states.i4_marche.duplicate(true)
+	states.i4_lecture_carnet.scene = "i4_lecture_carnet"
+	for id in ["i4_dedans","i4_panneau"]:
+		states[id] = states.i4_choix.duplicate(true)
+		states[id].scene = id
+		states[id].vars.merge({"fin_karn":"silence","chaines_vues":1},true)
 	states.i4_rupture = states.clocher_complet.duplicate(true)
 	states.i4_rupture.scene = "i4_rupture"
 	states.i4_tirage = states.i4_garcon.duplicate(true)
@@ -241,6 +264,12 @@ func _ready() -> void:
 	var contract: Dictionary = states.i4_solde_haut.vars
 	var gardens: Dictionary = StoryLoader.get_scene("i3_jardins").choices[0]
 	EffectRunner.apply_effects(gardens.effects,contract,states.i4_solde_haut.flags)
+	for id in ["i3_boiserie","boiserie_lise"]:
+		var departure: Dictionary = (states.i3_rentrer if id == "i3_boiserie" else states.clocher_complet).duplicate(true)
+		departure.scene = "i3_boiserie"
+		EffectRunner.apply_effects(gardens.effects,departure.vars,departure.flags)
+		EffectRunner.apply_effects(StoryLoader.get_scene("i3_solde").choices[0].effects,departure.vars,departure.flags)
+		states[id] = departure
 	states.clocher_refus = states.clocher_complet.duplicate(true)
 	states.clocher_refus.vars.merge({"refus_garcon":1,"chaines_vues":1},true)
 	states.clocher_incomplet = states.i4_choix.duplicate(true)
@@ -408,7 +437,7 @@ func _launch(index: int) -> void:
 func _check_plates() -> void:
 	bar.hide()
 	var errors := 0
-	for id in ["i4_appel","i4_isolde","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","clocher_vide","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue"]:
+	for id in ["i1_aldren","i2_lettres","i3_boiserie","boiserie_lise","i4_poignets","i4_tresse","i4_pierre","i4_portes","i4_marche","i4_panneau","i4_appel","i4_isolde","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","clocher_vide","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue"]:
 		var index := -1
 		for i in selector.item_count:
 			if selector.get_item_metadata(i)==id:
@@ -424,7 +453,7 @@ func _check_plates() -> void:
 		var spread = game._book._layout._spread
 		var plate: Rect2 = spread._plate.get_rect()
 		var valid: bool = spread._plate.visible and spread.continuation.is_empty() and spread._plate.texture != null
-		valid = valid and plate.size.x >= (562 if id in ["i4_appel","i4_isolde","i1_forge","clocher_vide","i2_aubin","i2_lavoir","i2_perron","i2_chemise_bleue","i2_releve_poste","i3_pain","i3_paves","i3_sept","i3_dix_huit"] else 300)
+		valid = valid and plate.size.x >= (562 if id in ["i1_aldren","i2_lettres","i3_boiserie","boiserie_lise","i4_poignets","i4_tresse","i4_pierre","i4_portes","i4_marche","i4_panneau","i4_appel","i4_isolde","i1_forge","clocher_vide","i2_aubin","i2_lavoir","i2_perron","i2_chemise_bleue","i2_releve_poste","i3_pain","i3_paves","i3_sept","i3_dix_huit"] else 300)
 		if spread._left.visible:
 			valid = valid and plate.end.y <= spread._left.position.y and spread._left.get_content_height() <= spread._left.size.y+1
 		valid = valid and spread._body.get_content_height() <= spread._body.size.y+1

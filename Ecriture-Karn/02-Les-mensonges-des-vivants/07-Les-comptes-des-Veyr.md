@@ -246,7 +246,15 @@ Il replie la page.
 
 « Vous avez vu ce qui se passe au village. »
 
-Il ouvre le tiroir du dessous. Vingt-sept lettres, toutes adressées à la même femme. Aucune n’est cachetée.
+Il ouvre le tiroir du dessous.
+
+Vingt-sept lettres, toutes adressées à la même femme.
+
+Aucune n’est cachetée.
+
+→ Les anniversaires
+
+## Les anniversaires
 
 « J’en écris une à chacun de ses anniversaires. »
 

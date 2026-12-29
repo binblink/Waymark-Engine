@@ -59,6 +59,19 @@ func play(path: String) -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var spread = layout._spread
+		if target == "i4_tirage":
+			check(page_text().contains("en bas de cet escalier"),"Refus avant de voir Isolde")
+		if target == "i4_tabouret":
+			check(page_text().contains("l’homme à la charrette") and page_text().contains("Sa femme tend un pied"),"Souliers rendus au Sanglier")
+			check(page_text().contains("le tanneur vient chercher sa fille"),"Mathilde retrouve son père")
+			check(page_text().contains("paume")==bool(story.vars.get("etal_couvert",0)),"La pierre dépend de l’étal")
+		if target == "i4_manoir_fin":
+			var carried: bool = story.vars.get("registre",0) or story.vars.get("registre_remis",0)
+			var deposit: bool = carried and story.vars.fin_karn in ["gardien","sonneur"]
+			check(page_text().contains("grand livre sur le bureau")==deposit,"Le registre est déposé dès le retour seulement après une relève")
+		if target == "i4_dette":
+			check(page_text().contains("pose le registre des biens confisqués devant son père"),"Présentation du registre à Gaspard")
+			check(page_text().contains("qu’il manquait")== (story.vars.voie_registre=="vol"),"Gaspard découvre le vol au moment des comptes")
 		if target in ["i2_sergent","i2_familles","i2_silence_huile"]:
 			var transfer := "tendez le reçu" if target=="i2_sergent" else "rendez le reçu"
 			check(page_text().contains(transfer)==bool(story.vars.get("recu_paye",0)),"Remise après la décision")
@@ -69,7 +82,7 @@ func play(path: String) -> void:
 			check(compared.find("Il le retire") < compared.find("comparez les deux signatures"),"Signature dégagée avant comparaison")
 			check(not compared.contains("rendez le papier"),"Garder la preuve")
 			check(page_text().contains("Rendez-moi mes six couronnes") == bool(story.vars.get("recu_paye",0)),"Réclamation après paiement")
-		if target in ["i2_chemise_bleue","i2_lavoir","i2_perron","i2_releve_poste"]:
+		if target in ["i2_chemise_bleue","i2_lavoir","i2_perron","i2_releve_poste","i4_portes","i4_marche","i4_panneau","i4_pierre","i4_tresse","i4_poignets","i2_lettres","i3_boiserie"]:
 			check(spread._plate.visible and spread._plate.size.x==562,"Planche en pleine taille")
 		if target in ["i3_etal","i3_sept","i3_dix_huit","i4_isolde","i4_appel"]:
 			check(spread._plate.visible and spread._plate.size.x >= 392,"Lisibilité de l’illustration "+target)
@@ -648,7 +661,7 @@ func manor() -> void:
 		story.vars.rencontre_garcon = int(via=="sans")
 		story.vars.sort_recu = "familles"
 		var money: int = story.vars.couronnes
-		await play("salon tiroir gardienne recherches urne_veyr discretion")
+		await play("salon tiroir gardienne lettres recherches urne_veyr discretion")
 		match via:
 			"confiance": await play("confiance_veyr brouillon comptes offres livre_veyr doyen")
 			"preuve": await play("temoignage brouillon comptes offres livre_veyr doyen")
@@ -673,13 +686,13 @@ func manor() -> void:
 		check(not story.vars.get("fiole_ysilde",0) and not story.vars.get("destination_confirmee",0),"Aucune confidence")
 	reset()
 	story.vars.ordre_detention = 1
-	await play("salon tiroir gardienne boite recherches peur urne_veyr discretion confiance_veyr brouillon comptes offres")
+	await play("salon tiroir gardienne lettres boite recherches peur urne_veyr discretion confiance_veyr brouillon comptes offres")
 	check(story._current_choices.size()==5,"Confiance et preuve accessibles ensemble")
 	await play("insister_veyr offres livre_veyr/0/1 doyen")
 	check(story.vars.get("voie_registre")=="preuve","Choix de la preuve malgré la confiance")
 	reset()
 	story.vars.ordre_detention = 1
-	await play("salon tiroir gardienne recherches urne_veyr discretion comptes offres deux_ordres livre_veyr doyen accusation hommes avance_doyen retour_veyr")
+	await play("salon tiroir gardienne lettres recherches urne_veyr discretion comptes offres deux_ordres livre_veyr doyen accusation hommes avance_doyen retour_veyr")
 	check(story.vars.get("seconde_fraude")==1 and story.vars.get("voie_registre")=="preuve","Preuve présentée tardivement")
 	reset()
 	story.vars.promesse_ysilde = 1
@@ -710,7 +723,7 @@ func manor() -> void:
 		await resolve_manor(action,1)
 		check((story.get_current_scene_id()=="i2_garde_desarme")== (action=="victoire"),"Désarmement du garde")
 		if action=="défaite":
-			await play("salon tiroir gardienne boite recherches peur urne_veyr discretion comptes offres sans_livre doyen")
+			await play("salon tiroir gardienne lettres boite recherches peur urne_veyr discretion comptes offres sans_livre doyen")
 			check(story.vars.get("boite_musique")==1,"Écoute après capture")
 		else:
 			await play("doyen")
@@ -939,6 +952,8 @@ func eleonore() -> void:
 		check(page_text().contains("Sa chaise") and page_text().contains("fiole dans sa poche")== (i%3==1),"Visite chez Ysilde")
 		check(page_text().contains("insigne")==bool(i%2),"Refus public de Marrek")
 		check(page_text().contains("soupe")==(i%4==1),"Promesse au prisonnier")
+		await play("boiserie")
+		check(page_text().contains("un trait") and not page_text().contains("Lise"),"Une encoche sans la lettre de Lise")
 		story.select_choice(0)
 		check(story.get_current_scene_id()=="i3_mercenaire","Fin du contrat")
 		story.session.return_to_choice()
@@ -1065,6 +1080,8 @@ func sonneur() -> void:
 		check(page_text().contains("souliers") and page_text().contains("Lise"),"Lettre de la sœur")
 		story.session._save()
 		check(story.session._load_save(),"Relire la lettre")
+		await play("i3_boiserie")
+		check(page_text().contains("le nom de Lise"),"Gravure à réception de la lettre")
 		story.select_choice(0)
 		check(story.get_current_scene_id()=="i4_mercenaire" and story.session.can_return(StoryLoader.get_scene("i4_mercenaire").end),"Reprise du jour 6")
 		story.session.return_to_choice()
@@ -1110,11 +1127,11 @@ func finales() -> void:
 		if visit:
 			await play("demande choix")
 			check(not story.vars.get("refus_garcon",0),"Se raviser ne vaut pas refus")
-			await play("demande seul accord transfert descente sentier")
+			await play("demande seul accord poignets transfert descente sentier")
 			check(bool(story.vars.accord_garcon) and page_text().contains("Il pleuvait")==memento,"Accord et reconnaissance")
 			check(page_text().contains("passage des fondateurs") and not page_text().contains("brèche"),"Aldren ressort avec les appelés, sans le nouveau gardien")
 			check(not page_text().contains("passer devant lui"),"Le garçon reste au clocher")
-			await play("retour_colin retours tabouret manoir_fin")
+			await play("retour_colin tresse retours tabouret manoir_fin")
 			check(story._current_choices[0].text.contains("faite au garçon"),"Promesse faite au garçon")
 			await play("adresse greffier fleurs courrier_mere factrice")
 			check(page_text().contains("dernier tournant") and page_text().contains("copeau de plume"),"La dernière tournée de Perrine")
@@ -1132,13 +1149,14 @@ func finales() -> void:
 		check(not story.session.ledger.visible and page_text().contains("cellule")== (i%4<2),"Silence selon le lieu du garçon")
 		await play("dedans")
 		check(page_text().contains("sous l’œil gauche"),"Reconnaître Isolde malgré la substitution")
+		check(not layout._spread._plate.visible and page_text().strip_edges().ends_with("encore là."),"Garder le panneau pour le voyageur")
 		await play("panneau")
 		check(page_text().strip_edges().ends_with("KARN."),"Dernier mot")
 		finish_and_return("silence")
-		await play("volontaire choix volontaire serment transfert marche sentier")
+		await play("volontaire choix volontaire serment transfert marche lecture_carnet sentier")
 		check(page_text().contains("passage des fondateurs")==visit and page_text().contains("brèche")!=visit,"Retour selon la présence d’Aldren")
 		check(page_text().contains("passer devant lui")==visit,"Le garçon redescend avec Aldren")
-		await play("retour_colin retours tabouret manoir_fin libre fleurs visite")
+		await play("retour_colin tresse retours tabouret manoir_fin libre fleurs visite")
 		check(page_text().contains("il n’oublierait pas")== (i%4==1) and bool(story.vars.get("message_garcon",0))==(i%4==1),"Message seulement après promesse")
 		check(story.vars.couronnes==cash and not story.vars.get("contrat_rempli",0),"Pas de paiement au clocher")
 		await play("premiere_page")
@@ -1148,11 +1166,14 @@ func finales() -> void:
 		check(page_text().contains("deux cloches sonnent"),"Les cloches sonnent encore au treuil")
 		check(page_text().contains(["sur votre lance","était malade","plus de quinze ans"][i%3]),"Une pensée devant la barre")
 		check(story.vars.fiole_ysilde and not story.vars.registre and not story.session.ledger.visible,"Les noms, puis la barre")
+		check(not layout._spread._plate.visible and page_text().strip_edges().ends_with("Vous poussez."),"Attendre la poussée pour révéler le parvis")
+		await play("portes")
+		check(story.vars.fiole_ysilde and not story.vars.get("remede_livre",0),"La fiole reste au chasseur jusqu’au geste")
 		await play("remede")
 		check(page_text().contains("Je vous reconnais")==memento and story.vars.remede_livre and not story.vars.fiole_ysilde,"Le remède et le médaillon")
 		await play("parvis")
 		check(page_text().contains("corrigé quatre fois") and story.vars.lettre_perrine,"Le dernier courrier")
-		await play("retour_colin retours tabouret")
+		await play("retour_colin tresse retours tabouret")
 		check(page_text().contains("chope")==memento and page_text().contains("paume")== (not held),"Sacoche et pierre indépendantes")
 		check(story.vars.lettre_livree and not story.vars.lettre_perrine,"Lettre remise même sans sacoche")
 		await play("manoir_fin sortie_eglise")
@@ -1165,6 +1186,9 @@ func finales() -> void:
 		await play("temoins")
 		check(page_text().contains("procès")== (i%2==0) and page_text().contains("Lise"),"Sort d’Aldren et lettre")
 		await play("jardin")
+		check(page_text().contains("Tobin") and not layout._spread._plate.visible,"Tobin apporte la pierre avant sa révélation")
+		await play("pierre")
+		check(page_text().contains("Isolde Veyr, épouse aimée et mère dévouée."),"Retour de la pierre du cimetière")
 		check(page_text().contains("Tu ne dormais")== (i%2==0),"Souvenir de la berceuse")
 		await play("dispensaire metier "+home)
 		check(story.vars.avenir==["route","karn","brumeval"][i%3],"Dernière décision libre")

@@ -302,7 +302,17 @@
           },
           "text": "« Tobin m’a montré le relevé. Il n’y avait pas de corps dans le cercueil d’Isolde. »"
         },
-        "« Je sais. J’étais au premier rang. »\n« Et au clocher, qu’est-ce qu’elle fait ? »\n« Elle garde les morts de Karn, dit Gaspard. Leurs noms, leurs souvenirs. Tant qu’elle les tient, ils nous laissent tranquilles. »\n« Et quand elle n’y arrive plus ? »\n« Vous avez vu ce qui se passe au village. »\nIl ouvre le tiroir du dessous. Vingt-sept lettres, toutes adressées à la même femme. Aucune n’est cachetée.\n« J’en écris une à chacun de ses anniversaires. »",
+        "« Je sais. J’étais au premier rang. »\n« Et au clocher, qu’est-ce qu’elle fait ? »\n« Elle garde les morts de Karn, dit Gaspard. Leurs noms, leurs souvenirs. Tant qu’elle les tient, ils nous laissent tranquilles. »\n« Et quand elle n’y arrive plus ? »\n« Vous avez vu ce qui se passe au village. »\nIl ouvre le tiroir du dessous.\nVingt-sept lettres, toutes adressées à la même femme.\nAucune n’est cachetée."
+      ],
+      "next": "i2_lettres"
+    },
+    {
+      "id": "i2_lettres",
+      "heading": "",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/lettres_isolde.png",
+      "text": [
+        "« J’en écris une à chacun de ses anniversaires. »",
         {
           "condition": {
             "var": "rencontre_garcon",

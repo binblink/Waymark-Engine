@@ -96,6 +96,10 @@ Devant Isolde, il défait le bouton de sa manche droite. À gauche, il passe le 
 
 « Dites-lui qu’elle a bien fait de pas me le recoudre. Ça m’arrange. »
 
+→ Les poignets
+
+## Les poignets
+
 Il remonte ses manches.
 
 Aldren attend.
@@ -217,6 +221,10 @@ Vous entendez Éléonore descendre avec sa mère. Vous l’entendez remonter.
 Entre les deux, vous avez enterré un homme dans une cour, mis un drap à sécher et cherché votre sœur partout.
 
 Vous n’avez jamais mis les pieds dans cette cour.
+
+→ Le carnet sur la marche
+
+## Le carnet sur la marche
 
 « Elle est en bas, dit Éléonore. Des gens du village m’ont aidée. Ils se souviennent d’où ils viennent. »
 

@@ -32,7 +32,7 @@ La garde dure vingt-sept ans incompressibles. Pendant ce cycle, personne ne peut
 
 Le transfert brutal de la charge peut tuer le gardien sortant. Les survivants gardent des séquelles graves. **Pour l’auteur**, Isolde survit dans les deux relèves et requiert des soins quotidiens. Les personnages ignorent cette issue avant le choix. La berceuse agit seulement sur les souvenirs qui lui restent.
 
-Les notables truquent le tirage pour épargner leurs familles. Ils peuvent le recommencer jusqu’à la présentation du successeur au clocher. Ensuite, le candidat présenté peut revenir sur son refus. Seul un adulte de la communauté qui se porte volontaire en connaissance de cause peut prendre sa place.
+Les notables truquent le tirage pour épargner leurs familles. Ils peuvent le recommencer jusqu’à la présentation du successeur au pied de l’escalier du clocher. La présentation suffit à clore le tirage, même si le candidat refuse de monter. Ensuite, le candidat présenté peut revenir sur son refus. Seul un adulte de la communauté qui se porte volontaire en connaissance de cause peut prendre sa place.
 
 Pendant sa garde, le pacte suspend le vieillissement physique d’Isolde. Elle a 54 ans et en paraît 27. Elle retrouve progressivement son âge réel une fois libre.
 
@@ -57,7 +57,7 @@ Sept gardiens sont morts au moment de transmettre leur charge. L’Église a rec
 
 Le conseil désigne [un jeune homme de dix-neuf ans](Personnages/Successeur.md), issu d’une famille pauvre de Brumeval. Les notables lui présentent la charge de Gardien des Noms comme un immense honneur.
 
-Avant la première sonnerie, Éléonore lui révèle l’état d’Isolde et les risques que les notables lui ont cachés. Lors de sa présentation au clocher, le jeune homme refuse la charge. Personne ne se porte volontaire pour le remplacer. Le transfert échoue et les responsables du village dissimulent ce refus.
+Avant la première sonnerie, Éléonore lui révèle l’état d’Isolde et les risques que les notables lui ont cachés. Au pied de l’escalier du clocher, le jeune homme refuse la charge. Il ne monte pas et ne voit pas Isolde. Personne ne se porte volontaire pour le remplacer. Le transfert échoue et les responsables du village dissimulent ce refus.
 
 Éléonore voulait permettre un choix éclairé. Elle n’avait pas prévu les disparitions. Isolde n’a joué aucun rôle dans l’échec du rituel.
 
@@ -129,7 +129,7 @@ Depuis le refus, chaque nuit disperse une voix sans la détacher du pacte. Même
 | Après le sacrifice d’Isolde | Ysilde dénonce le conseil. Accusée de sorcellerie, elle échappe à une condamnation grâce à Gaspard. Elle se retire à la lisière de la forêt et poursuit ses recherches en secret. |
 | Pendant les 27 années de garde | Gaspard cherche en vain à libérer Isolde. Il rassemble ses recherches dans la bibliothèque privée du manoir. |
 | Avant la relève | Éléonore découvre dans les recherches de son père qu’Isolde vit encore au clocher. Elle avertit le jeune homme désigné pour lui succéder. |
-| J−13 | Au terme du onzième cycle, le jeune homme désigné refuse de devenir le douzième gardien. Le garçon et son escorte ressortent par le passage des fondateurs. La première sonnerie nocturne suit leur départ. Le Sonneur prend forme au cours des nuits suivantes, avant l’arrivée d’Éléonore. |
+| J−13 | Au terme du onzième cycle, le jeune homme désigné refuse de devenir le douzième gardien au pied de l’escalier, sans avoir vu Isolde. Le garçon et son escorte ressortent par le passage des fondateurs. La première sonnerie nocturne suit leur départ. Le Sonneur prend forme au cours des nuits suivantes, avant l’arrivée d’Éléonore. |
 | J−12 | Au matin, la première disparition est signalée. Éléonore comprend le lien avec le refus du successeur. |
 | J−11 à J−9 | Elle retourne en secret à la bibliothèque du manoir et annote les recherches de son père. |
 | J−8 | Elle demande l’aide d’Ysilde. |

@@ -6,7 +6,7 @@
 
 ## Le refus
 
-Les notables lui présentent la charge de Gardien des Noms comme un immense honneur. [Éléonore](Eleonore.md) lui raconte ce que vingt-sept ans au clocher ont fait à sa mère. Terrifié par ce qui l’attend, il refuse de prendre la relève. Le conseil dissimule sa décision.
+Les notables lui présentent la charge de Gardien des Noms comme un immense honneur. [Éléonore](Eleonore.md) lui raconte ce que vingt-sept ans au clocher ont fait à sa mère. Lors de sa première présentation, il refuse de prendre la relève au pied de l’escalier du clocher. Il repart sans monter ni voir Isolde. Ce qu’il sait de son état, il le tient d’Éléonore. Le conseil dissimule sa décision.
 
 ## Sous l’église
 
@@ -30,7 +30,7 @@ Sa mère, [la couturière du marché](Couturiere.md), réclame chaque jour aux g
 
 ## Face à Isolde
 
-S’il a accepté le voyage, le jeune homme rejoint le chasseur au clocher avec Aldren une fois le passage libre. Jouer d’abord [le souvenir d’Isolde](Isolde.md#dix-neuf-ans). Au mot « tirage », le garçon tend la main pour l’aider, puis la laisse retomber.
+S’il a accepté le voyage, le jeune homme rejoint le chasseur au clocher avec Aldren une fois le passage libre. Au jour 6, il monte pour la première fois et découvre enfin Isolde. Jouer d’abord [le souvenir d’Isolde](Isolde.md#dix-neuf-ans). Au mot « tirage », le garçon tend la main pour l’aider, puis la laisse retomber.
 
 > — Vous m’avez demandé de venir. Je suis venu.
 >

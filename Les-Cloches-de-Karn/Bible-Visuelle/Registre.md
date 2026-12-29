@@ -137,6 +137,27 @@ La [planche des deux visages](Personnages/Eleonore-Isolde.png) est validée. Les
 |---|---|---|
 | [Les mains](../../Apercus/Grimoire/lecture_i4_appel.png) | [Le Sonneur](../../Waymark-Engine-main/assets/karn/livre/sonneur.png) | Après la découverte des quatre bras. Le visage reste sous le voile. Le geste se fait à vide. Le haut de la tour est hors champ. |
 | [Le duel](../../Apercus/Grimoire/lecture_i4_duel.png) | [Nef](../../Waymark-Engine-main/assets/karn/nef.png) et [silhouette détourée](../../Waymark-Engine-main/assets/karn/sonneur.png) | Les mêmes mains, coutures et marches. Éléonore reste derrière le pilier. Ni corde visible ni cloche. |
-| [La fenêtre](../../Apercus/Grimoire/lecture_i4_isolde.png) | [Isolde](../../Waymark-Engine-main/assets/karn/livre/isolde.png) | Après la découverte de la charpente vide. Robe bleu grisé. Grain de beauté sur sa joue gauche. La mèche reste cachée dans le col. Les chaînes partent vers le mur. La boîte et le garçon n’interviennent que plus tard. |
+| [La fenêtre](../../Apercus/Grimoire/lecture_i4_isolde.png) | [Isolde](../../Waymark-Engine-main/assets/karn/livre/isolde.png) | Après la découverte de la charpente vide. Robe bleu grisé. Grain de beauté sur sa joue gauche. La mèche reste cachée dans le col. Isolde porte un bracelet d’argent à chaque poignet. Une chaîne fine relie chaque bracelet au mur. La boîte et le garçon n’interviennent que plus tard. |
 
 [Le carnet](../../Apercus/Grimoire/lecture_i4_carnet.png) reprend le billet du Sanglier en entier à droite. Garder la même écriture et les mêmes mots dans les deux scènes.
+
+## L’église et le manoir
+
+L’auteur a validé ces deux dessins le 29 décembre 2026.
+
+- [Aldren](Personnages/Aldren.md) · [i1_aldren](../../Apercus/Grimoire/lecture_i1_aldren.png). Le livre de Jeanne Roussel est à bout de bras. Le registre est sur la table. Le carnet attend la réponse sur la cloche à la page suivante.
+- [Les vingt-sept lettres](../../Waymark-Engine-main/assets/karn/livre/lettres_isolde.png) · [i2_lettres](../../Apercus/Grimoire/lecture_i2_lettres.png). Après l’ouverture du tiroir inférieur. Les plis se chevauchent, sans cachets ni adresses visibles. Le bois sous la serrure du tiroir supérieur a éclaté.
+
+## Les fins
+
+L’auteur a validé les six dessins des fins et la boiserie du Mercenaire le 29 décembre 2026. Chaque dessin occupe 562 unités dans le grimoire. Chaque lien de la première colonne ouvre une capture de la page jouable.
+
+| Fin et page | Illustration | Raccord |
+|---|---|---|
+| [Le poids de la vérité · i4_portes](../../Apercus/Grimoire/lecture_i4_portes.png) | [Les portes de Karn](../../Waymark-Engine-main/assets/karn/livre/portes_karn.png) | Après « Vous poussez. », depuis la cour. La barre soulevée et le treuil restent hors cadre. Les hommes de Mortemer reculent sur le parvis, la lance est à terre. Le chasseur tient encore la fiole en réserve. Les soldats entrent après la remise du remède. |
+| [Le dernier sonneur · i4_marche](../../Apercus/Grimoire/lecture_i4_marche.png) | [Le chasseur au clocher](../../Waymark-Engine-main/assets/karn/livre/chasseur_clocher.png) | Après le transfert, pendant qu’Éléonore raccompagne Isolde. Même poutre et mêmes attaches murales que sur le [portrait d’Isolde](../../Waymark-Engine-main/assets/karn/livre/isolde.png). Cicatrice au-dessus du sourcil gauche du [chasseur](Personnages/Chasseur.md), deux chaînes d’argent aux poignets. Ceinturon et épée déposés, sac confié à Éléonore. Le carnet reste dans sa poche. Garder ce dessin hors de la relève du garçon. |
+| [Le Silence de Brumeval · i4_panneau](../../Apercus/Grimoire/lecture_i4_panneau.png) | [Les quatre lettres](../../Waymark-Engine-main/assets/karn/livre/panneau_karn.png) | Plusieurs mois après les cris sur la place. Le voyageur regarde depuis la [route du sud](Lieux/Vallee.md). Reprendre la porte fortifiée et la pente du [village du prologue](../../Waymark-Engine-main/assets/karn/livre/village.png), cette fois sans feux. Le givre marque le temps écoulé. BRUMEVAL est centré sur l’ancienne planche et barré d’un trait. KARN est gravé sur une chute de bois plus claire ajoutée au-dessous avec deux clous. |
+| [Le gardien du pacte · i4_poignets](../../Apercus/Grimoire/lecture_i4_poignets.png) | [La relève](../../Waymark-Engine-main/assets/karn/livre/releve_garcon.png) | Le [garçon](../../Waymark-Engine-main/assets/karn/livre/cellule.png) a remonté les manches de sa chemise bleue. Col ouvert, poignets nus. Seule Isolde porte encore les chaînes. Cette vue suit la promesse et précède le transfert. |
+| [Les trois retours · i4_tresse](../../Apercus/Grimoire/lecture_i4_tresse.png) | [La tresse jaune](../../Waymark-Engine-main/assets/karn/livre/tresse_colin.png) | Au poste, après la civière. Colin a les pieds nus. Sa fille renoue le brin de laine. L’autre main reste hors champ pour préserver les deux issues du gué. |
+| [Le poids de la vérité · i4_pierre](../../Apercus/Grimoire/lecture_i4_pierre.png) | [Le jardin](../../Waymark-Engine-main/assets/karn/livre/isolde_jardin.png) | Isolde a retrouvé ses 54 ans. Même grain de beauté sous son œil gauche. La pierre est contre le mur près du puits, son inscription se lit dans le récit. Éléonore reste hors champ avec ou sans berceuse. |
+| [Le mercenaire · jour 5](../../Apercus/Grimoire/lecture_i3_boiserie.png) et [jour 6](../../Apercus/Grimoire/lecture_boiserie_lise.png) | [La boiserie](../../Waymark-Engine-main/assets/karn/livre/boiserie.png) | Une seule planche pour les deux variantes de `i3_boiserie`. Le couteau usé touche le bois. Le nom de Lise n’apparaît que dans le récit après réception de la lettre de sa sœur. |

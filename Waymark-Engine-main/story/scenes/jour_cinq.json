@@ -2432,6 +2432,7 @@
     {
       "id": "i3_depart_veyr",
       "heading": "",
+      "ending_path": true,
       "text": [
         {
           "condition": {
@@ -2533,16 +2534,6 @@
         },
         {
           "condition": {
-            "not": {
-              "var": "nuit_18",
-              "op": "eq",
-              "value": 1
-            }
-          },
-          "text": "Les soirs suivants, au manoir, Gaspard et sa fille travaillent côte à côte. Quand les cloches sonnent, Éléonore se lève et trace un trait sur la boiserie, près de la fenêtre.\nUn soir, Gaspard lui tend un couteau neuf.\n« Tu vas te couper avec ce qui reste du mien. »"
-        },
-        {
-          "condition": {
             "var": "nuit_18",
             "op": "eq",
             "value": 1
@@ -2552,8 +2543,8 @@
       ],
       "choices": [
         {
-          "text": "Refermer le livre.",
-          "next": "i3_mercenaire",
+          "text": "À la prochaine sonnerie.",
+          "next": "i3_boiserie",
           "condition": {
             "not": {
               "var": "nuit_18",
@@ -2571,8 +2562,57 @@
             "value": 1
           }
         }
+      ]
+    },
+    {
+      "id": "i3_boiserie",
+      "heading": "",
+      "ending_path": true,
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/boiserie.png",
+      "text": [
+        {
+          "condition": {
+            "not": {
+              "var": "nuit_18",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "Les soirs suivants, au manoir, Gaspard et sa fille travaillent côte à côte. Quand les cloches sonnent, Éléonore se lève et trace un trait sur la boiserie, près de la fenêtre."
+        },
+        {
+          "condition": {
+            "var": "nuit_18",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Éléonore retourne au bureau de son père. Sur la boiserie, près de la fenêtre, elle a gravé un trait chaque soir depuis son retour. Juste avant le premier, elle grave le nom de Lise."
+        },
+        "Un soir, Gaspard lui tend un couteau neuf.\n« Tu vas te couper avec ce qui reste du mien. »"
       ],
-      "ending_path": true
+      "choices": [
+        {
+          "text": "Refermer le livre.",
+          "next": "i3_mercenaire",
+          "condition": {
+            "not": {
+              "var": "nuit_18",
+              "op": "eq",
+              "value": 1
+            }
+          }
+        },
+        {
+          "text": "Refermer le livre.",
+          "next": "i4_mercenaire",
+          "condition": {
+            "var": "nuit_18",
+            "op": "eq",
+            "value": 1
+          }
+        }
+      ]
     },
     {
       "id": "i3_mercenaire",

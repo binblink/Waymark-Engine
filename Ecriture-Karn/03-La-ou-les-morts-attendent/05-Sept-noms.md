@@ -540,7 +540,16 @@ Elle en revient avec la fiole dans sa poche.
 
 Pendant ce temps, Aldren emmène le garçon à Karn. Le Sonneur leur barre l’escalier. Le soir, le garçon retrouve sa cellule.
 
-*Jour 5*
+*Jour 6*
+
+Au manoir, Gaspard et sa fille se mettent au travail. Éléonore déplie la lettre de Perrine.
+
+« Il faut aussi des lits, papa. »
+
+- À la prochaine sonnerie. → La boiserie · *Jour 5*
+- Quelques jours plus tard. → [La lettre de la sœur de Lise](../04-La-derniere-sonnerie/04-Le-retour.md#la-lettre-de-la-sœur-de-lise) · *Jour 6*
+
+## La boiserie
 
 Les soirs suivants, au manoir, Gaspard et sa fille travaillent côte à côte. Quand les cloches sonnent, Éléonore se lève et trace un trait sur la boiserie, près de la fenêtre.
 
@@ -548,14 +557,7 @@ Un soir, Gaspard lui tend un couteau neuf.
 
 « Tu vas te couper avec ce qui reste du mien. »
 
-*Jour 6*
-
-Au manoir, Gaspard et sa fille se mettent au travail. Éléonore déplie la lettre de Perrine.
-
-« Il faut aussi des lits, papa. »
-
-- Refermer le livre. → Le mercenaire · *Jour 5*
-- Quelques jours plus tard. → [La lettre de la sœur de Lise](../04-La-derniere-sonnerie/04-Le-retour.md#la-lettre-de-la-sœur-de-lise) · *Jour 6*
+- Refermer le livre. → Le mercenaire
 
 ## Le mercenaire
 

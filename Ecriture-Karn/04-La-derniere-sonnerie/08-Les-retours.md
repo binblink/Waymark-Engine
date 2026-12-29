@@ -46,6 +46,10 @@ Il regarde le sentier.
 
 « Allez chercher la charrette. »
 
+→ La tresse jaune
+
+## La tresse jaune
+
 Au poste, la petite défait ce qui reste de la tresse jaune. Il faut trois essais pour la renouer au poignet de son père. Il a la main qui tremble.
 
 - Traverser la place. → Les lunettes · *message_colin = 1*
@@ -130,7 +134,13 @@ Vous rapportez sa sacoche à Perrine.
 
 Un peu plus tard, Éléonore envoie quelqu’un lui rapporter sa sacoche.
 
-Le soir, Berthe chausse Mathilde d’une paire de chaussons bien trop grands pour elle. Elle les bourre de laine.
+Près du feu, l’homme à la charrette sort de sa besace deux petits souliers usés.
+
+Sa femme tend un pied.
+
+« Je t’avais dit de les laisser. »
+
+Le soir, le tanneur vient chercher sa fille. Berthe a mis à Mathilde des chaussons bien trop grands pour elle et les a bourrés de laine.
 
 *etal_couvert = 1*
 
