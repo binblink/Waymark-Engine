@@ -39,7 +39,7 @@ func _ready() -> void:
 		var search := route % 8 < 4
 		var order: Array = [[],[0],[1],[2],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]][route % 10]
 		var stayed := false
-		for step in 240:
+		for step in 330:
 			if layout._page_flip.turning:
 				await layout._page_flip.flip_finished
 			var id: String = story.get_current_scene_id()
@@ -61,8 +61,14 @@ func _ready() -> void:
 				var open_questions: bool = id == "i1_corde" and not story.vars.get("lest_connu",0) and not story.vars.get("quatrieme_tombe",0)
 				if not checkpoints.has(key) or open_questions:
 					checkpoints[key] = {"scene":id,"vars":story.vars.duplicate(true),"flags":story.flags.duplicate(true)}
-			if id in ["i3_extrait","fin_cinquante"]:
+			if id in ["i4_fin_verite","fin_cinquante"]:
 				break
+			if id == "i4_duel":
+				var arena = game._combat_panel.hunter
+				arena.duel.foe.pv = 0
+				arena.end_duel()
+				story.select_choice(0)
+				continue
 			if id == "i2_carte_quatre":
 				var fourth = layout._atlas
 				check(fourth.visible and fourth.actions.size() == 3,"Trois destinations au jour 4")
@@ -192,7 +198,7 @@ func _ready() -> void:
 				await get_tree().process_frame
 				check(spread._heading.visible == (id in ["p_route","p_titre"]),id + " titre")
 				check(spread._chapter.visible == spread._heading.visible,id + " chapitre")
-				check(spread._plate.visible == (id in ["p_route","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers"]), id + " illustration")
+				check(spread._plate.visible == (id in ["p_route","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_isolde"]), id + " illustration")
 				check(spread._arrow.visible == story._in_continue_mode, id + " flèche")
 				check(not spread._body.scroll_active and not spread._left.scroll_active, id + " défilement")
 				var overflow = spread._body.get_content_height() - spread._body.size.y
@@ -232,7 +238,13 @@ func _ready() -> void:
 			if id == "p_porte":
 				check(not spread._body.get_parsed_text().begins_with("lanterne s’arrête."), "Phrase de la lanterne coupée")
 			if spread._left.visible and not spread._plate.visible and spread.is_linear:
-				check(spread._left.get_content_height() >= 500, id + " marge basse excessive")
+				# The two short passages frame the matching full-page views of Karn.
+				if id in ["i3_rue","i3_ordonnance"]:
+					var ending := "un dernier clou." if id == "i3_rue" else "le nom de la marchande."
+					check(spread._body.get_parsed_text().ends_with(ending), id + " point de coupe")
+					check(spread._left.get_content_height() >= 300 and spread._body.get_content_height() >= 150, id + " page trop courte")
+				else:
+					check(spread._left.get_content_height() >= 500, id + " marge basse excessive")
 			if not spread.is_linear:
 				var gap = spread._actions.position.y - spread._body.position.y - spread._body.get_content_height()
 				check(gap >= 0 and gap <= 35, id + " espace avant choix")
@@ -388,6 +400,9 @@ func _ready() -> void:
 				"i3_courrier":
 					check(story.vars.sacoche_perrine==1-route%2,"Sacoche à Karn")
 					choice = 1 if route%4==0 else 0
+				"i4_carnet":
+					var note: String = StoryLoader.get_scene("i1_reveil_cloches").text[1]
+					check(spread._body.get_parsed_text().begins_with(note),"Même billet entier à droite au clocher")
 				"i3_matin_karn":
 					var total := 0
 					for key in build.KEYS:
@@ -603,8 +618,8 @@ func _ready() -> void:
 					trial.keep.pressed.emit()
 					check(story.vars.jet_colin == ["un","vingt","rate","reussi"][route % 4],"Jet de Colin")
 		var departed := route%8 < 2
-		check(story.get_current_scene_id() == ("fin_cinquante" if departed else "i3_extrait"), "Fin")
-		check(game._end_screen._title_label.text == ("Cinquante couronnes" if departed else "Là où les morts attendent"), "Écran de fin")
+		check(story.get_current_scene_id() == ("fin_cinquante" if departed else "i4_fin_verite"), "Fin")
+		check(game._end_screen._title_label.text == ("Cinquante couronnes" if departed else "Le poids de la vérité"), "Écran de fin")
 		check(story.vars.get("vu_parvis") == 1 and story.vars.get("vu_grille") == 1, "Deux approches")
 		check(story.vars.get("signet_lu") == 1 and story.vars.get("entretien_aldren") == 1,"Église")
 		check(bool(story.vars.get("lien_cloche",0)) == (route/4%2 == 0),"Rapprochement des dates dans les deux ordres")
@@ -614,13 +629,13 @@ func _ready() -> void:
 		check(story.vars.get("convocation_vue") == 1 and bool(story.vars.get("date_convocation",0)) == (route / 2 % 2 == 0),"Convocation")
 		check(bool(story.vars.get("exercice_colin",0)) == (route < 9 or route in [11,12]) and story.vars.destin == (2 if route == 9 else 3),"Colin")
 		check(story.vars.get("temoignage_anselme") == (story.vars.anselme if route < 8 else "reserve"), "Voisine")
-		check(story.vars.get("piste_couturiere") == 1 and bool(story.vars.get("sacoche_perrine")) == (not departed and route%4==0), "Sacoche gardée")
+		check(story.vars.get("piste_couturiere") == 1 and not story.vars.get("sacoche_perrine") and bool(story.vars.get("sacoche_confiee",0)) == (not departed and route%4==0), "Sacoche gardée à Karn puis restituée")
 		check(bool(story.vars.get("souvenir_perrine",0)) == (not departed and route%4==2), "Sacoche rendue")
 		check(story.vars.get("contrat_relu") == read_contract,"Contrat")
 		check(story.vars.get("charrette_examinee") == search,"Charrette")
 		check(story.vars.get("anselme") == ["aide","escorte","question","passe"][branch],"Anselme")
 		check(bool(story.vars.get("medaillon",0)) == (branch < 2),"Médaillon")
-		check(story.vars.couronnes == (37 if route % 2 == 0 else 40) - (5 if route%8 == 5 else 0),"Prix")
+		check(story.vars.couronnes == (37 if route % 2 == 0 else 40) - (5 if route%8 == 5 else 0) + (150 if not departed and not story.vars.get("solde_abandonne",0) else 0),"Dépenses et solde du contrat")
 		check(story.vars.get("confidence_marrek") == (1 if route%2 == 0 else 0),"Confidence à Marrek")
 		check(story.vars.get("questions_veyr",0) == order.size(),"Nombre de questions")
 		for i in 3:
@@ -646,7 +661,7 @@ func _ready() -> void:
 		spread._arrow.pressed.emit()
 	check(read.size() > 2 and " ".join(read).replace("\n"," ") == long_text, "Pagination sans perte")
 	check(spread._choices.get_child_count() == 2, "Choix après pagination")
-	print("Prologue et chapitres I à III, 16 parcours, ",visited.size()," doubles pages, erreurs ",failures)
+	print("Prologue et chapitres I à IV, 16 parcours, ",visited.size()," doubles pages, erreurs ",failures)
 	if failures == 0 and not checkpoints.is_empty():
 		var file := FileAccess.open("res://tests/karn_checkpoints.json",FileAccess.WRITE)
 		check(file != null,"Écriture des points de départ")

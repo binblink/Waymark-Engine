@@ -53,7 +53,7 @@ Le village sert de point de retour pendant la première moitié de l’aventure.
 ### Les trois accès
 
 - **Grandes portes.** Barrées de l’intérieur après les tirs. Les hommes de Mortemer surveillent le parvis extérieur. Depuis la cour, le chasseur vérifie la chaîne et le treuil qui soulève la barre. Une démultiplication permet à une personne seule de le manœuvrer, sans épreuve de Force.
-- **Passage des fondateurs.** Refermé après la fuite des dirigeants, rouvert après la dernière mort. Une porte à clé donne sur un escalier de service au pied de la cathédrale, en deçà du Sonneur. Aldren en possède la clé. Cet accès a servi à la première installation, aux relèves et à la présentation du garçon. Les initiés n’ont pas à traverser la galerie de l’inscription.
+- **Passage des fondateurs.** Refermé après la fuite des dirigeants, rouvert après la dernière mort. Une porte à clé donne sur un escalier de service au pied de la cathédrale, en deçà du Sonneur. Aldren en possède la clé. Cet accès a servi à la première installation, aux relèves et à la présentation du garçon. Les initiés n’ont pas à traverser la galerie de l’inscription. Après une relève, si Aldren est venu avec le garçon, il tient la porte aux appelés. Sans le prêtre et sa clé, ils empruntent la brèche. Lors de sa tournée au clocher, Perrine emprunte aussi la brèche.
 - **Brèche.** Bien plus récente que le siège. Les appelés laissent dans la boue une piste qui contourne le parvis par le ravin. Éléonore puis le chasseur la suivent, sans jet ni renseignement obligatoire. Les hommes du doyen ont ordre de rester dehors. Le terrain masque l’entrée depuis le parvis.
 
 Après [le souvenir du cordon](Personnages/Chasseur.md#au-pied-des-remparts), montrer la cour et son treuil. Les battants ne s’ouvrent que dans « Le poids de la vérité ».
@@ -76,15 +76,9 @@ Le chasseur retrouve [Éléonore](Personnages/Eleonore.md) dans les souterrains.
 
 Laisser au joueur le temps d’observer la charpente avant que le son familier de la route du sud revienne.
 
-> Vous levez votre lanterne.
->
-> Les poutres sont pourries. Les cordages ont depuis longtemps disparu.
->
-> La charpente ne porte aucune cloche. Au pied des poutres, une femme enchaînée lève la tête.
->
-> Et soudain, les cloches retentissent.
->
-> Juste au-dessus de votre tête.
+Au jour 6, la lampe est déjà retournée chez la femme au balai. La lumière passe entre les lattes. Depuis la dernière marche, les anciennes entailles du bois se voient avant la sonnerie. Une poutre basse sépare cette marche du plancher. La fenêtre a perdu son volet. Le chasseur se place dans l’ouverture pour arrêter le courant d’air.
+
+Isolde est assise contre une poutre, reliée aux murs par de fines chaînes d’argent. Éléonore peut s’agenouiller devant sa mère et déplier ses notes à côté d’elle. Si Aldren et le garçon empruntent le passage des fondateurs, ils attendent en bas de l’escalier puis montent par le même accès.
 
 ## Le refuge d’Ysilde
 

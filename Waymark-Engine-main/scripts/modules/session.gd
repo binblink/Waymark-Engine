@@ -253,7 +253,7 @@ func enter(scene: Dictionary) -> void:
 	reading = not scene.has("combat") and not scene.has("end")
 	if sheet:
 		sheet.close()
-	ledger.visible = reading and options.get("character_creation",false) and story.vars.has("profil")
+	ledger.visible = reading and not scene.get("epilogue",false) and options.get("character_creation",false) and story.vars.has("profil")
 	if ledger.visible:
 		story.vars.potions = clampi(story.vars.get("potions",0),0,3)
 		_update_ledger()

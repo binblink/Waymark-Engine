@@ -1278,14 +1278,22 @@
       "choices": [
         {
           "text": "Se glisser entre les pierres.",
-          "next": "i3_pain"
+          "next": "i3_rue"
         }
       ]
     },
     {
+      "id": "i3_rue",
+      "heading": "",
+      "text": "Un enfant vous bouscule en courant. Le talon de son sabot vous écrase deux orteils.\n« Pardon ! »\nIl est déjà au bout de la rue.\nÇa sent le pain chaud.\nDevant vous, un homme debout sur un escabeau cloue une feuille au mur. Une marchande se penche par-dessus son étal pour lire avec vous.\nLes premières réserves de médicaments seront acheminées dans un délai de trois jours.\nAucun habitant de Karn ne sera abandonné.\nSous les signatures, l’homme plante un dernier clou.",
+      "next": "i3_pain"
+    },
+    {
       "id": "i3_pain",
       "heading": "",
-      "text": "Un enfant vous bouscule en courant. Le talon de son sabot vous écrase deux orteils.\n« Pardon ! »\nIl est déjà au bout de la rue.\nÇa sent le pain chaud.\nDevant vous, un homme debout sur un escabeau cloue une feuille au mur. Une marchande se penche par-dessus son étal pour lire avec vous.\nLes premières réserves de médicaments seront acheminées dans un délai de trois jours.\nAucun habitant de Karn ne sera abandonné.\nSous les signatures, l’homme plante un dernier clou.\n« Trois jours, dit la marchande. En comptant aujourd’hui ? »\nL’homme replie son escabeau et s’en va sans répondre.\nLa marchande vous voit regarder ses pains.\n« Celui du dessus, je viens de le sortir. Vous voulez goûter ? »",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/karn_pain.png",
+      "text": "« Trois jours, dit la marchande. En comptant aujourd’hui ? »\nL’homme replie son escabeau et s’en va sans répondre.\nLa marchande vous voit regarder ses pains.\n« Celui du dessus, je viens de le sortir. Vous voulez goûter ? »",
       "choices": [
         {
           "text": "Acheter le pain encore chaud.",
@@ -1310,6 +1318,8 @@
     {
       "id": "i3_paves",
       "heading": "",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/karn_ruines.png",
       "text": [
         {
           "condition": {
@@ -1327,7 +1337,15 @@
           },
           "text": "Elle casse le pain en deux. Vous tendez la main.\nVos doigts se referment sur du vide.\nÀ vos pieds, entre deux pavés, une touffe d’herbe pousse à travers les côtes d’un squelette."
         },
-        "Il y en a toute une rangée au pied du rempart.\nVous cherchez l’enfant au bout de la rue. Un toit s’est effondré en travers du chemin.\nPlus d’étal. Plus d’odeur de pain.\nVous passez le doigt sur le mur, là où l’homme vient de planter son clou. La pierre s’effrite.",
+        "Il y en a toute une rangée au pied du rempart.\nVous cherchez l’enfant au bout de la rue. Un toit s’est effondré en travers du chemin.\nPlus d’étal. Plus d’odeur de pain."
+      ],
+      "next": "i3_ordonnance"
+    },
+    {
+      "id": "i3_ordonnance",
+      "heading": "",
+      "text": [
+        "Vous passez le doigt sur le mur, là où l’homme vient de planter son clou. La pierre s’effrite.",
         {
           "condition": {
             "var": "couronnes",
@@ -1610,6 +1628,8 @@
     {
       "id": "i3_etal",
       "heading": "",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/mathilde_etal.png",
       "text": "Elle fait rouler un caillou peint en rouge sur une planche inclinée. Vous le rattrapez de justesse.\n« Celle-là, il faut la manger aujourd’hui. Elle est un peu tapée. »\nVous la retournez. Il manque un éclat d’un côté.\n« Et celle-ci ? »\nVous montrez la plus ronde, posée à part sur un carré de toile.\n« Elle est réservée. »\nVous gardez le caillou ébréché au creux de la main.\n« C’est combien ? »\n« Une feuille. Les jaunes, je les prends aussi. »",
       "choices": [
         {
@@ -1684,18 +1704,8 @@
     {
       "id": "i3_escalier",
       "heading": "",
-      "text": "Vous descendez sous la cathédrale. L’escalier tourne deux fois avant de déboucher dans une galerie. De chaque côté, des niches creusées dans la pierre montent jusqu’au plafond.\nQuelque part sur votre gauche, on gratte le mur. Le bruit s’arrête quand vous posez le pied sur la dernière marche.\n« Éléonore ? »\nUne lumière apparaît au ras du sol, derrière un éboulis.\n« Qui vous envoie ? »\nUne voix de femme.\nVous faites un pas de côté pour mieux la voir. La lampe s’éteint.",
-      "choices": [
-        {
-          "text": "« Votre père. »",
-          "next": "i3_sept"
-        }
-      ]
-    },
-    {
-      "id": "i3_sept",
-      "heading": "",
       "text": [
+        "Vous descendez sous la cathédrale. L’escalier tourne deux fois avant de déboucher dans une galerie. De chaque côté, des niches creusées dans la pierre montent jusqu’au plafond.\nQuelque part sur votre gauche, on gratte le mur. Le bruit s’arrête quand vous posez le pied sur la dernière marche.\n« Éléonore ? »\nUne lumière apparaît au ras du sol, derrière un éboulis.\n« Qui vous envoie ? »\nUne voix de femme.\nVous faites un pas de côté pour mieux la voir. La lampe s’éteint.\n« Votre père. »",
         "« Il vous paie combien ? »",
         {
           "condition": {
@@ -1713,7 +1723,17 @@
           },
           "text": "« Plus rien. »\n« Alors pourquoi vous êtes venu ? »\n« J’ai renoncé à l’argent. J’ai pas dit à votre père que je vous laisserais ici. »"
         },
-        "Vous entendez battre le briquet. La lampe se rallume. Éléonore se lève derrière les pierres. Elle a de la poussière jusque dans les sourcils.",
+        "Vous entendez battre le briquet."
+      ],
+      "next": "i3_sept"
+    },
+    {
+      "id": "i3_sept",
+      "heading": "",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/eleonore.png",
+      "text": [
+        "La lampe se rallume. Éléonore se lève derrière les pierres. Elle a de la poussière jusque dans les sourcils.",
         {
           "condition": {
             "var": "destination_confirmee",
@@ -1730,7 +1750,24 @@
           },
           "text": "« Pourquoi venir ici toute seule ? »\n« On avait la preuve qu’un des disparus respirait encore. Je me suis dit que les autres aussi, peut-être. »"
         },
-        "Elle pose la lampe sur une pierre.\n« Ysilde vous a gardé votre chaise, dites-vous. Elle veut que vous veniez lui raconter la suite. »\n« Elle va être servie. »\nÉléonore vous regarde.\n« Combien, depuis que je suis partie ? J’en ai compté cinq. »\n« Sept. »\nElle ferme les yeux.\n« Je connais leurs noms ? »\n« Certains. »\n« Alors dites-les-moi. »"
+        "Elle pose la lampe sur une pierre."
+      ],
+      "next": "i3_chaise"
+    },
+    {
+      "id": "i3_chaise",
+      "heading": "",
+      "text": [
+        "« Ysilde vous a gardé votre chaise, dites-vous. Elle veut que vous veniez lui raconter la suite. »\n« Elle va être servie. »",
+        {
+          "condition": {
+            "var": "question_portrait",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Elle sourit. La petite dent de travers est bien en bas, à gauche."
+        },
+        "Éléonore vous regarde.\n« Combien, depuis que je suis partie ? J’en ai compté cinq. »\n« Sept. »\nElle ferme les yeux.\n« Je connais leurs noms ? »\n« Certains. »\n« Alors dites-les-moi. »"
       ],
       "choices": [
         {
@@ -2076,7 +2113,52 @@
     {
       "id": "i3_jardins",
       "heading": "",
-      "text": "« Promis. »\nVous rendez la lampe à la femme au balai. Pendant qu’elle vérifie le niveau d’huile, Éléonore range dans sa poche ce qui reste du couteau de son père.\nVous repassez la brèche. Les cloches vous rattrapent dans le ravin. Éléonore s’arrête.\n« Dix-huit. »\nBien avant le poste, Éléonore quitte le chemin.\n« Par ici. En partant, j’avais accroché ma jupe à… »\nÀ tâtons, elle dégage un bout de tissu d’une épine.\n« Voilà. »\nLe sentier débouche dans les jardins des Veyr. Éléonore frappe au carreau. Gaspard ouvre la porte, sa serviette à la main.\n« Papa, je repars. »\nIl la prend dans ses bras.\n« Tu pourrais au moins me laisser le temps de te dire bonjour. »",
+      "text": [
+        "« Promis. »",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "nuit_18",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "choix_garcon",
+                "op": "eq",
+                "value": "voyage"
+              },
+              {
+                "not": {
+                  "var": "issue_sonneur",
+                  "op": "eq",
+                  "value": 0
+                }
+              }
+            ]
+          },
+          "text": "« Venez avec nous », dit Éléonore au garçon.\n« Je rentre avec frère Aldren. »\n« Dans cette cellule ? »\n« Sinon, les gardes iront chez ma mère. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "nuit_18",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "Vous rendez la lampe à la femme au balai. Pendant qu’elle vérifie le niveau d’huile, Éléonore range dans sa poche ce qui reste du couteau de son père.\nVous repassez la brèche. Les cloches vous rattrapent dans le ravin. Éléonore s’arrête.\n« Dix-huit. »"
+        },
+        {
+          "condition": {
+            "var": "nuit_18",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Éléonore glisse la lettre de Perrine dans sa poche. En repassant la brèche, vous vous retournez tous les deux.\nGermain traverse la rue avec son seau.\n« C’est affreux, dit-elle. J’espérais qu’il pleuvrait. »\n« Pourquoi ? »\n« Ça aurait évité à Germain de porter toute cette eau. »"
+        },
+        "Bien avant le poste, Éléonore quitte le chemin.\n« Par ici. En partant, j’avais accroché ma jupe à… »\nElle dégage un bout de tissu d’une épine.\n« Voilà. »\nLe sentier débouche dans les jardins des Veyr. Éléonore frappe au carreau. Gaspard ouvre la porte, sa serviette à la main.\n« Papa, je repars. »\nIl la prend dans ses bras.\n« Tu pourrais au moins me laisser le temps de te dire bonjour. »"
+      ],
       "choices": [
         {
           "text": "Tenir parole devant Gaspard.",
@@ -2166,7 +2248,25 @@
       "id": "i3_solde",
       "heading": "",
       "text": [
-        "« Dès que vous saurez comment franchir cet escalier, votre fille retourne à Karn. C’est convenu. »\nGaspard tire une seconde chaise devant son bureau.\n« Alors on s’y met tout de suite. »",
+        {
+          "condition": {
+            "var": "issue_sonneur",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Dès que vous saurez comment franchir cet escalier, votre fille retourne à Karn. C’est convenu. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "issue_sonneur",
+              "op": "eq",
+              "value": 0
+            }
+          },
+          "text": "« On a vu votre femme. Dès que vous serez prêts, votre fille repart la rejoindre. C’est convenu. »\nGaspard regarde sa fille.\n« Elle a encore la mèche », dit Éléonore."
+        },
+        "Gaspard tire une seconde chaise devant son bureau.\n« Alors on s’y met tout de suite. »",
         {
           "condition": {
             "var": "registre_remis",
@@ -2201,11 +2301,39 @@
         },
         {
           "condition": {
-            "var": "boite_confiee",
-            "op": "eq",
-            "value": 1
+            "and": [
+              {
+                "var": "boite_confiee",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "not": {
+                  "var": "souvenir_isolde",
+                  "op": "eq",
+                  "value": 1
+                }
+              }
+            ]
           },
           "text": "Vous sortez la boîte à musique. Gaspard la pousse vers sa fille.\n« Tu la lui feras écouter. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "boite_confiee",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "souvenir_isolde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "Vous sortez la boîte à musique.\n« Elle s’est souvenue du deuxième refrain, papa. »\nIl s’assied."
         },
         {
           "condition": {
@@ -2329,6 +2457,52 @@
           },
           "text": "La couturière traverse la cour avec une assiette couverte. Chez la voisine, son fils lui ouvre avant qu’elle ait frappé."
         },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "nuit_18",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "choix_garcon",
+                "op": "eq",
+                "value": "voyage"
+              },
+              {
+                "var": "issue_sonneur",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "Aldren et le garçon ont trouvé l’escalier gardé. Le soir de votre départ, la clé a tourné de nouveau sous l’église."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "nuit_18",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "choix_garcon",
+                "op": "eq",
+                "value": "voyage"
+              },
+              {
+                "not": {
+                  "var": "issue_sonneur",
+                  "op": "eq",
+                  "value": 0
+                }
+              }
+            ]
+          },
+          "text": "Le soir de votre départ, le garçon entre dans sa cellule. Aldren tourne la clé."
+        },
         "Le lendemain, Éléonore passe chez Ysilde. Sa chaise est à sa place.",
         {
           "condition": {
@@ -2340,18 +2514,62 @@
         },
         {
           "condition": {
-            "var": "choix_garcon",
-            "op": "eq",
-            "value": "voyage"
+            "and": [
+              {
+                "var": "choix_garcon",
+                "op": "eq",
+                "value": "voyage"
+              },
+              {
+                "not": {
+                  "var": "nuit_18",
+                  "op": "eq",
+                  "value": 1
+                }
+              }
+            ]
           },
           "text": "Pendant ce temps, Aldren emmène le garçon à Karn. Le Sonneur leur barre l’escalier. Le soir, le garçon retrouve sa cellule."
         },
-        "Les soirs suivants, au manoir, Gaspard et sa fille travaillent côte à côte. Quand les cloches sonnent, Éléonore se lève et trace un trait sur la boiserie, près de la fenêtre.\nUn soir, Gaspard lui tend un couteau neuf.\n« Tu vas te couper avec ce qui reste du mien. »"
+        {
+          "condition": {
+            "not": {
+              "var": "nuit_18",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "Les soirs suivants, au manoir, Gaspard et sa fille travaillent côte à côte. Quand les cloches sonnent, Éléonore se lève et trace un trait sur la boiserie, près de la fenêtre.\nUn soir, Gaspard lui tend un couteau neuf.\n« Tu vas te couper avec ce qui reste du mien. »"
+        },
+        {
+          "condition": {
+            "var": "nuit_18",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Au manoir, Gaspard et sa fille se mettent au travail. Éléonore déplie la lettre de Perrine.\n« Il faut aussi des lits, papa. »"
+        }
       ],
       "choices": [
         {
           "text": "Refermer le livre.",
-          "next": "i3_mercenaire"
+          "next": "i3_mercenaire",
+          "condition": {
+            "not": {
+              "var": "nuit_18",
+              "op": "eq",
+              "value": 1
+            }
+          }
+        },
+        {
+          "text": "Quelques jours plus tard.",
+          "next": "i4_lise",
+          "condition": {
+            "var": "nuit_18",
+            "op": "eq",
+            "value": 1
+          }
         }
       ],
       "ending_path": true
@@ -2497,7 +2715,7 @@
     {
       "id": "i3_abri",
       "heading": "",
-      "text": "« C’est moi qui vous trouverai », dit Perrine.\nElle tourne au coin de la rue.\nÉléonore glisse la lettre entre ses notes. L’ombre de la cathédrale a gagné toute la rue.\n« Vous voulez toujours aller voir l’escalier ? » vous demande-t-elle.\n« Demain. J’aimerais bien voir ce qui m’attrape. »\nElle vous conduit chez elle. C’est comme ça qu’elle appelle une pièce au-dessus d’une boutique, juste en face de la femme au balai. Il y a encore un toit, une porte et, dans un coin, un tas de paille.\n« Je vous laisse le lit », dit-elle.\nVous regardez la paille.\n« Et vous ? »\n« Je prends l’autre moitié. »",
+      "text": "« C’est moi qui vous trouverai », dit Perrine.\nElle tourne au coin de la rue.\nÉléonore glisse la lettre entre ses notes. L’ombre de la cathédrale gagne la rue.\n« Vous voulez toujours aller voir l’escalier ? » vous demande-t-elle.\n« Demain. J’aimerais bien voir ce qui m’attrape. »\nElle vous conduit chez elle. C’est comme ça qu’elle appelle une pièce au-dessus d’une boutique, juste en face de la femme au balai. Il y a encore un toit, une porte et, dans un coin, un tas de paille.\n« Je vous laisse le lit », dit-elle.\nVous regardez la paille.\n« Et vous ? »\n« Je prends l’autre moitié. »",
       "choices": [
         {
           "text": "Ouvrir les volets pour laisser entrer un peu de jour.",
@@ -2508,7 +2726,15 @@
     {
       "id": "i3_dix_huit",
       "heading": "",
-      "text": "En bas, Germain passe avec son seau. À la première cloche, il le pose au milieu de la rue.\nVous cherchez le clocher. L’avancée du toit vous le cache.\nLe balai se tait.\nDevant la cathédrale, un petit pied nu s’arrête de se balancer.\n« Regardez », murmure Éléonore.\nAu bout de la rue, Perrine attend, le poing levé contre une porte.\nLa deuxième cloche sonne.\nUne goutte tombe du bord du seau. Puis une autre.\nQuand le son s’éteint, Perrine frappe. Germain reprend son seau. Le balai racle les pavés.\n« Ils font ça toutes les nuits ? »\nÉléonore hoche la tête.\n« La première fois, j’ai cru qu’ils écoutaient pour savoir qui venait les rejoindre. »",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/karn_sonnerie.png",
+      "text": "En bas, Germain passe avec son seau. À la première cloche, il le pose au milieu de la rue.\nVous cherchez le clocher. L’avancée du toit vous le cache.\nLe balai se tait.\nDevant la cathédrale, un petit pied nu s’arrête de se balancer.\n« Regardez », murmure Éléonore.\nAu bout de la rue, Perrine attend, le poing levé contre une porte.\nLa deuxième cloche sonne.\nUne goutte tombe du bord du seau. Puis une autre.",
+      "next": "i3_reprise"
+    },
+    {
+      "id": "i3_reprise",
+      "heading": "",
+      "text": "Quand le son s’éteint, Perrine frappe. Germain reprend son seau. Le balai racle les pavés.\n« Ils font ça toutes les nuits ? »\nÉléonore hoche la tête.\n« La première fois, j’ai cru qu’ils écoutaient pour savoir qui venait les rejoindre. »",
       "choices": [
         {
           "text": "Ouvrir le carnet à la page des disparus.",
@@ -2526,12 +2752,11 @@
     {
       "id": "i3_ligne",
       "heading": "",
-      "text": "Éléonore s’assied à côté de vous sur la paille.\n« Vous pouvez me redire les noms ? »\nVous commencez par Hugues. Elle reprend avec vous à partir de Germain. Quand vous arrivez à Colin, elle se tait.\nSous Colin, vous écrivez le numéro 18.\n« Vous saurez quoi mettre à côté ? » demande-t-elle.\n« Il faudra retourner chez Ysilde. »\nIl fait trop sombre pour écrire, maintenant. Vous refermez le carnet.\n« Si demain matin j’en oublie un, vous me le direz ? » demandez-vous.\n« Oui, dit Éléonore. Et si c’est moi ? »",
+      "text": "Éléonore s’assied à côté de vous sur la paille.\n« Vous pouvez me redire les noms ? »\nVous commencez par Hugues. Elle reprend avec vous à partir de Germain. Quand vous arrivez à Colin, elle se tait.\nSous le nom de Colin, vous écrivez 18.\n« Vous saurez quoi mettre à côté ? » demande-t-elle.\n« Il faudra retourner chez Ysilde. »\nIl fait trop sombre pour écrire, maintenant. Vous refermez le carnet.\n« Si demain matin j’en oublie un, vous me le direz ? » demandez-vous.\n« Oui, dit Éléonore. Et si c’est moi ? »",
       "choices": [
         {
           "text": "« Je vous le dirai. »",
-          "next": "i3_palier",
-          "hint": "Au réveil, vous récupérez 50 % de vos PV maximum."
+          "next": "i3_palier"
         }
       ]
     },
@@ -2557,7 +2782,8 @@
               "max_var": "pv_max",
               "fraction_of_max": true
             }
-          ]
+          ],
+          "hint": "Au réveil, vous récupérez 50 % de vos PV maximum."
         }
       ]
     },
@@ -2567,19 +2793,10 @@
       "text": "« Hugues. »\nVous ouvrez les yeux. Il fait jour. Éléonore est assise au bord de la fenêtre.\n« Mathilde », dites-vous.\n« Germain. »\n« Anselme. »\n« Perrine. »\n« Aubin. »\n« Colin. »\nLe carnet est resté fermé entre vous deux.\nOn frappe. Deux coups, puis un troisième en bas de la porte.\n« Ils ont répondu ? » demande Perrine.\nÉléonore va lui ouvrir.\n« Pas encore. »\n« Alors j’ai le temps. Vous me la prêtez une minute ? »\nÉléonore lui tend la lettre. Perrine s’appuie contre le chambranle, corrige le nombre une quatrième fois et lui rend la feuille.\n« Combien de lits en plus ? » demande Éléonore.\n« En moins, mademoiselle. »",
       "choices": [
         {
-          "text": "Terminer l’extrait.",
-          "next": "i3_extrait"
+          "text": "Descendre avec Éléonore.",
+          "next": "i4_nef"
         }
       ]
-    },
-    {
-      "id": "i3_extrait",
-      "text": "",
-      "end": {
-        "type": "chapter",
-        "title": "Là où les morts attendent",
-        "eyebrow": "Fin de l’extrait"
-      }
     }
   ]
 }

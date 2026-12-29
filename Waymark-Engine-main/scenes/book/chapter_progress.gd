@@ -4,6 +4,7 @@ signal confirmed(scores: Dictionary)
 
 var data: Dictionary
 var chapter: int
+var hint := ""
 var additions := [0,0,0,0,0]
 var remaining := 2
 var rows := []
@@ -40,6 +41,8 @@ func _ready() -> void:
 			marks.append(dot)
 		rows.append([marks,button(1168,y,42,"−",adjust.bind(i,-1)),label(1210,y,57,42,28),button(1267,y,42,"+",adjust.bind(i,1))])
 	health = label(861,573,465,46,26)
+	if not hint.is_empty():
+		label(843,614,500,35,21,hint)
 	button(876,657,150,"Réinitialiser",reset)
 	accept = button(1044,657,265,"Valider et continuer",submit,true)
 	refresh()

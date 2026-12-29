@@ -11,6 +11,8 @@
 | [Berthe](Personnages/Berthe.md) | [Planche de l’aubergiste](Personnages/Berthe.png) | Validée le 23 décembre 2026 |
 | [Mortemer](Personnages/Mortemer.md) | [Planche du doyen](Personnages/Mortemer.png) | Validée le 23 décembre 2026 |
 | [Gaspard](Personnages/Gaspard.md) | [Planche du marchand](Personnages/Gaspard.png) | Validée le 23 décembre 2026 |
+| [Éléonore](Personnages/Eleonore.md) | [Portrait à la lampe](../../Waymark-Engine-main/assets/karn/livre/eleonore.png) et planche de Gaspard | Portrait retenu pour le jeu le 29 décembre 2026 |
+| [Éléonore et Isolde](Personnages/Eleonore.md#étude-commune-pour-le-clocher) | [Les deux visages](Personnages/Eleonore-Isolde.png) | Planche validée par l’auteur le 28 décembre 2026, hors jeu |
 | [Route du sud et Brumeval](Lieux/Vallee.md) | [Planche des paysages](../../Waymark-Engine-main/assets/karn/planches.png), cases indiquées sur la fiche | Références de composition |
 | [Le Sanglier boiteux](Lieux/Sanglier-boiteux.md) | [Soir](Lieux/Sanglier-boiteux.png) et [matin du jour 3](Lieux/Sanglier-matin.png) | Vues et agencement validés le 23 décembre 2026 |
 | [Médaillon et charrette](Objets/Indices.md) | Description narrative et détail de la roue | Médaillon à illustrer |
@@ -33,18 +35,22 @@ Pour la localisation, garder les illustrations sans texte à traduire. Placer le
 
 Pour les planches de référence, conserver les matières et les proportions réalistes. Pour le grimoire, la série proposée emploie la plume et le lavis sur papier ivoire. Prendre [Berthe](../../Waymark-Engine-main/assets/karn/livre/berthe.png) pour le trait des visages et [Brumeval](../../Waymark-Engine-main/assets/karn/livre/village.png) pour les plans lointains. Laisser des réserves de papier autour des silhouettes, varier l’épaisseur du trait et concentrer les détails sur le geste. Dans la vallée, la lumière froide de l’averse découpe les silhouettes. Les rares touches chaudes viennent des fenêtres, du cuivre ou du feu. Dans l’auberge, la laine reste sombre et mouillée, même à la lueur du foyer. Réserver le centre de la composition au geste et au regard. Garder les détails indispensables à plus de 15 % du bord.
 
-## Prochaines références
+## Karn
 
-### Chapitre III · Quatre sujets proposés
+### Chapitre III · Cinq illustrations en jeu
 
-Ces cadrages sont à étudier. Les cinq images restent à produire. Les identifiants renvoient au [jour 5](../../Waymark-Engine-main/story/scenes/jour_cinq.json).
+Le [registre](Registre.md#jour-5--karn) relie les originaux aux pages du grimoire. Les cinq dessins du [jour 5](../../Waymark-Engine-main/story/scenes/jour_cinq.json) sont retenus pour le jeu depuis le 29 décembre 2026.
 
-| Priorité | Page | Cadrage et raccords |
+| Sujet | Page | Cadrage et raccords |
 |---|---|---|
-| 1 | Éléonore à la lampe, `i3_sept` | Premier portrait quand elle rallume la lampe derrière l’éboulis. Poussière jusque dans les sourcils. Laisser les marques du poignet sous la manche et les vers hors champ. Établir le visage à partir des références familiales avant les scènes du clocher. |
+| 1 | [Éléonore à la lampe](Personnages/Eleonore.md), `i3_sept` | Premier portrait quand elle rallume la lampe derrière l’éboulis. Poussière jusque dans les sourcils. Laisser les marques du poignet sous la manche et les vers hors champ. |
 | 2 | La rue, `i3_pain` puis `i3_paves` | Deux dessins sur la même construction. Conserver le point de fuite, l’angle du mur et le dessin des pavés. L’étal disparaît et le toit tombe en travers de la rue. Ordonnance hors cadre. Éviter la pièce et la main du chasseur, qui dépendent de sa bourse. |
 | 3 | L’étal, `i3_etal` | Réserver la révélation des cailloux au détour. La pierre ébréchée roule sur la planche, la plus ronde reste sur son carré de toile. Un seul soulier. Ni bâche dépliée ni vraie pomme. |
 | 4 | La fenêtre, `i3_dix_huit` | Depuis l’étage de la boutique, cadrer sous l’avancée du toit. Germain a posé le seau. En face, le balai s’immobilise devant une maison sans toit. Garder hors champ le clocher, Colin, la surface de l’étal et l’épaule de Perrine. La bâche et la sacoche dépendent du parcours. |
+
+### Chapitre IV · La nef et le clocher
+
+Les [deux lavis et le duel](Registre.md#jour-6--le-sonneur-et-isolde) ont été retenus pour le jeu le 29 décembre 2026. Pour le Sonneur, conserver les quatre bras et le voile dans les deux cadrages. Pour Isolde, reprendre les traits et le regard de la planche mère et fille.
 
 ### Famille Veyr
 

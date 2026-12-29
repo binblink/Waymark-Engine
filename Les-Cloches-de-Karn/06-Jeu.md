@@ -14,7 +14,7 @@ Le joueur nomme le chasseur puis feuillette les spécialisations dans le grimoir
 
 Les cinq spécialisations sont prêtes à jouer. Une phrase décrit la manière de jouer chacune. Le joueur choisit son nom, son profil puis signe le contrat.
 
-Après une fin complète de l’aventure, y compris « Le mercenaire », le profil libre devient disponible pour les parties suivantes. Le déblocage est enregistré localement, séparément des sauvegardes. « Cinquante couronnes », les morts au combat, la fin de l’extrait et les aperçus ne le débloquent jamais. Les fins complètes portent `complete_adventure: true` dans leur objet `end`, avec un type distinct de `death` et de `chapter`. « Le mercenaire » est jouable depuis les catacombes. Revenir au choix restaure le contrat avant paiement. Le profil libre reste acquis.
+Après une fin complète de l’aventure, y compris « Le mercenaire », le profil libre devient disponible pour les parties suivantes. Le déblocage est enregistré localement, séparément des sauvegardes. « Cinquante couronnes », les morts au combat et les aperçus ne le débloquent jamais. Les fins complètes portent `complete_adventure: true` dans leur objet `end`, avec un type distinct de `death` et de `chapter`. « Le mercenaire » ramène à sa propre confirmation. Les [quatre fins du clocher](../Waymark-Engine-main/story/scenes/fins.json) ramènent au dernier passage par `i4_choix`. La reprise restaure le contrat avant paiement, les objets et les décisions déjà prises à ce moment, y compris un refus du garçon. Le profil libre reste acquis.
 
 Les profils racontent différentes facettes du même protagoniste. La puissance des talents et des équipements reste à équilibrer.
 
@@ -103,7 +103,7 @@ Au jour 4, la visite de retour après le combat des loups propose le soin d’Ys
 
 Les soins ne dépassent jamais les PV maximum. Le repos suit le calendrier du récit. Le joueur ne peut pas ajouter de nuit pour récupérer davantage de PV.
 
-À Karn, annoncer le soin avant le troisième palier. Une fois les deux points validés, ajouter la moitié du nouveau maximum, arrondie comme à l’auberge. Avec 5 PV sur 35, le chasseur se réveille à 23 PV. La reprise au matin ou au seuil du Sonneur ne rejoue pas le repos. Le retour depuis les catacombes passe par le ravin et ne donne aucun soin.
+À Karn, annoncer le soin sur l’écran du troisième palier, sous les PV maximum. Une fois les deux points validés, ajouter la moitié du nouveau maximum, arrondie comme à l’auberge. Avec 5 PV sur 35, le chasseur se réveille à 23 PV. La reprise au matin ou au seuil du Sonneur ne rejoue pas le repos. Le retour depuis les catacombes passe par le ravin et ne donne aucun soin.
 
 Le chasseur transporte au maximum trois potions de soin. En combat, boire une potion consomme un tour d’action. La fiole destinée aux malades de Karn reste un objet de quête distinct, hors de cette limite.
 
@@ -404,6 +404,8 @@ Chaque ligne décrit une situation possible. Les chemins se rejoignent après la
 
 Au seuil du clocher, proposer le combat. Si le chasseur possède le remède d’Ysilde et sait que les fondateurs ont abandonné les malades de Karn en emportant les réserves, proposer aussi « Présenter la fiole et répondre à l’appel ». Ce choix apaise le Sonneur sans jet de dés. Le chasseur récupère la fiole.
 
+Au jour 6, l’enquête chez Ysilde a établi l’abandon si le chasseur porte le registre et sa fiole. Au [seuil](../Apercus/Grimoire/lecture_i4_seuil.png), le crâne signale le duel mortel. La fuite et le dialogue sont indisponibles une fois engagé. Le dernier récit se lit dans le livre. La revanche rétablit l’état précédant le premier assaut. En partie normale, la sauvegarde automatique du seuil permet aussi de reconsidérer l’affrontement. La sauvegarde manuelle reste indépendante.
+
 La victoire et l’apaisement conduisent à la même scène. Les conditions propres à chaque fin restent inchangées. Un joueur qui possède le registre et le remède peut encore libérer les morts après avoir gagné le combat.
 
 ## Le retour avec Éléonore
@@ -412,7 +414,9 @@ Proposer « Rentrer à Brumeval avec Éléonore » dès les retrouvailles, avant
 
 ## Le consentement du successeur
 
-Parmi les [trois choix sous l’église](Personnages/Successeur.md#les-trois-choix-sous-léglise), seul l’encouragement à accepter la charge conduit le jeune homme à Karn. Distinguer dans les épilogues le garçon jamais rencontré, celui qui attend en cellule après la promesse, celui qui a retrouvé sa mère et celui qui a accepté le voyage. Sans sa venue, masquer la demande de relève. Sa présence débloque la demande. Seul son accord explicite devant Isolde déclenche « Le gardien du pacte ». En cas de refus, conserver les autres choix disponibles.
+Parmi les [trois choix sous l’église](Personnages/Successeur.md#les-trois-choix-sous-léglise), seul l’encouragement à accepter la charge conduit le jeune homme à Karn. Distinguer dans les épilogues le garçon jamais rencontré, celui qui attend en cellule après la promesse, celui qui a retrouvé sa mère et celui qui a accepté le voyage. Sans sa venue, masquer la demande de relève. Sa présence débloque la demande. Seul son accord explicite devant Isolde déclenche « Le gardien du pacte ». Après son tête-à-tête avec Isolde, il demande au chasseur de dire lui-même à sa mère où il restera et qui lui a demandé de la relever. Si le chasseur le promet, le garçon accepte à voix haute. Le jeu distingue la promesse du chasseur (`parole_couturiere`) et l’accord du garçon (`accord_garcon`). Cette promesse engage le joueur et le récit l’honore au retour.
+
+Sans cette promesse, le garçon dit non. `refus_garcon = 1` retire la demande de relève et laisse toutes les autres options disponibles. Au retour sur la page, sa réaction reste prioritaire sur le rappel de la vision, même si `chaines_vues = 1`. Revenir aux chaînes redonne l’avertissement. Se raviser avant de poser la question ne vaut pas refus. Pas de jet de persuasion.
 
 ## Le rituel de libération
 
@@ -433,7 +437,7 @@ L’aventure vise 2 à 3 heures en ligne directe, 3 à 4 heures pour une premiè
 
 ## Appartenance et carnet
 
-Suivre l’intégration du héros par des signes narratifs, sans jauge visible. Le carnet reste fiable et consultable. Dans l’extrait jouable, l’onglet Carnet de la fiche (I) reconstitue les notes à partir de la scène et des variables de partie. Le contrat, les témoignages et les pistes déjà découvertes s’y feuillettent sans défilement. Les variantes incluent notamment le tracé des t, la piste de Karn, le témoignage sur Anselme, l’épi de Lise, la date recopiée et le rapprochement entre les parents. Les scènes au-delà du marché restent à intégrer. Ne conditionner aucun choix déjà acquis à une relecture des notes. Voir [les règles de mémoire](08-Memoire.md).
+Suivre l’intégration du héros par des signes narratifs, sans jauge visible. Le carnet reste fiable et consultable. Pendant l’enquête, l’onglet Carnet de la fiche (I) reconstitue les notes à partir de la scène et des variables de partie. Le contrat, les témoignages et les pistes déjà découvertes s’y feuillettent sans défilement. Les variantes incluent notamment la piste de Karn, le témoignage sur Anselme, l’épi de Lise, la date recopiée et le rapprochement entre les parents. Après l’engagement dans une des quatre fins du clocher, les scènes marquées `epilogue` masquent la fiche et ses actions. Le menu de sauvegarde reste accessible. Ne conditionner aucun choix déjà acquis à une relecture des notes. Voir [les règles de mémoire](08-Memoire.md).
 
 ## Option reportée · Blessures persistantes
 

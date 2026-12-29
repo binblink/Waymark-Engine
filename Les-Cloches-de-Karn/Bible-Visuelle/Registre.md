@@ -116,3 +116,27 @@ Les deux planches du gué et du mur des noms restent les références de travail
 | [i2_boite](../../Apercus/Grimoire/lecture_i2_boite.png) | [La chanson](../../Waymark-Engine-main/assets/karn/livre/boite.png) | [Gaspard](Personnages/Gaspard.md) porte sa chevalière à droite. Uniquement si le chasseur prend le temps de l’écouter. |
 | [i2_doyen](../../Apercus/Grimoire/lecture_i2_doyen.png) | [Les mêmes égards](../../Waymark-Engine-main/assets/karn/livre/marchandage.png) | [Mortemer](Personnages/Mortemer.md) plie son billet d’une seule main. Pas de chevalière. |
 | [i2_recette](../../Apercus/Grimoire/lecture_i2_recette.png) | [La recette](../../Waymark-Engine-main/assets/karn/livre/remede.png) | Après la discussion sur l’épidémie. Ysilde a les yeux sombres, baissés vers le livre. Elle reconnaît la recette avant le choix de prendre ou de laisser la fiole. Le registre est requis. |
+
+## Jour 5 · Karn
+
+Les cinq dessins intégrés le 28 décembre ont été retenus le 29 décembre 2026 après contrôle dans le grimoire.
+
+| Scène | Dessin | Raccord à contrôler |
+|---|---|---|
+| [i3_pain](../../Apercus/Grimoire/lecture_i3_pain.png) | [La rue du pain](../../Waymark-Engine-main/assets/karn/livre/karn_pain.png) | Après [le dernier clou](../../Apercus/Grimoire/lecture_i3_rue.png), la rue apparaît en pleine page sans clocher au fond. L’enfant s’éloigne en sabots. L’étal est à droite. L’homme à l’escabeau et l’ordonnance sont hors cadre. |
+| [i3_paves](../../Apercus/Grimoire/lecture_i3_paves.png) | [La rue en ruine](../../Waymark-Engine-main/assets/karn/livre/karn_ruines.png) | Conserver le même cadre que sur la page précédente, avec les trois marches et l’arche à gauche, le sommet au fond et le toit effondré à droite. Toits du fond crevés, sans clocher. La main et la pièce restent hors champ dans les deux parcours. Les signatures apparaissent dans le carnet à la [page suivante](../../Apercus/Grimoire/lecture_i3_ordonnance.png). |
+| [i3_etal](../../Apercus/Grimoire/lecture_i3_etal.png) | [Les pommes rouges](../../Waymark-Engine-main/assets/karn/livre/mathilde_etal.png) | Seulement si le joueur s’arrête. Cheveux blonds coupés au menton, robe bleu ardoise et châle clair rayé de rouge. Une main droite d’enfant, à l’échelle du visage, vient de lâcher le caillou. Conserver la manche ample et les doigts lisses. La pierre réservée reste à part sur sa toile. Les pieds sont hors cadre. |
+| [i3_sept](../../Apercus/Grimoire/lecture_i3_sept.png) | [Éléonore à la lampe](../../Waymark-Engine-main/assets/karn/livre/eleonore.png) | Après [le bruit du briquet](../../Apercus/Grimoire/lecture_i3_escalier.png). Les sept noms sont évoqués [après la pose de la lampe](../../Apercus/Grimoire/lecture_i3_chaise.png). Pour le clocher, joindre l’[étude mère et fille](Personnages/Eleonore-Isolde.png), validée par l’auteur le 28 décembre 2026. |
+| [i3_dix_huit](../../Apercus/Grimoire/lecture_i3_dix_huit.png) | [La rue à la première cloche](../../Waymark-Engine-main/assets/karn/livre/karn_sonnerie.png) | Vue de l’étage. Germain en chemise rapiécée a posé le seau. À gauche, la femme au balai. À droite, le pied nu devant les marches. Au fond, Perrine attend. Elle frappe [à la page suivante](../../Apercus/Grimoire/lecture_i3_reprise.png). On ne distingue ni la surface de l’étal ni ce que porte Perrine. |
+
+## Jour 6 · Le Sonneur et Isolde
+
+La [planche des deux visages](Personnages/Eleonore-Isolde.png) est validée. Les illustrations du Sonneur et d’Isolde, la silhouette de combat et la nef sont retenues pour le jeu le 29 décembre 2026. Les deux lavis occupent 562 unités dans le grimoire.
+
+| Scène | Ressource | Raccord |
+|---|---|---|
+| [Les mains](../../Apercus/Grimoire/lecture_i4_appel.png) | [Le Sonneur](../../Waymark-Engine-main/assets/karn/livre/sonneur.png) | Après la découverte des quatre bras. Le visage reste sous le voile. Le geste se fait à vide. Le haut de la tour est hors champ. |
+| [Le duel](../../Apercus/Grimoire/lecture_i4_duel.png) | [Nef](../../Waymark-Engine-main/assets/karn/nef.png) et [silhouette détourée](../../Waymark-Engine-main/assets/karn/sonneur.png) | Les mêmes mains, coutures et marches. Éléonore reste derrière le pilier. Ni corde visible ni cloche. |
+| [La fenêtre](../../Apercus/Grimoire/lecture_i4_isolde.png) | [Isolde](../../Waymark-Engine-main/assets/karn/livre/isolde.png) | Après la découverte de la charpente vide. Robe bleu grisé. Grain de beauté sur sa joue gauche. La mèche reste cachée dans le col. Les chaînes partent vers le mur. La boîte et le garçon n’interviennent que plus tard. |
+
+[Le carnet](../../Apercus/Grimoire/lecture_i4_carnet.png) reprend le billet du Sanglier en entier à droite. Garder la même écriture et les mêmes mots dans les deux scènes.

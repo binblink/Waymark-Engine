@@ -11,6 +11,8 @@ La cohérence est le premier critère de conception et de validation, du scénar
 
 ## Illustrations
 
+Préserver le texte et ses nuances lors de la mise en page. Si une illustration prend trop de place, chercher une coupe naturelle et tourner la page. Contrôler le rythme, le remplissage des deux pages et le moment où le dessin révèle une information dans chaque variante.
+
 Pour les illustrations de Karn, consulter `Les-Cloches-de-Karn/Bible-Visuelle/README.md`, le registre et les fiches des sujets concernés. Ouvrir les références visuelles et les joindre aux générations. Respecter les décisions de l’auteur et distinguer les études proposées des planches validées.
 
 Vérifier l’état du récit et les variantes de choix avant de représenter les objets, les vêtements, les blessures ou les personnages présents. Comparer les nouveaux dessins aux références, en particulier le côté anatomique des cicatrices, de la sacoche et du fourreau. Vérifier le cadrage dans le grimoire après intégration. Actualiser le registre en place quand une ressource change.

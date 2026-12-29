@@ -9,10 +9,37 @@ const LABELS := {
 	"i3_abri":"Une nuit au-dessus de la boutique",
 	"perrine_berthe":"Perrine · sacoche à l’auberge",
 	"i3_dix_huit":"La dix-huitième nuit",
+	"i3_reprise":"La rue reprend vie",
 	"i3_ligne":"La ligne après Colin",
 	"i3_palier":"Fin du chapitre III · deux points",
 	"i3_matin_karn":"Karn · le matin du jour 6",
-	"i3_sept":"Éléonore · Sept noms",
+	"i4_nef":"IV · La dernière sonnerie",
+	"i4_appel":"Les mains du Sonneur",
+	"i4_seuil":"Le seuil · avec la fiole",
+	"seuil_sans_fiole":"Le seuil · sans la fiole",
+	"i4_duel":"Le Sonneur · duel",
+	"i4_poutres":"Au sommet de la tour",
+	"i4_isolde":"Isolde",
+	"i4_meche":"La mèche de cheveux",
+	"i4_berceuse":"Le deuxième refrain",
+	"i4_garcon":"Dix-neuf ans",
+	"i4_bilan":"Ce qui manque",
+	"i4_carnet":"Les trois lignes du Sanglier",
+	"i4_choix":"Le choix au clocher",
+	"clocher_complet":"Au clocher · les cinq voies",
+	"clocher_incomplet":"Au clocher · sans livre ni remède",
+	"clocher_refus":"Le refus après la vision",
+	"i4_rupture":"La vision des chaînes",
+	"i4_tirage":"Le tirage · la preuve",
+	"i4_regard":"Regarder le garçon en face",
+	"i4_solde_haut":"La mèche · retour du clocher",
+	"i4_lecture":"Les noms de Karn",
+	"i4_jugement":"Le jugement d’Aldren",
+	"i4_metier":"La dernière page du chasseur",
+	"i4_retour":"Le mercenaire · jour 6",
+	"retour_garcon":"Le mercenaire · le choix du garçon",
+	"i3_sept":"Éléonore à la lampe",
+	"i3_chaise":"La chaise chez Ysilde",
 	"i3_noms":"Les sept noms du carnet",
 	"noms_libre":"Éléonore · le garçon libéré",
 	"i3_vivant":"Germain · six seaux",
@@ -30,10 +57,13 @@ const LABELS := {
 	"medecin_route":"Anselme · sans médaillon ni fiole",
 	"i3_releve":"Colin · le rempart",
 	"i3_pommes":"Les pommes rouges",
+	"i3_etal":"L’étal de pommes",
 	"i3_escalier":"L’entrée des catacombes",
 	"i1_caisse":"Péage · les trois reçus",
 	"forge_remise":"Forge · remise du Traqueur",
 	"forge_comptant":"Forge · acheter sans jet",
+	"i3_paves":"Karn · les pavés",
+	"i3_ordonnance":"Karn · les signatures",
 	"i3_empreintes":"Karn · l’homme au seau",
 	"malle_caisse":"Lise · la caisse gardée",
 	"potion_gue":"Ysilde · les douze couronnes des loups",
@@ -46,7 +76,8 @@ const LABELS := {
 	"i3_ravin":"Le ravin · arrivée directe",
 	"ravin_retard":"Le ravin · après les écuries",
 	"i3_chasseuse":"Le ravin · duel",
-	"i3_pain":"Karn · au seuil de la ville",
+	"i3_rue":"Karn · au seuil de la ville",
+	"i3_pain":"Karn · la marchande",
 	"i3_ordre":"L’ordre de Mortemer",
 	"marrek_copie":"Marrek · copie conservée",
 	"i3_garde_route":"Marrek · combat au poste",
@@ -189,11 +220,41 @@ func _ready() -> void:
 		states[id] = fourth
 	states.ravin_retard = states.i3_ravin.duplicate(true)
 	states.ravin_retard.vars.merge({"passage_ecuries":1,"issue_marrek":"arrestation"},true)
+	states.seuil_sans_fiole = states.i4_seuil.duplicate(true)
+	states.seuil_sans_fiole.vars.merge({"fiole_ysilde":0,"fiole_refusee":1,"fiole_presentee":0},true)
+	states.i4_duel = states.seuil_sans_fiole.duplicate(true)
+	states.i4_duel.scene = "i4_duel"
+	states.i4_garcon = states.i4_voix.duplicate(true)
+	states.i4_garcon.scene = "i4_garcon"
+	states.i4_garcon.vars.merge({"choix_garcon":"voyage","rencontre_garcon":1},true)
+	states.clocher_complet = states.i4_choix.duplicate(true)
+	states.clocher_complet.vars.merge({"choix_garcon":"voyage","rencontre_garcon":1,"registre":1,"fiole_ysilde":1},true)
+	states.i4_rupture = states.clocher_complet.duplicate(true)
+	states.i4_rupture.scene = "i4_rupture"
+	states.i4_tirage = states.i4_garcon.duplicate(true)
+	states.i4_tirage.scene = "i4_tirage"
+	states.i4_tirage.vars.seconde_fraude = 1
+	states.i4_regard = states.i4_tirage.duplicate(true)
+	states.i4_regard.scene = "i4_regard"
+	states.i4_solde_haut = states.clocher_complet.duplicate(true)
+	states.i4_solde_haut.scene = "i3_solde"
+	var contract: Dictionary = states.i4_solde_haut.vars
+	var gardens: Dictionary = StoryLoader.get_scene("i3_jardins").choices[0]
+	EffectRunner.apply_effects(gardens.effects,contract,states.i4_solde_haut.flags)
+	states.clocher_refus = states.clocher_complet.duplicate(true)
+	states.clocher_refus.vars.merge({"refus_garcon":1,"chaines_vues":1},true)
+	states.clocher_incomplet = states.i4_choix.duplicate(true)
+	states.clocher_incomplet.vars.merge({"choix_garcon":"promesse","rencontre_garcon":1,"registre":0,"voie_registre":"","solde_abandonne":0,"fiole_ysilde":0,"fiole_refusee":0,"fiole_presentee":0,"issue_sonneur":"vaincu"},true)
+	states.i4_retour = states.i4_choix.duplicate(true)
+	states.i4_retour.scene = "i4_retour"
+	states.retour_garcon = states.i4_choix.duplicate(true)
+	states.retour_garcon.scene = "i3_jardins"
+	states.retour_garcon.vars.merge({"choix_garcon":"voyage","rencontre_garcon":1},true)
 	states.i3_chasseuse = states.i3_ravin.duplicate(true)
 	states.i3_chasseuse.scene = "i3_chasseuse"
-	states.i3_pain = states.i3_ravin.duplicate(true)
-	states.i3_pain.scene = "i3_pain"
-	states.i3_pain.vars.sort_ravin = "ignore"
+	states.i3_rue = states.i3_ravin.duplicate(true)
+	states.i3_rue.scene = "i3_rue"
+	states.i3_rue.vars.sort_ravin = "ignore"
 	for key in ["medecin_manche","medecin_porte","medecin_route"]:
 		var doctor: Dictionary = states.i3_cour.duplicate(true)
 		doctor.scene = "i3_medecin"
@@ -347,7 +408,7 @@ func _launch(index: int) -> void:
 func _check_plates() -> void:
 	bar.hide()
 	var errors := 0
-	for id in ["i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","clocher_vide","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue"]:
+	for id in ["i4_appel","i4_isolde","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","clocher_vide","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue"]:
 		var index := -1
 		for i in selector.item_count:
 			if selector.get_item_metadata(i)==id:
@@ -363,7 +424,7 @@ func _check_plates() -> void:
 		var spread = game._book._layout._spread
 		var plate: Rect2 = spread._plate.get_rect()
 		var valid: bool = spread._plate.visible and spread.continuation.is_empty() and spread._plate.texture != null
-		valid = valid and plate.size.x >= (562 if id in ["i1_forge","clocher_vide","i2_aubin","i2_lavoir","i2_perron","i2_chemise_bleue","i2_releve_poste"] else 300)
+		valid = valid and plate.size.x >= (562 if id in ["i4_appel","i4_isolde","i1_forge","clocher_vide","i2_aubin","i2_lavoir","i2_perron","i2_chemise_bleue","i2_releve_poste","i3_pain","i3_paves","i3_sept","i3_dix_huit"] else 300)
 		if spread._left.visible:
 			valid = valid and plate.end.y <= spread._left.position.y and spread._left.get_content_height() <= spread._left.size.y+1
 		valid = valid and spread._body.get_content_height() <= spread._body.size.y+1
@@ -386,7 +447,7 @@ func _verify(start: String) -> void:
 	bar.hide()
 	await get_tree().process_frame
 	if DisplayServer.get_name() != "headless":
-		await get_tree().create_timer(5.5 if start in ["i3_chasseuse","i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i3_garde_route","i3_garde_foret"] else 1.0).timeout
+		await get_tree().create_timer(5.5 if start in ["i4_duel","i3_chasseuse","i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i3_garde_route","i3_garde_foret"] else 1.0).timeout
 		if start == "i1_bandits" and "--rules" in OS.get_cmdline_user_args():
 			game._combat_panel._open_page(true)
 			await get_tree().process_frame

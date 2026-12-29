@@ -69,17 +69,13 @@ Le chasseur retrouve Éléonore au jour 5, avant la nuit dans les ruines. Transm
 
 ### Le mercenaire · Rentrer avec Éléonore
 
-Dès les retrouvailles, le chasseur peut proposer de rentrer à Brumeval. Sans le registre, il veut le récupérer au manoir. Si la fiole est restée chez Ysilde, il propose de la chercher. Avec les deux, il montre à Éléonore les marques sur son poignet et propose de chercher du renfort pour franchir le seuil du clocher. Cette option reste ouverte jusqu’à un autre dénouement irréversible. Dans les catacombes, Éléonore regarde vers l’escalier. Au clocher, elle regarde sa mère enchaînée.
+Le retour est jouable depuis les catacombes au jour 5, puis au seuil et auprès d’Isolde au jour 6. Il reste possible jusqu’à un engagement irréversible. Voir [le départ du jour 5 et les pages communes du manoir](../Ecriture-Karn/03-La-ou-les-morts-attendent/05-Sept-noms.md#rentrer-à-brumeval) et [les départs du jour 6](../Ecriture-Karn/04-La-derniere-sonnerie/04-Le-retour.md).
 
-> — Vous voulez véritablement que je l’abandonne ici ?
->
-> — Je veux que vous reveniez avec une solution. Votre mère a déjà attendu vingt-sept ans. Elle peut attendre quelques jours supplémentaires.
->
-> — Et les villageois ? Combien disparaîtront pendant ce temps ?
->
-> Vous ne trouvez rien à répondre.
+Sans le registre, le chasseur veut le récupérer au manoir. Si la fiole est restée chez Ysilde, il propose de la chercher. Avec les deux objets, ils cherchent du renfort. Avant la montée, le Sonneur leur barre le passage. Au sommet, les hommes de Mortemer surveillent les grandes portes. Si la première voix répond au recensement et que le passage reste fermé, la relève sera perdue. Éléonore regarde sa mère enchaînée et demande combien de lits il manquera à Perrine à leur retour.
 
-Éléonore accepte de rentrer pour reprendre les recherches. Elle guide le chasseur par la brèche et le ravin, hors de vue du parvis. Dans cet épilogue du jour 5, ils entendent les cloches dans le ravin. Éléonore compte « Dix-huit ». Aucun des deux ne connaît le nom de la personne appelée. Elle connaît le sentier par lequel elle a quitté le domaine à J−3. Ils évitent ainsi le poste et rejoignent le manoir par les jardins. Le chasseur la ramène à Gaspard et remplit son contrat. Le registre et la fiole rapportés restent sur le bureau de Gaspard. Si le chasseur a la boîte à musique ou la sacoche, il les confie à Éléonore pour Isolde et Perrine. Il reconnaît le livre volé le cas échéant. Le marchand verse le solde de 150 couronnes, sauf si le chasseur y a renoncé en échange du registre. Le pacte demeure en souffrance et les appels continuent.
+Éléonore accepte de rentrer pour reprendre les recherches. Elle guide le chasseur par la brèche et le ravin, hors de vue du parvis. Dans cet épilogue du jour 5, ils entendent les cloches dans le ravin. Éléonore compte « Dix-huit ». Aucun des deux ne connaît le nom de la personne appelée. Elle connaît le sentier par lequel elle a quitté le domaine à J−3. Ils évitent ainsi le poste et rejoignent le manoir par les jardins. Au jour 6, en repassant la brèche, ils voient Germain traverser la rue avec son seau. Le chasseur ramène Éléonore à Gaspard et remplit son contrat. Après la rencontre au clocher, elle dit à son père qu’Isolde a gardé la mèche. Le registre et la fiole rapportés restent sur le bureau de Gaspard. Si le chasseur a la boîte à musique ou la sacoche, il les confie à Éléonore pour Isolde et Perrine. Il reconnaît le livre volé le cas échéant. Le marchand verse le solde de 150 couronnes, sauf si le chasseur y a renoncé en échange du registre. Le pacte demeure en souffrance et les appels continuent.
+
+Au jour 6, ils ont déjà rendu la lampe et entendu le dix-huitième appel. Le retour se fait de jour. Si la berceuse a joué, Éléonore raconte le deuxième refrain à son père. Quelques jours plus tard, une fois le chasseur parti, Berthe apporte au manoir la lettre de la sœur de Lise. Éléonore grave le nom avant le premier trait des nuits passées chez son père. Gaspard lui tend un couteau neuf.
 
 ### La lettre de Perrine
 
@@ -101,7 +97,9 @@ Après une victoire en combat, jouer [La dernière supplication](Personnages/Son
 
 ### L’arrivée du successeur
 
-Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils empruntent le passage des fondateurs et attendent en bas de l’escalier. Ils rejoignent le chasseur une fois le Sonneur vaincu ou apaisé. Jouer alors [la confrontation devant Isolde](Personnages/Successeur.md#face-à-isolde). La venue du jeune homme laisse les autres dénouements ouverts.
+Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils empruntent le passage des fondateurs et attendent en bas de l’escalier. Ils rejoignent le chasseur une fois le Sonneur vaincu ou apaisé. Jouer alors [la confrontation devant Isolde](Personnages/Successeur.md#face-à-isolde). La venue du jeune homme laisse les autres dénouements ouverts. Quand le chasseur connaît le trucage, Éléonore regarde Aldren après avoir appris que tous les billets portaient le nom de sa mère. Sans cette preuve, le garçon interroge le prêtre. Le chasseur répond à sa demande de le regarder en face en lui proposant d’abord d’écouter ce qu’ils ont trouvé.
+
+[Au bilan](../Ecriture-Karn/04-La-derniere-sonnerie/03-Ce-qui-manque.md), Éléonore précise être redescendue dans les catacombes pendant la nuit. Le bas de l’inscription restait enterré sous les quatre vers du jour 5. Si un mort répond, personne ne pourra plus remplacer sa mère. Anselme attend le remède devant les grandes portes. Sans les deux objets réunis, la relève est le moyen d’arrêter les appels aujourd’hui.
 
 ### Au premier contact avec les chaînes
 
@@ -119,7 +117,15 @@ Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils e
 >
 > Vous retirez votre main. La chaîne est intacte. Isolde respire encore devant vous.
 >
-> Vous comprenez ce qui arrivera si vous brisez les chaînes maintenant. Tous les souvenirs qu’Isolde retient s’échapperont d’un coup. Tous ceux que le pacte lie à Brumeval perdront leur identité, même au loin. Vous aussi. Éléonore et sa mère aussi.
+> « Tout Brumeval était comme Germain avec son seau, dites-vous. Et moi avec. »
+>
+> Éléonore laisse retomber votre bras.
+>
+> « Si on casse ces chaînes, les morts que votre mère retient iront tous dans la tête des gens de Brumeval. »
+>
+> « Même de ceux qui ont quitté le village ? »
+>
+> « Les cloches les trouvent bien. »
 
 **Choix du joueur**
 
@@ -128,7 +134,7 @@ Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils e
 
 ### Le Silence de Brumeval
 
-Avant la rupture, revenir brièvement à la veille au soir dans la cuisine de la sœur de Lise. Au moment où elles vont se mettre à table, Lise se lève pour nourrir les gens du rempart. Ses souliers restent sous la chaise. Ne pas faire parvenir de lettre après la substitution.
+Avant la rupture, revenir brièvement à la veille au soir dans la cuisine de la sœur de Lise. À peine les deux sœurs assises à table, Lise se lève pour nourrir les gens du rempart. Ses souliers restent sous la chaise. Ne pas faire parvenir de lettre après la substitution.
 
 > La dernière chaîne cède. Isolde s’effondre dans les bras de sa fille.
 >
@@ -146,9 +152,11 @@ Avant la rupture, revenir brièvement à la veille au soir dans la cuisine de la
 
 > Vous montez la garde devant les grandes portes de Karn.
 >
-> Une jeune femme s’approche. Elle soutient une malade contre elle.
+> Une jeune femme s’approche. Elle soutient une malade qui peut à peine marcher.
 >
 > — Soldat, je vous en prie. Ma mère a besoin de soins.
+>
+> La malade relève la tête. Elle a le même grain de beauté que sa fille, sous l’œil gauche.
 >
 > Vous resserrez votre prise sur votre lance.
 >
@@ -227,13 +235,15 @@ Le transfert rassemble d’un coup toutes les voix, même celles des appelés é
 >
 > — Où est l’infirmière ?
 
-Les appels cessent pour vingt-sept ans. Les morts restent liés au nouveau gardien. Lise s’arrête en chemin. Les autres appelés doivent rentrer à pied, parfois accompagnés. Les familles les accueillent avec soulagement ou hésitation selon les souvenirs qui leur restent. Prévoir [le retour de Perrine](#le-retour-de-perrine) et les visites de Gaspard après la scène propre à chaque relève.
+Les appels cessent pour vingt-sept ans. Les morts restent liés au nouveau gardien. Lise s’arrête en chemin. Les autres appelés doivent rentrer à pied, parfois accompagnés. Les grandes portes restent barrées. Si le garçon a fait le voyage, Aldren ouvre le passage des fondateurs aux appelés. Le garçon ne ressort avec eux que si le chasseur a pris la garde. En l’absence du prêtre, le groupe repasse par la brèche. Les familles les accueillent avec soulagement ou hésitation selon les souvenirs qui leur restent. Prévoir [le retour de Perrine](#le-retour-de-perrine) et les visites de Gaspard après la scène propre à chaque relève.
 
-**Le gardien du pacte.** Le jeune homme vient de donner son accord. Sa mère exige que le greffier inscrive son nom et la raison de son absence au registre du village. Mortemer tente de lui dicter « parti servir la communauté ». Elle lui prend la plume.
+**Le gardien du pacte.** Après un moment seul avec Isolde, le garçon accepte si le chasseur s’engage à dire lui-même à sa mère où il est et qui lui a demandé de prendre la garde. Sinon, le garçon refuse et les autres voies restent ouvertes. Au retour, le chasseur tient la promesse faite au garçon en allant dire la vérité à la couturière. Elle exige que le greffier inscrive son nom et la raison de son absence au registre du village. Mortemer tente de lui dicter « parti servir la communauté ». Elle lui prend la plume.
 
 > Elle inscrit l’adresse de son fils. Cathédrale de Karn, dernière marche.
 
-**Le dernier sonneur.** Le chasseur peut se porter volontaire même s’il détient les deux objets. S’il a promis de chercher une autre solution, il confie un message à Éléonore avant le transfert.
+Plus tard, sans Aldren, Perrine et le chasseur passent par la brèche. Elle lui demande de l’attendre au dernier tournant du clocher. Un copeau de plume roule jusqu’à ses pieds quand le garçon demande de quoi écrire.
+
+**Le dernier sonneur.** Le chasseur peut se porter volontaire même s’il détient les deux objets. Il redonne son carnet à Éléonore. Elle le lui rend après avoir relu les trois lignes du Sanglier, avant qu’il se décide. S’il a promis de chercher une autre solution, il confie un message à Éléonore avant le transfert.
 
 > — Dites-lui qu’il a bien fait de tenir bon.
 
@@ -337,7 +347,9 @@ Une fois le rituel choisi, enchaîner la lecture, l’ouverture des portes et la
 
 ### Le poids de la vérité · Les grandes portes
 
-> Vous posez les mains sur la barre. Vous revoyez la femme au guichet, son enfant dans les bras.
+> Toute la ville récite ses noms. Par-dessus, les deux cloches sonnent sans s’arrêter.
+>
+> Dans la cour, vous posez les mains sur la barre. Vous revoyez la femme au guichet, son enfant dans les bras.
 
 Une seule pensée revient, selon le [souvenir du cordon](Personnages/Chasseur.md#au-pied-des-remparts). L’aveu à Marrek ne conditionne pas ce passage.
 
@@ -419,9 +431,9 @@ Quand Éléonore les rejoint sur le parvis, après la remise du remède, termine
 >
 > Il passe le doigt sur le nombre de lits, corrigé quatre fois.
 >
-> « La dernière correction, elle date de quand ? »
+> « C’est de quand ? »
 >
-> « De ce matin. »
+> « D’hier. Elle l’a corrigée ce matin. »
 
 Jouer ensuite [le retour de Perrine](#le-retour-de-perrine), que le chasseur ait rendu la sacoche ou non.
 
@@ -437,7 +449,7 @@ La libération progressive a épargné à Isolde le choc du transfert. Elle viei
 
 ### Le poids de la vérité · Le départ de la couturière
 
-Une fois les morts libérés, la relève n’a plus lieu d’être. Si le garçon est toujours détenu, que le chasseur ait ignoré la cellule ou lui ait promis une autre solution, Aldren ouvre lui-même la cellule et le ramène à sa mère avant de se présenter au chasseur. Si le garçon est venu au clocher, il rentre avec les autres. S’il avait déjà retrouvé sa mère, reprendre directement à la fermeture de la boutique. Après ce qu’il a subi sous l’église, il ne veut plus vivre à Brumeval. Sa mère choisit de partir avec lui.
+Une fois les morts libérés, la relève n’a plus lieu d’être. Si le garçon est toujours détenu, que le chasseur ait ignoré la cellule ou lui ait promis une autre solution, Aldren ouvre lui-même la cellule et le ramène à sa mère avant de se présenter au chasseur. Si le garçon est venu au clocher, il rentre avec les autres et ouvre lui-même la porte à Aldren chez sa mère. Il l’invite à entrer et laisse la porte ouverte. S’il s’était évadé, la couturière le retrouve chez la voisine. Ils traversent la place deux fois au vu des gardes. Après ce qu’il a subi sous l’église, il ne veut plus vivre à Brumeval. Sa mère choisit de partir avec lui.
 
 > La couturière ferma boutique trois jours plus tard.
 >
@@ -509,6 +521,8 @@ Ysilde rejoint Éléonore et Gaspard à Karn. Le premier bâtiment qu’ils rel�
 
 ### Le poids de la vérité · Le dernier choix du chasseur
 
+La première page du carnet porte le nom du chasseur, celui qu’Éléonore lui lit dans « Le dernier sonneur ». Une seule ligne vient dessous, « Ramener Éléonore Veyr à son père. » Dans cette fin, le chasseur la barre et ajoute la date.
+
 Après les épilogues des autres personnages, proposer trois réponses sans jet de dés ni condition. Le joueur choisit la dernière page de son aventure.
 
 **Reprendre la route et poursuivre votre métier**
@@ -564,13 +578,13 @@ Dans **Cinquante couronnes**, quelques mois après le départ du chasseur, Morte
 
 Dans **Le mercenaire**, Gaspard met sa fille à l’abri au manoir et règle le contrat selon l’accord conclu. Mortemer fait surveiller la grille. Le chasseur repart sans être vu par les jardins. Si Marrek a désobéi publiquement, il vient déposer un papier pour Éléonore sans savoir qu’elle est rentrée. Il découvre les deux voyageurs, apprend de vive voix où est Colin et remet son ordre à Éléonore avant de rendre son insigne. Sinon, Gaspard se charge de remettre au capitaine un mot du chasseur sur Colin. Le lendemain du retour depuis les catacombes, Éléonore retrouve sa chaise chez Ysilde. Elle rapporte la fiole uniquement si le chasseur l’avait refusée. Les recherches et les appels continuent.
 
-**Le mercenaire · Sort du garçon.** Si le chasseur a pu lui parler du garçon encore détenu, Éléonore promet de s’en occuper. Son intervention éventuelle reste hors champ. Si le chasseur lui avait promis une autre solution, il quitte la région sans avoir tenu parole. Au repas suivant, le garçon demande à Aldren si le chasseur est rentré. « Il est reparti. » Le garçon laisse refroidir sa soupe. La cellule reste fermée. Sans visite, la détention continue à l’insu du chasseur. Si le garçon est déjà libre, sa mère continue de lui apporter ses repas chez la voisine. S’il a accepté le voyage, son départ pour Karn ne vaut toujours pas accord. En cas de retour immédiat du chasseur, le Sonneur bloque l’escalier. En cas de retour depuis le clocher, le garçon refuse ou n’a pas été sollicité. Dans les deux cas, Aldren le ramène sous l’église sans transfert.
+**Le mercenaire · Sort du garçon.** Si le chasseur a pu lui parler du garçon encore détenu, Éléonore promet de s’en occuper. Son intervention éventuelle reste hors champ. Si le chasseur lui avait promis une autre solution, il quitte la région sans avoir tenu parole. Au repas suivant, le garçon demande à Aldren si le chasseur est rentré. « Il est reparti. » Le garçon laisse refroidir sa soupe. La cellule reste fermée. Sans visite, la détention continue à l’insu du chasseur. Si le garçon est déjà libre, sa mère continue de lui apporter ses repas chez la voisine. S’il a accepté le voyage, son départ pour Karn ne vaut toujours pas accord. Si le chasseur est parti avant la montée, le Sonneur barre l’escalier au garçon et à Aldren. Ils retournent sous l’église sans avoir rejoint Éléonore. Si le départ a lieu depuis le clocher, le garçon n’a pas été sollicité ou a refusé la relève. Éléonore lui propose de partir avec eux. Il choisit de rentrer avec Aldren pour éviter que les gardes aillent chez sa mère. Le soir, le garçon entre dans sa cellule et Aldren tourne la clé.
 
 Dans **Le Silence de Brumeval**, la substitution frappe aussi le garçon, où qu’il se trouve. S’il est encore sous l’église, montrer sa main qui frappe la porte de la cellule. Il réclame qu’on laisse passer les remèdes. Le doyen descend sur la place pour annoncer la fin du danger. Il ouvre la bouche. Il réclame qu’on lui ouvre les portes de Karn. Garder [le panneau](#le-silence-de-brumeval) en toute dernière image.
 
 **La lettre de la sœur de Lise**, à insérer dans les retours après la dix-huitième nuit, avant la dernière image propre à chaque fin.
 
-> On allait se mettre à table. Elle s’est levée pour mettre le pain au four. Je lui ai dit qu’on n’avait même pas fait de pâte. Elle m’a répondu que les gens sur le rempart n’avaient rien mangé depuis deux jours. Puis elle est sortie. Ses souliers sont restés sous la chaise.
+> On venait de se mettre à table. Elle s’est levée pour mettre le pain au four. Je lui ai dit qu’on n’avait même pas fait de pâte. Elle m’a répondu que les gens sur le rempart n’avaient rien mangé depuis deux jours. Puis elle est sortie. Ses souliers sont restés sous la chaise.
 >
 > Je vous écris son nom de peur que vous ne l’ayez oublié. Lise.
 

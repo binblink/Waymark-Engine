@@ -44,7 +44,7 @@ Ces vérifications sont à rejouer une fois le graphe écrit. Elles ne supposent
 | Toucher les chaînes, renoncer, revenir | Vision obligatoire au premier contact. Avertissement explicite avant chaque rupture. Le refus reste sans conséquence. |
 | Ne jamais rencontrer le prisonnier puis libérer les morts | Aldren ouvre la cellule et reconnaît détenir la clé avant le jugement. |
 | Promettre une autre solution | Le garçon reste détenu. Dans la vérité, Aldren ouvre et le garçon parle au chasseur. Dans le volontariat, Éléonore porte son message après la libération. Dans le mercenariat, la porte reste close. Dans le Silence, la substitution le frappe dans sa cellule. |
-| Accepter le voyage puis rentrer avec Éléonore | Avant le duel, le Sonneur empêche la relève. Après le duel, aucun consentement n’a été donné. Aldren ramène le garçon sous l’église. |
+| Accepter le voyage puis rentrer avec Éléonore | Avant la montée, le Sonneur bloque le passage. Après la victoire ou l’apaisement, Éléonore propose au garçon de partir avec eux. Pour protéger sa mère, il choisit de retourner en cellule avec Aldren. Il n’a pas consenti à la relève. |
 | Accepter le voyage puis laisser le chasseur prendre la garde | Le garçon redescend avec Aldren et retrouve sa mère. Aucune seconde libération de la cellule. |
 | Libérer le garçon au jour 3 | Sa mère le cache chez une voisine à Brumeval. Mortemer fait surveiller la boutique et les routes. En cas de rupture, tous deux subissent la substitution. |
 | Fin de vérité complète | Croiser médaillon, restitution de la sacoche, berceuse, jugement d’Aldren et trois avenirs du chasseur. Ces cinq éléments donnent 48 combinaisons de paragraphes, avant les variantes de témoignage. |

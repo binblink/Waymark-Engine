@@ -34,6 +34,21 @@ Pour Marrek et la chasseuse, après deux chapitres, lire **Force deux fois / une
 
 Même après un échec en Éloquence, poser son épée permet de poursuivre sans perte de PV. Les taux ci-dessus mesurent uniquement les victoires à l’épée.
 
+### Jour 6 · Le Sonneur
+
+Le Sonneur a 30 PV, 4 en Force, 6 en Agilité, une arme de valeur 5 et aucune armure. La fiole permet de l’apaiser sans jet et reste disponible au clocher. Le retour avec Éléonore reste possible avant de dégainer. Une fois le duel engagé, la défaite est mortelle.
+
+Avec `godot --headless --path . --script res://tests/day_four_balance.gd -- --jour6`, jouer 3 000 duels pour chaque répartition des trois points physiques et chaque état de santé. Les quatre répartitions vont de trois points de Force à trois points d’Agilité. Équipement de départ, attaque normale seule, aucune potion ni relance. La seconde colonne de résultats simule les 5 PV laissés par une défaite au ravin puis le repos de la nuit à Karn. Chaque intervalle donne le minimum et le maximum observés selon la répartition des points.
+
+| Profil | Victoires à pleine santé | Victoires après 5 PV et repos |
+|---|---|---|
+| Vétéran | 92,3 à 97,2 % | 69,0 à 86,1 % |
+| Bretteur | 94,1 à 96,6 % | 76,7 à 83,2 % |
+| Traqueur | 56,5 à 69,8 % | 35,8 à 42,7 % |
+| Diplomate et Investigateur | 25,6 à 43,6 % | 10,8 à 19,4 % |
+
+Point de vigilance en essai réel, le Diplomate et l’Investigateur blessés qui ont laissé la fiole chez Ysilde. La revanche rétablit les PV d’entrée en combat. Reprendre au seuil permet de se soigner si une potion reste dans le sac ou de proposer le départ à Éléonore.
+
 ### Jour 4 · Enchaînements réussis
 
 | Profil | Garde puis patrouille | Avec une potion entre eux | Avec persuasion sans soin | Loups puis les deux sans soin ni parole |

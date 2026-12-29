@@ -2,7 +2,7 @@
 
 [Distribution](../README.md#distribution) · [Intrigue](../03-Intrigue.md)
 
-**Herboriste · 46 ans (provisoire) · Lisière de la forêt**
+**Herboriste · 46 ans · Lisière de la forêt**
 
 Solitaire, sarcastique, régulièrement accusée de sorcellerie. Ses connaissances médicales dépassent largement celles des villageois.
 

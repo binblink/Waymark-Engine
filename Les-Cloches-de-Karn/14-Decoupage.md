@@ -169,15 +169,17 @@ Laisser le joueur relire la note. Couper avant de descendre à l’auberge. Au c
 
 ## IV · La dernière sonnerie
 
+**État jouable.** Le [jour 6](../Waymark-Engine-main/story/scenes/jour_six.json) et [ses dénouements](../Waymark-Engine-main/story/scenes/fins.json) couvrent IV.01 à IV.07 et les épilogues. [Manuscrit du Sonneur](../Ecriture-Karn/04-La-derniere-sonnerie/01-Le-Sonneur.md) · [Le clocher](../Ecriture-Karn/04-La-derniere-sonnerie/02-Sans-cloches.md) · [Le pari](../Ecriture-Karn/04-La-derniere-sonnerie/03-Ce-qui-manque.md) · [Les départs](../Ecriture-Karn/04-La-derniere-sonnerie/04-Le-retour.md).
+
 ### Avant la décision
 
 | Scène | Question du joueur | Ce que la réponse change |
 |---|---|---|
 | IV.01 · Au seuil | Puis-je encore repartir ? | Rentrer avec Éléonore reste possible avant le duel. Sinon, combattre ou présenter la fiole en reconnaissant l’abandon des malades. Annoncer la mort possible avant de s’engager. |
 | IV.02 · À l’aide | Qu’est-ce que cet être demandait ? | Après la victoire, entendre la dernière supplication. Après l’apaisement, reprendre la fiole. Le duel engagé interdit la fuite. En cas de mort, ouvrir les choix de reprise. |
-| IV.03 · Sans cloches | Qui reste-t-il d’Isolde ? | Jouer la berceuse si la boîte a été obtenue et ouverte. Le second refrain peut revenir au milieu des voix. Le silence intérieur vient plus tard. |
-| IV.04 · Dix-neuf ans | Le garçon a-t-il choisi ? | Seulement s’il a accepté le voyage, le faire arriver avec Aldren par le passage des fondateurs. Isolde revit le tirage ancien. Expliquer le second tirage sur demande. Ne jamais interpréter ses paroles comme un consentement. |
-| IV.05 · Ce qui manque | Quels choix me restent-ils ? | Comparer le frottis, le registre et la fiole. Éléonore peut lire la consigne même si le joueur n’a jamais interrogé Aldren. Nommer chaque pièce manquante. Avant tout sacrifice, exposer les options accessibles et le coût de vingt-sept ans de garde. |
+| IV.03 · Sans cloches | Qui reste-t-il d’Isolde ? | Éléonore cherche la mèche dans le col. Jouer la berceuse si la boîte a été obtenue et ouverte. Le second refrain peut revenir au milieu des voix. Le silence intérieur vient plus tard. |
+| IV.04 · Dix-neuf ans | Le garçon a-t-il choisi ? | Seulement s’il a accepté le voyage, le faire arriver avec Aldren par le passage des fondateurs. Isolde revit le tirage ancien. Éléonore cherche le regard d’Aldren si le chasseur a vu les instructions du second tirage. Sinon, le garçon demande combien il y avait de billets. Ne jamais interpréter ses paroles comme un consentement. |
+| IV.05 · Ce qui manque | Quels choix me restent-ils ? | Éléonore est retournée aux catacombes cette nuit pour dégager deux lignes sous les quatre vers. Comparer le frottis, le registre et la fiole. Éléonore peut lire la consigne même si le joueur n’a jamais interrogé Aldren. Nommer chaque pièce manquante. Avant tout sacrifice, exposer les options accessibles et le coût de vingt-sept ans de garde. |
 
 ### IV.06 · Les gestes irréversibles
 
@@ -186,18 +188,20 @@ Les actions encore possibles restent visibles tant qu’aucun engagement n’a �
 | Action proposée | Avant de s’engager | Si le joueur poursuit |
 |---|---|---|
 | Ramener Éléonore | Elle explique le coût de chaque nuit supplémentaire. | **Le mercenaire**. Retour par la brèche. La nuit 18 a eu lieu si la décision est prise au jour 6. |
-| Demander au garçon | Il doit être là et connaître les autres possibilités. Il demande à rester seul un instant avec Isolde. | **Le gardien du pacte** seulement après son accord explicite. S’il refuse, fermer cette seule demande et revenir aux autres options. |
+| Demander au garçon | Il doit être là et connaître les autres possibilités. Après un moment seul avec Isolde, il demande au chasseur de dire en personne à sa mère où il restera et qui l’a sollicité. | **Le gardien du pacte** après la promesse du chasseur et l’accord explicite du garçon. Sans promesse, il refuse. Sa réaction s’affiche même si la vision a déjà eu lieu. Fermer cette seule demande. |
 | Offrir ses propres années | Raconter la nuit du carnet. Éléonore rappelle les sept décès et les trois survivants. En cas de promesse au garçon, confier le message avant le transfert. | **Le dernier sonneur**. Le chasseur demeure au clocher. |
 | Toucher les chaînes | La vision montre la perte du nom du chasseur et le sort de tous les membres, même absents. Se retirer laisse les chaînes intactes. Répéter l’avertissement si le joueur revient. | **Le Silence de Brumeval** seulement après confirmation de la rupture. Montrer le départ de Lise avant la cassure, puis laisser passer du temps avant la scène aux portes. |
 | Répondre aux morts | Exiger le registre et la fiole. Prévenir que la première réponse au recensement interdira la relève. Laisser une dernière possibilité de renoncer. | **Le poids de la vérité**. Après confirmation, engager IV.07 sans nouveau jet. |
 
 ### IV.07 · Les trois gestes
 
-Faire tourner trois pages distinctes. Sur la première, reconnaître l’abandon puis rendre leurs noms aux morts. Les voix prennent le relais, Isolde entend le silence. Sur la deuxième, reprendre la pensée du cordon choisie au rempart, puis tirer la chaîne du treuil. La patrouille voit les portes s’ouvrir. Sur la troisième, confier la fiole au médecin. Alors seulement les cloches cessent et les chaînes tombent. Le frère de Colin le reconnaît sur le parvis. Éléonore remet la lettre de Perrine à un soldat après la libération. Aucun arrêt intermédiaire ne permet de changer de gardien.
+Faire tourner trois pages distinctes. Sur la première, reconnaître l’abandon puis rendre leurs noms aux morts. Les voix prennent le relais, Isolde entend le silence. Sur la deuxième, reprendre la pensée du cordon choisie au rempart, puis tirer la chaîne du treuil. Les deux cloches sonnent encore. La patrouille voit les portes s’ouvrir. Sur la troisième, confier la fiole au médecin. Alors seulement les cloches cessent et les chaînes tombent. Le frère de Colin le reconnaît sur le parvis. Éléonore remet la lettre de Perrine à un soldat après la libération. Aucun arrêt intermédiaire ne permet de changer de gardien.
 
 ## Montage des six fins
 
-Avant la rédaction, vérifier [les promesses du chasseur et les variantes de chaque fin](15-Promesses-et-fins.md).
+[Les deux relèves](../Ecriture-Karn/04-La-derniere-sonnerie/05-Les-deux-releves.md) · [Le Silence](../Ecriture-Karn/04-La-derniere-sonnerie/06-Le-Silence-de-Brumeval.md) · [Les trois gestes](../Ecriture-Karn/04-La-derniere-sonnerie/07-Les-trois-gestes.md) · [Les retours](../Ecriture-Karn/04-La-derniere-sonnerie/08-Les-retours.md) · [La dernière marche](../Ecriture-Karn/04-La-derniere-sonnerie/09-La-derniere-marche.md) · [La vérité](../Ecriture-Karn/04-La-derniere-sonnerie/10-Le-poids-de-la-verite.md)
+
+Pour les conditions, vérifier [les promesses du chasseur et les variantes de chaque fin](15-Promesses-et-fins.md).
 
 Reprendre les [scènes d’épilogue écrites](05-Chapitres.md). Afficher uniquement les rappels dont la cause s’est produite. Le joueur qui fuit tôt ne reçoit pas de nouvelles du futur par son carnet.
 
@@ -205,14 +209,14 @@ Reprendre les [scènes d’épilogue écrites](05-Chapitres.md). Afficher unique
 |---|---|
 | Cinquante couronnes | Départ en II.04. Solde perdu. Quelques mois plus tard, relevé du doyen et geste de la couturière. Ne pas raconter le sort des appelés futurs. |
 | Le mercenaire | Mise à l’abri d’Éléonore et paiement selon l’accord. Dépôt des objets rapportés au manoir. Conséquence pour le garçon. Marrek reçoit des nouvelles de Colin de vive voix ou par écrit. Départ discret par les jardins. Les appels se poursuivent. |
-| Le gardien du pacte | Transfert brutal, Isolde respire. La couturière rectifie le registre. Visites de Gaspard, retours des appelés. |
-| Le dernier sonneur | Transfert, carnet du chasseur sur la dernière marche. Éléonore rapporte les nouvelles du garçon à sa visite suivante. Visites de Gaspard, retours des appelés. |
+| Le gardien du pacte | Transfert. Aldren fait sortir les appelés par le passage des fondateurs. Retour au manoir. La couturière rectifie le registre. Visites de Gaspard, lettre de la sœur de Lise puis première tournée au clocher. |
+| Le dernier sonneur | Transfert, carnet du chasseur sur la dernière marche. Retour par le passage des fondateurs avec Aldren ou par la brèche en son absence. Visites de Gaspard. Éléonore rapporte au chasseur la lettre et des nouvelles du garçon puis d’Anselme. |
 | Le Silence de Brumeval | Substitution générale, ellipse, garde intérieur à la porte, place du village. Terminer sur le panneau KARN. Aucun courrier postérieur à la rupture. |
 | Le poids de la vérité | Parvis et retours, départ de la couturière, jugement d’Aldren, dette des Veyr et audience du doyen, dispensaire, puis choix de vie du chasseur. |
 
 Dans les deux relèves et la vérité, jouer le retour de Perrine avec ou sans sacoche, puis la pierre de Mathilde uniquement si l’étal a été refermé ensemble. Garder les variations du médaillon et de la berceuse indépendantes. Insérer la lettre de la sœur de Lise avant l’image finale uniquement pour les retours après l’appel 18. Ne pas donner à Isolde la même autonomie dans les relèves et dans la vérité.
 
-## Parcours à relire avant la rédaction
+## Parcours de contrôle
 
 | Essai | Point de contrôle |
 |---|---|

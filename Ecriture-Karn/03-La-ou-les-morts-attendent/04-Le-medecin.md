@@ -295,4 +295,26 @@ Une voix de femme.
 
 Vous faites un pas de côté pour mieux la voir. La lampe s’éteint.
 
-- « Votre père. » → [Sept noms](05-Sept-noms.md)
+« Votre père. »
+
+« Il vous paie combien ? »
+
+*solde_abandonne = 0*
+
+« Moins que prévu si vous restez ici. »
+
+Dans le noir, un petit rire vous répond.
+
+« Alors vous allez être déçu. »
+
+*solde_abandonne = 1*
+
+« Plus rien. »
+
+« Alors pourquoi vous êtes venu ? »
+
+« J’ai renoncé à l’argent. J’ai pas dit à votre père que je vous laisserais ici. »
+
+Vous entendez battre le briquet.
+
+→ [Sept noms](05-Sept-noms.md)

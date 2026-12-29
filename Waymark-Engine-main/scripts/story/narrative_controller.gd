@@ -236,9 +236,18 @@ func _open_journal(outcome: String, wounds: float, resume: Callable) -> void:
 	var combat: Dictionary = StoryLoader.get_scene(_current_scene_id).get("combat",{})
 	_journal_resume = resume
 	_book.show()
+	if outcome == "mort":
+		var defeat := StoryLoader.get_scene(combat.get("defeat_next",""))
+		if defeat.get("end",{}).get("narrate",false):
+			_book.set_headings("","","")
+			_book.set_page(_resolve_text(defeat.text),[])
+			return
 	_book.set_headings("Carnet de chasse","De ma main",_combat_panel._enemy._title)
 	var finish: String = _combat_panel.hunter.finishing_move if _combat_panel.hunter else ""
-	_book.set_page(_journal_entry(outcome,wounds,combat.get("journal_enemy",vars.get("ennemi","")),finish),[],
+	var entry := _journal_entry(outcome,wounds,combat.get("journal_enemy",vars.get("ennemi","")),finish)
+	if outcome == "victoire" and combat.has("victory_note"):
+		entry = EffectRunner.apply_templates(combat.victory_note,vars)
+	_book.set_page(entry,[],
 		StoryArt.texture(combat.get("background",combat.get("artwork")),vars),
 		StoryArt.texture(combat.get("enemy_portrait"),vars),wounds)
 
@@ -331,6 +340,7 @@ func _play_scene(scene_id: String) -> void:
 		_progress = preload("res://scenes/book/chapter_progress.gd").new()
 		_progress.data = vars
 		_progress.chapter = chapter
+		_progress.hint = transition.get("hint","")
 		_progress.confirmed.connect(func(scores: Dictionary):
 			vars.merge(scores,true)
 			EffectRunner.apply_effects(transition.get("effects",[]),vars, flags)

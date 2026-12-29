@@ -6,25 +6,7 @@ III.08, jour 5. Après la rencontre, le joueur peut rester à Karn ou ramener É
 
 ## Sept noms
 
-« Il vous paie combien ? »
-
-*solde_abandonne = 0*
-
-« Moins que prévu si vous restez ici. »
-
-Dans le noir, un petit rire vous répond.
-
-« Alors vous allez être déçu. »
-
-*solde_abandonne = 1*
-
-« Plus rien. »
-
-« Alors pourquoi vous êtes venu ? »
-
-« J’ai renoncé à l’argent. J’ai pas dit à votre père que je vous laisserais ici. »
-
-Vous entendez battre le briquet. La lampe se rallume. Éléonore se lève derrière les pierres. Elle a de la poussière jusque dans les sourcils.
+La lampe se rallume. Éléonore se lève derrière les pierres. Elle a de la poussière jusque dans les sourcils.
 
 *destination_confirmee = 1*
 
@@ -38,9 +20,17 @@ Vous entendez battre le briquet. La lampe se rallume. Éléonore se lève derri�
 
 Elle pose la lampe sur une pierre.
 
+→ La chaise d’Éléonore
+
+## La chaise d’Éléonore
+
 « Ysilde vous a gardé votre chaise, dites-vous. Elle veut que vous veniez lui raconter la suite. »
 
 « Elle va être servie. »
+
+*question_portrait = 1*
+
+Elle sourit. La petite dent de travers est bien en bas, à gauche.
 
 Éléonore vous regarde.
 
@@ -350,17 +340,41 @@ Vous avez déjà cédé les cent cinquante couronnes du contrat contre le regist
 
 « Promis. »
 
+*Jour 6 et choix_garcon = voyage et Après le Sonneur*
+
+« Venez avec nous », dit Éléonore au garçon.
+
+« Je rentre avec frère Aldren. »
+
+« Dans cette cellule ? »
+
+« Sinon, les gardes iront chez ma mère. »
+
+*Jour 5*
+
 Vous rendez la lampe à la femme au balai. Pendant qu’elle vérifie le niveau d’huile, Éléonore range dans sa poche ce qui reste du couteau de son père.
 
 Vous repassez la brèche. Les cloches vous rattrapent dans le ravin. Éléonore s’arrête.
 
 « Dix-huit. »
 
+*Jour 6*
+
+Éléonore glisse la lettre de Perrine dans sa poche. En repassant la brèche, vous vous retournez tous les deux.
+
+Germain traverse la rue avec son seau.
+
+« C’est affreux, dit-elle. J’espérais qu’il pleuvrait. »
+
+« Pourquoi ? »
+
+« Ça aurait évité à Germain de porter toute cette eau. »
+
 Bien avant le poste, Éléonore quitte le chemin.
 
 « Par ici. En partant, j’avais accroché ma jupe à… »
 
-À tâtons, elle dégage un bout de tissu d’une épine.
+Elle dégage un bout de tissu d’une épine.
 
 « Voilà. »
 
@@ -376,7 +390,17 @@ Il la prend dans ses bras.
 
 ## Le solde
 
+*Avant le Sonneur*
+
 « Dès que vous saurez comment franchir cet escalier, votre fille retourne à Karn. C’est convenu. »
+
+*Après le Sonneur*
+
+« On a vu votre femme. Dès que vous serez prêts, votre fille repart la rejoindre. C’est convenu. »
+
+Gaspard regarde sa fille.
+
+« Elle a encore la mèche », dit Éléonore.
 
 Gaspard tire une seconde chaise devant son bureau.
 
@@ -402,11 +426,19 @@ Gaspard passe la main sur la couverture.
 
 Il la détache de sa ceinture.
 
-*boite_confiee = 1*
+*boite_confiee = 1 et souvenir_isolde ≠ 1*
 
 Vous sortez la boîte à musique. Gaspard la pousse vers sa fille.
 
 « Tu la lui feras écouter. »
+
+*boite_confiee = 1 et souvenir_isolde = 1*
+
+Vous sortez la boîte à musique.
+
+« Elle s’est souvenue du deuxième refrain, papa. »
+
+Il s’assied.
 
 *sacoche_confiee = 1*
 
@@ -490,15 +522,25 @@ Le garçon laisse refroidir sa soupe.
 
 La couturière traverse la cour avec une assiette couverte. Chez la voisine, son fils lui ouvre avant qu’elle ait frappé.
 
+*Jour 6 et choix_garcon = voyage et Avant le Sonneur*
+
+Aldren et le garçon ont trouvé l’escalier gardé. Le soir de votre départ, la clé a tourné de nouveau sous l’église.
+
+*Jour 6 et choix_garcon = voyage et Après le Sonneur*
+
+Le soir de votre départ, le garçon entre dans sa cellule. Aldren tourne la clé.
+
 Le lendemain, Éléonore passe chez Ysilde. Sa chaise est à sa place.
 
 *fiole_refusee = 1*
 
 Elle en revient avec la fiole dans sa poche.
 
-*choix_garcon = voyage*
+*choix_garcon = voyage et Jour 5*
 
 Pendant ce temps, Aldren emmène le garçon à Karn. Le Sonneur leur barre l’escalier. Le soir, le garçon retrouve sa cellule.
+
+*Jour 5*
 
 Les soirs suivants, au manoir, Gaspard et sa fille travaillent côte à côte. Quand les cloches sonnent, Éléonore se lève et trace un trait sur la boiserie, près de la fenêtre.
 
@@ -506,7 +548,14 @@ Un soir, Gaspard lui tend un couteau neuf.
 
 « Tu vas te couper avec ce qui reste du mien. »
 
-- Refermer le livre. → Le mercenaire
+*Jour 6*
+
+Au manoir, Gaspard et sa fille se mettent au travail. Éléonore déplie la lettre de Perrine.
+
+« Il faut aussi des lits, papa. »
+
+- Refermer le livre. → Le mercenaire · *Jour 5*
+- Quelques jours plus tard. → [La lettre de la sœur de Lise](../04-La-derniere-sonnerie/04-Le-retour.md#la-lettre-de-la-sœur-de-lise) · *Jour 6*
 
 ## Le mercenaire
 

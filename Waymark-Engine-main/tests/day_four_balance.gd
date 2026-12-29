@@ -110,7 +110,32 @@ func measure_day_five() -> void:
 				rates.append("%.1f%%" % (100.0 * wins / RUNS))
 			print(road, " ", Build.PROFILES[profile], " FF / FA / AA ", " / ".join(rates))
 
+func measure_day_six() -> void:
+	var config := rules("jour_six","i4_duel")
+	for profile in Build.CUSTOM:
+		for strength in [3,2,1,0]:
+			var hero := fighter(profile)
+			hero.force += strength
+			hero.agilite += 3-strength
+			if hero.force > 10 or hero.agilite > 10:
+				continue
+			hero.pv_max = 20 + 3 * hero.force
+			var rates := PackedStringArray()
+			for hp in [hero.pv_max, 5 + roundi(hero.pv_max * 0.5)]:
+				var wins := 0
+				for i in RUNS:
+					seed(700000 + i)
+					hero.pv = hp
+					if fight(hero,config):
+						wins += 1
+				rates.append("%.1f%%" % (100.0 * wins / RUNS))
+			print(hero.profil, " F",hero.force," A",hero.agilite," | pleine santé / après 5 PV et repos ", " / ".join(rates))
+
 func _initialize() -> void:
+	if "--jour6" in OS.get_cmdline_user_args():
+		measure_day_six()
+		quit()
+		return
 	measure_day_five()
 	if "--marrek" in OS.get_cmdline_user_args() or "--jour5" in OS.get_cmdline_user_args():
 		quit()

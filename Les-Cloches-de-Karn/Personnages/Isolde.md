@@ -8,7 +8,7 @@
 
 Le pacte a suspendu son vieillissement physique le jour où elle a pris la relève. Au clocher, Éléonore, 28 ans, paraît légèrement plus âgée que sa mère.
 
-Pour le portrait, garder les traits d’une femme de 27 ans. Faire sentir l’épuisement et la confusion dans son regard, sa posture et ses hésitations.
+Pour le portrait, garder les traits d’une femme de 27 ans. Faire sentir l’épuisement et la confusion dans son regard, sa posture et ses hésitations. Comme [sa fille](Eleonore.md), elle porte un petit grain de beauté sous le coin extérieur de l’œil gauche, sur la joue. Voir [la planche commune validée](../Bible-Visuelle/Personnages/Eleonore-Isolde.png).
 
 ## Le choix d’Isolde
 
@@ -22,6 +22,12 @@ Elle exige un tirage honnête pour défendre [Ysilde](Ysilde.md). Le conseil tru
 Depuis vingt-sept ans, elle porte les souvenirs des victimes de Karn. Son fardeau commence à lui échapper. Elle confond les époques et appelle les visiteurs par les noms des morts. Ses rares éclaircies permettent un instant de tendresse avec sa fille. Elle est trop désorientée pour concevoir un plan ou décider de la relève.
 
 Tout le monde sait que la relève risque de la tuer. Dans les deux relèves écrites, elle survit. Garder l’issue secrète jusqu’au transfert.
+
+## La mèche
+
+Le soir de la relève, Isolde a demandé à garder une mèche de cheveux d’Éléonore, qui avait un an. Gaspard la lui a donnée. Vingt-sept ans plus tard, après avoir lu cette page de son journal, Éléonore est venue lui demander si sa mère avait bien reçu la mèche.
+
+**Au clocher, IV.03.** Isolde a encore la mèche, nouée d’un fil et glissée à l’abri dans un pli de son col. En s’agenouillant près de sa mère, Éléonore la cherche des yeux. Quand elle aperçoit le fil, elle dégage doucement la mèche du bout du doigt. Si le chasseur ignore l’histoire, elle lui souffle « C’étaient mes cheveux. J’avais un an. » Isolde craint qu’on lui perde la mèche. Elle ne reconnaît pas sa fille. Seule la boîte à musique déclenche le souvenir du deuxième refrain.
 
 ## Les chaînes d’argent
 

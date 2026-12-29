@@ -228,19 +228,25 @@ func end_duel() -> void:
 	note.text = scene.get("end",{}).get("title","")
 	if not won and scene.get("end",{}).get("type") == "death":
 		panel.open_journal("mort",lost_hp,duel.hero.pv_max,panel.show)
-		info.text = scene.get("text",last)
-		option("Recommencer le combat",463,247,retry,true,true)
-		if session and session.options.get("saves",false) and FileAccess.file_exists(session.file_path):
-			option("Charger la sauvegarde",463,321,load_game,true,true)
-		option("Recommencer l’aventure",463,395,leave.bind(""),true,true)
+		info.text = "Vous retrouverez vos PV et vos objets du début du duel." if scene.end.get("narrate",false) else scene.get("text",last)
+		var y := 222
+		option("Recommencer le combat",463,y,retry,true,true)
+		if session and session.options.get("saves",false) and not session.preview:
+			if session.has_auto():
+				y += 74
+				option("Reprendre avant le combat",463,y,load_game.bind("auto"),true,true)
+			if FileAccess.file_exists(session.file_path):
+				y += 74
+				option("Charger la sauvegarde",463,y,load_game,true,true)
+		option("Recommencer l’aventure",463,y+74,leave.bind(""),true,true)
 	else:
 		if not won:
 			duel.hero.pv = maxi(1,duel.config.get("recovery",1))
 			EffectRunner.apply_effects(duel.config.get("defeat_effects",[]),duel.hero)
 		panel.open_journal("victoire" if won else "défaite",lost_hp,duel.hero.pv_max,leave.bind(target))
 
-func load_game() -> void:
-	if session._load_save():
+func load_game(slot := "manual") -> void:
+	if session._load_save(slot):
 		if is_instance_valid(self) and panel.hunter == self: panel.hide_combat()
 	else: info.text = "Sauvegarde incompatible."
 

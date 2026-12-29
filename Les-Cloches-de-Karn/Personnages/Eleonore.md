@@ -2,7 +2,7 @@
 
 [Distribution](../README.md#distribution) · [Intrigue](../03-Intrigue.md)
 
-**Fille du marchand · 28 ans (provisoire) · Disparue depuis trois jours**
+**Fille du marchand · 28 ans · Disparue depuis trois jours au premier soir**
 
 Cultivée, déterminée, idéaliste. Les archives familiales ont ébranlé sa confiance dans le récit des fondateurs. Elle a voulu agir avant de connaître toutes les conséquences.
 
@@ -16,9 +16,13 @@ Réparer l’injustice faite aux habitants de Karn. Elle a révélé le sort de 
 
 ## En jeu
 
+Éléonore a le même petit grain de beauté qu’Isolde sur la joue gauche. Au premier soir, Gaspard signale aussi une petite dent de travers en bas, à gauche, si le chasseur demande comment reconnaître sa fille. Dans les catacombes, son sourire rappelle ce détail uniquement dans ce parcours (`question_portrait = 1`).
+
 Faire découvrir ses décisions à travers des traces de ses recherches avant de la laisser défendre ses raisons face au chasseur. [Gaspard](Gaspard.md) en donne une version intéressée.
 
 ## Le tirage d’il y a vingt-sept ans
+
+En lisant le journal de Gaspard, Éléonore a découvert qu’Isolde avait demandé à garder une mèche de ses cheveux. Elle est allée demander à son père si sa mère l’avait eue. Il lui a dit oui. Elle l’a remercié. Voir [la mèche au clocher](Isolde.md#la-mèche).
 
 Elle avait un an au départ d’[Isolde](Isolde.md). Elle a grandi avec la version de son père. Avant la relève, elle a découvert dans la bibliothèque privée du manoir les recherches que [Gaspard](Gaspard.md) menait depuis vingt-sept ans. Elle a alors compris que sa mère vivait encore, prisonnière du clocher de Karn. Parmi les notes de son père, elle a lu le bilan des dix transferts précédents, recopié d’après le registre d’Aldren. Sept morts, trois survivants lourdement atteints.
 
@@ -134,9 +138,13 @@ S’ils continuent, [Perrine les rejoint](../05-Chapitres.md#la-lettre-de-perrin
 
 Le chasseur lui confie le registre des biens confisqués. Éléonore prononce les deux premiers noms. À chacun, une voix répond. Les morts prennent alors le relais et poursuivent la lecture dans les ruines.
 
+## La consigne sous les quatre vers
+
+Le soir du jour 5, Éléonore a dégagé quatre vers. Pendant le sommeil du chasseur, elle redescend aux catacombes, dégage les deux lignes du dessous et en prend le frottis. Au clocher, elle explique pourquoi la première réponse des morts interdit la relève. Elle n’a jamais vu le rite aboutir.
+
 ## Le mercenaire
 
-Éléonore accepte de rentrer pour chercher ce qui manque. Si les noms et le remède sont déjà réunis, le Sonneur leur barre encore le passage. Ils vont chercher du renfort. Elle sait ce que chaque nuit de délai coûtera au village. Le chasseur peut lui proposer ce retour dès les catacombes ou devant sa mère au clocher.
+Éléonore accepte de rentrer pour chercher ce qui manque. Avec les deux objets, ils cherchent du renfort. Avant la montée, le Sonneur leur barre le passage. Au sommet, ils savent qu’une première réponse au recensement les priverait de la relève. Le chasseur redoute les hommes de Mortemer derrière les portes. Elle sait ce que chaque nuit de délai coûtera au village. Le chasseur peut lui proposer ce retour dans les catacombes, au seuil ou au clocher. Au retour du jour 6, ils voient Germain porter son seau. Si elle a vu Isolde, elle dit à son père que sa mère a gardé la mèche.
 
 ## La dette des Veyr
 

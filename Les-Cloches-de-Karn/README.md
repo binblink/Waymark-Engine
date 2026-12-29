@@ -14,7 +14,7 @@ Un chasseur de primes reçoit cinquante couronnes pour retrouver une jeune femme
 
 **Trame arrêtée** — Le passé du chasseur, les cinq appels vécus et le pari du clocher structurent désormais la trame principale. Les noms secondaires et les dialogues restent des propositions d’écriture. Voir [les huit décisions narratives](07-Atelier.md#révision-narrative) et [le calendrier](05-Chapitres.md#calendrier-de-travail).
 
-**Mémoire et refuge** — L’intégration du chasseur à Brumeval le rend vulnérable. Une seule lacune vécue à l’auberge le conduit chez Ysilde. Les âges révisés restent provisoires. Les deux tirages truqués sont actés.
+**Mémoire et refuge** — L’intégration du chasseur à Brumeval le rend vulnérable. Une seule lacune vécue à l’auberge le conduit chez Ysilde. Seul l’âge de Gaspard reste provisoire. Les deux tirages truqués sont actés.
 
 ### Lire et écrire
 

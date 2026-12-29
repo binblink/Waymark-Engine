@@ -1,0 +1,913 @@
+{
+  "scenes": [
+    {
+      "id": "i4_nef",
+      "heading": "",
+      "text": "Perrine descend l’escalier. Vous entendez la porte de la rue se refermer.\nÉléonore tient toujours la lettre ouverte.\n« On va où ? » demandez-vous.\nElle replie la feuille et la range avec ses notes.\n« Voir ma mère. »\nSur les marches de la cathédrale, elle vous prend le bras.\n« Attendez. »\nVous écoutez. Rien.\n« C’est là que je me suis dit que j’allais y arriver, la dernière fois. »\nElle pousse le battant.\nAu fond de la nef, devant l’escalier, un homme est courbé en deux. Un long voile noir lui tombe devant le visage.\nIl se redresse. Vous levez la tête pour le suivre.\nDerrière ses épaules, quatre bras se déplient.",
+      "next": "i4_appel"
+    },
+    {
+      "id": "i4_appel",
+      "heading": "",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/sonneur.png",
+      "text": "Le Sonneur lève une main très haut. Ses doigts se referment sur le vide.\nIl tire de tout son poids.\nLe coup vous prend en pleine poitrine. Vous reconnaissez la cloche de la route du sud.\nÉléonore vous entraîne derrière un pilier. La deuxième cloche sonne.\n« Vous entendez ? » crie-t-elle.\nVous alliez lui répondre que vous n’entendez que ça.\nPuis, entre deux coups, vous distinguez une voix sous le voile.",
+      "next": "i4_seuil"
+    },
+    {
+      "id": "i4_seuil",
+      "heading": "",
+      "text": [
+        "« Qu’est-ce qu’il dit ? » demandez-vous.\n« Je sais pas. J’ai essayé de m’approcher pour entendre. »\nElle se frotte le poignet.\nVous passez la tête de l’autre côté du pilier. Le Sonneur tend une main dans votre direction, la paume ouverte.",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "Vous repensez à ce qu’Ysilde vous a dit en vous tendant le flacon.\nSi quelqu’un le réclame, lui répondre autre chose que demain."
+        },
+        {
+          "condition": {
+            "var": "fiole_refusee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous revoyez le flacon qu’Ysilde poussait vers vous. Vous l’avez laissé sur sa table."
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "registre",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "Hier, dans la rue, une marchande a voulu savoir si les trois jours d’attente commençaient tout de suite."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Présenter la fiole et répondre à l’appel.",
+          "next": "i4_secours",
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "☠  Affronter le Sonneur.",
+          "next": "i4_duel",
+          "hint": "Risque de mort · fuite impossible"
+        },
+        {
+          "text": "Rentrer à Brumeval avec Éléonore.",
+          "next": "i4_retour"
+        }
+      ]
+    },
+    {
+      "id": "i4_duel",
+      "combat": {
+        "background": "res://assets/karn/nef.png",
+        "player_portrait": "res://assets/karn/chasseur_duel.png",
+        "enemy_portrait": "res://assets/karn/sonneur.png",
+        "enemy_name": "Le Sonneur",
+        "player_name": "{nom}",
+        "enemy_skill": 6,
+        "enemy_stamina": 30,
+        "player_skill_var": "agilite",
+        "player_stamina_var": "pv",
+        "player_luck_var": "destin",
+        "victory_next": "i4_supplication",
+        "defeat_next": "i4_mort",
+        "victory_note": "J’ai frappé jusqu’à ce que ses mains s’ouvrent. Les miennes tremblent encore.",
+        "d20": {
+          "enemy": {
+            "pv": 30,
+            "force": 4,
+            "agilite": 6,
+            "armor": 0,
+            "weapon": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "i4_mort",
+      "text": "Votre épée tombe sur les marches. Vous essayez de la ramasser. Vos doigts glissent sur la poignée.\nLe Sonneur a déjà repris son travail.\nAu pied de l’escalier, Éléonore crie votre nom. Vous voudriez lui dire de ne pas approcher.\nCette fois, vous entendez très bien la voix sous le voile.\n« À l’aide. »\nVous n’avez plus assez de souffle pour répondre.",
+      "end": {
+        "type": "death",
+        "title": "Au pied du clocher",
+        "narrate": true
+      }
+    },
+    {
+      "id": "i4_supplication",
+      "heading": "",
+      "text": "Vous levez votre épée une dernière fois.\nLe Sonneur ne se défend plus.\nSes bras retombent un à un. Sous le voile, une voix d’homme demande tout bas :\n« Pourquoi personne n’est venu ? »\nVous baissez votre arme.\nLe voile se plie sur lui-même et glisse au bas des marches.\nÉléonore sort de derrière le pilier.\n« Vous avez entendu ce qu’il a dit ? »\nVous hochez la tête.\nIl vous faut les deux mains pour remettre l’épée au fourreau.",
+      "choices": [
+        {
+          "text": "Monter avec Éléonore.",
+          "next": "i4_poutres",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_sonneur",
+              "value": "vaincu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i4_secours",
+      "heading": "",
+      "text": "Vous sortez la fiole et la posez sur la première marche.\n« On a entendu vos cloches. »\nUn bras s’arrête en l’air. Les trois autres continuent.\n« Ceux qui vous avaient promis les remèdes sont partis avec. »\nVous poussez la fiole vers lui.\n« Les secours sont arrivés. »\nLe dernier coup s’éteint.\nLe Sonneur s’agenouille. Il reste longtemps comme ça, les mains à plat sur la pierre, de part et d’autre du flacon.\nPuis le voile s’affaisse.\nDerrière vous, Éléonore laisse échapper un grand soupir.\n« J’ai bien cru qu’il allait la prendre. »\nVous reprenez la fiole. Le verre est chaud.",
+      "choices": [
+        {
+          "text": "Monter avec Éléonore.",
+          "next": "i4_poutres",
+          "effects": [
+            {
+              "op": "set",
+              "var": "issue_sonneur",
+              "value": "apaise"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i4_poutres",
+      "heading": "",
+      "text": "Au premier tournant, Éléonore vous passe devant.\nAu deuxième, vous la rattrapez. Elle est assise sur une marche.\n« Ça va ? »\n« Je sais plus ce que j’avais prévu de lui dire. »\n« Que c’était vous. »\nElle se relève.\nEn haut, le jour passe entre les lattes. Il faut enjamber une poutre pour entrer.\nVous cherchez les cloches.\nIl n’y en a plus. Plus de cordes non plus. Sur le bois, on voit encore les entailles qu’elles ont creusées.\nJuste au-dessus de votre tête, les deux cloches de la route du sud se mettent à sonner.\nAu pied des poutres, une femme lève les yeux.\n« Vous pouvez fermer la fenêtre ? »",
+      "next": "i4_isolde"
+    },
+    {
+      "id": "i4_isolde",
+      "heading": "",
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/isolde.png",
+      "text": "Il ne reste que les gonds.\nVous enjambez la poutre et vous vous placez devant l’ouverture pour couper le courant d’air.\n« Merci. »\nVous regardez Éléonore, puis la femme assise par terre.\nElles ont le même grain de beauté sous l’œil gauche. Celle qui vous a demandé de fermer la fenêtre a l’air un peu plus jeune.\n« Maman ? »\nLa femme tourne la tête.\n« C’est moi. C’est Éléonore. »",
+      "next": "i4_meche"
+    },
+    {
+      "id": "i4_meche",
+      "heading": "",
+      "text": [
+        "Éléonore attend.\nIsolde tire sur une fine chaîne d’argent qui lui passe autour du poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.\nÉléonore vient s’agenouiller près de sa mère. Elle cherche quelque chose des yeux, au creux de son col.\nDu bout de l’ongle, elle dégage un fil pris dans la couture. Il tient ensemble quelques cheveux fins, presque blancs dans la lumière.",
+        {
+          "condition": {
+            "var": "entretien_veyr",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous repensez à la dernière ligne du journal de Gaspard.\n« Votre père lui a bien donné la mèche », dites-vous.\nÉléonore hoche la tête."
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "entretien_veyr",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "« C’étaient mes cheveux, vous souffle Éléonore. J’avais un an. »"
+        },
+        "Isolde lui prend la main.\n« Faites attention. Vous allez me la perdre. »\nÉléonore remet la mèche dans le pli du col.\n« Là. Vous la sentez ? »\n« Oui. »"
+      ],
+      "choices": [
+        {
+          "text": "Ouvrir la boîte à musique de Gaspard.",
+          "next": "i4_berceuse",
+          "condition": {
+            "var": "boite_musique",
+            "op": "eq",
+            "value": 1
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "souvenir_isolde",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "meche_vue",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Rester un moment avec elles.",
+          "next": "i4_voix",
+          "effects": [
+            {
+              "op": "set",
+              "var": "meche_vue",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i4_berceuse",
+      "heading": "",
+      "text": "Vous remontez la boîte et vous la posez sur la poutre.\nIsolde incline la tête. Ses lèvres commencent à suivre la mélodie.\nÀ la fin du refrain, vous tendez la main vers le couvercle.\n« Pas encore. »\nIsolde regarde la boîte.\n« Elle ne s’endormait jamais avant le deuxième refrain. »\nÉléonore baisse la tête. Vous retirez votre main.\nLa mélodie reprend. Cette fois, Isolde la fredonne tout bas.\nLe ressort s’arrête.\nÉléonore tend la main vers la petite clé.\n« Vous permettez ? »\nVous poussez la boîte vers elle.",
+      "next": "i4_voix"
+    },
+    {
+      "id": "i4_voix",
+      "heading": "",
+      "text": "Isolde se tourne vers vous.\n« Combien vous en reste-t-il ? »\n« De quoi ? »\n« De lits. »\nÉléonore sort la lettre de Perrine.\n« Je peux vous le dire. »\nElle lui lit le nombre.\n« Et pour les deux qu’on vient de rentrer ? » demande Isolde.\nÉléonore regarde le chiffre, corrigé quatre fois.\n« Maman, qui te demande ça ? »\nIsolde penche la tête, comme pour mieux entendre.\n« Vous voulez tous leurs noms ? »",
+      "choices": [
+        {
+          "text": "Se retourner au bruit des pas.",
+          "next": "i4_garcon",
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "voyage"
+          }
+        },
+        {
+          "text": "Reprendre les notes d’Éléonore.",
+          "next": "i4_bilan",
+          "condition": {
+            "not": {
+              "var": "choix_garcon",
+              "op": "eq",
+              "value": "voyage"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "i4_garcon",
+      "heading": "",
+      "text": "Quelqu’un bute sur la dernière marche.\n« Je peux monter tout seul, frère Aldren. »\nVous reconnaissez la voix du fils de la couturière. Il enjambe la poutre et s’arrête net.\nDerrière lui, le prêtre reprend son souffle.\n« On est venus par le passage des fondateurs. On a attendu en bas. Quand j’ai vu qu’il n’y avait plus que le voile… »\n« Quel âge a-t-il ? » demande Isolde.\n« Dix-neuf ans, maman. »\nLes doigts d’Isolde se referment sur l’argent.\n« Ysilde aussi… »\nElle regarde sa fille.\n« Il faut recommencer le tirage. »\nElle tend les mains, comme pour recevoir une urne.\nLe garçon tend la main pour l’aider, puis la laisse retomber.",
+      "choices": [
+        {
+          "text": "« On peut encore refaire le tirage ? »",
+          "next": "i4_tirage"
+        },
+        {
+          "text": "Laisser le garçon parler.",
+          "next": "i4_regard"
+        }
+      ]
+    },
+    {
+      "id": "i4_tirage",
+      "heading": "",
+      "text": [
+        "« Trop tard, répond Aldren. Une fois qu’on a présenté quelqu’un au clocher, on ne peut plus tirer un autre nom. C’est ici qu’il nous a dit non. »\n« Et pour Ysilde ? »\n« On n’avait pas encore quitté Brumeval quand Isolde a exigé qu’on recommence. »\n« Et cette fois-là, c’est le nom de maman qui est sorti », dit Éléonore.",
+        {
+          "condition": {
+            "var": "seconde_fraude",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Il aurait eu du mal à en sortir un autre, dites-vous. J’ai vu les instructions. Le même nom sur tous les billets. »\nÉléonore regarde Aldren. Il baisse les yeux."
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "seconde_fraude",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "« Il y avait combien de billets ? » demande le garçon.\nAldren ne répond pas."
+        },
+        "« Et moi, reprend le garçon, vous comptez me présenter combien de fois ? »"
+      ],
+      "choices": [
+        {
+          "text": "Se tourner vers lui.",
+          "next": "i4_regard"
+        }
+      ]
+    },
+    {
+      "id": "i4_regard",
+      "heading": "",
+      "text": "« Vous m’avez demandé de venir la voir, dit le garçon. Je suis venu. »\nVous faites un pas vers lui.\n« Restez là. »\nIl se place entre vous et Isolde. Il a du mal à trouver où poser les pieds sans marcher sur une chaîne.\n« Dans la cellule, je vous ai dit que je savais pas si j’arriverais à dire non en la voyant. »\nIl lève enfin la tête.\n« Je veux que vous me regardiez dans les yeux avant de me demander de prendre sa place. »\nAldren ouvre la bouche.\n« Pas vous, frère Aldren. Vous, je vous ai déjà répondu. »",
+      "choices": [
+        {
+          "text": "« Écoutez d’abord ce qu’on a trouvé. »",
+          "next": "i4_bilan"
+        }
+      ]
+    },
+    {
+      "id": "i4_bilan",
+      "heading": "",
+      "text": [
+        "Éléonore étale ses notes sur la poutre. Sur une feuille noircie au charbon, les lettres gravées dans les catacombes ressortent en blanc.\n« Les noms. Les portes. Le remède. Dans cet ordre. »",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "Vous posez le registre à côté du frottis. La fiole tient debout dans une fente du bois.\n« Mille huit cent quarante-deux noms, dites-vous. Ça va prendre un moment. »"
+        },
+        {
+          "condition": {
+            "var": "fiole_refusee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Éléonore passe le doigt sur la couverture du registre.\n« Si on lit les noms, vous pouvez ouvrir les portes ? »\n« Oui, mais le remède est chez Ysilde. »\n« Alors il faut laisser le livre fermé. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "registre",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "« Les noms sont toujours au manoir, dit Éléonore. Sans le livre, comment on retrouverait tous ceux qui vivaient ici ? Et on ne sait toujours pas ce qu’il y avait dans ce remède. »"
+        },
+        "« Vous avez vu la dernière ligne ? » demande-t-elle.\n« Alors seulement les cloches se tairont. »\n« Non, plus bas. C’était encore sous la terre. J’y suis retournée cette nuit. »\nIl y a encore deux phrases. Vous vous penchez pour les lire.\nNous passons la garde d’une seule voix. Que nul ne fasse l’appel des morts pendant la relève."
+      ],
+      "choices": [
+        {
+          "text": "« Qu’est-ce qu’on risque si on les appelle ? »",
+          "next": "i4_risque"
+        }
+      ]
+    },
+    {
+      "id": "i4_risque",
+      "heading": "",
+      "text": [
+        "« Le suivant doit les prendre tous ensemble, dit Éléonore. Même ceux qui sont déjà dans la tête des gens de Brumeval. Si on lit les noms ici et qu’un seul mort nous répond, il aura quitté ma mère. »\n« Et si on n’arrive pas à faire le reste ? »\n« Alors plus personne ne pourra prendre la place de ma mère. »",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "« La barre se lève de l’intérieur, dites-vous. J’ai vu le treuil. Anselme attend le remède juste devant. Le livre est complet. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "issue_sonneur",
+                "op": "eq",
+                "value": "apaise"
+              }
+            ]
+          },
+          "text": "Éléonore fait tourner la fiole entre ses doigts.\n« Quand vous avez dit que les secours étaient là, il s’est mis à genoux. Vous avez vu ? »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "issue_sonneur",
+                "op": "eq",
+                "value": "vaincu"
+              }
+            ]
+          },
+          "text": "Éléonore regarde vers l’escalier.\n« Pourquoi personne n’est venu ? C’est ça qu’il a demandé. »\n« Oui. »\n« Et nous, on est là, avec ce qu’ils attendaient. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "and": [
+                {
+                  "var": "registre",
+                  "op": "eq",
+                  "value": 1
+                },
+                {
+                  "var": "fiole_ysilde",
+                  "op": "eq",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "text": "Éléonore replie la feuille.\n« Alors, si on veut que les appels s’arrêtent aujourd’hui, il reste la relève. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "« Vous croyez que ça peut marcher ? »",
+          "next": "i4_pari",
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "« Qui peut prendre sa place ? »",
+          "next": "i4_prix",
+          "condition": {
+            "not": {
+              "and": [
+                {
+                  "var": "registre",
+                  "op": "eq",
+                  "value": 1
+                },
+                {
+                  "var": "fiole_ysilde",
+                  "op": "eq",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "i4_pari",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "voyage"
+          },
+          "text": "« Vous voulez risquer la vie de trois cent douze personnes sur quatre vers gravés dans un mur ? » demande Aldren.\nÉléonore se tourne vers lui.\n« Et vous voulez condamner un homme pour vingt-sept ans parce que vous avez peur de vous tromper ? »\n« Oui. »\nLe prêtre regarde le garçon.\n« Vous n’avez aucune idée de ce que me coûte cette réponse. »\n« Moi, j’ai une petite idée », dit le garçon."
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "choix_garcon",
+              "op": "eq",
+              "value": "voyage"
+            }
+          },
+          "text": "« Combien de fois ils ont réussi à transmettre la garde ? » demandez-vous.\n« Dix. »\n« Et combien de fois ils ont ouvert ces portes ? »\n« Vous les avez vues. »\nÉléonore frotte une trace de charbon sur son pouce.\n« J’ai passé une semaine à me dire que si je trouvais les noms, je saurais quoi faire. »\nElle pose la main sur le livre.\n« Et voilà. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "« Qui peut prendre sa place ? »",
+          "next": "i4_prix"
+        }
+      ]
+    },
+    {
+      "id": "i4_prix",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "voyage"
+          },
+          "text": "Le garçon vous regarde.\n« Vous savez bien qui. »\n« Je voulais dire, à part vous. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "choix_garcon",
+              "op": "eq",
+              "value": "voyage"
+            }
+          },
+          "text": "« Le fils de la couturière peut encore accepter. Mais il a dit non et il n’est pas là. »\n« Et à part lui ? »"
+        },
+        "« Quelqu’un de Brumeval, dit Éléonore. Il faut être adulte, savoir ce que ça veut dire et le vouloir quand même. »\n« Vingt-sept ans ici. »\n« Sans pouvoir sortir. Sans pouvoir mourir. À force d’avoir tous ces gens dans la tête, vous finissez par ne plus savoir qui vous êtes. »\nElle dégage une feuille de ses notes. Deux colonnes, l’une beaucoup plus courte que l’autre.\n« Papa a recopié les dix premières relèves. Sept gardiens sont morts en passant la garde. »\n« Et les trois autres ? »\n« On les a mis au monastère. Aucun n’a pu rentrer chez lui. »"
+      ],
+      "choices": [
+        {
+          "text": "Montrer à Éléonore la page écrite au Sanglier.",
+          "next": "i4_carnet"
+        }
+      ]
+    },
+    {
+      "id": "i4_carnet",
+      "heading": "",
+      "text": [
+        "« Le soir où Perrine a disparu, j’ai soupé avec elle au Sanglier. »\nVous cherchez la page dans votre carnet.\n« Le type assis à côté de moi avait mangé tout mon pain. Elle a pris un morceau dans sa corbeille à lui et elle me l’a donné. »\nÉléonore sourit.\n« Ça lui ressemble. »\n« Je pourrais vous dire où elle était assise. Près de la fenêtre. Il y avait même une feuille de sauge prise dans la boucle de sa sacoche. Mais ça… »\nVous lui tendez le carnet ouvert.\n« Ça, je me rappelle pas l’avoir écrit. »",
+        "Demain, dormir chez Ysilde.\nLes cloches n’y prennent pas les souvenirs.\nC’est Perrine qui me l’a dit.",
+        "« Vous étiez arrivé quand ? » demande Éléonore.\n« La veille. »\n« Deux jours et vous étiez déjà des leurs. »\nElle vous rend le carnet.\n« Vous vous proposez ? »\n« Je voulais savoir si j’avais le choix. »"
+      ],
+      "next": "i4_choix",
+      "handwritten": 1
+    },
+    {
+      "id": "i4_choix",
+      "heading": "",
+      "text": [
+        "Isolde fait glisser un maillon entre le pouce et l’index. Il y a une marque rouge à l’intérieur de son poignet.",
+        {
+          "condition": {
+            "and": [
+              {
+                "not": {
+                  "var": "chaines_vues",
+                  "op": "eq",
+                  "value": 1
+                }
+              },
+              {
+                "not": {
+                  "var": "refus_garcon",
+                  "op": "eq",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          "text": "« Vous voulez bien m’aider ? »\nÉléonore s’accroupit près d’elle.\n« Ça te fait mal ? »\n« Ça fait du bruit. »\nVous n’entendez que le vent dans les lattes."
+        },
+        {
+          "condition": {
+            "var": "refus_garcon",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Le garçon va s’asseoir sur la marche. Aldren lui fait de la place.\n« Laissez-moi souffler un peu, frère Aldren. »\nPour une fois, le prêtre se tait."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "chaines_vues",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "not": {
+                  "var": "refus_garcon",
+                  "op": "eq",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          "text": "Éléonore s’agenouille près de sa mère. Elle glisse un pan de sa jupe entre le poignet et l’argent.\n« C’est mieux ? »\nIsolde remue le poignet. Elle hoche la tête."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Rendre leurs noms aux morts.",
+          "next": "i4_rite",
+          "condition": {
+            "and": [
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "text": "Parler de la relève au garçon.",
+          "next": "i4_demande",
+          "condition": {
+            "and": [
+              {
+                "var": "choix_garcon",
+                "op": "eq",
+                "value": "voyage"
+              },
+              {
+                "not": {
+                  "var": "refus_garcon",
+                  "op": "eq",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "Proposer de prendre la relève.",
+          "next": "i4_volontaire"
+        },
+        {
+          "text": "Examiner la chaîne d’argent.",
+          "next": "i4_argent",
+          "condition": {
+            "not": {
+              "var": "chaines_vues",
+              "op": "eq",
+              "value": 1
+            }
+          }
+        },
+        {
+          "text": "Revenir aux chaînes.",
+          "next": "i4_rupture",
+          "condition": {
+            "var": "chaines_vues",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        {
+          "text": "Rentrer à Brumeval avec Éléonore.",
+          "next": "i4_retour"
+        }
+      ],
+      "ending_choice": true
+    },
+    {
+      "id": "i4_argent",
+      "heading": "",
+      "text": "Vous effleurez l’argent.\nIl pleut sur la place de Brumeval. Berthe rentre les bancs du Sanglier.\n« Berthe ! »\nElle se redresse.\n« Je connais personne de ce nom. Vous voulez bien prendre l’autre bout ? »\nDerrière elle, sur la place, des centaines de visages se tournent vers vous.\n« Nous sommes rentrés. »\nVous ouvrez votre carnet. Un nom, de votre main.\n{nom}.\nVous ne savez plus à qui il appartient.\nVous retirez la main. Vous êtes de nouveau dans le clocher. Éléonore vous tient le bras.\n« Qu’est-ce que vous avez vu ? »",
+      "choices": [
+        {
+          "text": "Lui raconter.",
+          "next": "i4_rupture"
+        }
+      ],
+      "ending_path": true
+    },
+    {
+      "id": "i4_rupture",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "not": {
+              "var": "chaines_vues",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "« Tout Brumeval était comme Germain avec son seau, dites-vous. Et moi avec. »\nÉléonore laisse retomber votre bras.\n« Si on casse ces chaînes, les morts que votre mère retient iront tous dans la tête des gens de Brumeval. »\n« Même de ceux qui ont quitté le village ? »\n« Les cloches les trouvent bien. »\nVous regardez le nom dans le carnet. Il vous a fallu une seconde pour reconnaître le vôtre.\n« Et nous deux ? » demande Éléonore.\n« Vous, moi, votre mère. Tout le monde. »"
+        },
+        {
+          "condition": {
+            "var": "chaines_vues",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Éléonore a laissé un pan de sa jupe sous la chaîne. Vous soulevez le bord du tissu pour voir où le maillon s’est ouvert.\n« Vous m’avez dit que si vous la brisiez, on deviendrait tous comme Germain. »\n« Oui. »\n« Même ceux qui sont partis ? »\nVous hochez la tête.\n« Alors pourquoi vous regardez encore cette chaîne ? »\nUne goutte de sang traverse le tissu."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Laisser les chaînes intactes.",
+          "next": "i4_choix",
+          "effects": [
+            {
+              "op": "set",
+              "var": "chaines_vues",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Briser les chaînes malgré la vision.",
+          "next": "i4_cuisine",
+          "hint": "Tout Brumeval perdra son identité. Vous aussi.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "fin_karn",
+              "value": "silence"
+            },
+            {
+              "op": "set",
+              "var": "chaines_vues",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "ending_path": true
+    },
+    {
+      "id": "i4_retour",
+      "heading": "",
+      "ending_choice": true,
+      "text": [
+        {
+          "condition": {
+            "var": "issue_sonneur",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "« Venez, dites-vous. On rentre. »\nÉléonore vous suit jusqu’au porche.\n« Hier soir, vous vouliez attendre qu’il fasse jour. Il fait jour. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "issue_sonneur",
+              "op": "eq",
+              "value": 0
+            }
+          },
+          "text": "« Il faut rentrer à Brumeval, dites-vous. »\nÉléonore se tourne vers sa mère.\n« Je viens à peine de la retrouver. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "issue_sonneur",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "« Et j’ai compté ses bras. Allons chercher du monde chez votre père. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "not": {
+                  "var": "issue_sonneur",
+                  "op": "eq",
+                  "value": 0
+                }
+              },
+              {
+                "var": "registre",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "fiole_ysilde",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "text": "« Et si une voix répond, mais qu’on n’arrive pas à ouvrir les portes ? » demandez-vous.\n« Vous m’avez dit que vous aviez vu le treuil. »\n« J’ai aussi entendu les hommes de Mortemer de l’autre côté. »\nÉléonore baisse les yeux sur le registre.\n« Papa a encore des hommes à lui. »\n« Alors allons les chercher. »"
+        },
+        {
+          "condition": {
+            "var": "fiole_refusee",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« J’ai laissé le remède sur la table d’Ysilde. Allons le chercher. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "registre",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "« Il nous faut le registre. Votre père a la clé des archives. »"
+        },
+        "Éléonore déplie la lettre de Perrine.\n« Quand on reviendra, il lui faudra combien de lits de plus ? »\nVous ne dites rien.\n« Vous direz à mon père que je repars dès qu’on est prêts. Devant moi. Promis ? »",
+        {
+          "condition": {
+            "var": "solde_abandonne",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous avez déjà cédé les cent cinquante couronnes du contrat contre le registre."
+        }
+      ],
+      "choices": [
+        {
+          "text": "« Non. Restons ici. »",
+          "next": "i4_seuil",
+          "condition": {
+            "var": "issue_sonneur",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "« Non. Restons ici. »",
+          "next": "i4_choix",
+          "condition": {
+            "not": {
+              "var": "issue_sonneur",
+              "op": "eq",
+              "value": 0
+            }
+          }
+        },
+        {
+          "text": "Donner votre parole et la raccompagner.",
+          "next": "i3_jardins",
+          "hint": "Vous quitterez la région. L’aventure s’arrête ici."
+        }
+      ]
+    },
+    {
+      "id": "i4_lise",
+      "heading": "",
+      "ending_path": true,
+      "text": "Quelques jours plus tard, Berthe apporte une lettre au manoir.\n« C’est de la sœur de la boulangère. J’ai pensé que vous voudriez savoir. »\nÉléonore la lit debout, dans l’entrée.\nOn venait de se mettre à table. Elle s’est levée pour mettre le pain au four. Je lui ai dit qu’on n’avait même pas fait de pâte. Elle m’a répondu que les gens sur le rempart n’avaient rien mangé depuis deux jours. Puis elle est sortie. Ses souliers sont restés sous la chaise.\nJe vous écris son nom de peur que vous ne l’ayez oublié. Lise.\nÉléonore retourne au bureau de son père. Sur la boiserie, près de la fenêtre, elle a gravé un trait chaque soir depuis son retour. Juste avant le premier, elle grave le nom de Lise.\nUn soir, Gaspard lui tend un couteau neuf.\n« Tu vas te couper avec ce qui reste du mien. »",
+      "choices": [
+        {
+          "text": "Refermer le livre.",
+          "next": "i4_mercenaire"
+        }
+      ]
+    },
+    {
+      "id": "i4_mercenaire",
+      "text": "",
+      "end": {
+        "type": "victory",
+        "title": "Le mercenaire",
+        "eyebrow": "Fin",
+        "return_choice": "i4_retour",
+        "complete_adventure": true
+      }
+    }
+  ]
+}

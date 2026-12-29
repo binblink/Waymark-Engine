@@ -38,7 +38,17 @@ S’il a accepté le voyage, le jeune homme rejoint le chasseur au clocher avec 
 >
 > — Mais je veux que vous me regardiez dans les yeux avant de me demander de prendre sa place.
 
-Le chasseur peut encore renoncer à lui demander ce sacrifice. S’il le lui demande après lui avoir exposé toutes les solutions disponibles, le jeune homme réclame un instant seul avec Isolde. À son retour, lui laisser prononcer son propre accord avant tout transfert. Aucun jet de persuasion, aucun ordre du prêtre. S’il se rétracte, revenir aux autres options sans fermer la voie du volontaire.
+Le chasseur peut encore renoncer à lui demander ce sacrifice. S’il le lui demande après lui avoir exposé toutes les solutions disponibles, le jeune homme réclame un instant seul avec Isolde. Il lui demande si quelqu’un a prévenu sa mère à elle. La réponse d’Isolde le décide à poser sa condition.
+
+Il veut que le chasseur aille lui-même dire à la couturière où il est et qui lui a demandé ce sacrifice. Si le chasseur s’y engage, le garçon relève les manches de sa chemise bleue et accepte à voix haute les vingt-sept ans de garde. Le bouton manque toujours au poignet gauche. Le chasseur tient parole le soir même.
+
+Si le chasseur ne le promet pas, le garçon refuse. Il peut souffler auprès d’Aldren, même après la vision des chaînes. Aucun jet ne permet de revenir sur son refus. Renoncer à poser la question avant qu’il soit seul avec Isolde laisse la demande ouverte. Voir [les deux relèves](../../Ecriture-Karn/04-La-derniere-sonnerie/05-Les-deux-releves.md).
+
+## Le mercenaire
+
+Si le chasseur raccompagne Éléonore depuis le clocher, elle propose au garçon de les suivre. Il choisit de rentrer avec Aldren. Il sait que les gardes commenceraient par chercher chez sa mère. Le soir, le garçon entre dans sa cellule et le prêtre tourne la clé.
+
+Si le chasseur est parti des catacombes ou du seuil, le Sonneur barre encore l’escalier. Le garçon ne rencontre pas Éléonore ce matin-là. Voir [le départ et le retour au manoir](../../Ecriture-Karn/03-La-ou-les-morts-attendent/05-Sept-noms.md#par-les-jardins).
 
 ## Le poids de la vérité
 

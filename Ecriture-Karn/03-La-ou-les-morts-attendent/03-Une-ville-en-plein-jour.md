@@ -22,6 +22,10 @@ Aucun habitant de Karn ne sera abandonné.
 
 Sous les signatures, l’homme plante un dernier clou.
 
+→ La marchande
+
+## La marchande
+
 « Trois jours, dit la marchande. En comptant aujourd’hui ? »
 
 L’homme replie son escabeau et s’en va sans répondre.
@@ -56,6 +60,10 @@ Il y en a toute une rangée au pied du rempart.
 Vous cherchez l’enfant au bout de la rue. Un toit s’est effondré en travers du chemin.
 
 Plus d’étal. Plus d’odeur de pain.
+
+→ L’ordonnance
+
+## L’ordonnance
 
 Vous passez le doigt sur le mur, là où l’homme vient de planter son clou. La pierre s’effrite.
 

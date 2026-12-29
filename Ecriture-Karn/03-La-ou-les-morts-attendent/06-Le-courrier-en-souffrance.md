@@ -112,7 +112,7 @@ Perrine regarde du côté des portes.
 
 Elle tourne au coin de la rue.
 
-Éléonore glisse la lettre entre ses notes. L’ombre de la cathédrale a gagné toute la rue.
+Éléonore glisse la lettre entre ses notes. L’ombre de la cathédrale gagne la rue.
 
 « Vous voulez toujours aller voir l’escalier ? » vous demande-t-elle.
 
@@ -148,6 +148,10 @@ La deuxième cloche sonne.
 
 Une goutte tombe du bord du seau. Puis une autre.
 
+→ Quand le son s’éteint
+
+## Quand le son s’éteint
+
 Quand le son s’éteint, Perrine frappe. Germain reprend son seau. Le balai racle les pavés.
 
 « Ils font ça toutes les nuits ? »
@@ -166,7 +170,7 @@ Quand le son s’éteint, Perrine frappe. Germain reprend son seau. Le balai rac
 
 Vous commencez par Hugues. Elle reprend avec vous à partir de Germain. Quand vous arrivez à Colin, elle se tait.
 
-Sous Colin, vous écrivez le numéro 18.
+Sous le nom de Colin, vous écrivez 18.
 
 « Vous saurez quoi mettre à côté ? » demande-t-elle.
 
@@ -180,9 +184,9 @@ Il fait trop sombre pour écrire, maintenant. Vous refermez le carnet.
 
 - « Je vous le dirai. » → Fin du chapitre III
 
-*Au réveil, vous récupérez 50 % de vos PV maximum.*
-
 ## Fin du chapitre III
+
+*Au réveil, vous récupérez 50 % de vos PV maximum.*
 
 *Attribuer un point au corps et un à l’esprit. Après validation, passer au jour 6 et appliquer le repos une seule fois, sur le nouveau maximum.*
 
@@ -224,4 +228,4 @@ On frappe. Deux coups, puis un troisième en bas de la porte.
 
 « En moins, mademoiselle. »
 
-- Terminer l’extrait. → Fin de l’extrait
+- Descendre avec Éléonore. → [La nef](../04-La-derniere-sonnerie/01-Le-Sonneur.md#la-nef)

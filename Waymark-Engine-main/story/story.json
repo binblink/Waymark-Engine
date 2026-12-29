@@ -8,6 +8,8 @@
   "save_id": "karn_prologue",
   "journal": "karn",
   "scene_aliases": {
+    "i3_extrait": "i3_matin_karn",
+    "i4_extrait": "i4_choix",
     "p_fin": "i1_matin",
     "p_merci": "i1_arrivee",
     "i1_depart": "i1_sud",

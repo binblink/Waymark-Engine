@@ -181,7 +181,12 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 	if v.get("sort_recu",0) is String and v.sort_recu != "refus":
 		var oil := {"garde":"Le sergent a repris l’argent.","familles":"Les familles ont eu leur huile.","silence":"Quatre couronnes pour me taire."}
 		result.append({"title":"Le bon 47","text":"Mortemer a bien payé pour éclairer le gué. C’est le marchand qui a encaissé deux fois.\n\n"+oil[v.sort_recu]})
-	if v.get("boite_confiee",0):
+	if v.get("souvenir_isolde",0):
+		var air := "Il fallait deux refrains pour endormir Éléonore. Isolde s’en souvient."
+		if v.get("boite_confiee",0):
+			air += " Je leur ai laissé la boîte."
+		result.append({"title":"La boîte à musique","text":air})
+	elif v.get("boite_confiee",0):
 		result.append({"title":"La boîte à musique","text":"J’ai confié la boîte à Éléonore pour qu’elle en joue à sa mère."})
 	elif v.get("boite_musique",0):
 		result.append({"title":"La boîte à musique","text":"Gaspard m’a confié la boîte d’Isolde. La lui faire écouter si je la retrouve."})
@@ -211,12 +216,12 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Dix-septième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin. Et maintenant Colin.\n\nSa fille lui a fait une tresse de laine jaune. Il la porte au poignet."+("\n\nSans oignons." if v.has("issue_marrek") else "")})
 	elif v.get("noms_copies",0)==6:
 		result.append({"title":"Du onzième au seizième appel","text":"Hugues, Mathilde, Germain, Anselme, Perrine, Aubin.\n\nRetrouver Éléonore à Karn."})
-	if scene in ["i3_paves","i3_empreintes","i3_cordon"] or v.has("pensee_cordon"):
+	if scene in ["i3_ordonnance","i3_empreintes","i3_cordon"] or v.has("pensee_cordon"):
 		var decree := "« Aucun habitant de Karn ne sera abandonné. » Trois jours pour livrer les remèdes. Le premier nom sous la promesse, c’est Veyr."
-		if scene != "i3_paves" and register_known:
+		if scene != "i3_ordonnance" and register_known:
 			decree += "\n\nLes Veyr ont hérité de toute la rue."
 		result.append({"title":"L’ordonnance de Karn","text":decree})
-		if scene != "i3_paves":
+		if scene != "i3_ordonnance":
 			result.append({"title":"Germain, charpentier","text":"Vivant.\n\nLes carreaux bleus aux coudes. C’était bien lui. Je lui ai parlé des lunettes. Il m’a demandé de remercier sa femme.\n\nIl ne reconnaît plus son nom."})
 	if v.has("fiole_presentee") or scene == "i3_medecin":
 		var doctor := "Anselme est aux grandes portes. Il attend un convoi de remèdes."
@@ -235,7 +240,7 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		if v.get("etal_couvert",0):
 			stall += "\n\nOn a couvert l’étal ensemble. Elle a gardé la plus belle dans sa main."
 		result.append({"title":"Les pommes rouges","text":stall})
-	if v.get("eleonore_retrouvee",0) or scene == "i3_sept":
+	if v.get("eleonore_retrouvee",0) or scene == "i3_chaise":
 		var reunion := "J’ai retrouvé Éléonore sous la cathédrale. Elle en avait compté cinq. J’ai sept noms dans mon carnet."
 		if v.get("vers_lus",0) or scene == "i3_signature":
 			reunion += "\n\nRendre leurs noms aux morts de Karn. Ouvrir les portes. Apporter le remède."
@@ -244,4 +249,11 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Le courrier de Karn","text":"Perrine demande des médicaments aux soldats devant les portes. Éléonore a gardé sa lettre."})
 	if v.get("nuit_18",0):
 		result.append({"title":"Dix-huitième appel","text":"J’ai laissé une ligne après Colin.\n\n18. ____________________"})
+	match v.get("issue_sonneur",""):
+		"apaise":
+			result.append({"title":"Le Sonneur","text":"Il attendait qu’on lui réponde. Trois cents ans. Il m’a laissé reprendre la fiole."})
+		"vaincu":
+			result.append({"title":"Le Sonneur","text":"« Pourquoi personne n’est venu ? » Je l’entends encore."})
+	if v.get("meche_vue",0):
+		result.append({"title":"Isolde Veyr","text":"Vingt-sept ans qu’elle garde une mèche des cheveux de sa fille dans son col."})
 	return result

@@ -95,8 +95,55 @@ func _ready() -> void:
 		session.record_completion({"type":kind,"complete_adventure":true})
 	session.record_completion({"type":"victory"})
 	check(not session.has_custom_profile(),"Extrait, mort et victoire intermédiaire")
-	session.record_completion(ending_data)
-	check(session.has_custom_profile(),"Fin complète")
+	var threshold: Dictionary = states.i4_seuil.duplicate(true)
+	threshold.vars.merge({"pv":18,"potions":2,"fiole_ysilde":0,"fiole_refusee":1},true)
+	story.restore(threshold)
+	var initial: Dictionary = story.vars.duplicate(true)
+	story.select_choice(0)
+	var panel = game._combat_panel
+	for attempt in 2:
+		var arena = panel.hunter
+		if panel.presenting:
+			panel._entrance.kill()
+			panel._finish_intro()
+		if panel._delay: panel._delay.kill()
+		panel.intro.hide()
+		check(story.vars==initial and arena.duel.turn==1,"PV et équipement en début de tentative")
+		arena.duel.resolve("Potion",1)
+		arena.duel.hero.pv = 0
+		arena.end_duel()
+		var spread = game._book._layout._spread
+		check(game._book.visible and not panel.visible and spread.continuation.is_empty(),"Dernière page du Sonneur")
+		var prose: String = spread._left.get_parsed_text()+spread._body.get_parsed_text()
+		check(prose.contains("souffle pour répondre") and not prose.contains("plume"),"Mort racontée sans journal")
+		story.select_choice(0)
+		check(panel.visible and arena.buttons.get_child_count()==4,"Revanche, deux sauvegardes et recommencement")
+		if attempt == 1: await capture("i4_defaite")
+		arena.buttons.get_child(attempt).pressed.emit()
+	check(story.get_current_scene_id()=="i4_seuil" and not panel.visible and game._book.visible,"Retour avant le duel mortel")
+	check(story.vars.size()==initial.size() and not session.has_custom_profile(),"Inventaire restauré sans déblocage")
+	for key in initial:
+		check(story.vars.get(key)==initial[key],"Reprise au seuil, %s attendu %s, obtenu %s" % [key,initial[key],story.vars.get(key)])
+	check(FileAccess.get_file_as_string(session.file_path)==manual,"Manuelle intacte après la mort")
+	# Finish an actual adventure from the tower, then resume the final page.
+	story.restore(states.i4_choix.duplicate(true))
+	var tower: Dictionary = story.vars.duplicate(true)
+	var tower_choice := FileAccess.get_file_as_string(session._path("choice"))
+	for page in 32:
+		if story.get_current_scene_id()=="i4_route":
+			break
+		story.select_choice(0)
+	check(story.get_current_scene_id()=="i4_route" and not session.ledger.visible,"Épilogue avant le déblocage")
+	check(not session.has_custom_profile() and FileAccess.get_file_as_string(session._path("choice"))==tower_choice,"Décision intacte pendant l’épilogue")
+	check(session._load_save("auto") and story.get_current_scene_id()=="i4_route","Reprise automatique à la dernière page")
+	story.select_choice(0)
+	check(ending.visible and ending.back.visible and session.has_custom_profile(),"Fin complète et profil libre")
+	ending.back.pressed.emit()
+	check(story.get_current_scene_id()=="i4_choix" and session.ledger.visible,"Retour avant l’engagement")
+	for key in tower:
+		check(story.vars.get(key)==tower[key],"Avant le rite, restauration de "+key)
+	check(not story.vars.has("fin_karn") and not story.vars.has("contrat_rempli"),"Pas de solde ni d’engagement après retour")
+	check(FileAccess.get_file_as_string(session.file_path)==manual,"Manuelle intacte après l’épilogue")
 	for slot in ["manual","choice","auto"]:
 		DirAccess.remove_absolute(session._path(slot))
 	story.restart()
