@@ -75,6 +75,9 @@ func start(
 
 
 func show_title() -> void:
+	_journal_resume = Callable()
+	if _combat_panel.hunter:
+		_combat_panel.hide_combat()
 	_clear_progress()
 	if _creator:
 		_creator.hide()
@@ -86,6 +89,7 @@ func show_title() -> void:
 	flags.clear()
 	vars.clear()
 	session.title_screen.present()
+	session.play_title_ambience()
 
 
 func restart() -> void:

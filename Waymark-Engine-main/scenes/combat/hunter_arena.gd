@@ -246,7 +246,9 @@ func end_duel() -> void:
 		panel.open_journal("victoire" if won else "défaite",lost_hp,duel.hero.pv_max,leave.bind(target))
 
 func load_game(slot := "manual") -> void:
-	if session._load_save(slot):
+	if session.folio_menu:
+		session.menu._load_slot(slot)
+	elif session._load_save(slot):
 		if is_instance_valid(self) and panel.hunter == self: panel.hide_combat()
 	else: info.text = "Sauvegarde incompatible."
 

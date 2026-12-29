@@ -59,7 +59,7 @@ func _ready() -> void:
 			session.slots[slot] = item
 		if session.slots.has("auto"):
 			session.replace_auto = _action("create",516,"Remplacer et commencer",session._confirm_creation,true)
-	_action("home",514,"Son",_switch.bind("audio"))
+	_action("home",514,"Options",_switch.bind("options"))
 	_action("home",588,"Quitter le jeu",_switch.bind("quit"))
 	_action("confirm_load",508,"Charger",_confirm_load,true)
 	_action("save",499,"Remplacer la sauvegarde",_save_manual,true)
@@ -69,15 +69,14 @@ func _ready() -> void:
 	_style_shortcut()
 	visibility_changed.connect(_visibility)
 
-func enable_title_return() -> void:
-	_action("home",0,"Menu principal",_switch.bind("title"))
-	controls.home.insert(4,controls.home.pop_back())
-	for i in controls.home.size():
-		controls.home[i].position.y = 270+i*67
 	_action("options",295,"Son",_switch.bind("audio"),true)
 	display = _action("options",385,"",_toggle_display)
 	if config.has_section_key("display","fullscreen"):
 		_fullscreen(config.get_value("display","fullscreen"))
+
+func enable_title_return() -> void:
+	_action("home",0,"Menu principal",_switch.bind("title"))
+	controls.home.insert(controls.home.size()-2,controls.home.pop_back())
 	_action("title",499,"Menu principal",session.return_to_title,true)
 
 func _is_fullscreen() -> bool:
@@ -98,7 +97,8 @@ func _style_shortcut() -> void:
 	Style.decorate(item)
 	item.custom_minimum_size = Vector2(158,39)
 	item.add_theme_font_size_override("font_size",20)
-	item.position = Vector2(12,10)
+	get_viewport().size_changed.connect(_resize_shortcut)
+	_resize_shortcut()
 	item.text = "Menu  ·  Échap"
 	for state in ["normal","hover","pressed","focus"]:
 		var frame := Style.frame()
@@ -106,6 +106,14 @@ func _style_shortcut() -> void:
 		frame.shadow_size = 3
 		frame.bg_color = Color("321f17") if state == "normal" else RED
 		item.add_theme_stylebox_override(state,frame)
+
+func _resize_shortcut() -> void:
+	var size_px := get_viewport_rect().size
+	var factor := clampf(minf(size_px.x/1280.,size_px.y/720.),1.,3.)
+	session.shortcut.position = (Vector2(12,10)*factor).round()
+	session.shortcut.custom_minimum_size = (Vector2(158,39)*factor).round()
+	session.shortcut.add_theme_font_size_override("font_size",roundi(20*factor))
+	session.shortcut.reset_size()
 
 func _rule(x: int,y: int) -> void:
 	for side in [-1,1]:
@@ -134,6 +142,7 @@ func _action(group: String,y: int,caption_text: String,action: Callable,primary 
 func _visibility() -> void:
 	if not visible:
 		session.pending_creation = {}
+		session.resume_duel()
 		if entrance:
 			entrance.kill()
 		if pages.turning:
@@ -145,14 +154,14 @@ func _chapter(id: String) -> String:
 
 func open_book(section: String) -> void:
 	if session.title_screen and session.title_screen.visible and not session.busy:
-		session._change(_present.bind(section))
+		session._change(_present.bind(section),false,true)
 		return
 	_present(section)
 
 func _present(section: String) -> void:
 	entry = section
 	hunter_name.text = session.story.vars.get("nom","")
-	chapter.text = _chapter(session.story.get_current_scene_id()) if session.reading else "Brumeval"
+	chapter.text = _chapter(session.story.get_current_scene_id()) if session.reading or session.in_duel() or session.story._end_screen.visible else "Brumeval"
 	show()
 	_render(section)
 	modulate.a = 0
@@ -168,9 +177,11 @@ func back() -> void:
 		pages.cancel()
 	if screen == entry:
 		if session.title_screen and session.title_screen.visible:
-			session._change(hide)
+			session._change(hide,false,true)
 		else:
 			hide()
+	elif screen == "audio" and entry != "audio":
+		_switch("options")
 	elif screen == "confirm_load":
 		_switch("load")
 	else:
@@ -190,14 +201,19 @@ func _render(section: String) -> void:
 	match section:
 		"home":
 			focus = controls.home[0]
-			focus.text = "Reprendre" if session.reading else "Retour"
+			var duel: bool = session.in_duel()
+			focus.text = "Reprendre" if session.reading or duel else "Retour"
 			if session.manual:
+				session.manual.visible = not duel
 				session.manual.disabled = not session.reading
+				controls.home[2].visible = not duel
 				controls.home[2].disabled = not session.has_saves()
-			else:
-				focus.position.y = 334
-				controls.home[1].position.y = 416
-				controls.home[2].position.y = 498
+			var shown: Array = controls.home.filter(func(b): return b.visible)
+			var spacing := 67 if shown.size() == 6 else 76
+			for i in shown.size():
+				shown[i].position.y = 438 + (i-(shown.size()-1)*.5)*spacing
+			if duel:
+				notice.text = "Si vous quittez le duel, la partie reprendra à la page qui précède le combat."
 		"options":
 			display.text = "Passer en mode fenêtré" if _is_fullscreen() else "Passer en plein écran"
 			focus = controls.options[0]
@@ -218,17 +234,21 @@ func _render(section: String) -> void:
 			message.text = "Signer ce contrat remplacera votre sauvegarde automatique.\n\nLa sauvegarde manuelle est conservée."
 		"title":
 			message.text = "Revenir au menu principal ?"
-			if session.reading:
+			if session.in_duel():
+				message.text += "\n\nLa partie reprendra à la page qui précède le combat."
+			elif session.reading:
 				if session.slot_data("auto").get("scene","") == session.story.get_current_scene_id():
 					message.text += "\n\nVotre partie est enregistrée. « Continuer » la reprendra à cette page."
 				else:
 					message.text += "\n\nCette page n’a pas été enregistrée."
 		"quit":
 			message.text = "Quitter Les Cloches de Karn ?\n\nLa partie reprendra à partir de votre dernière sauvegarde." if session.has_saves() else "Voulez-vous quitter le jeu ?"
+			if session.in_duel():
+				message.text = "Quitter le jeu ?\n\nLa partie reprendra à la page qui précède le combat."
 	# Keep keyboard navigation inside the open spread.
 	var choices: Array[Control] = []
 	for item in controls[section]:
-		if item is HSlider or (item is Button and not item.disabled):
+		if item.visible and (item is HSlider or (item is Button and not item.disabled)):
 			choices.append(item)
 	if section != "home":
 		choices.append(session.close_menu)
@@ -266,7 +286,10 @@ func _load_slot(slot: String) -> void:
 	var current: Dictionary = session.slot_data("auto")
 	if slot != "auto" and not current.is_empty() and current.scene != session.slot_data(slot).get("scene",""):
 		pending_slot = slot
-		_switch("confirm_load")
+		if visible:
+			_switch("confirm_load")
+		else:
+			open_book("confirm_load")
 		return
 	session.load_with_transition(slot)
 

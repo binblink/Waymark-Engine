@@ -23,6 +23,7 @@ var sheet
 var title_screen
 var curtain: ColorRect
 var busy := false
+var duel_paused := false
 
 
 func setup(controller: NarrativeController, view: Book, settings: Dictionary, testing: bool) -> void:
@@ -63,6 +64,7 @@ func setup(controller: NarrativeController, view: Book, settings: Dictionary, te
 	if folio_menu:
 		# Keep the shortcut and the load screen above EndScreen (layer 100).
 		layer = 101
+		process_mode = Node.PROCESS_MODE_ALWAYS
 		info.hide()
 		add_child(info)
 		menu = preload("res://scenes/book/pause_book.gd").new()
@@ -149,10 +151,29 @@ func _input(event: InputEvent) -> void:
 		_show_sheet()
 		get_viewport().set_input_as_handled()
 		return
+	if event.is_action_pressed("ui_cancel") and in_duel() and not menu.visible:
+		if story._combat_panel._page.visible:
+			return
+		var die = story._combat_panel.hunter.die
+		if die.holding:
+			die.prepare(false)
+		duel_paused = true
+		get_tree().paused = true
+		menu.open_book("home")
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("ui_cancel") and shortcut.visible and not menu.visible:
 		_open()
 		get_viewport().set_input_as_handled()
 
+
+func in_duel() -> bool:
+	return folio_menu and story._combat_panel.visible and story._combat_panel.hunter != null
+
+func resume_duel() -> void:
+	if duel_paused:
+		duel_paused = false
+		get_tree().paused = false
 
 func _open() -> void:
 	if blocked() or not story._pending_roll.is_empty() or story._validation_dialog.visible:
@@ -233,6 +254,10 @@ func _begin_character(data: Dictionary) -> void:
 
 
 func reset_run() -> void:
+	music.stop()
+	sound.stop()
+	current_track = ""
+	resume_duel()
 	checkpoint = {}
 	reading = false
 	menu.hide()
@@ -283,6 +308,8 @@ func enter(scene: Dictionary) -> void:
 		_update_ledger()
 	shortcut.visible = (folio_menu and scene.has("end")) or reading and (options.get("saves",false) or not options.get("attributes",[]).is_empty())
 	var track := str(scene.get("music",options.get("music","")))
+	if folio_menu and scene.id.begins_with("p_") and scene.id not in ["p_seuil","p_titre"] and track.is_empty():
+		track = options.get("prologue_rain","")
 	if current_track != track:
 		current_track = track
 		_play(music,track)
@@ -317,6 +344,8 @@ func _snapshot() -> Dictionary:
 
 
 func _save(slot := "manual") -> bool:
+	if in_duel():
+		return false
 	var data := _snapshot()
 	# Preserve the matching decision even when another run replaces the choice slot.
 	if not checkpoint.is_empty() and checkpoint.scene != data.scene:
@@ -358,6 +387,8 @@ func slot_data(slot: String) -> Dictionary:
 func _load_save(slot := "manual") -> bool:
 	var data := slot_data(slot)
 	if not data.is_empty():
+		if in_duel():
+			story._combat_panel.hide_combat()
 		menu.hide()
 		checkpoint = data.checkpoint if _valid(data.get("checkpoint")) else {}
 		story.restore(data)
@@ -372,6 +403,7 @@ func setup_title() -> void:
 	add_child(title_screen)
 	move_child(title_screen,menu.get_index())
 	menu.enable_title_return()
+	story._end_screen.title_requested.connect(return_to_title)
 	curtain = ColorRect.new()
 	curtain.material = ShaderMaterial.new()
 	curtain.material.shader = preload("res://scenes/story/curtain.gdshader")
@@ -380,7 +412,7 @@ func setup_title() -> void:
 	story.show_title()
 	_change(Callable(),true)
 
-func _change(action: Callable,opening := false) -> void:
+func _change(action: Callable,opening := false,quick := false) -> void:
 	if not title_screen:
 		action.call()
 		return
@@ -392,13 +424,13 @@ func _change(action: Callable,opening := false) -> void:
 	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if not opening:
 		material.set_shader_parameter("source",Vector2(.84,.59) if title_screen.visible and not menu.visible else Vector2(.5,.5))
-		tween.tween_method(_shade,0.,1.,.51)
+		tween.tween_method(_shade,0.,1.,.14 if quick else .51)
 		tween.tween_callback(action)
-		tween.tween_interval(.12)
+		tween.tween_interval(.02 if quick else .12)
 	else:
 		_shade(1.)
 	tween.tween_callback(func(): material.set_shader_parameter("source",Vector2(.84,.59) if title_screen.visible else Vector2(.5,.5)))
-	tween.tween_method(_shade,1.,0.,.78)
+	tween.tween_method(_shade,1.,0.,.22 if quick else .78)
 	tween.tween_callback(func():
 		curtain.hide()
 		busy = false)
@@ -406,8 +438,17 @@ func _change(action: Callable,opening := false) -> void:
 func _shade(amount: float) -> void:
 	curtain.material.set_shader_parameter("amount",amount)
 
+# When the prologue has its rain loop, use that same asset on the title.
+func play_title_ambience() -> void:
+	var rain: String = options.get("prologue_rain","")
+	if rain != "":
+		current_track = rain
+		_play(music,rain)
+
 func new_game() -> void:
 	_change(func():
+		music.stop()
+		current_track = ""
 		title_screen.hide()
 		story.restart())
 

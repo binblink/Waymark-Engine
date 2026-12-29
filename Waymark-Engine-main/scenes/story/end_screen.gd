@@ -1,6 +1,7 @@
 class_name EndScreen
 extends CanvasLayer
 
+signal title_requested()
 signal restart_pressed()
 signal return_requested()
 signal load_requested()
@@ -12,6 +13,8 @@ const DEFEAT_COLOR := Color(0.5, 0.15, 0.13, 1)
 @onready var _title_label: Label = $PanelContainer/Margin/VBoxContainer/TitleLabel
 @onready var _body_label: RichTextLabel = $PanelContainer/Margin/VBoxContainer/BodyLabel
 @onready var _restart_button: Button = $PanelContainer/Margin/VBoxContainer/RestartButton
+var folio
+var main_button: Button
 var back: Button
 var load_button: Button
 
@@ -38,29 +41,45 @@ func set_actions(can_return: bool, can_load: bool) -> void:
 	_restart_button.text = "Nouvelle partie" if can_load else "Recommencer"
 
 func use_karn_theme() -> void:
-	const Style := preload("res://scenes/book/karn_menu.gd")
-	var background := TextureRect.new()
-	background.texture = preload("res://assets/book/folio.png")
-	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	add_child(background)
-	move_child(background,0)
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	$Dim.color = Color("140d0980")
-	$PanelContainer.add_theme_stylebox_override("panel",Style.frame())
-	_title_label.add_theme_font_override("font",Style.TITLE)
-	_title_label.add_theme_font_size_override("font_size",38)
-	_title_label.add_theme_color_override("font_color",Style.PAPER)
-	_eyebrow_label.add_theme_font_override("font",Style.TITLE)
-	for button in [back,load_button,_restart_button]:
-		Style.decorate(button)
+	$PanelContainer.hide()
+	$Dim.color = Color("140d09")
+	folio = preload("res://scenes/book/hunter_book.gd").new()
+	add_child(folio)
+	folio.setup_book(preload("res://assets/karn/livre/village.png"))
+	folio.art.set_shader_parameter("ink_on_paper",true)
+	var nameplate: Label = folio.label(237,521,520,70,53,"Les Cloches de Karn")
+	nameplate.add_theme_font_override("font",preload("res://assets/fonts/EBGaramond-Bold.ttf"))
+	nameplate.add_theme_color_override("font_color",folio.RED)
+	_eyebrow_label = folio.label(853,135,484,50,27)
+	_title_label = folio.label(852,188,486,154,54)
+	_title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title_label.add_theme_font_override("font",preload("res://assets/fonts/EBGaramond-Bold.ttf"))
+	back = _book_action("Revenir au choix",return_requested.emit,true)
+	load_button = _book_action("Charger une sauvegarde",load_requested.emit)
+	_restart_button = _book_action("Nouvelle partie",_on_restart_pressed)
+	main_button = _book_action("Menu principal",title_requested.emit)
 
+func _book_action(words: String,action: Callable,primary := false) -> Button:
+	var item: Button = folio.button(886,0,418,words,action,primary)
+	item.size.y = 58
+	item.add_theme_font_size_override("font_size",27)
+	item.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	return item
+
+func _layout_end() -> void:
+	main_button.visible = title_requested.has_connections()
+	var items := [back,load_button,_restart_button,main_button].filter(func(item): return item.visible)
+	for index in items.size():
+		items[index].position.y = 505+(index-(items.size()-1)*.5)*79
+	items.front().grab_focus()
+	folio.modulate.a = 0.
+	create_tween().tween_property(folio,"modulate:a",1.,.32)
 
 func show_end(end_data: Dictionary, vars: Dictionary) -> void:
 	var end_type: String = end_data.get("type", "death")
 	var victory := end_type == "victory"
 	_eyebrow_label.text = end_data.get("eyebrow", "VICTOIRE" if victory else "DÉFAITE")
-	_eyebrow_label.add_theme_color_override("font_color", DEFEAT_COLOR if end_type == "death" else VICTORY_COLOR)
+	_eyebrow_label.add_theme_color_override("font_color", DEFEAT_COLOR if folio or end_type == "death" else VICTORY_COLOR)
 	_title_label.text = end_data.get("title", "")
 
 	var body := ""
@@ -82,6 +101,8 @@ func show_end(end_data: Dictionary, vars: Dictionary) -> void:
 	_body_label.visible = body != ""
 
 	visible = true
+	if folio:
+		_layout_end()
 
 
 func _on_restart_pressed() -> void:
