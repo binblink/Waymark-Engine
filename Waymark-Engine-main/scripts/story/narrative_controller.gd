@@ -74,6 +74,20 @@ func start(
 		restart()
 
 
+func show_title() -> void:
+	_clear_progress()
+	if _creator:
+		_creator.hide()
+		_creator.queue_free()
+		_creator = null
+	_end_screen.hide()
+	_book.hide()
+	session.reset_run()
+	flags.clear()
+	vars.clear()
+	session.title_screen.present()
+
+
 func restart() -> void:
 	_clear_progress()
 	if session:
@@ -85,14 +99,14 @@ func restart() -> void:
 		_book.hide()
 		_end_screen.hide()
 		if session:
-			session.shortcut.hide()
+			session.shortcut.visible = session.options.get("journal") == "karn"
 			session.ledger.hide()
 		if not _creator:
 			_creator = preload("res://scenes/book/character_creator.gd").new()
 			_creator.custom_unlocked = session != null and session.has_custom_profile()
 			_book.get_parent().add_child(_creator)
 			_creator.completed.connect(_on_created)
-			if session and session.has_saves():
+			if session and not session.title_screen and session.has_saves():
 				if session.has_auto():
 					_creator.button(275,734,410,"Reprendre la partie",session.resume_auto,true)
 				_creator.button(880,734,430,"Charger une sauvegarde",session.open_load)
@@ -448,5 +462,3 @@ func _resolve_text(text_field) -> String:
 		return joined
 
 	return ""
-
-

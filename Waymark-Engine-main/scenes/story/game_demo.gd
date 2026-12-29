@@ -4,6 +4,8 @@ extends Control
 ## the first scene where a real JSON story actually plays, not hardcoded
 ## demo text.
 
+@export var with_title := false
+
 @onready var _book: Book = $Book
 @onready var _dice_roller: DiceRoller = $DiceRoller
 @onready var _validation_dialog: ValidationDialog = $ValidationDialog
@@ -22,3 +24,5 @@ func _ready() -> void:
 		_narrative.preview_id = FileAccess.get_file_as_string("res://.godot/waymark_preview.txt").strip_edges()
 	session.setup(_narrative, _book, StoryLoader.settings, not _narrative.preview_id.is_empty())
 	_narrative.start(_book, _dice_roller, _validation_dialog, _end_screen, _combat_controller, _combat_panel)
+	if with_title and session.folio_menu and not _validation_dialog.visible:
+		session.setup_title()

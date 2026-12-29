@@ -12,7 +12,7 @@ Après le troisième palier, le jour 6 mène au [Sonneur](Ecriture-Karn/04-La-de
 2. Attendre la fin de l’import des ressources.
 3. Appuyer sur **F5** pour commencer l’aventure.
 
-**Échap** ouvre le menu. L’enregistrement automatique laisse intacte la sauvegarde manuelle. À l’écran de fin, **Revenir au choix** restaure le contrat chez Ysilde, la décision de raccompagner Éléonore ou le dernier choix au clocher, selon le dénouement. À la création du personnage, **Reprendre la partie** rouvre la sauvegarde automatique. Signer un nouveau contrat demande confirmation si cette sauvegarde existe.
+**Échap** ouvre le menu. L’enregistrement automatique laisse intacte la sauvegarde manuelle. À l’écran de fin, **Revenir au choix** restaure le contrat chez Ysilde, la décision de raccompagner Éléonore ou le dernier choix au clocher, selon le dénouement. Au menu principal, **Continuer** rouvre la sauvegarde automatique. Charger une autre scène demande confirmation avant de remplacer cette partie. Signer un nouveau contrat demande confirmation si cette sauvegarde existe.
 
 Pour tester un passage directement, ouvrir [Tester_Karn.tscn](Waymark-Engine-main/Tester_Karn.tscn) et appuyer sur **F6**. Choisir la scène dans le menu en haut à droite. **F3** relance le passage et **F2** masque ou affiche le menu. Pour le jour 6, choisir « IV · La dernière sonnerie ». Pour essayer les fins, choisir « Au clocher · les cinq voies », « Au clocher · sans livre ni remède » ou « Le refus après la vision ». Les aperçus laissent les sauvegardes de la partie intactes.
 

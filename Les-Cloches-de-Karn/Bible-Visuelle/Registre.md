@@ -6,6 +6,7 @@ Chaque ligne associe une scène à sa source effective. Pour une nouvelle scène
 
 | Scène | Image ou ressource | Raccord à contrôler |
 |---|---|---|
+| Menu principal | [Brumeval sous la pluie](../../Waymark-Engine-main/assets/karn/brumeval_titre.png) | En jeu, validation artistique en attente. Panorama inspiré de la vue d’arrivée. La tour carrée, les deux bannières et le clocher sans cloche visible sont sur la droite. Le [shader du titre](../../Waymark-Engine-main/scenes/story/title_rain.gdshader) anime les deux flammes, leur lumière, les deux panaches de fumée, la pluie et les rides sur les flaques. Si le cadrage change, recaler les sources sur la peinture de 1672 × 941 pixels. Le titre reste séparé. |
 | Création | [Six profils](../../Waymark-Engine-main/assets/book/profiles.png) | Même homme, tenue propre à chaque spécialisation. |
 | `p_route` | [Cavalier](../../Waymark-Engine-main/assets/karn/livre/route.png) | Vue arrière, capuche bordeaux, cheval bai sombre. Le grimoire affiche cette source en miroir pour placer la sacoche à droite et le fourreau à gauche. |
 | `p_pli` | [Papier et cachet du contrat](../../Waymark-Engine-main/assets/karn/livre/contrat.png) · [Composition](../../Waymark-Engine-main/scenes/book/layouts/folio_insert.gd) | Proposition en jeu. Deux plis, traces de pluie, V sur cire rouge ébréchée en bas à droite. Signature du joueur à gauche, ajoutée à la lecture. À l’auberge, le pli distinct que présente Gaspard porte le même V sur un cachet intact. |

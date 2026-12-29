@@ -1,13 +1,12 @@
 extends CanvasLayer
 
-const KarnMenu := preload("res://scenes/book/karn_menu.gd")
-
 var story: NarrativeController
 var options: Dictionary
 var preview := false
 var music := AudioStreamPlayer.new()
 var sound := AudioStreamPlayer.new()
-var menu := Window.new()
+var menu
+var folio_menu := false
 var info := RichTextLabel.new()
 var file_path: String
 var reading := false
@@ -21,6 +20,9 @@ var current_track := ""
 var shortcut := Button.new()
 var ledger := Button.new()
 var sheet
+var title_screen
+var curtain: ColorRect
+var busy := false
 
 
 func setup(controller: NarrativeController, view: Book, settings: Dictionary, testing: bool) -> void:
@@ -57,6 +59,18 @@ func setup(controller: NarrativeController, view: Book, settings: Dictionary, te
 	leather.content_margin_right = 18
 	ledger.add_theme_stylebox_override("normal",leather)
 	ledger.pressed.connect(_show_sheet)
+	folio_menu = settings.get("journal") == "karn"
+	if folio_menu:
+		# Keep the shortcut and the load screen above EndScreen (layer 100).
+		layer = 101
+		info.hide()
+		add_child(info)
+		menu = preload("res://scenes/book/pause_book.gd").new()
+		menu.session = self
+		menu.hide()
+		add_child(menu)
+		return
+	menu = Window.new()
 	menu.visible = false
 	menu.title = settings.get("title","Waymark")
 	menu.size = Vector2i(480,420)
@@ -65,19 +79,6 @@ func setup(controller: NarrativeController, view: Book, settings: Dictionary, te
 	menu.close_requested.connect(menu.hide)
 	add_child(menu)
 	var box := VBoxContainer.new()
-	if settings.get("journal") == "karn":
-		menu.borderless = true
-		menu.wrap_controls = false
-		var paper := Panel.new()
-		menu.add_child(paper)
-		paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		paper.add_theme_stylebox_override("panel",KarnMenu.frame())
-		box.add_theme_constant_override("separation",10)
-		info.add_theme_font_override("normal_font",KarnMenu.TITLE)
-		info.add_theme_font_size_override("normal_font_size",28)
-		info.add_theme_color_override("default_color",KarnMenu.PAPER)
-		info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	menu.add_child(box)
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT,Control.PRESET_MODE_MINSIZE,16)
 	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -96,15 +97,13 @@ func setup(controller: NarrativeController, view: Book, settings: Dictionary, te
 func _button(box: Control, title: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = title
-	if options.get("journal") == "karn":
-		KarnMenu.decorate(button)
 	box.add_child(button)
 	button.pressed.connect(action)
 	return button
 
 
 func blocked() -> bool:
-	return menu.visible or sheet != null
+	return menu.visible or sheet != null or busy or (title_screen != null and title_screen.visible)
 
 
 func _update_ledger() -> void:
@@ -127,8 +126,18 @@ func _show_sheet() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if busy:
+		get_viewport().set_input_as_handled()
+		return
+	if title_screen and title_screen.visible and not menu.visible and event.is_action_pressed("ui_cancel"):
+		menu.open_book("quit")
+		get_viewport().set_input_as_handled()
+		return
 	if menu.visible and event.is_action_pressed("ui_cancel"):
-		menu.hide()
+		if folio_menu:
+			menu.back()
+		else:
+			menu.hide()
 		get_viewport().set_input_as_handled()
 		return
 	var toggle: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_I
@@ -146,7 +155,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _open() -> void:
-	if not reading or not story._pending_roll.is_empty() or story._validation_dialog.visible:
+	if blocked() or not story._pending_roll.is_empty() or story._validation_dialog.visible:
+		return
+	if folio_menu:
+		menu.open_book("home")
+		return
+	if not reading:
 		return
 	info.text = options.get("title","")
 	for item in options.get("attributes",[]):
@@ -159,6 +173,9 @@ func _open() -> void:
 
 func _show_menu(allow_save: bool) -> void:
 	pending_creation.clear()
+	if folio_menu:
+		menu.open_book("home" if allow_save else "load")
+		return
 	if replace_auto:
 		replace_auto.hide()
 	if manual:
@@ -186,9 +203,12 @@ func resume_auto() -> void:
 
 func request_creation(data: Dictionary) -> void:
 	if not has_auto():
-		story._start_character(data)
+		_begin_character(data)
 		return
 	pending_creation = data.duplicate(true)
+	if folio_menu:
+		menu.open_book("create")
+		return
 	manual.hide()
 	for button in slots.values():
 		button.hide()
@@ -204,8 +224,12 @@ func _confirm_creation() -> void:
 		return
 	var data := pending_creation
 	pending_creation = {}
-	menu.hide()
-	story._start_character(data)
+	_begin_character(data)
+
+func _begin_character(data: Dictionary) -> void:
+	_change(func():
+		menu.hide()
+		story._start_character(data))
 
 
 func reset_run() -> void:
@@ -257,7 +281,7 @@ func enter(scene: Dictionary) -> void:
 	if ledger.visible:
 		story.vars.potions = clampi(story.vars.get("potions",0),0,3)
 		_update_ledger()
-	shortcut.visible = reading and (options.get("saves",false) or not options.get("attributes",[]).is_empty())
+	shortcut.visible = (folio_menu and scene.has("end")) or reading and (options.get("saves",false) or not options.get("attributes",[]).is_empty())
 	var track := str(scene.get("music",options.get("music","")))
 	if current_track != track:
 		current_track = track
@@ -292,7 +316,7 @@ func _snapshot() -> Dictionary:
 	return {"scene":story.get_current_scene_id(),"vars":story.vars,"flags":story.flags}
 
 
-func _save(slot := "manual") -> void:
+func _save(slot := "manual") -> bool:
 	var data := _snapshot()
 	# Preserve the matching decision even when another run replaces the choice slot.
 	if not checkpoint.is_empty() and checkpoint.scene != data.scene:
@@ -309,26 +333,93 @@ func _save(slot := "manual") -> void:
 				info.text = "Partie sauvegardée."
 			if slots.has(slot):
 				slots[slot].disabled = false
-			return
+			return true
 	info.text = "Impossible de sauvegarder."
 	if slot != "manual":
 		push_warning("Impossible de sauvegarder dans " + path)
+	return false
 
 
 func _valid(data: Variant) -> bool:
 	return data is Dictionary and data.get("scene") is String and StoryLoader.has_scene(data.scene) and data.get("vars") is Dictionary and data.get("flags") is Dictionary
 
 
-func _load_save(slot := "manual") -> bool:
+func slot_data(slot: String) -> Dictionary:
 	var path := _path(slot)
 	if FileAccess.file_exists(path):
 		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if data is Dictionary and data.get("scene") is String:
 			data.scene = options.get("scene_aliases", {}).get(data.scene, data.scene)
 		if _valid(data):
-			menu.hide()
-			checkpoint = data.checkpoint if _valid(data.get("checkpoint")) else {}
-			story.restore(data)
-			return true
+			return data
+	return {}
+
+
+func _load_save(slot := "manual") -> bool:
+	var data := slot_data(slot)
+	if not data.is_empty():
+		menu.hide()
+		checkpoint = data.checkpoint if _valid(data.get("checkpoint")) else {}
+		story.restore(data)
+		return true
 	info.text = "Aucune sauvegarde compatible."
 	return false
+
+# The launcher owns the curtain. Standalone scenes and previews remain synchronous.
+func setup_title() -> void:
+	title_screen = preload("res://scenes/story/title_screen.gd").new()
+	title_screen.session = self
+	add_child(title_screen)
+	move_child(title_screen,menu.get_index())
+	menu.enable_title_return()
+	curtain = ColorRect.new()
+	curtain.material = ShaderMaterial.new()
+	curtain.material.shader = preload("res://scenes/story/curtain.gdshader")
+	add_child(curtain)
+	curtain.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	story.show_title()
+	_change(Callable(),true)
+
+func _change(action: Callable,opening := false) -> void:
+	if not title_screen:
+		action.call()
+		return
+	if busy:
+		return
+	busy = true
+	curtain.show()
+	var material: ShaderMaterial = curtain.material
+	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if not opening:
+		material.set_shader_parameter("source",Vector2(.84,.59) if title_screen.visible and not menu.visible else Vector2(.5,.5))
+		tween.tween_method(_shade,0.,1.,.51)
+		tween.tween_callback(action)
+		tween.tween_interval(.12)
+	else:
+		_shade(1.)
+	tween.tween_callback(func(): material.set_shader_parameter("source",Vector2(.84,.59) if title_screen.visible else Vector2(.5,.5)))
+	tween.tween_method(_shade,1.,0.,.78)
+	tween.tween_callback(func():
+		curtain.hide()
+		busy = false)
+
+func _shade(amount: float) -> void:
+	curtain.material.set_shader_parameter("amount",amount)
+
+func new_game() -> void:
+	_change(func():
+		title_screen.hide()
+		story.restart())
+
+func return_to_title() -> void:
+	_change(story.show_title)
+
+func load_with_transition(slot: String) -> void:
+	_change(func():
+		if _load_save(slot):
+			if title_screen:
+				title_screen.hide()
+		else:
+			if not menu.visible:
+				open_load()
+			menu.notice.text = "Impossible de charger cette sauvegarde.")

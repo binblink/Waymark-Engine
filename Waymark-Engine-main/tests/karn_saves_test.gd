@@ -9,6 +9,7 @@ func check(ok: bool, message: String) -> void:
 
 func capture(page: String) -> void:
 	if DisplayServer.get_name() != "headless":
+		await get_tree().create_timer(0.28).timeout
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("res://.godot/lecture_"+page+".png")
@@ -23,8 +24,61 @@ func _ready() -> void:
 	session.file_path = "user://test_slots_%d.json" % Time.get_ticks_usec()
 	game._book._layout._page_flip.enabled = false
 	var states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
-	story.restore(states.i2_trois.duplicate(true))
+	story.restore(states.i1_marche.duplicate(true))
 	session._save()
+	story.restore(states.i4_choix.duplicate(true))
+	var protected_auto := FileAccess.get_file_as_string(session._path("auto"))
+	session.menu.pages.enabled = false
+	session._open()
+	session.menu._switch("load")
+	session.slots.manual.pressed.emit()
+	check(session.menu.screen=="confirm_load" and "Chapitre IV" in session.menu.message.text,"Avertissement avant retour au marché")
+	if session.menu.screen=="confirm_load":
+		await capture("confirmation_chargement")
+		session.close_menu.pressed.emit()
+		check(session.menu.screen=="load" and FileAccess.get_file_as_string(session._path("auto"))==protected_auto,"Annuler conserve la partie du clocher")
+		session.slots.manual.pressed.emit()
+		session.menu.controls.confirm_load[0].pressed.emit()
+	check(session.slot_data("auto").scene=="i1_marche","Remplacement confirmé")
+	DirAccess.remove_absolute(session.file_path)
+	session.menu.pages.enabled = true
+	story.restore(states.i2_trois.duplicate(true))
+	var pause = session.menu
+	pause.pages.duration = 0.2
+	pause.config_path = session.file_path + ".cfg"
+	session.shortcut.pressed.emit()
+	check(pause.visible and session.manual.visible,"Ouverture du menu")
+	check(pause.chapter.text=="Chapitre II","Chapitre du menu")
+	await capture("pause")
+	session.manual.pressed.emit()
+	session.manual.pressed.emit()
+	check(pause.screen=="save","Confirmation avant remplacement manuel")
+	pause.back()
+	pause.pages.cancel()
+	pause._switch("audio")
+	pause.levels.master.value = 72
+	pause.levels.music.value = 46
+	pause.levels.sound.value = 86
+	await capture("audio")
+	if pause.config.get_value("audio","mute",false):
+		pause.mute.pressed.emit()
+	pause.mute.pressed.emit()
+	check(session.music.volume_linear==0 and session.sound.volume_linear==0,"Coupure du son")
+	pause.mute.pressed.emit()
+	check(session.music.volume_linear>0 and session.sound.volume_linear>session.music.volume_linear,"Volumes distincts")
+	var prefs := ConfigFile.new()
+	check(prefs.load(pause.config_path)==OK and prefs.get_value("audio","master")==72,"Conservation des réglages")
+	DirAccess.remove_absolute(pause.config_path)
+	pause.back()
+	pause.pages.cancel()
+	pause._switch("quit")
+	check(session.close_menu.has_focus(),"Quitter demande confirmation")
+	pause.back()
+	pause.back()
+	check(not session.blocked(),"Retour à la lecture")
+	session.open_load()
+	session.slots.manual.pressed.emit()
+	check(not session.blocked() and story.get_current_scene_id()=="i2_trois","Chargement manuel depuis le menu")
 	var manual := FileAccess.get_file_as_string(session.file_path)
 	story.select_choice(0)
 	story.select_choice(0)
@@ -41,6 +95,7 @@ func _ready() -> void:
 	await capture("fin_karn")
 	ending.load_button.pressed.emit()
 	check(session.menu.visible and not session.manual.visible,"Charger sans sauvegarder la fin")
+	check(session.layer > ending.layer,"Chargement devant l’écran de fin")
 	await capture("chargement_karn")
 	session.menu.hide()
 	check(FileAccess.get_file_as_string(session.file_path) == manual,"Manuelle intacte")

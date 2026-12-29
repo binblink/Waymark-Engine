@@ -1,0 +1,90 @@
+extends Node
+
+var session
+var failures := 0
+
+func check(ok: bool,reason: String) -> void:
+	if not ok:
+		push_error(reason)
+		failures += 1
+
+func settle() -> void:
+	while session.busy:
+		await get_tree().process_frame
+
+func capture(id: String) -> void:
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("res://.godot/lecture_"+id+".png")
+
+func _ready() -> void:
+	var game = load("res://scenes/story/main.tscn").instantiate()
+	add_child(game)
+	var story = game._narrative
+	session = story.session
+	session.file_path = "user://test_title_%d.json" % Time.get_ticks_usec()
+	var screen = session.title_screen
+	screen.present()
+	await settle()
+	check(screen.visible and not screen.resume.visible and not screen.load_slot.visible,"Sans partie")
+	await capture("titre")
+	screen.choices[3].pressed.emit()
+	await settle()
+	check(session.menu.visible and session.menu.screen=="options","Options du titre")
+	if DisplayServer.get_name() != "headless":
+		session.menu.config_path = session.file_path+".cfg"
+		session.menu.display.pressed.emit()
+		await get_tree().create_timer(.35).timeout
+		check(session.menu._is_fullscreen(),"Plein écran")
+		session.menu.display.pressed.emit()
+		await get_tree().create_timer(.35).timeout
+		check(not session.menu._is_fullscreen(),"Fenêtré")
+		DirAccess.remove_absolute(session.menu.config_path)
+	session.menu.back()
+	await settle()
+	check(screen.visible and not session.menu.visible,"Retour des options")
+
+	screen.start.pressed.emit()
+	check(session.busy,"Transition vers le contrat")
+	await settle()
+	check(not screen.visible and story._creator != null,"Création")
+	story._creator.completed.emit(story._creator.build.character("Aloïs"))
+	await settle()
+	check(session.reading and session.has_auto(),"Prologue")
+	var first = story.get_current_scene_id()
+	session._save()
+	session.shortcut.pressed.emit()
+	await get_tree().create_timer(.25).timeout
+	await capture("pause_titre")
+	session.menu.controls.home[4].pressed.emit()
+	check(session.menu.screen=="title","Retour au titre proposé")
+	session.menu.pages.cancel()
+	session.menu.controls.title[0].pressed.emit()
+	await settle()
+	check(screen.visible and screen.resume.visible and screen.load_slot.visible,"Reprise disponible")
+	await capture("continuer")
+	screen.resume.pressed.emit()
+	await get_tree().create_timer(.34).timeout
+	await capture("fondu")
+	await settle()
+	check(not screen.visible and story.get_current_scene_id()==first and story.vars.nom=="Aloïs","Continuer")
+	var states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	story.restore(states.i4_choix.duplicate(true))
+	session.return_to_title()
+	await settle()
+	screen.load_slot.pressed.emit()
+	await settle()
+	check(session.menu.visible and session.menu.screen=="load","Choix de la sauvegarde")
+	session.menu.pages.enabled = false
+	session.slots.manual.pressed.emit()
+	check(session.menu.screen=="confirm_load" and session.slot_data("auto").scene=="i4_choix","Confirmation depuis le titre")
+	session.menu.back()
+	check(session.menu.screen=="load" and session.slot_data("auto").scene=="i4_choix","Annulation depuis le titre")
+	session.slots.manual.pressed.emit()
+	session.menu.controls.confirm_load[0].pressed.emit()
+	await settle()
+	check(not session.blocked() and story.get_current_scene_id()==first and story.vars.nom=="Aloïs","Charger")
+	for slot in ["auto","manual","choice"]:
+		DirAccess.remove_absolute(session._path(slot))
+	print("Menu principal, erreurs ",failures)
+	get_tree().quit(int(failures>0))

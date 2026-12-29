@@ -48,7 +48,7 @@ func button(x,y,w,caption,action: Callable,primary := false) -> Button:
 	item.add_theme_color_override("font_hover_color",Color("fff0ca"))
 	return item
 
-func setup_book() -> void:
+func setup_book(plate: Texture2D = preload("res://assets/book/profiles.png")) -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	theme = Theme.new()
 	theme.default_font = preload("res://assets/fonts/EBGaramond-Regular.ttf")
@@ -62,7 +62,7 @@ func setup_book() -> void:
 	paper.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	place(paper,0,0,1600,900)
 	var portrait := TextureRect.new()
-	portrait.texture = preload("res://assets/book/profiles.png")
+	portrait.texture = plate
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.shader = preload("res://scenes/book/layouts/illumination.gdshader")
 	art.set_shader_parameter("has_landscape",true)
