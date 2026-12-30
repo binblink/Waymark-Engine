@@ -40,6 +40,10 @@ Il tire de tout son poids.
 
 Le coup vous prend en pleine poitrine. Vous reconnaissez la cloche de la route du sud.
 
+→ Derrière le pilier
+
+## Derrière le pilier
+
 Éléonore vous entraîne derrière un pilier. La deuxième cloche sonne.
 
 « Vous entendez ? » crie-t-elle.
@@ -48,9 +52,68 @@ Vous alliez lui répondre que vous n’entendez que ça.
 
 Puis, entre deux coups, vous distinguez une voix sous le voile.
 
-→ Derrière le pilier
+*Une seule approche, ou poursuivre directement.*
 
-## Derrière le pilier
+- Observer ses quatre bras. → Perception 15
+- Repenser à l’ordonnance de Karn. → Intelligence 12
+- Lui demander ce qu’elle a fait la première fois. → Éloquence 12
+- Continuer à écouter. → Le seuil
+
+## Le seuil
+
+*Perception, réussite*
+
+Vous regardez ses mains.
+
+Trois d’entre elles se referment presque en même temps. La quatrième reste ouverte un peu plus longtemps.
+
+C’est toujours celle-là qu’il tend vers vous.
+
+Vous savez maintenant laquelle surveiller.
+
+*Perception, échec*
+
+Vous essayez de suivre les quatre mains à la fois.
+
+Au troisième coup, vous avez déjà perdu le compte.
+
+*Intelligence, réussite*
+
+Trois jours.
+
+C’est le délai qu’ils avaient donné aux gens de Karn.
+
+Vous repensez à la marchande de pain. Elle voulait savoir si le premier jour comptait.
+
+Vous vous demandez depuis quand cet homme sonne.
+
+*Intelligence, échec*
+
+Trois jours. Vous repensez à la marchande, à l’ordonnance, aux noms en bas.
+
+La cloche sonne. Vous perdez le fil.
+
+*Éloquence, réussite*
+
+« Vous avez fait quoi, quand il vous a attrapée ? »
+
+Éléonore baisse les yeux vers son poignet.
+
+« J’ai appelé mon père. »
+
+« Il était à Brumeval. »
+
+« Je sais. »
+
+*Éloquence, échec*
+
+« Éléonore, la première fois… »
+
+« Pas maintenant. »
+
+Elle ne quitte pas l’escalier des yeux.
+
+*Dans tous les cas*
 
 « Qu’est-ce qu’il dit ? » demandez-vous.
 
@@ -70,7 +133,7 @@ Si quelqu’un le réclame, lui répondre autre chose que demain.
 
 Vous revoyez le flacon qu’Ysilde poussait vers vous. Vous l’avez laissé sur sa table.
 
-*registre ≠ 1*
+*registre ≠ 1 et Intelligence non tentée*
 
 Hier, dans la rue, une marchande a voulu savoir si les trois jours d’attente commençaient tout de suite.
 
@@ -142,6 +205,14 @@ Un bras s’arrête en l’air. Les trois autres continuent.
 « Ceux qui vous avaient promis les remèdes sont partis avec. »
 
 Vous poussez la fiole vers lui.
+
+*Perception réussie*
+
+La quatrième main descend vers la fiole.
+
+Vous ne reculez pas.
+
+*Dans tous les cas*
 
 « Les secours sont arrivés. »
 

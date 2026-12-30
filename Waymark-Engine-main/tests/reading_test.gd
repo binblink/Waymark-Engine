@@ -50,6 +50,115 @@ func journal(sample: Dictionary, size: int) -> void:
 				check(sheet.note_index==i and sheet.note_part==pages-2,"Retour "+note.title)
 	sheet.close()
 
+func add_variants(states: Dictionary) -> void:
+	var variants := []
+	for known in [0,1]:
+		variants.append(["i2_registre","i2_carte",{"initiales_moulin":known}])
+		variants.append(["i1_emprunts","i1_prets",{"lecture_prets":known,"soupcon_karn":known}])
+		variants.append(["i3_cour","i3_cour",{"avance_mortemer":known}])
+	variants.append(["p_cloches","p_cloches",{"critique_sanglier":20,"galop_sanglier":1}])
+	variants.append(["p_chute","p_chute",{"critique_sanglier":1}])
+	variants.append(["i2_signatures","i2_carte",{"anniversaire_margot":1}])
+	for method in ["intelligence","eloquence","gabarit"]:
+		for road in ["libre","bloque"]:
+			variants.append(["i1_forge_issue","i1_carte",{"fer":"deux","peage":road,"solution_fer":method}])
+	variants.append(["i4_pilier","i4_seuil",{}])
+	variants.append(["i4_secours","i4_secours",{"approche_sonneur":"bras"}])
+	variants.append(["i4_voix","i4_voix",{"approche_sonneur":"attente"}])
+	variants.append(["i4_attente","i4_voix",{"approche_sonneur":"attente"}])
+	for approach in ["bras","confusion","attente","fil","pere","silence",""]:
+		for kit in [[0,0],[1,0],[1,1]]:
+			variants.append(["i4_seuil","i4_seuil",{"approche_sonneur":approach,"registre":kit[0],"fiole_ysilde":kit[1],"fiole_refusee":kit[0]-kit[1],"pv":15,"potions":1}])
+	for variant in variants:
+		var record: Dictionary = states[variant[1]].duplicate(true)
+		record.scene = variant[0]
+		record.vars.merge(variant[2],true)
+		states["variant_"+str(states.size())] = record
+
+func play_checkpoints(states: Dictionary) -> void:
+	var session = story.session
+	session.file_path = "user://jets_%d.json" % Time.get_ticks_usec()
+	for face in [1,7,8,20]:
+		story.restore(states.p_sanglier.duplicate(true))
+		await choose(1,face)
+		var label := "décider tout de suite" if face==20 else ("prévu qu’il" if face==1 else ("déjà passé" if face==8 else "dérape"))
+		check(prose().contains(label),"Sanglier "+str(face))
+	for suspicion in [0,1]:
+		for face in [1,20,0]:
+			start(states.i1_prets,"i1_prets",{"soupcon_karn":suspicion})
+			if face:
+				await choose(1+suspicion,face)
+				check(prose().contains("toutes les voix" if face==20 else "petites croix"),"Aldren")
+			check(story._current_choices.size()==1+suspicion+int(face==0),"Choix après lecture")
+			story.select_choice(suspicion)
+			check(story.get_current_scene_id()=="i1_signet","Traité accessible")
+	for road in ["libre","patures","couple","bloque","defaite",""]:
+		start(states.i1_carte,"i1_chutes",{"peage":road} if road else {})
+		await choose(0,20)
+		check(prose().contains("deux fois")== (road=="libre") and prose().contains("reçu")== (road!="libre"),"Clous "+road)
+	start(states.i1_carte,"i1_chutes",{})
+	await choose(1,20)
+	check(prose().contains("dessiner ma paie") and story.vars.fer=="deux","Découpe")
+	for known in [0,1]:
+		for face in [0,1,20]:
+			for decision in 3:
+				start(states.i2_carte,"i2_registre",{"initiales_moulin":known})
+				await choose(int(face==0),face)
+				if face==1: story.select_choice(0)
+				if not known:
+					check(story.get_current_scene_id()=="i2_anneaux","Alliances")
+					story.select_choice(0)
+				check(story.get_current_scene_id()=="i2_signatures" and prose().contains("Hugues."),"Signatures")
+				check(prose().contains("anniversaire")== (face==20),"Anniversaire")
+				story.select_choice(0)
+				check(story.get_current_scene_id()=="i2_emprunt" and story._current_choices.size()==3,"Trois issues")
+				story.select_choice(decision)
+				check(story.vars.sort_alliances==["acte","lettres","silence"][decision],"Décision de Margot")
+	for choice in 4:
+		for face in ([0] if choice==3 else [1,20]):
+			for kit in [[0,0],[1,0],[1,1]]:
+				start(states.i4_seuil,"i4_pilier",{"registre":kit[0],"fiole_ysilde":kit[1],"fiole_refusee":kit[0]-kit[1]})
+				await choose(choice,face)
+				var result: String = story.vars.get("approche_sonneur","")
+				check(result==(["bras","attente","pere"][choice] if face==20 else (["confusion","fil","silence"][choice] if face else "")),"Approche")
+				check(prose().contains("Hier, dans la rue")== (kit[0]==0 and choice!=1),"Marchande")
+				check(story._current_choices.size()==2+kit[1],"Accès au seuil")
+				session._save()
+				story.vars.clear()
+				check(session._load_save() and story.get_current_scene_id()=="i4_seuil" and story.vars.get("approche_sonneur","")==result,"Reprise de l’approche")
+				story.select_choice(1+kit[1])
+				check(story.get_current_scene_id()=="i4_retour","Retour possible")
+				story.select_choice(0)
+				check(story.get_current_scene_id()=="i4_seuil","Retour sans second jet")
+				if kit[1]:
+					story.select_choice(0)
+					check(prose().contains("Vous ne reculez pas.")==(result=="bras"),"Fiole et main")
+				for travel in ["libre","voyage"]:
+					start(states.i4_voix,"i4_voix",{"choix_garcon":travel,"approche_sonneur":result})
+					check(story._current_choices.size()==1+int(result=="attente"),"Question exclusive")
+					if result=="attente":
+						story.select_choice(0)
+						check(prose().contains("demain, ça fera trois jours"),"Réponse de Constance")
+					story.select_choice(0)
+					check(story.get_current_scene_id()==("i4_garcon" if travel=="voyage" else "i4_bilan"),"Suite du clocher")
+	DirAccess.remove_absolute(session.file_path)
+
+func prose() -> String:
+	return layout._current_page.get_bound_arguments()[0]
+
+func start(state: Dictionary, id: String, values: Dictionary) -> void:
+	var data := state.duplicate(true)
+	data.vars.merge(values,true)
+	data.scene = id
+	story.restore(data)
+
+func choose(index: int, face: int) -> void:
+	story.select_choice(index)
+	if face:
+		var die = story.session.get_child(-1)
+		await die.landed(face)
+		if die.keep.visible: die.keep.pressed.emit()
+
 func _ready() -> void:
 	game = load("res://scenes/story/game_demo.tscn").instantiate()
 	add_child(game)
@@ -64,6 +173,7 @@ func _ready() -> void:
 	var extra: Dictionary = states.i2_grilles.duplicate(true)
 	extra.scene="i2_abandon_loups"
 	states[extra.scene]=extra
+	add_variants(states)
 	var menu = story.session.menu
 	menu.config_path = "user://read_%d.cfg" % Time.get_ticks_usec()
 	menu.reading_size = 0
@@ -134,6 +244,7 @@ func _ready() -> void:
 						check(layout._current_page.get_bound_arguments()[0]==rest,key+" reprise à la suite")
 					resized = true
 		print("Size ",size," spreads ",count," extra ",extras)
+	if not graphical: await play_checkpoints(states)
 	DirAccess.remove_absolute(menu.config_path)
 	print("Reading errors ",failures)
 	get_tree().quit(int(failures>0))

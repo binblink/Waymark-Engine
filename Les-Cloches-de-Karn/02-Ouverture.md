@@ -170,11 +170,37 @@ Un sanglier sort sur la route, le poil trempé, une ronce accrochée à l’orei
 
 *Au galop, en cas de réussite, poursuivre avec la descente.*
 
+*Sur un 20 naturel*
+
+Le sanglier charge. Votre cheval fait un écart, juste assez pour le laisser passer. Vous n’avez même pas touché aux rênes.
+
+« La prochaine fois, je te laisse décider tout de suite. »
+
+*Autre réussite*
+
 Le sanglier charge. Vous êtes déjà passé.
+
+*Dans les deux cas*
 
 Derrière vous, il continue tout droit dans les ronces d’en face.
 
 *En cas d’échec, dégainer.*
+
+*Sur un 1 naturel*
+
+Votre cheval fait un pas de côté.
+
+Vous aviez prévu qu’il en ferait deux.
+
+Vous atterrissez dans la boue, sur le dos.
+
+Le sanglier s’approche et vous renifle.
+
+Vous attendez qu’il ait fini.
+
+Puis vous vous relevez très doucement.
+
+*Autre échec*
 
 Votre cheval dérape dans l’ornière. Vous, vous continuez sans lui. Quand vous vous relevez, le sanglier vous attend.
 

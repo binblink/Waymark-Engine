@@ -1431,7 +1431,27 @@
     {
       "id": "i3_cour",
       "heading": "",
-      "text": "De l’eau vous coule encore le long du bras.\nVous retroussez votre manche et traversez la cour de Karn.\nUne grosse barre en travers des battants empêche d’ouvrir les portes. Une chaîne fixée au milieu de la barre passe sur une poulie et redescend jusqu’au tambour d’un treuil.\nUne seconde chaîne pend à côté, en boucle. Vous tirez dessus. Une petite roue dentée en entraîne une plus grande. Le tambour tourne. La première chaîne se tend. Le bois craque.\nVous relâchez tout de suite.\nDe l’autre côté, un homme demande à son voisin s’il a entendu quelque chose.\nVous attendez sa réponse.\n« Quoi donc ? »",
+      "text": [
+        "De l’eau vous coule encore le long du bras.\nVous retroussez votre manche et traversez la cour de Karn.\nUne grosse barre en travers des battants empêche d’ouvrir les portes. Une chaîne fixée au milieu de la barre passe sur une poulie et redescend jusqu’au tambour d’un treuil.\nUne seconde chaîne pend à côté, en boucle. Vous tirez dessus. Une petite roue dentée en entraîne une plus grande. Le tambour tourne. La première chaîne se tend. Le bois craque.\nVous relâchez tout de suite.\nDe l’autre côté, un homme demande à son voisin s’il a entendu quelque chose.\nVous attendez sa réponse.\n« Quoi donc ? »",
+        {
+          "condition": {
+            "var": "avance_mortemer",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« Rien. Ça craque depuis hier soir. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "avance_mortemer",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "« Rien. On a déjà perdu assez de temps hier. »"
+        }
+      ],
       "choices": [
         {
           "text": "S’éloigner du treuil.",

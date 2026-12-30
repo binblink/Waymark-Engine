@@ -165,6 +165,76 @@
         {
           "text": "Demander à voir le traité.",
           "next": "i1_signet"
+        },
+        {
+          "text": "Examiner les autres emprunts d’Éléonore.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "intelligence",
+            "difficulty": 12,
+            "success_next": "i1_emprunts",
+            "failure_next": "i1_emprunts",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "lecture_prets",
+                "value": 1
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "lecture_prets",
+                "value": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i1_emprunts",
+      "heading": "",
+      "text": [
+        {
+          "condition": {
+            "var": "lecture_prets",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous remontez la colonne des emprunts.\n« Les aventures du chevalier sans tête ? »\n« Un excellent ouvrage », dit Aldren.\n« Elle l’a emprunté onze fois. »\n« Douze. La première fois, elle savait pas encore lire. »\n« Qui lui faisait la lecture ? »\n« Son père. »\nAldren garde un instant le doigt sur la ligne.\n« Il faisait toutes les voix. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "lecture_prets",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "Vous remontez trois mois d’emprunts avant de comprendre que les petites croix indiquent les livres abîmés.\n« Vous cherchez quelque chose ? » demande Aldren.\n« Je commence à me poser la question. »"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Demander à voir la carte de Karn.",
+          "condition": {
+            "var": "soupcon_karn",
+            "op": "eq",
+            "value": 1
+          },
+          "next": "i1_carte_karn",
+          "effects": [
+            {
+              "op": "set",
+              "var": "carte_karn_vue",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Demander à voir le traité.",
+          "next": "i1_signet"
         }
       ]
     },

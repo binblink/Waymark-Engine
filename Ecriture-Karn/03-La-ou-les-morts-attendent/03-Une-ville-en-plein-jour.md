@@ -165,4 +165,12 @@ Vous attendez sa réponse.
 
 « Quoi donc ? »
 
+*Patrouille en avance*
+
+« Rien. Ça craque depuis hier soir. »
+
+*Patrouille retardée*
+
+« Rien. On a déjà perdu assez de temps hier. »
+
 - S’éloigner du treuil. → [Le médecin](04-Le-medecin.md)

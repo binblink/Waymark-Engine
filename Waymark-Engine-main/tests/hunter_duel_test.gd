@@ -8,6 +8,20 @@ func _initialize() -> void:
 	var config := {"enemy":{"pv":30,"force":4,"agilite":4,"weapon":5,"armor":1},
 		"group":3,"flee":"road","dialogue":{"*":{"Persuader":{"dc":14,"next":"peace"},
 		"Corrompre":{"price":20,"next":"peace"},"Reddition":{"next":"peace"}}}}
+	var bell := config.duplicate(true)
+	bell.strike = "bell"
+	hero.approche_sonneur = "bras"
+	var observed := Duel.new(hero.duplicate(true),bell)
+	for heavy in [true,false]:
+		for face in [1,20]:
+			observed.reset()
+			observed.heavy = heavy
+			var base := 4 + (4 if heavy else 0)
+			assert(observed.test("Fuite").x == 4 and observed.test("Esquive").x == base+2)
+			observed.resolve("Attaque",10)
+			assert(observed.test("Esquive").x == base+2)
+			observed.resolve("Esquive",face)
+			assert(observed.test("Esquive").x == base)
 	var d := Duel.new(hero,config)
 	d.reset()
 	assert(not d.opening and d.count_alive()==3)

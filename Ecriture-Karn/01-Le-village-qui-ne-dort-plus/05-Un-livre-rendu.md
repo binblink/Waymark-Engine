@@ -166,6 +166,40 @@ Il vous montre deux dates. À gauche, l’emprunt. À droite, le retour. Éléon
 
 - Demander à voir la carte de Karn. → La carte de Karn *(soupcon_karn = 1)*
 - Demander à voir le traité. → Le signet
+- Examiner les autres emprunts d’Éléonore. → Intelligence 12 · Les autres emprunts
+
+## Les autres emprunts
+
+*Réussite*
+
+Vous remontez la colonne des emprunts.
+
+« Les aventures du chevalier sans tête ? »
+
+« Un excellent ouvrage », dit Aldren.
+
+« Elle l’a emprunté onze fois. »
+
+« Douze. La première fois, elle savait pas encore lire. »
+
+« Qui lui faisait la lecture ? »
+
+« Son père. »
+
+Aldren garde un instant le doigt sur la ligne.
+
+« Il faisait toutes les voix. »
+
+*Échec*
+
+Vous remontez trois mois d’emprunts avant de comprendre que les petites croix indiquent les livres abîmés.
+
+« Vous cherchez quelque chose ? » demande Aldren.
+
+« Je commence à me poser la question. »
+
+- Demander à voir la carte de Karn. → La carte de Karn *(soupcon_karn = 1)*
+- Demander à voir le traité. → Le signet
 
 ## La carte de Karn
 

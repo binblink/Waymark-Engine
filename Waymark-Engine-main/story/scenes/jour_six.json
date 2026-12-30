@@ -11,14 +11,145 @@
       "heading": "",
       "ink_on_paper": true,
       "illustration": "res://assets/karn/livre/sonneur.png",
-      "text": "Le Sonneur lève une main très haut. Ses doigts se referment sur le vide.\nIl tire de tout son poids.\nLe coup vous prend en pleine poitrine. Vous reconnaissez la cloche de la route du sud.\nÉléonore vous entraîne derrière un pilier. La deuxième cloche sonne.\n« Vous entendez ? » crie-t-elle.\nVous alliez lui répondre que vous n’entendez que ça.\nPuis, entre deux coups, vous distinguez une voix sous le voile.",
-      "next": "i4_seuil"
+      "text": "Le Sonneur lève une main très haut. Ses doigts se referment sur le vide.\nIl tire de tout son poids.\nLe coup vous prend en pleine poitrine. Vous reconnaissez la cloche de la route du sud.",
+      "next": "i4_pilier"
+    },
+    {
+      "id": "i4_pilier",
+      "heading": "",
+      "text": "Éléonore vous entraîne derrière un pilier. La deuxième cloche sonne.\n« Vous entendez ? » crie-t-elle.\nVous alliez lui répondre que vous n’entendez que ça.\nPuis, entre deux coups, vous distinguez une voix sous le voile.",
+      "choices": [
+        {
+          "text": "Observer ses quatre bras.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "perception",
+            "difficulty": 15,
+            "success_next": "i4_seuil",
+            "failure_next": "i4_seuil",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "approche_sonneur",
+                "value": "bras"
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "approche_sonneur",
+                "value": "confusion"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Repenser à l’ordonnance de Karn.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "intelligence",
+            "difficulty": 12,
+            "success_next": "i4_seuil",
+            "failure_next": "i4_seuil",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "approche_sonneur",
+                "value": "attente"
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "approche_sonneur",
+                "value": "fil"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Lui demander ce qu’elle a fait la première fois.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "eloquence",
+            "difficulty": 12,
+            "success_next": "i4_seuil",
+            "failure_next": "i4_seuil",
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "approche_sonneur",
+                "value": "pere"
+              }
+            ],
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "approche_sonneur",
+                "value": "silence"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Continuer à écouter.",
+          "next": "i4_seuil"
+        }
+      ]
     },
     {
       "id": "i4_seuil",
       "wounded_tip": "Avant de vous décider, vous pouvez boire une potion dans votre fiche (I).",
       "heading": "",
       "text": [
+        {
+          "condition": {
+            "var": "approche_sonneur",
+            "op": "eq",
+            "value": "bras"
+          },
+          "text": "Vous regardez ses mains.\nTrois d’entre elles se referment presque en même temps. La quatrième reste ouverte un peu plus longtemps.\nC’est toujours celle-là qu’il tend vers vous.\nVous savez maintenant laquelle surveiller."
+        },
+        {
+          "condition": {
+            "var": "approche_sonneur",
+            "op": "eq",
+            "value": "confusion"
+          },
+          "text": "Vous essayez de suivre les quatre mains à la fois.\nAu troisième coup, vous avez déjà perdu le compte."
+        },
+        {
+          "condition": {
+            "var": "approche_sonneur",
+            "op": "eq",
+            "value": "attente"
+          },
+          "text": "Trois jours.\nC’est le délai qu’ils avaient donné aux gens de Karn.\nVous repensez à la marchande de pain. Elle voulait savoir si le premier jour comptait.\nVous vous demandez depuis quand cet homme sonne."
+        },
+        {
+          "condition": {
+            "var": "approche_sonneur",
+            "op": "eq",
+            "value": "fil"
+          },
+          "text": "Trois jours. Vous repensez à la marchande, à l’ordonnance, aux noms en bas.\nLa cloche sonne. Vous perdez le fil."
+        },
+        {
+          "condition": {
+            "var": "approche_sonneur",
+            "op": "eq",
+            "value": "pere"
+          },
+          "text": "« Vous avez fait quoi, quand il vous a attrapée ? »\nÉléonore baisse les yeux vers son poignet.\n« J’ai appelé mon père. »\n« Il était à Brumeval. »\n« Je sais. »"
+        },
+        {
+          "condition": {
+            "var": "approche_sonneur",
+            "op": "eq",
+            "value": "silence"
+          },
+          "text": "« Éléonore, la première fois… »\n« Pas maintenant. »\nElle ne quitte pas l’escalier des yeux."
+        },
         "« Qu’est-ce qu’il dit ? » demandez-vous.\n« Je sais pas. J’ai essayé de m’approcher pour entendre. »\nElle se frotte le poignet.\nVous passez la tête de l’autre côté du pilier. Le Sonneur tend une main dans votre direction, la paume ouverte.",
         {
           "condition": {
@@ -47,11 +178,29 @@
         },
         {
           "condition": {
-            "not": {
-              "var": "registre",
-              "op": "eq",
-              "value": 1
-            }
+            "and": [
+              {
+                "not": {
+                  "var": "registre",
+                  "op": "eq",
+                  "value": 1
+                }
+              },
+              {
+                "not": {
+                  "var": "approche_sonneur",
+                  "op": "eq",
+                  "value": "attente"
+                }
+              },
+              {
+                "not": {
+                  "var": "approche_sonneur",
+                  "op": "eq",
+                  "value": "fil"
+                }
+              }
+            ]
           },
           "text": "Hier, dans la rue, une marchande a voulu savoir si les trois jours d’attente commençaient tout de suite."
         }
@@ -145,7 +294,18 @@
     {
       "id": "i4_secours",
       "heading": "",
-      "text": "Vous sortez la fiole et la posez sur la première marche.\n« On a entendu vos cloches. »\nUn bras s’arrête en l’air. Les trois autres continuent.\n« Ceux qui vous avaient promis les remèdes sont partis avec. »\nVous poussez la fiole vers lui.\n« Les secours sont arrivés. »\nLe dernier coup s’éteint.\nLe Sonneur s’agenouille. Il reste longtemps comme ça, les mains à plat sur la pierre, de part et d’autre du flacon.\nPuis le voile s’affaisse.\nDerrière vous, Éléonore laisse échapper un grand soupir.\n« J’ai bien cru qu’il allait la prendre. »\nVous reprenez la fiole. Le verre est chaud.",
+      "text": [
+        "Vous sortez la fiole et la posez sur la première marche.\n« On a entendu vos cloches. »\nUn bras s’arrête en l’air. Les trois autres continuent.\n« Ceux qui vous avaient promis les remèdes sont partis avec. »\nVous poussez la fiole vers lui.",
+        {
+          "condition": {
+            "var": "approche_sonneur",
+            "op": "eq",
+            "value": "bras"
+          },
+          "text": "La quatrième main descend vers la fiole.\nVous ne reculez pas."
+        },
+        "« Les secours sont arrivés. »\nLe dernier coup s’éteint.\nLe Sonneur s’agenouille. Il reste longtemps comme ça, les mains à plat sur la pierre, de part et d’autre du flacon.\nPuis le voile s’affaisse.\nDerrière vous, Éléonore laisse échapper un grand soupir.\n« J’ai bien cru qu’il allait la prendre. »\nVous reprenez la fiole. Le verre est chaud."
+      ],
       "choices": [
         {
           "text": "Monter avec Éléonore.",
@@ -244,6 +404,42 @@
       "id": "i4_voix",
       "heading": "",
       "text": "Constance se tourne vers vous.\n« Combien vous en reste-t-il ? »\n« De quoi ? »\n« De lits. »\nÉléonore sort la lettre de Perrine.\n« Je peux vous le dire. »\nElle lui lit le nombre.\n« Et pour les deux qu’on vient de rentrer ? » demande Constance.\nÉléonore regarde le chiffre, corrigé quatre fois.\n« Maman, qui te demande ça ? »\nConstance penche la tête, comme pour mieux entendre.\n« Vous voulez tous leurs noms ? »",
+      "choices": [
+        {
+          "text": "« Depuis combien de temps est-ce qu’ils attendent ? »",
+          "next": "i4_attente",
+          "condition": {
+            "var": "approche_sonneur",
+            "op": "eq",
+            "value": "attente"
+          }
+        },
+        {
+          "text": "Se retourner au bruit des pas.",
+          "next": "i4_garcon",
+          "condition": {
+            "var": "choix_garcon",
+            "op": "eq",
+            "value": "voyage"
+          }
+        },
+        {
+          "text": "Reprendre les notes d’Éléonore.",
+          "next": "i4_bilan",
+          "condition": {
+            "not": {
+              "var": "choix_garcon",
+              "op": "eq",
+              "value": "voyage"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "i4_attente",
+      "heading": "",
+      "text": "« Vous voulez dire les malades ? » demande Constance.\n« Oui. »\nElle réfléchit.\n« On est quel jour ? »\nVous regardez Éléonore.\n« Pourquoi ? » demande Éléonore.\n« Parce que demain, ça fera trois jours. »",
       "choices": [
         {
           "text": "Se retourner au bruit des pas.",

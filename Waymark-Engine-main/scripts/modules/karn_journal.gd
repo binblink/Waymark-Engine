@@ -24,7 +24,7 @@ static func people(result: Array[Dictionary], v: Dictionary, scene: String, left
 	var lines := ["Fille de Gaspard. Partie trois jours avant mon arrivée."]
 	if v.get("question_portrait",0):
 		lines.append("Une petite dent de travers, en bas à gauche.")
-	if v.get("signet_lu",0) or scene in ["i1_prets","i1_carte_karn","i1_signet"]:
+	if v.get("signet_lu",0) or scene in ["i1_prets","i1_emprunts","i1_carte_karn","i1_signet"]:
 		lines.append("Rapportait ses livres à l’église un par un.")
 	if scene == "i3_chaise" or v.get("eleonore_retrouvee",0):
 		lines.append("Vivante. De la poussière jusque dans les sourcils. Elle a voulu savoir combien son père me payait.")
@@ -166,7 +166,7 @@ static func people(result: Array[Dictionary], v: Dictionary, scene: String, left
 				"promesse":
 					lines.append("Je lui ai promis de chercher un autre moyen de faire taire les cloches.")
 				"voyage":
-					if v.get("meche_vue",0) and scene not in ["i4_meche","i4_berceuse","i4_voix","i4_garcon","i4_tirage"]:
+					if v.get("meche_vue",0) and scene not in ["i4_meche","i4_berceuse","i4_voix","i4_attente","i4_garcon","i4_tirage"]:
 						lines.append("Il est monté au clocher. Il veut que je le regarde dans les yeux avant de lui demander quoi que ce soit.")
 					else:
 						lines.append("Il ira à Karn avec Aldren. Il s’est réservé le droit de refuser.")
@@ -324,7 +324,7 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Le cimetière", "text":graves})
 	if v.get("cloche_date",0) or scene == "i1_question_cloche":
 		var bell := "La cloche de Brumeval a été descendue il y a 27 ans. D’où venaient les sonneries sur la route ?"
-		if scene in ["i1_cloche","i1_constance_aldren","i1_prets","i1_carte_karn"] or v.get("entretien_aldren",0) or signet:
+		if scene in ["i1_cloche","i1_constance_aldren","i1_prets","i1_emprunts","i1_carte_karn"] or v.get("entretien_aldren",0) or signet:
 			bell += "\n\nUne cathédrale dans les ruines de Karn, d’après Aldren."
 		if v.get("ordre_cloche",0):
 			bell += "\n\nAldren a donné l’ordre lui-même."

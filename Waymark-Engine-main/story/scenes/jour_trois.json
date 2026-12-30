@@ -193,11 +193,53 @@
             "dice": "1d20",
             "stat": "intelligence",
             "difficulty": 12,
-            "success_next": "i2_emprunt",
+            "success_next": "i2_anneaux",
             "failure_next": "i2_somme",
             "bonuses": {
               "Esprit analytique": 2
-            }
+            },
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "anniversaire_margot",
+                "value": 1
+              },
+              {
+                "op": "set",
+                "var": "initiales_moulin",
+                "value": 1
+              }
+            ]
+          },
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        {
+          "text": "Remonter les versements jusqu’à l’emprunt.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "intelligence",
+            "difficulty": 12,
+            "success_next": "i2_signatures",
+            "failure_next": "i2_somme",
+            "bonuses": {
+              "Esprit analytique": 2
+            },
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "anniversaire_margot",
+                "value": 1
+              }
+            ]
+          },
+          "condition": {
+            "var": "initiales_moulin",
+            "op": "eq",
+            "value": 1
           }
         },
         {
@@ -291,7 +333,17 @@
     {
       "id": "i2_signatures",
       "heading": "",
-      "text": "Margot, puis Henri. Vous trouvez les deux noms ensemble à quatre reprises.\n« Henri, c’est un client. Il vient tous les jeudis. »\nAu bas d’une autre page, deux signatures se touchent. Quelqu’un a tracé un H si grand que la dernière boucle du M s’y est prise.\nVous dépliez le coin de la feuille.\nCette fois, le prénom est écrit en toutes lettres.\nHugues.\nVous gardez un doigt sur la ligne et ramenez le livre vers vous.",
+      "text": [
+        "Margot, puis Henri. Vous trouvez les deux noms ensemble à quatre reprises.\n« Henri, c’est un client. Il vient tous les jeudis. »\nAu bas d’une autre page, deux signatures se touchent. Quelqu’un a tracé un H si grand que la dernière boucle du M s’y est prise.\nVous dépliez le coin de la feuille.\nCette fois, le prénom est écrit en toutes lettres.\nHugues.\nVous gardez un doigt sur la ligne et ramenez le livre vers vous.",
+        {
+          "condition": {
+            "var": "anniversaire_margot",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous remontez quelques pages et vous lui montrez trois lignes, sur trois années différentes.\n« Deux couronnes. Tous les ans, le même jour. Vous savez ce que c’était ? »\nMargot approche le livre de la fenêtre.\n« C’est mon anniversaire. »\nElle tourne une page. Puis une autre.\n« Vous croyez que quelqu’un m’achetait quelque chose ? »\nVous tendez la main pour reprendre le livre."
+        }
+      ],
       "choices": [
         {
           "text": "Lire ce qu’ils ont signé.",

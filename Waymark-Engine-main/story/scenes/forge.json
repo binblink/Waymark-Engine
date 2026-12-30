@@ -270,11 +270,47 @@
         },
         {
           "condition": {
+            "and": [
+              {
+                "var": "solution_fer",
+                "op": "eq",
+                "value": "eloquence"
+              },
+              {
+                "not": {
+                  "var": "peage",
+                  "op": "eq",
+                  "value": "libre"
+                }
+              }
+            ]
+          },
+          "text": "Le muletier empoche ses pièces.\n« Si vous prenez la route du sud, lisez bien le reçu. »\n« Quel reçu ? »\n« Celui du péage. Moi, je l’ai lu après. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "solution_fer",
+                "op": "eq",
+                "value": "eloquence"
+              },
+              {
+                "var": "peage",
+                "op": "eq",
+                "value": "libre"
+              }
+            ]
+          },
+          "text": "« C’est vous qui avez fait dégager la route ? »\n« Oui. »\nLe muletier recompte ses pièces.\n« Ça fait deux fois que vous me faites gagner de l’argent. Je vous offrirais bien à boire, mais ça gâcherait tout. »"
+        },
+        {
+          "condition": {
             "var": "solution_fer",
             "op": "eq",
             "value": "intelligence"
           },
-          "text": "Vous tracez à la craie la longueur de chaque gond, boucle comprise. En redressant les deux chutes au marteau, il reste même assez de fer pour les rondelles."
+          "text": "Vous tracez à la craie la longueur de chaque gond, boucle comprise. En redressant les deux chutes au marteau, il reste même assez de fer pour les rondelles.\nL’apprentie se penche sur votre dessin.\n« C’est ce que je lui ai dit ce matin. »\nLe maître examine la craie sous son ongle.\n« Tu m’as parlé de deux bandes. »\n« Oui. »\n« Lui, il a fait un dessin. »\nElle vous tend la craie.\n« Vous pourriez aussi lui dessiner ma paie ? »"
         },
         {
           "condition": {

@@ -19,6 +19,10 @@ const LABELS := {
 	"i3_matin_karn":"Karn · le matin du jour 6",
 	"i4_nef":"IV · La dernière sonnerie",
 	"i4_appel":"Les mains du Sonneur",
+	"i4_pilier":"Le Sonneur · les trois approches",
+	"i4_attente":"Constance · les trois jours",
+	"i1_emprunts":"Aldren · les lectures de Gaspard",
+	"i2_registre":"Margot · les versements",
 	"i4_seuil":"Le seuil · avec la fiole",
 	"seuil_sans_fiole":"Le seuil · sans la fiole",
 	"i4_duel":"Le Sonneur · duel",
@@ -199,6 +203,11 @@ func _ready() -> void:
 	if not OS.has_feature("editor"):
 		return
 	states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	for pair in [["i1_emprunts","i1_prets"],["i2_registre","i2_carte"],["i4_pilier","i4_seuil"],["i4_attente","i4_voix"]]:
+		states[pair[0]] = states[pair[1]].duplicate(true)
+		states[pair[0]].scene = pair[0]
+	states.i1_emprunts.vars.lecture_prets = 1
+	states.i4_attente.vars.approche_sonneur = "attente"
 	states.perrine_roux = states.i3_courrier.duplicate(true)
 	states.perrine_roux.vars.merge({"sacoche_perrine":1,"courrier_examine":1},true)
 	states.perrine_berthe = states.i3_courrier.duplicate(true)

@@ -12,6 +12,7 @@ var turn := 1
 var guard := false
 var heavy := false
 var opening := false
+var dodge_bonus := 0
 var destination := ""
 
 func _init(vars: Dictionary, rules: Dictionary) -> void:
@@ -22,6 +23,7 @@ func _init(vars: Dictionary, rules: Dictionary) -> void:
 func reset() -> void:
 	hero.clear()
 	hero.merge(initial.duplicate(true))
+	dodge_bonus = 2 if config.get("strike") == "bell" and hero.get("approche_sonneur") == "bras" else 0
 	foe = config.enemy.duplicate(true)
 	foe.pv_max = foe.pv
 	used.clear()
@@ -69,12 +71,15 @@ func needs_die(action: String) -> bool:
 		return action != "Corrompre" and not hero.get(talks()[action].get("proof",""),false)
 	return action not in ["Défense","Potion"]
 
+func evasion_bonus() -> int:
+	return dodge_bonus + (4 if heavy else 0)
+
 func test(action: String) -> Vector2i:
 	if action in TALK:
 		var stat := "force" if action == "Intimider" else "eloquence"
 		return Vector2i(hero[stat],talks()[action].get("dc",14) - (2 if foe.pv * 10 < foe.pv_max * 3 else 0))
 	if action in ["Fuite","Esquive"]:
-		return Vector2i(hero.agilite + (4 if heavy and action == "Esquive" else 0),10+foe.agilite)
+		return Vector2i(hero.agilite + (evasion_bonus() if action == "Esquive" else 0),10+foe.agilite)
 	if action == "Ennemi":
 		return Vector2i(foe.agilite,8+hero.agilite)
 	return Vector2i(hero.agilite - (4 if action == "Puissante" else 0),8+foe.agilite)
@@ -95,6 +100,7 @@ func damage(enemy: bool, power := false, factor := 1.0, counter := false) -> int
 # Each result lists the enemy actions still owed before the next decision.
 func resolve(action: String, face: int) -> Dictionary:
 	var check := test(action)
+	if action == "Esquive": dodge_bonus = 0
 	var ok := not needs_die(action) or face == 20 or (face != 1 and face + check.x >= check.y)
 	var result := {"message":"","replies":1}
 	match action:

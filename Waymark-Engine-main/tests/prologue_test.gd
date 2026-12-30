@@ -542,8 +542,9 @@ func _ready() -> void:
 					check(prose.contains("pierres") == bool(story.vars.get("lest_connu",0)), "Lest devant Aldren")
 				"i1_relais":
 					check(prose.contains("fourreau") == (route in [11,12]), "Souvenir de la menace")
+				"i4_pilier": choice = 3
 				"i1_prets":
-					check(story._current_choices.size() == 1 + int(story.vars.get("soupcon_karn",0)), "Carte de Karn uniquement après Gaspard")
+					check(story._current_choices.size() == 2 + int(story.vars.get("soupcon_karn",0)), "Carte de Karn uniquement après Gaspard")
 					choice = int(route == 5)
 				"i1_carte_karn":
 					check(story.vars.get("soupcon_karn",0) == 1 and journal.contains("recopiée"), "Carte montrée par Aldren")

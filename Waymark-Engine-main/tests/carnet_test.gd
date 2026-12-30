@@ -156,7 +156,7 @@ func _ready() -> void:
 	check(present.contains("continuer à gouverner") and present.contains("Quarante-six ans"),"Questions facultatives retenues")
 	check(present.contains("Il a dit non.") and present.contains("Je mentais."),"Refus et promesse au garçon")
 	old.erase("refus_garcon")
-	for phase in ["i4_voix","i4_garcon","i4_tirage","i4_regard","i4_choix"]:
+	for phase in ["i4_voix","i4_attente","i4_garcon","i4_tirage","i4_regard","i4_choix"]:
 		var before := str(Journal.entries(old,phase))
 		check(before.contains("je le regarde dans les yeux")== (phase in ["i4_regard","i4_choix"]) and not before.contains("Il a dit non."),"Parole du garçon "+phase)
 	old.erase("choix_garcon")

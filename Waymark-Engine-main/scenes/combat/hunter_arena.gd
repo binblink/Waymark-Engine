@@ -147,7 +147,7 @@ func menu(dialogue := false) -> void:
 		var key: String = actions[i]
 		if duel.config.has("first_tip") and not duel.available(key): continue
 		var title := key if key != "Potion" else "Potion  ·  %d" % duel.hero.potions
-		if duel.heavy and key == "Esquive": title = "Esquive  +4"
+		if key == "Esquive" and duel.evasion_bonus(): title = "Esquive  +%d" % duel.evasion_bonus()
 		var gold: bool = key in ["Défense","Esquive"] if warning else key=="Attaque"
 		option(title,454+196*(i%2),(272 if tip.visible else 222)+74*floori(i/2.0),choose.bind(key),duel.available(key),false,gold)
 	if not duel.talks().is_empty():

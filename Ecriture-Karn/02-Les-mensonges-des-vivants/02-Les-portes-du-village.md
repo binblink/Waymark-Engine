@@ -135,7 +135,7 @@ Vous posez le livre sur le comptoir.
 
 Vous avez noté les lettres gravées dans les alliances. M et H sur la grande. H et M sur la petite.
 
-- Remonter les versements jusqu’à l’emprunt. → intelligence 12 · réussite, L’emprunt · échec, Trois lignes de trop
+- Remonter les versements jusqu’à l’emprunt. → intelligence 12 · réussite, Le cordon ou Deux signatures si les initiales sont connues, puis l’anniversaire · échec, Trois lignes de trop
 - *initiales_moulin = 0* Examiner les deux alliances. → Le cordon
 - *initiales_moulin = 1* Chercher les initiales dans les signatures. → Deux signatures
 
@@ -205,6 +205,22 @@ Cette fois, le prénom est écrit en toutes lettres.
 Hugues.
 
 Vous gardez un doigt sur la ligne et ramenez le livre vers vous.
+
+*Si le calcul des versements a réussi*
+
+Vous remontez quelques pages et vous lui montrez trois lignes, sur trois années différentes.
+
+« Deux couronnes. Tous les ans, le même jour. Vous savez ce que c’était ? »
+
+Margot approche le livre de la fenêtre.
+
+« C’est mon anniversaire. »
+
+Elle tourne une page. Puis une autre.
+
+« Vous croyez que quelqu’un m’achetait quelque chose ? »
+
+Vous tendez la main pour reprendre le livre.
 
 - Lire ce qu’ils ont signé. → L’emprunt
 

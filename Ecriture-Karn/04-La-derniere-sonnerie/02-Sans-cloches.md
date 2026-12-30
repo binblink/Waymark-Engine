@@ -139,6 +139,26 @@ Constance penche la tête, comme pour mieux entendre.
 
 « Vous voulez tous leurs noms ? »
 
+- « Depuis combien de temps est-ce qu’ils attendent ? » → Trois jours · *Intelligence réussie derrière le pilier*
+- Se retourner au bruit des pas. → Dix-neuf ans · *choix_garcon = voyage*
+- Reprendre les notes d’Éléonore. → [Le frottis](03-Ce-qui-manque.md#le-frottis) · *choix_garcon ≠ voyage*
+
+## Trois jours
+
+« Vous voulez dire les malades ? » demande Constance.
+
+« Oui. »
+
+Elle réfléchit.
+
+« On est quel jour ? »
+
+Vous regardez Éléonore.
+
+« Pourquoi ? » demande Éléonore.
+
+« Parce que demain, ça fera trois jours. »
+
 - Se retourner au bruit des pas. → Dix-neuf ans · *choix_garcon = voyage*
 - Reprendre les notes d’Éléonore. → [Le frottis](03-Ce-qui-manque.md#le-frottis) · *choix_garcon ≠ voyage*
 

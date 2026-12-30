@@ -41,7 +41,7 @@ func play(path: String) -> void:
 				var choice: Dictionary = story._current_choices[i]
 				if step.get_slice_count("/") == 3 and i != int(step.get_slice("/",2)):
 					continue
-				if choice.get("next","") == target or target in [choice.get("roll",{}).get("success_next",""),choice.get("roll",{}).get("failure_next","")]:
+				if choice.get("next","") == target or (face > 0 and target in [choice.get("roll",{}).get("success_next",""),choice.get("roll",{}).get("failure_next","")]):
 					index = i
 					break
 			if index < 0:
@@ -399,10 +399,10 @@ func day_three() -> void:
 	var mill := [
 		"moulin registre anneaux signatures emprunt hugues clou carte",
 		"moulin registre somme/1 anneaux signatures emprunt liasse carte",
-		"moulin registre emprunt/20 silence carte",
+		"moulin registre anneaux/20 signatures emprunt silence carte",
 		"moulin registre somme/1 signatures emprunt hugues clou carte",
 		"moulin registre signatures emprunt liasse carte",
-		"moulin registre emprunt/20 silence carte"
+		"moulin registre signatures/20 emprunt silence carte"
 	]
 	var water := [
 		"lavoir grille_lavoir roue frein/20 berge carte",
@@ -703,6 +703,7 @@ func manor() -> void:
 		check(not story.vars.get("boite_musique",0),"Boîte facultative")
 		await play("lanternes accusation manchettes hommes" if via in ["confiance","preuve","sans"] else "lanternes ordre_ecrit hommes")
 		await play("mefiance/1 dessous_table retour_veyr")
+		check(not story.vars.get("avance_mortemer",0) and story.vars.patrouille=="payee","Patrouille payée")
 		check(story.vars.couronnes==money-8,"Paiement unique")
 		story.vars.promesse_ysilde = 0
 		await play("mur_soir dette bilan_veyr")
@@ -773,6 +774,10 @@ func manor() -> void:
 		var hp: int = story.vars.pv
 		await play("retour_veyr mur_soir")
 		check(hp>0 and story.vars.pv==hp and not story.vars.get("registre",0),"Pas de deuxième soin")
+		check(bool(story.vars.get("avance_mortemer",0)) == (action!="victoire"),"Avance de la patrouille après "+action)
+		story._play_scene("i3_cour")
+		var reply: String = layout._current_page.get_bound_arguments()[0]
+		check(reply.contains("perdu assez de temps")== (action=="victoire") and reply.contains("depuis hier soir")== (action!="victoire"),"Voix derrière les portes")
 
 func resolve_manor(action: String, count: int) -> void:
 	var arena = game._combat_panel.hunter
@@ -1076,7 +1081,8 @@ func sonneur() -> void:
 			"registre":int(i%3!=0),"fiole_ysilde":int(remedy),"fiole_refusee":int(exchange),"solde_abandonne":int(exchange),
 			"voie_registre":"negociation" if exchange else ("vol" if remedy else ""),"boite_musique":int(i%4!=0),
 			"entretien_veyr":int(heard),"sacoche_perrine":int(i%2==1),"souvenir_perrine":int(i%2==0)},true)
-		await play("i4_nef i4_appel i4_seuil")
+		var attempt: String = ["0/3","20/0","1/0","20/1","1/1","20/0","20/2","1/2","20/0","20/1","0/3","20/1"][i]
+		await play("i4_nef i4_appel i4_pilier i4_seuil/"+attempt)
 		check(story._current_choices.size()==2+int(remedy),"Fiole requise pour répondre")
 		var warning: Dictionary = story._current_choices[int(remedy)]
 		check(warning.text.contains("☠") and warning.hint.contains("mort"),"Risque annoncé")
@@ -1087,6 +1093,7 @@ func sonneur() -> void:
 				if story.get_current_scene_id()!="i4_duel": return
 				var arena = game._combat_panel.hunter
 				check(not arena.duel.available("Fuite") and arena.duel.talks().is_empty(),"Pas de fuite ni de négociation")
+				check(arena.duel.dodge_bonus==(2 if attempt=="20/0" else 0),"Bonus de lecture des bras")
 				arena.duel.foe.pv = 0
 				arena.end_duel()
 				check(page_text().contains("tremblent encore"),"Note du Sonneur")
@@ -1094,11 +1101,14 @@ func sonneur() -> void:
 				check(story.get_current_scene_id()=="i4_supplication","Dernière supplication")
 			else:
 				await play("secours")
+				check(page_text().contains("Vous ne reculez pas.")==(attempt=="20/0"),"Observation avant l’apaisement")
 			await play("poutres constance meche")
 			check(story.vars.issue_sonneur==("vaincu" if battle else "apaise") and bool(story.vars.fiole_ysilde)==remedy,"Fiole intacte")
 			check(page_text().contains("J’avais un an")!=heard,"Ce qu’on sait de la mèche")
 			check(story._current_choices.size()==1+int(i%4!=0),"Pas de berceuse sans boîte")
 			await play("berceuse voix" if opening else "voix")
+			if attempt=="20/1":
+				await play("attente")
 			check(story.vars.meche_vue==1 and bool(story.vars.get("souvenir_constance",0))==opening,"La mèche et le souvenir sont distincts")
 			if visit:
 				await play("garcon")

@@ -500,9 +500,45 @@ L’apprentie pousse les reçus de votre côté de l’enclume.
 
 Le muletier accepte le prix que vous proposez pour ses vieux clous. Le forgeron le paie devant vous. L’apprentie en fait deux paquets à souder au feu pour les gonds.
 
+*Clous, péage encore actif ou pas encore visité*
+
+Le muletier empoche ses pièces.
+
+« Si vous prenez la route du sud, lisez bien le reçu. »
+
+« Quel reçu ? »
+
+« Celui du péage. Moi, je l’ai lu après. »
+
+*Clous, route libérée par le chasseur*
+
+« C’est vous qui avez fait dégager la route ? »
+
+« Oui. »
+
+Le muletier recompte ses pièces.
+
+« Ça fait deux fois que vous me faites gagner de l’argent. Je vous offrirais bien à boire, mais ça gâcherait tout. »
+
 *solution_fer = intelligence*
 
 Vous tracez à la craie la longueur de chaque gond, boucle comprise. En redressant les deux chutes au marteau, il reste même assez de fer pour les rondelles.
+
+L’apprentie se penche sur votre dessin.
+
+« C’est ce que je lui ai dit ce matin. »
+
+Le maître examine la craie sous son ongle.
+
+« Tu m’as parlé de deux bandes. »
+
+« Oui. »
+
+« Lui, il a fait un dessin. »
+
+Elle vous tend la craie.
+
+« Vous pourriez aussi lui dessiner ma paie ? »
 
 *solution_fer = gabarit*
 

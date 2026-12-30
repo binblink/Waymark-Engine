@@ -154,6 +154,20 @@
                 "var": "galop_sanglier",
                 "value": 1
               }
+            ],
+            "critical_success_effects": [
+              {
+                "op": "set",
+                "var": "critique_sanglier",
+                "value": 20
+              }
+            ],
+            "critical_failure_effects": [
+              {
+                "op": "set",
+                "var": "critique_sanglier",
+                "value": 1
+              }
             ]
           }
         }
@@ -162,7 +176,26 @@
     {
       "id": "p_chute",
       "heading": "",
-      "text": "Votre cheval dérape dans l’ornière. Vous, vous continuez sans lui. Quand vous vous relevez, le sanglier vous attend.",
+      "text": [
+        {
+          "condition": {
+            "var": "critique_sanglier",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Votre cheval fait un pas de côté.\nVous aviez prévu qu’il en ferait deux.\nVous atterrissez dans la boue, sur le dos.\nLe sanglier s’approche et vous renifle.\nVous attendez qu’il ait fini.\nPuis vous vous relevez très doucement."
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "critique_sanglier",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "Votre cheval dérape dans l’ornière. Vous, vous continuez sans lui. Quand vous vous relevez, le sanglier vous attend."
+        }
+      ],
       "illustration": "res://assets/karn/sanglier.png",
       "ink_on_paper": true,
       "choices": [
@@ -219,9 +252,28 @@
       "text": [
         {
           "condition": {
-            "var": "galop_sanglier",
+            "var": "critique_sanglier",
             "op": "eq",
-            "value": 1
+            "value": 20
+          },
+          "text": "Le sanglier charge. Votre cheval fait un écart, juste assez pour le laisser passer. Vous n’avez même pas touché aux rênes.\n« La prochaine fois, je te laisse décider tout de suite. »\nDerrière vous, il continue tout droit dans les ronces d’en face."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "galop_sanglier",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "not": {
+                  "var": "critique_sanglier",
+                  "op": "eq",
+                  "value": 20
+                }
+              }
+            ]
           },
           "text": "Le sanglier charge. Vous êtes déjà passé.\nDerrière vous, il continue tout droit dans les ronces d’en face."
         },
