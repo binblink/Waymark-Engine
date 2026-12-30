@@ -277,15 +277,23 @@
                 "value": "eloquence"
               },
               {
-                "not": {
-                  "var": "peage",
-                  "op": "eq",
-                  "value": "libre"
-                }
+                "var": "peage",
+                "op": "eq",
+                "value": 0
               }
             ]
           },
           "text": "Le muletier empoche ses pièces.\n« Si vous prenez la route du sud, lisez bien le reçu. »\n« Quel reçu ? »\n« Celui du péage. Moi, je l’ai lu après. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {"var": "solution_fer", "op": "eq", "value": "eloquence"},
+              {"var": "peage", "op": "neq", "value": 0},
+              {"var": "peage", "op": "neq", "value": "libre"}
+            ]
+          },
+          "text": "Le muletier empoche ses pièces.\n« Si vous prenez la route du sud, lisez bien le reçu. »\n« J’en viens. »\n« Huit couronnes ? »\n« Puis huit autres. »"
         },
         {
           "condition": {

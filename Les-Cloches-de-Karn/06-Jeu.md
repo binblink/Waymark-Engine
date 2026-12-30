@@ -315,7 +315,7 @@ Le joueur lance son D20. La fuite réussit si **1d20 + Agilité du chasseur ≥ 
 
 ### Talents hors combat
 
-Le bonus de talent vaut +2 sur les épreuves prévues. Instinct aide à observer le fossé, à suivre Aldren, à repérer la descente des loups et à retirer le registre discrètement. Marchandage sert à la forge et devant le marchand d’huile. Esprit analytique aide à découper le fer, à retracer les versements au moulin et à exploiter la contradiction de l’ordre de détention. Les deux approches de la piste des loups donnent le même bonus. Le nécessaire d’investigation et les vêtements conservent leurs effets propres.
+Le bonus de talent vaut +2 sur les épreuves prévues. Instinct aide à observer le fossé, à suivre Aldren, à repérer la descente des loups, à retirer le registre discrètement et à observer les quatre bras du Sonneur. Marchandage sert à la forge et devant le marchand d’huile. Esprit analytique aide à découper le fer, à retracer les versements au moulin et à exploiter la contradiction de l’ordre de détention. Les deux approches de la piste des loups donnent le même bonus. Le nécessaire d’investigation et les vêtements conservent leurs effets propres.
 
 #### Ce que les jets permettent de découvrir
 
@@ -325,7 +325,7 @@ Chez Aldren, examiner les autres emprunts (Intelligence 12) révèle un souvenir
 
 Derrière le pilier, le joueur peut écouter sans lancer le dé ou faire une seule tentative. Un échec laisse toutes les issues ouvertes. Le retour au seuil ne permet pas de relancer.
 
-- Perception 15. Repérer la quatrième main donne +2 à la première esquive du duel, réussie ou ratée. Ce bonus se cumule avec le +4 contre une attaque puissante. En cas d’apaisement, le chasseur reconnaît la main et ne recule pas. La fiole reste nécessaire.
+- Perception 15, Instinct +2 (65–80 % pour le Chasseur selon sa progression). Repérer la quatrième main donne +2 à la première esquive du duel, réussie ou ratée. Ce bonus se cumule avec le +4 contre une attaque puissante. En cas d’apaisement, le chasseur reconnaît la main et ne recule pas. La fiole reste nécessaire.
 - Intelligence 12. Repenser aux trois jours de l’ordonnance permet de demander à Constance depuis combien de temps les malades attendent. Après cette tentative, même ratée, le chasseur ne revient pas une seconde fois sur la marchande au seuil.
 - Éloquence 12. Éléonore confie avoir appelé son père quand le Sonneur l’a attrapée.
 

@@ -500,7 +500,7 @@ L’apprentie pousse les reçus de votre côté de l’enclume.
 
 Le muletier accepte le prix que vous proposez pour ses vieux clous. Le forgeron le paie devant vous. L’apprentie en fait deux paquets à souder au feu pour les gonds.
 
-*Clous, péage encore actif ou pas encore visité*
+*Clous, péage pas encore visité*
 
 Le muletier empoche ses pièces.
 
@@ -509,6 +509,18 @@ Le muletier empoche ses pièces.
 « Quel reçu ? »
 
 « Celui du péage. Moi, je l’ai lu après. »
+
+*Clous, péage déjà visité et route encore barrée*
+
+Le muletier empoche ses pièces.
+
+« Si vous prenez la route du sud, lisez bien le reçu. »
+
+« J’en viens. »
+
+« Huit couronnes ? »
+
+« Puis huit autres. »
 
 *Clous, route libérée par le chasseur*
 

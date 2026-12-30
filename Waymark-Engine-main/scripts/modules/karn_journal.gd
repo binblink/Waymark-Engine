@@ -333,7 +333,7 @@ static func entries(v: Dictionary, scene: String) -> Array[Dictionary]:
 		result.append({"title":"Le clocher vide", "text":bell})
 	if signet:
 		result.append({"title":"Le signet d’Éléonore", "text":"Traité sur les morts, rendu à l’église avant son départ. Sur le signet, de sa main :\n\n« Père a dépensé une fortune pour retrouver un homme capable de parler aux morts. Il aurait peut-être dû commencer par écouter les vivants. »"})
-	if v.has("peage"):
+	if v.get("peage") is String:
 		var report := {"libre":"La route est libre. On a rapporté la charrette à son propriétaire.","patures":"Les familles ont pris le chemin des pâtures. Les hommes du péage sont toujours là.","couple":"Huit couronnes pour faire passer le couple. La file n’a pas bougé.","defaite":"J’ai repris connaissance dans le fossé. La femme aux chaises m’a rendu ce carnet.","bloque":"Le couple est rentré au Sanglier. La route est toujours barrée."}
 		if v.get("caisse_peage") == "gardee":
 			report.libre += " J’ai gardé les vingt-quatre couronnes."

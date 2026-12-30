@@ -25,6 +25,9 @@
             "dice": "1d20",
             "stat": "perception",
             "difficulty": 15,
+            "bonuses": {
+              "Instinct": 2
+            },
             "success_next": "i4_seuil",
             "failure_next": "i4_seuil",
             "success_effects": [

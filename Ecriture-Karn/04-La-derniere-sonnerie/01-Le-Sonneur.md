@@ -54,7 +54,7 @@ Puis, entre deux coups, vous distinguez une voix sous le voile.
 
 *Une seule approche, ou poursuivre directement.*
 
-- Observer ses quatre bras. → Perception 15
+- Observer ses quatre bras. → Perception 15 (Instinct +2)
 - Repenser à l’ordonnance de Karn. → Intelligence 12
 - Lui demander ce qu’elle a fait la première fois. → Éloquence 12
 - Continuer à écouter. → Le seuil

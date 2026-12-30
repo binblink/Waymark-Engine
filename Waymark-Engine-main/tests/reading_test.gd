@@ -60,7 +60,7 @@ func add_variants(states: Dictionary) -> void:
 	variants.append(["p_chute","p_chute",{"critique_sanglier":1}])
 	variants.append(["i2_signatures","i2_carte",{"anniversaire_margot":1}])
 	for method in ["intelligence","eloquence","gabarit"]:
-		for road in ["libre","bloque"]:
+		for road in ["libre","bloque",0]:
 			variants.append(["i1_forge_issue","i1_carte",{"fer":"deux","peage":road,"solution_fer":method}])
 	variants.append(["i4_pilier","i4_seuil",{}])
 	variants.append(["i4_secours","i4_secours",{"approche_sonneur":"bras"}])
@@ -92,10 +92,13 @@ func play_checkpoints(states: Dictionary) -> void:
 			check(story._current_choices.size()==1+suspicion+int(face==0),"Choix après lecture")
 			story.select_choice(suspicion)
 			check(story.get_current_scene_id()=="i1_signet","Traité accessible")
-	for road in ["libre","patures","couple","bloque","defaite",""]:
-		start(states.i1_carte,"i1_chutes",{"peage":road} if road else {})
+	for road in ["libre","patures","couple","bloque","defaite",0,null]:
+		start(states.i1_carte,"i1_chutes",{"peage":road} if road != null else {})
 		await choose(0,20)
-		check(prose().contains("deux fois")== (road=="libre") and prose().contains("reçu")== (road!="libre"),"Clous "+road)
+		var reply := prose()
+		check(reply.contains("Quel reçu") == (road in [0,null]), "Clous avant le péage "+str(road))
+		check(reply.contains("deux fois") == (road in ["libre"]), "Clous après libération "+str(road))
+		check(reply.contains("Puis huit autres") == (road not in [0,null,"libre"]), "Clous après passage "+str(road))
 	start(states.i1_carte,"i1_chutes",{})
 	await choose(1,20)
 	check(prose().contains("dessiner ma paie") and story.vars.fer=="deux","Découpe")
@@ -114,6 +117,12 @@ func play_checkpoints(states: Dictionary) -> void:
 				check(story.get_current_scene_id()=="i2_emprunt" and story._current_choices.size()==3,"Trois issues")
 				story.select_choice(decision)
 				check(story.vars.sort_alliances==["acte","lettres","silence"][decision],"Décision de Margot")
+	for talent in ["Instinct","Esprit analytique"]:
+		for face in [7,8,9,10]:
+			start(states.i4_seuil,"i4_pilier",{"perception":5,"talent":talent})
+			await choose(0,face)
+			var threshold := 8 if talent == "Instinct" else 10
+			check(story.vars.approche_sonneur == ("bras" if face >= threshold else "confusion"), "Bras du Sonneur "+talent+" "+str(face))
 	for choice in 4:
 		for face in ([0] if choice==3 else [1,20]):
 			for kit in [[0,0],[1,0],[1,1]]:
