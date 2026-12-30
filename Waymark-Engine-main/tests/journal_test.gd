@@ -21,21 +21,23 @@ func _ready() -> void:
 	skip_intro(panel)
 	var arena = panel.hunter
 	arena.choose("Attaque")
-	arena.die.hide()
+	assert(arena.die.visible)
 	arena.apply(1)
+	assert(not arena.die.visible and not panel.intro.visible)
 	await get_tree().create_timer(0.86).timeout
 	if "--capture" in OS.get_cmdline_user_args():
 		var frame = get_viewport().get_texture().get_image()
 		frame.resize(960,540,Image.INTERPOLATE_LANCZOS)
 		frame.save_png("res://.godot/strike_preview.png")
-	await get_tree().create_timer(0.19).timeout
+	# Wait for both swings and the delay before the counter lands.
+	await get_tree().create_timer(0.78).timeout
 	assert(arena.headline.text == "Riposte adverse" and arena.info.text.contains("1 naturel"))
 	assert(arena.lost_hp > 0)
 	assert(panel._player._hp == story.vars.pv)
 	panel._delay.kill()
 	arena.action = "Fuite"
 	arena.apply(20)
-	await get_tree().create_timer(1.1).timeout
+	await get_tree().create_timer(1.35).timeout
 	var spread = book._layout._spread
 	assert(book.visible and not panel.visible)
 	assert(spread._stains.severity > 0 and spread._body.get_parsed_text().contains("couru"))
@@ -64,10 +66,11 @@ func _ready() -> void:
 	assert(arena.lost_hp == 0)
 	arena.duel.hero.force = 45
 	arena.choose("Esquive")
-	arena.die.hide()
+	assert(arena.die.visible)
 	arena.apply(20)
-	await get_tree().create_timer(1.05).timeout
-	assert(arena.headline.text == "Votre riposte")
+	assert(not arena.die.visible and not panel.intro.visible)
+	await get_tree().create_timer(2.1).timeout
+	assert(arena.finishing_move == "riposte" and arena.duel.foe.pv == 0)
 	assert(panel._enemy._scratch.critical)
 	if "--capture" in OS.get_cmdline_user_args():
 		var critical = get_viewport().get_texture().get_image()
@@ -83,11 +86,34 @@ func _ready() -> void:
 	skip_intro(panel)
 	arena = panel.hunter
 	arena.choose("Corrompre")
-	await get_tree().create_timer(1.1).timeout
+	await get_tree().create_timer(1.35).timeout
 	assert(book.visible and not panel.visible and spread._stains.severity == 0.0)
 	assert(spread._body.get_parsed_text().contains("acheté"))
 	assert(story.vars.couronnes == 30)
 	story.select_choice(0)
 	assert(game._end_screen.visible)
+	game._end_screen.hide()
+	story.vars.merge(build.character("Aloïs"),true)
+	story._play_scene("p_duel")
+	skip_intro(panel)
+	arena = panel.hunter
+	arena.effects.skip()
+	assert(arena.tip.visible and arena.duel.heavy)
+	arena.choose("Défense")
+	panel._delay.kill()
+	arena.action = "Ennemi"
+	arena.replies = 0
+	arena.apply(15)
+	if DisplayServer.get_name()=="headless":
+		assert(panel._player._hp==31 and panel._enemy._hp==22)
+	await get_tree().create_timer(2.8).timeout
+	assert(arena.duel.turn == 2 and not arena.tip.visible)
+	assert(panel._player._hp == 31 and panel._enemy._hp == 17)
+	assert(arena.last.contains("Riposte"))
+	arena.action = "Ennemi"
+	arena.replies = 1
+	arena.duel.heavy = true
+	arena.advance()
+	assert(not arena.duel.heavy and arena.replies == 0)
 	print("Journal OK")
 	get_tree().quit()

@@ -10,20 +10,19 @@ Un chasseur de primes au nom personnalisable. Des combats, du marchandage avec j
 
 ## Création du personnage
 
-Le joueur nomme le chasseur puis feuillette les spécialisations dans le grimoire. Chaque page associe une illustration à un court souvenir de sa vie de soldat ou de chasseur de primes. Elle indique les caractéristiques et l’équipement de départ du profil.
-
-Les cinq spécialisations sont prêtes à jouer. Une phrase décrit la manière de jouer chacune. Le joueur choisit son nom, son profil puis signe le contrat.
+Pour la première partie, une double page sans flèches présente **Le Chasseur**. Le joueur le nomme et signe le contrat. Il commence avec 35 PV, 50 couronnes, 3 points de destin, une épée de valeur 4 et une armure légère de valeur 1. Il n’a ni potion ni accessoire. Son talent Instinct ajoute 2 aux jets de discrétion et de détection prévus dans les scènes, sans bonus de combat.
 
 Après une fin complète de l’aventure, y compris « Le mercenaire », le profil libre devient disponible pour les parties suivantes. Le déblocage est enregistré localement, séparément des sauvegardes. « Cinquante couronnes », les morts au combat et les aperçus ne le débloquent jamais. Les fins complètes portent `complete_adventure: true` dans leur objet `end`, avec un type distinct de `death` et de `chapter`. « Le mercenaire » ramène à sa propre confirmation. Les [quatre fins du clocher](../Waymark-Engine-main/story/scenes/fins.json) ramènent au dernier passage par `i4_choix`. La reprise restaure le contrat avant paiement, les objets et les décisions déjà prises à ce moment, y compris un refus du garçon. Le profil libre reste acquis.
 
-Les profils racontent différentes facettes du même protagoniste. La puissance des talents et des équipements reste à équilibrer.
+Après déblocage, les flèches alternent entre le Chasseur et le profil libre. Les anciennes sauvegardes conservent leurs scores, leur portrait, leur talent et leur équipement.
 
 ### Spécialisations et talents passifs
 
-Chaque spécialisation donne un seul talent passif. Sur la page du profil, le joueur peut lire son effet avant de choisir.
+La première ligne décrit le profil actuel. Les cinq spécialisations suivantes restent documentées pour les anciennes parties.
 
 | Profil | Points forts | Équipement initial | Talent passif | Effet |
 |---|---|---|---|---|
+| Le Chasseur | Force, agilité, perception | Épée, armure légère | Instinct | Discrétion et détection +2 sur les jets concernés. |
 | Le Vétéran | Force, perception | Épée longue, cotte de mailles | Endurci | Réduit les dégâts reçus. |
 | Le Bretteur | Agilité, force | Rapière, armure légère | Riposte | Accorde une contre-attaque gratuite après chaque esquive réussie. |
 | Le Traqueur | Perception, agilité | Épée courte, nécessaire de crochetage | Instinct | Améliore les jets de discrétion et de détection. |
@@ -36,6 +35,7 @@ Avec le profil personnalisé, le joueur choisit librement **un seul talent parmi
 
 | Profil | Force | Agilité | Intelligence | Éloquence | Perception |
 |---|---:|---:|---:|---:|---:|
+| Chasseur | 5 | 5 | 3 | 4 | 5 |
 | Vétéran | 7 | 4 | 3 | 3 | 5 |
 | Bretteur | 5 | 7 | 3 | 4 | 3 |
 | Traqueur | 4 | 5 | 3 | 3 | 7 |
@@ -67,7 +67,7 @@ Les 6 points supplémentaires sont disponibles dès le début du chapitre IV. Au
 | Agilité | Esquive, discrétion, vol, crochetage |
 | Intelligence | Déduction, connaissances, compréhension |
 | Éloquence | Négociation, persuasion, mensonge, répartie |
-| Perception | Pièges, secrets, détection des mensonges, lecture des intentions en combat |
+| Perception | Pièges, secrets, détection des mensonges, repérage des embuscades |
 
 Suivre aussi les points de vie, les couronnes, l’équipement, les relations et les informations acquises.
 
@@ -154,7 +154,7 @@ Pour un seuil de 15, sans bonus ni malus, chaque point de caractéristique ajout
 
 ### Achat d’une épée à la forge
 
-Les deux nuits sont déjà réglées. L’apprentie obtient huit couronnes de réduction si les deux commandes sont sauvées (`fer = deux`). Le Vétéran possède déjà l’épée longue. Pour les autres, comparer les dégâts de base avant armure, Force comprise, avec les deux armes.
+Les deux nuits sont déjà réglées. L’apprentie obtient huit couronnes de réduction si les deux commandes sont sauvées (`fer = deux`). Le Chasseur gagne 1 dégât en achetant l’épée longue. Pour les autres, comparer les dégâts de base avant armure, Force comprise, avec les deux armes.
 
 | Jet d’Éloquence 12 | Prix ordinaire | Avec remise |
 |---|---:|---:|
@@ -191,7 +191,7 @@ En combat, le dé apparaît au centre de l’arène. À l’arrêt du dé, les b
 | Action | Effet |
 |---|---|
 | Attaque normale | Inflige les dégâts standards avec une bonne précision. |
-| Attaque puissante | Inflige davantage de dégâts avec une précision réduite. |
+| Attaque puissante du chasseur | Précision −4, dégâts × 1,5. |
 | Défense | Réduit de 70 % les dégâts de la prochaine attaque adverse, sans jet de défense. |
 | Esquive | Tente d’éviter entièrement une attaque. |
 | Objet | Utilise une potion ou un autre consommable. Boire une potion prend un tour. |
@@ -199,12 +199,13 @@ En combat, le dé apparaît au centre de l’arène. À l’arrêt du dé, les b
 
 ### Résolution des attaques
 
-Les mêmes règles s’appliquent au chasseur et à ses adversaires. La **défense passive** vaut **8 + Agilité de la cible**. Une attaque touche si sa précision atteint ou dépasse cette défense, sauf résultat critique.
+La **défense passive** vaut **8 + Agilité de la cible**. Une attaque touche si sa précision atteint ou dépasse cette défense, sauf résultat critique.
 
 | Action | Précision | Dégâts avant armure |
 |---|---|---|
 | Attaque normale | 1d20 + Agilité | Dégâts de l’arme + Force |
-| Attaque puissante | 1d20 + Agilité − 4 | (Dégâts de l’arme + Force) × 1,5 |
+| Attaque puissante du chasseur | 1d20 + Agilité − 4 | (Dégâts de l’arme + Force) × 1,5 |
+| Attaque puissante adverse | 1d20 + Agilité | (Dégâts de l’arme + Force) × 2 |
 
 - **20 naturel** — L’attaque touche automatiquement et ses dégâts sont doublés avant déduction de l’armure.
 - **1 naturel** — L’attaque échoue et la cible contre-attaque.
@@ -212,36 +213,36 @@ Les mêmes règles s’appliquent au chasseur et à ses adversaires. La **défen
 
 Sur une touche, soustraire l’armure de la cible après les multiplicateurs. Une attaque réussie inflige au minimum 1 dégât.
 
-À Agilité égale, sans autre modificateur, une attaque normale touche sur 8 ou plus (65 %) et une attaque puissante sur 12 ou plus (45 %). Ces probabilités incluent le 20 naturel.
+À Agilité égale, sans autre modificateur, une attaque normale ou puissante adverse touche sur 8 ou plus (65 %) et une attaque puissante du chasseur sur 12 ou plus (45 %). Ces probabilités incluent le 20 naturel.
 
 ### Défense et esquive
 
-**Défense.** Le personnage réduit de 70 % les dégâts qu’il reçoit lors de la prochaine attaque adverse. Cette réduction est garantie, sans jet de défense. L’armure reste applicable.
+**Défense.** Le personnage réduit de 70 % les dégâts qu’il reçoit lors de la prochaine attaque adverse. Cette réduction est garantie, sans jet de défense. L’armure reste applicable. Face à une attaque puissante, si le chasseur est encore debout, il riposte à demi-dégâts, même si l’ennemi manque son coup. Sur un 1 naturel, une seule riposte.
 
-**Esquive.** Le joueur lance son D20. Le seuil est atteint si **1d20 + Agilité du joueur ≥ 10 + Agilité adverse**.
+**Esquive.** Le joueur lance son D20. Le seuil est atteint si **1d20 + Agilité du joueur ≥ 10 + Agilité adverse**. Contre un coup puissant, ajouter 4 au jet. Toute réussite déclenche alors une seule riposte à dégâts normaux, même sans talent.
 
-| Résultat du jet d’esquive | Conséquence |
+| Résultat du jet d’esquive contre un coup normal | Conséquence |
 |---|---|
 | 20 naturel | Aucun dégât et une contre-attaque gratuite. |
 | Réussite ordinaire | Aucun dégât. |
 | Échec ordinaire | Dégâts normaux. |
 | 1 naturel | Dégâts reçus augmentés de 50 %. |
 
-À Agilité égale, le joueur réussit sur 10 à 20, soit 55 % des jets, dont 5 % de réussites critiques.
+À Agilité égale, le joueur réussit sur 10 à 20, soit 55 % des jets, dont 5 % de réussites critiques. Contre une attaque puissante, il réussit dès 6, soit 75 %.
 
 **Riposte.** Le porteur de ce talent contre-attaque gratuitement après chaque esquive réussie. Sur un 20 naturel, le talent et le critique donnent ensemble une seule contre-attaque. Une contre-attaque ne peut jamais en déclencher une autre.
 
 ### Contre-attaques
 
-Dans les deux camps, une contre-attaque se déclenche immédiatement après un 1 naturel de l’attaquant, un 20 naturel en esquive ou une esquive réussie avec Riposte. Elle ne coûte aucune action et touche sans jet de précision. Elle ne peut ni produire de coup critique ni déclencher une autre contre-attaque.
+Dans les deux camps, une contre-attaque se déclenche immédiatement après un 1 naturel de l’attaquant, un 20 naturel en esquive ou une esquive réussie avec Riposte ou face à une attaque puissante. La garde contre une attaque puissante permet aussi de riposter si le chasseur survit. La riposte ne coûte aucune action et touche sans jet de précision. Elle ne peut ni produire de coup critique ni déclencher une autre contre-attaque.
 
-Elle inflige 50 % des dégâts d’une attaque normale du personnage qui riposte, arrondis à l’entier supérieur. Pour une attaque normale à 9 dégâts, la contre-attaque en inflige 5.
+Sauf contre un coup puissant esquivé, elle inflige 50 % des dégâts d’une attaque normale du personnage qui riposte, arrondis à l’entier supérieur. Pour une attaque normale à 9 dégâts, la contre-attaque en inflige 5.
 
 Enchaîner le mouvement de riposte avec l’esquive ou l’attaque manquée, sans interrompre l’animation pour afficher un dé.
 
 **Réglages provisoires de la démo D20** — L’épée longue vaut 5 dégâts, la rapière et l’épée 4, l’épée courte 3. La cotte de mailles absorbe 2 dégâts, l’armure légère 1 et Endurci 1 de plus. On applique les multiplicateurs offensifs, puis l’armure et enfin la garde. Arrondir les dégâts à l’entier supérieur, avec un minimum de 1. Pour la riposte, arrondir la demi-attaque avant armure.
 
-L’esquive remplace le jet de l’attaque annoncée. Un 1 en fuite donne une attaque supplémentaire avant le prochain choix. Les indices de Perception gagnent en précision à 3 et 6. Le seuil du dialogue baisse de 2 sous 30 % des PV. Dans la démo, une fuite critique rapporte une potion dans la limite de trois. Ces valeurs et récompenses sont à tester avant validation pour le récit.
+L’esquive remplace le jet de l’attaque annoncée. Un 1 en fuite donne une attaque supplémentaire avant le prochain choix. Le seuil du dialogue baisse de 2 sous 30 % des PV. Dans la démo, une fuite critique rapporte une potion dans la limite de trois. Ces valeurs et récompenses sont à tester avant validation pour le récit.
 
 ### Combats de groupe
 
@@ -271,19 +272,25 @@ Si l’adversaire commence, résoudre son action d’ouverture avant de proposer
 
 ### Intentions adverses
 
-Avant que le joueur choisisse son action, l’adversaire prépare son prochain geste. Sa posture et son animation donnent un indice visuel. La Perception du chasseur détermine laquelle des trois descriptions prédéfinies accompagne cet indice.
+Une attaque préparée a 35 % de chances d’être puissante. Si l’adversaire ouvre le combat, le premier coup est normal. Le coup supplémentaire après un 1 en fuite est également normal. Le jeu annonce la nature du coup quelle que soit la Perception. Si l’adversaire prend l’initiative, il frappe avant le premier choix. Au marché, Colin annonce son coup et montre comment le bloquer ou l’esquiver.
 
-| Perception | Indice pour une même attaque puissante |
-|---|---|
-| Faible | Le bandit change de posture. |
-| Moyenne | Le bandit prépare une attaque. |
-| Élevée | Le bandit prépare une attaque puissante. |
+### Lecture du duel et carnet de chasse
 
-L’intention reste la même aux trois niveaux. Le texte et l’animation doivent rester cohérents avec l’action préparée. Les seuils de Perception restent à équilibrer.
+Les entrées ordinaires durent 3,5 secondes. Pour le Sonneur (`d20.strike = "bell"`), quatre coups de cloche révèlent un poing, deux mains, le voile et la silhouette entière. Les flammes découvrent le duel. Au dernier écho, le nom du chasseur s’efface lettre par lettre puis revient. Cette entrée dure environ 12 secondes. Le volume du jeu règle les cloches. Un clic ou Entrée passe la présentation et coupe le son. Quitter le combat coupe aussi l’écho. **Réduire les effets** supprime toutes les entrées.
+
+Les gestes annoncés viennent du champ `d20.gesture` de chaque rencontre. Le premier avertissement dure 1,5 seconde et les suivants 0,9 seconde. Un clic passe le bandeau. « Attention ! » et le geste restent visibles pendant le choix. L’ouverture adverse ne déclenche pas d’alerte.
+
+La lame dorée accompagne le coup du chasseur. Les adversaires armés frappent de la droite, avec une lame froide. Le sanglier charge au ras du sol, les loups laissent trois griffures et le Sonneur produit une onde. La garde dure jusqu’au résultat du jet adverse. Les PV du chasseur diminuent au contact avant que la riposte éventuelle touche l’adversaire. Une esquive réussie laisse une traînée, sans modifier le jet ni son résultat.
+
+La victoire et la défaite conduisent au [carnet de chasse](Bible-Visuelle/Registre.md#carnet-de-chasse). La séquence dure 6,2 secondes, ou 8 secondes en cas de mort. Un clic ou Entrée montre la page immédiatement. L’issue du combat est déjà calculée. Une fuite ou un accord donne directement le même dessin au crayon. L’option persistante **Réduire les effets** conserve l’avertissement et la garde, supprime les secousses, le négatif et les mouvements de caméra et remplace la fin par un fondu.
+
+### La charge du sanglier
+
+Le pré et les traces rejoignent `p_sanglier`. Passer au galop demande un jet d’Agilité à 13. Un échec ou le choix de dégainer mène au duel. Le joueur a l’initiative et voit la première charge puissante annoncée avec une aide sur la garde et l’esquive. Les tours suivants suivent la règle habituelle. Ni fuite ni dialogue. La défaite laisse 12 PV et ne tue jamais. Seuls les blessés après le duel entendent l’offre de soins d’Anselme en l’aidant ou en le raccompagnant. La réplique à Berthe dépend du combat, quelle qu’en soit l’issue.
 
 ### Défaite à zéro PV
 
-À 0 PV, le chasseur est hors de combat. Chaque rencontre prévoit une issue de défaite. Avant un combat potentiellement mortel, afficher un crâne accompagné de la mention « Risque de mort » pour que le joueur puisse mesurer le danger avant de s’engager.
+Après le prologue, le danger se fixe à l’entrée du combat. Si les PV de départ multipliés par quatre ne dépassent pas les PV maximum (8 PV sur 35, mais pas 9), le choix indique « Gravement blessé · défaite mortelle ». Une potion pendant le duel ne change pas cette règle. Au-dessus du seuil, la défaite habituelle s’applique même si le chasseur passe sous le quart de ses PV pendant le combat. Le Sonneur reste mortel dans tous les cas. Voir les [textes de mort](../Ecriture-Karn/Defaites-mortelles.md).
 
 | Issue | Conséquence |
 |---|---|
@@ -291,11 +298,7 @@ L’intention reste la même aux trois niveaux. Le texte et l’animation doiven
 | Capture | Une séquence narrative permet au chasseur de tenter de s’échapper ou de négocier sa libération. |
 | Défaite mortelle | Un texte de fin propre à la rencontre raconte la mort du chasseur. |
 
-Après une mort, proposer trois options.
-
-- **Recommencer le combat** — Rétablir l’état du chasseur au début de la rencontre, y compris ses PV et ses consommables. Cette reprise reste disponible sans sauvegarde de partie.
-- **Charger la dernière sauvegarde** — Reprendre au dernier point enregistré, si une sauvegarde existe.
-- **Recommencer l’aventure** — Repartir du début du jeu.
+Après une mort, les mêmes commandes que pour le Sonneur permettent de reprendre le duel dans son état initial, de reprendre avant le combat si la sauvegarde automatique existe, de charger la sauvegarde manuelle disponible ou de recommencer l’aventure.
 
 ### Fuite en combat
 
@@ -388,17 +391,18 @@ Chaque ligne décrit une situation possible. Les chemins se rejoignent après la
 
 | Moment et lieu | Enjeu | Résolution et conséquence |
 |---|---|---|
+| Jour 1 · Route du sud, après la charrette | Un sanglier s’apprête à charger. | Réussir le galop ou se battre. En cas de défaite, rejoindre Brumeval avec 12 PV. |
 | Jour 2 · Charrette sur la route du sud, détour facultatif | Des bandits font payer le passage aux familles qui fuient. | Combattre, payer, intimider ou négocier. Le survivant peut témoigner au village même si le chasseur évite la route. Garder intact le premier choix du prologue. |
 | Jour 3 · Maison de Lise, facultatif | Des pillards comptent sur l’oubli des voisins pour vider la maison. | Les affronter, les faire fuir en appelant la garde ou citer Lise et ce qu’elle a laissé dans la maison. S’ils partent, rendre ses affaires à Lise. Elle pourra les emporter en quittant le village. |
 | Nuit 3 · Gué | Un appelé risque de se noyer. | [Secourir Aubin](08-Memoire.md#au-gué) par une intervention ou une preuve. La scène utilise les choix narratifs. Aucun tour de combat contre un civil. Aider Colin est consigné dans son rapport. |
 | Jour 4 · Manoir, voie de l’infiltration | Un garde surprend le chasseur dans les archives. | Se rendre, parlementer ou combattre pour s’échapper. En cas d’arrestation, revenir devant Gaspard avec les autres approches encore disponibles. Aucune septième méthode d’obtention du registre. |
 | Jour 4 · Sortie du domaine | Les hommes du doyen cherchent à retrouver Éléonore avant le chasseur. | Les égarer en invoquant les voitures de la route du sud, citer la copie de l’ordre (Intelligence 15, +2 pour Esprit analytique et +2 pour le nécessaire d’investigation, cumulables), les soudoyer ou les affronter. Mortemer soupçonne déjà Karn. Un revers donne de l’avance aux hommes du doyen. Même retardés, ils sont devant les grandes portes à la nuit 17. Ils surveillent les sorties avec interdiction d’entrer. Les empreintes des appelés mènent à la brèche dans tous les cas. |
-| Jour 5 · Poste ou lisière | Marrek doit décider ce que vaut un ordre qui met ses soldats en danger. | [Confrontation avec Marrek](Personnages/Marrek.md#le-poste-de-garde--jour-5). La variable `issue_marrek` retient le refus public (`refus`), la demi-heure (`delai`), le retrait (`retrait`), l’arrestation volontaire (`arrestation`) ou l’affrontement (`combat`). Au poste, initiative normale. En forêt, le Traqueur détecte la manœuvre du second garde dès le départ grâce à ses 7 en Perception. Tout personnage avec au moins 6 agit le premier. Poser son épée avant le combat préserve les PV. Après une défaite, le chasseur reprend connaissance avec 5 PV. Dans les deux cas, il reprend ses affaires et fuit par les écuries. |
+| Jour 5 · Poste ou lisière | Marrek doit décider ce que vaut un ordre qui met ses soldats en danger. | [Confrontation avec Marrek](Personnages/Marrek.md#le-poste-de-garde--jour-5). La variable `issue_marrek` retient le refus public (`refus`), la demi-heure (`delai`), le retrait (`retrait`), l’arrestation volontaire (`arrestation`) ou l’affrontement (`combat`). Au poste, initiative normale. En forêt, tout personnage avec au moins 6 en Perception agit le premier. Poser son épée avant le combat préserve les PV. Après une défaite non mortelle, le chasseur reprend connaissance avec 5 PV. Dans les deux cas, il reprend ses affaires et fuit par les écuries. |
 | Jour 6 · Seuil du clocher | Comprendre qui appelle à l’aide. | Apaiser le Sonneur avant le duel ou le vaincre. Les deux réponses sont développées ci-dessous. |
 
 **Suivi minimal.** Mémoriser le secours au gué, la confidence militaire et la découverte de l’ordre de détention. Dans le tiroir de l’antichambre sous l’église, accessible par le dialogue ou l’infiltration, le chasseur peut lire sur le billet signé du doyen « Garder le garçon sous clé. Porter son nom au relevé des disparus. » Il peut en recopier les mots dans son carnet. Au poste, la feuille de service se lit sur place. Conserver une seule issue pour Marrek, parmi refus public, délai, retrait, arrestation volontaire et affrontement. À la sortie des écuries, mémoriser séparément `passage_ecuries = 1` après une arrestation volontaire ou une défaite. Une victoire ou la reddition des gardes laisse le chasseur libre de partir aussitôt. Seul le refus public de Marrek fait de lui un témoin à l’audience. Les hommes de la patrouille privée témoignent séparément. Aucun compteur de loyauté ni pilote de compagnon.
 
-**Parcours sans combat.** Éviter les détours, obtenir le registre par la confiance ou le troquer contre le solde, égarer la patrouille, revoir Ysilde, utiliser le rapport du gué auprès de Marrek et présenter le remède au Sonneur. Avoir décliné une quête annexe ne ferme jamais cette voie.
+**Parcours sans combat.** Réussir le galop devant le sanglier (Agilité 13), éviter les détours, obtenir le registre par la confiance ou le troquer contre le solde, égarer la patrouille, revoir Ysilde, utiliser le rapport du gué auprès de Marrek et présenter le remède au Sonneur. Avoir décliné une quête annexe ne ferme jamais cette voie.
 
 ## Un combat final évitable
 

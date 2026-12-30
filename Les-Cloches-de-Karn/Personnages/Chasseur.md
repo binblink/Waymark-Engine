@@ -8,7 +8,9 @@ Ancien soldat d’une guerre dont personne ne se rappelle vraiment les raisons. 
 
 ## Spécialisation
 
-Quel que soit le [profil choisi](../06-Jeu.md#création-du-personnage), le chasseur a servi dans l’armée avant de vivre des primes. La spécialisation précise les aptitudes qu’il a cultivées et le matériel qu’il emporte. Le joueur reste libre de façonner sa personnalité au fil des dialogues.
+Le chasseur a servi dans l’armée avant de vivre des primes. Le joueur le nomme et façonne sa personnalité au fil des dialogues. La [première partie](../06-Jeu.md#création-du-personnage) commence avec le Chasseur, son épée, son armure légère et son instinct de pisteur. Force 5, Agilité 5, Intelligence 3, Éloquence 4, Perception 5. Le profil libre s’ajoute après une fin complète.
+
+« Le déserteur avait effacé ses traces dans la neige. Son chien, lui, était ravi de vous montrer le chemin. »
 
 ## Motivation
 
@@ -26,7 +28,7 @@ Diplomatie, pragmatisme, intimidation, sarcasme et sens de l’honneur peuvent s
 
 ## La porte de quarantaine
 
-Il y a quinze ans, à vingt ans, il a gardé une porte dans une ville mise en quarantaine. Il a obéi à l’ordre de ne laisser sortir personne. Il ignore ce que sont devenus les habitants. Les cinq spécialisations et le profil libre partagent ce passé. Le joueur choisit encore comment le chasseur juge son geste.
+Il y a quinze ans, à vingt ans, il a gardé une porte dans une ville mise en quarantaine. Il a obéi à l’ordre de ne laisser sortir personne. Il ignore ce que sont devenus les habitants. Ce passé reste le même avec le profil libre. Le joueur choisit encore comment le chasseur juge son geste.
 
 Au premier passage sous la porte de Brumeval, il remarque que la barre se manœuvre de l’intérieur. Au cimetière, sa question sur les entrées et les sorties peut passer pour une plaisanterie. Avec Marrek, il peut reconnaître avoir servi au cordon ou garder pour lui le nom de son régiment.
 

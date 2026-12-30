@@ -13,11 +13,15 @@ var _number := 0
 var _wounds := -1.0
 var _plate_data := {}
 var _atlas: Control
+var _desk := ColorRect.new()
 
 
 func set_plate(inscription: String, signature: String, title: String, handwritten := "") -> void:
 	_plate_data = {"inscription":inscription, "signature":signature, "title":title, "handwritten":handwritten}
 
+
+func journal_paper() -> void:
+	_plate_data["journal"] = true
 
 func set_plate_style(ink: bool, flip: bool) -> void:
 	_plate_data["ink_on_paper"] = ink
@@ -25,6 +29,13 @@ func set_plate_style(ink: bool, flip: bool) -> void:
 
 
 func _ready() -> void:
+	_desk.mouse_filter = MOUSE_FILTER_IGNORE
+	_desk.material = ShaderMaterial.new()
+	_desk.material.shader = preload("res://scenes/book/layouts/desk.gdshader")
+	add_child(_desk)
+	move_child(_desk,0)
+	_desk.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_desk.hide()
 	resized.connect(_fit)
 	visibility_changed.connect(_reset_if_hidden)
 	_spread.choice_selected.connect(_on_choice)
@@ -41,6 +52,7 @@ func _fit() -> void:
 
 func _reset_if_hidden() -> void:
 	if not is_visible_in_tree():
+		_desk.hide()
 		_number = 0
 		if _page_flip.turning:
 			_page_flip.cancel()
@@ -72,6 +84,7 @@ func set_wounds(wounds: float) -> void:
 
 func set_page(text: String, choices: Array[String], illustration: Texture2D = null, character: Texture2D = null) -> void:
 	_number += 1
+	_desk.visible = _wounds>=0. or _plate_data.get("journal",false)
 	var render := _spread.show_page.bind(text, choices, illustration, character, _chapter, _heading, _caption, _number, _wounds, _plate_data)
 	var update := func():
 		if _atlas:

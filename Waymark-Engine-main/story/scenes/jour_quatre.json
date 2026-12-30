@@ -975,20 +975,23 @@
         "enemy_portrait": "res://assets/karn/loup.png",
         "enemy_name": "La meute",
         "player_name": "{nom}",
-        "enemy_skill": 4,
-        "enemy_stamina": 19,
+        "enemy_skill": 6,
+        "enemy_stamina": 24,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
         "victory_next": "i2_prime_gagnee",
         "defeat_next": "i2_morsure",
         "d20": {
+          "gesture": "Un loup se ramasse",
+          "strike": "claws",
+          "death_text": "Vous cherchez votre épée dans la bruyère. Vos doigts se referment sur une touffe d’herbe.\nEn bas, le berger appelle ses chiens. Ils n’arriveront pas à temps.",
           "enemy": {
-            "pv": 19,
+            "pv": 24,
             "force": 3,
-            "agilite": 4,
+            "agilite": 6,
             "armor": 0,
-            "weapon": 3
+            "weapon": 4
           },
           "group": 2,
           "leader_portrait": true,

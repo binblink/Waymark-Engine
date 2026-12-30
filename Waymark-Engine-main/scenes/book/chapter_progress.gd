@@ -16,7 +16,7 @@ var accept: Button
 func _ready() -> void:
 	setup_book()
 	var profile := maxi(0,Build.PROFILES.find(data.profil))
-	art.set_shader_parameter("landscape_region",Vector4((profile%3)/3.0,floorf(profile/3.0)*0.5,1.0/3,0.5))
+	profile_art(profile)
 	var nameplate := label(270,516,452,58,41,data.nom)
 	var font := nameplate.get_theme_font("font")
 	var pt := 41

@@ -74,6 +74,10 @@ Vous revoyez le flacon qu’Ysilde poussait vers vous. Vous l’avez laissé sur
 
 Hier, dans la rue, une marchande a voulu savoir si les trois jours d’attente commençaient tout de suite.
 
+*Blessé avec une potion en réserve*
+
+Avant de vous décider, vous pouvez boire une potion dans votre fiche (I).
+
 - Présenter la fiole et répondre à l’appel. → Les secours sont arrivés · *registre = 1 et fiole_ysilde = 1*
 - ☠  Affronter le Sonneur. → Le duel · *Risque de mort · fuite impossible*
 - Rentrer à Brumeval avec Éléonore. → [La promesse](04-Le-retour.md#la-promesse)

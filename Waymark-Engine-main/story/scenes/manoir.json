@@ -213,20 +213,23 @@
         "enemy_portrait": "res://assets/karn/garde_veyr.png",
         "enemy_name": "Le garde des Veyr",
         "player_name": "{nom}",
-        "enemy_skill": 3,
-        "enemy_stamina": 20,
+        "enemy_skill": 4,
+        "enemy_stamina": 28,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
         "victory_next": "i2_garde_desarme",
         "defeat_next": "i2_capture_veyr",
         "d20": {
+          "gesture": "Le garde lève son épée à deux mains",
+          "strike": "blade",
+          "death_text": "Le garde lâche son épée et plaque ses deux mains sur la plaie.\n« Restez avec moi. »\nIl vous le demande encore une fois. Vous ne l’entendez plus.",
           "enemy": {
-            "pv": 20,
+            "pv": 28,
             "force": 3,
-            "agilite": 3,
+            "agilite": 4,
             "armor": 1,
-            "weapon": 4
+            "weapon": 5
           },
           "recovery": 5,
           "flee": "i2_cour_veyr",

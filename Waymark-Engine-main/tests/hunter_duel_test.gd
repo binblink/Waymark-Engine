@@ -20,6 +20,7 @@ func _initialize() -> void:
 			if d.foe.pv < 30: hits += 1
 		assert(hits == {"Attaque":13,"Puissante":9,"Esquive":11}[key])
 	d.reset()
+	d.heavy = false
 	d.resolve("Esquive",20)
 	assert(d.foe.pv==26 and hero.pv==40)
 	d.resolve("Puissante",20)
@@ -52,5 +53,39 @@ func _initialize() -> void:
 	assert(hero.couronnes==30 and d.destination=="peace")
 	d.reset()
 	assert(hero.couronnes==50 and d.available("Persuader"))
+	for perception in [1,5,10]:
+		d.reset()
+		hero.perception = perception
+		d.heavy = true
+		assert(d.hint().contains("puissante") and d.test("Ennemi").x==4)
+		assert(d.test("Esquive").x==8 and d.test("Fuite").x==4)
+		d.resolve("Esquive",6)
+		assert(d.foe.pv==22 and hero.pv==40)
+		d.resolve("Défense",0)
+		d.resolve("Ennemi",8)
+		assert(hero.pv==34 and d.foe.pv==18 and d.test("Attaque").x==4 and d.test("Puissante").x==0)
+	for face in [1,3,8,20]:
+		d.reset()
+		d.heavy = true
+		d.resolve("Défense",0)
+		d.resolve("Ennemi",face)
+		assert(d.foe.pv==26 and not d.guard)
+	d.reset()
+	hero.pv = 1
+	d.heavy = true
+	d.resolve("Défense",0)
+	d.resolve("Ennemi",8)
+	assert(hero.pv==0 and d.foe.pv==30)
+	d.config.initiative = "ambush"
+	d.config.detection = 10
+	for i in 50:
+		d.reset()
+		assert(d.opening and not d.heavy)
+	for hp in [10,11]:
+		hero.pv = hp
+		var wounded := Duel.new(hero,config)
+		wounded.reset()
+		hero.pv = 1
+		assert(wounded.lethal()==(hp==10))
 	print("D20 PASS")
 	quit()

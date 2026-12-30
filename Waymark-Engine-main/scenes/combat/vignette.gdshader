@@ -10,6 +10,7 @@ uniform vec3 motion = vec3(0.0);
 uniform float impact = 0.0;
 uniform float defeated = 0.0;
 uniform int standing = 1;
+uniform float ghost = 0.;
 uniform float poised = 0.0;
 // Seconds on the entrance timeline. Negative during ordinary play.
 uniform float entrance = -1.0;
@@ -49,7 +50,7 @@ vec3 ignition(vec3 scene, vec3 backdrop, vec2 p, float t) {
 	// round the meeting point so neither the flames nor their glow split.
 	float axis = p.x-0.5-(p.y-0.5)*0.12;
 	float along = 0.5-sqrt(axis*axis+0.0009);
-	vec2 flow = wind+vec2(swirl*1.65,swirl*0.5);
+	vec2 flow = wind+vec2(swirl*0.72,swirl*0.5);
 	float detail = smoke(flow*2.7)*0.52+smoke(flow*6.8)*0.30+smoke(flow*16.0)*0.18;
 	float gap = front-along+(swirl-0.5)*0.14+(detail-0.5)*0.19;
 	float mask = smoothstep(-0.02,0.018,gap);
@@ -89,6 +90,12 @@ void fragment() {
 		vec2 origin = vec2(0.0,0.28*(1.0-player_extent.y));
 		origin.x += motion.x * (1.32 - actor.y * 0.8);
 		origin.y += abs(motion.x) * 0.13 - max(motion.z,0.0)*0.024;
+		if (ghost>0.) {
+			for(int i=1;i<=5;i++){
+				vec2 trail = origin - vec2(motion.x*.17*float(i),0.);
+				scene=mix(scene,composite(scene,player_portrait,(actor-trail)/player_extent),ghost*.25);
+			}
+		}
 		scene = composite(scene,player_portrait,(actor-origin)/player_extent);
 	}
 	if (enemy_extent.x > 0.0) {

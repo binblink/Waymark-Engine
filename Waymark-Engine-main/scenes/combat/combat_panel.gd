@@ -54,15 +54,18 @@ var _history_lines: Array[String] = []
 var _delay: Tween
 var _entrance: Tween
 var intro := preload("res://scenes/combat/duel_intro.gd").new()
+var prelude := preload("res://scenes/combat/bell_prelude.gd").new()
 var presenting := false
 var _strike: Tween
 var _impact: Tween
 var _return_focus: Control
+var _restore_intro := false
 var hunter
 
 
 func _ready() -> void:
 	hide()
+	_arena.add_child(prelude)
 	_arena.add_child(intro)
 	_arena.resized.connect(_fit)
 	_die_a.pressed.connect(_throw.bind(_die_a))
@@ -90,6 +93,7 @@ func _fit() -> void:
 	intro.scale = _stage.scale
 	intro.position = _stage.position
 	_art.material.set_shader_parameter("play_area", scaled / _arena.size)
+	prelude.param("play_area", scaled / _arena.size)
 
 
 # Positive direction attacks from the left. Resolve HP at contact, before recovery.
@@ -131,6 +135,7 @@ func _shake(t: float, intensity: float) -> void:
 
 
 func _flash(side: float) -> void:
+	if hunter: return
 	if _impact:
 		_impact.kill()
 	_impact = create_tween()
@@ -165,13 +170,21 @@ func show_combat(
 
 
 func present() -> void:
-	if DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless" or (hunter and hunter.effects.reduced()):
 		if hunter: hunter.begin_turn()
 		return
 	presenting = true
 	_stage.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	_stage.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	intro.begin(_player._title,_enemy._title,hunter != null)
+	if hunter and hunter.duel.config.get("strike","blade") == "bell":
+		prelude.begin(_art.texture,_art.material.get_shader_parameter("enemy_portrait"),_art.material.get_shader_parameter("play_area"))
+		_bell_frame(0.0)
+		if hunter.session: hunter.session._play(hunter.session.sound,"res://assets/karn/sons/entree_sonneur.wav")
+		_entrance = create_tween()
+		_entrance.tween_method(_bell_frame,0.0,prelude.DURATION,prelude.DURATION)
+		_entrance.tween_callback(_finish_intro)
+		return
 	_intro_frame(0.0)
 	_entrance = create_tween().set_speed_scale(intro.PLAYBACK_SPEED)
 	_entrance.tween_method(_intro_frame,0.0,intro.DURATION,intro.DURATION)
@@ -190,8 +203,22 @@ func _intro_frame(seconds: float) -> void:
 	intro.advance(seconds)
 
 
+func _bell_frame(seconds: float) -> void:
+	prelude.advance(seconds)
+	intro.echo = maxf(-8.0,prelude.echo())
+	intro.spark_time = prelude.spark_time()
+	_intro_frame(maxf(0.0,prelude.fire_time(seconds)))
+	_arena.modulate.a = smoothstep(0,0.35,seconds)
+
+
+# The toll keeps ringing over the first turn, unless the player cuts it short.
+func _hush() -> void:
+	if hunter and hunter.session: hunter.session.sound.stop()
+
+
 func _reset_intro() -> void:
 	presenting = false
+	prelude.hide()
 	_art.material.set_shader_parameter("entrance",-1.0)
 	_stage.position = intro.position
 	_stage.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
@@ -224,8 +251,14 @@ func _set_portrait(side: String, portrait: Texture2D) -> void:
 
 func hide_combat() -> void:
 	intro.hide()
-	if presenting: _reset_intro()
+	if hunter and hunter.session:
+		var stream = hunter.session.sound.stream
+		if stream and stream.resource_path == "res://assets/karn/sons/entree_sonneur.wav":
+			_hush()
+	if presenting:
+		_reset_intro()
 	if hunter:
+		hunter.effects.dispose()
 		hunter.hide()
 		hunter.queue_free()
 		hunter = null
@@ -444,6 +477,10 @@ func _display_result(victory: bool, enemy_name: String) -> void:
 
 func _open_page(rules: bool) -> void:
 	if presenting: return
+	if hunter:
+		if hunter.effects.stroke and hunter.effects.stroke.is_running(): hunter.effects.stroke.pause()
+		hunter.die.process_mode = Node.PROCESS_MODE_DISABLED
+	_restore_intro = intro.visible
 	intro.hide()
 	if _delay and _delay.is_running():
 		_delay.pause()
@@ -460,7 +497,10 @@ func _open_page(rules: bool) -> void:
 
 
 func _close_page() -> void:
-	if hunter and intro.finished and not hunter.die.visible and hunter.duel.hero.pv>0 and hunter.duel.foe.pv>0:
+	if hunter:
+		hunter.die.process_mode = Node.PROCESS_MODE_INHERIT
+		if hunter.effects.stroke and hunter.effects.stroke.is_valid(): hunter.effects.stroke.play()
+	if _restore_intro and hunter and intro.finished and not hunter.effects.reduced() and not hunter.effects.warning and not hunter.effects.active_stroke and not hunter.die.visible and hunter.duel.hero.pv>0 and hunter.duel.foe.pv>0:
 		intro.show()
 	if _delay and _delay.is_valid() and not _delay.is_running():
 		_delay.play()
@@ -477,8 +517,16 @@ func _input(event: InputEvent) -> void:
 	if presenting:
 		if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
 			_entrance.kill()
+			if prelude.visible: _hush()
 			_finish_intro()
 		get_viewport().set_input_as_handled()
+		return
+	if hunter and not _page.visible and (hunter.effects.warning or hunter.effects.finishing):
+		if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
+			if _history.is_visible_in_tree() and not hunter.effects.finishing and event is InputEventMouseButton:
+				if _history.get_global_rect().has_point(event.position) or _help.get_global_rect().has_point(event.position): return
+			hunter.effects.skip()
+			get_viewport().set_input_as_handled()
 		return
 	if _page.visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()

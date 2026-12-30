@@ -254,7 +254,14 @@ func _open_journal(outcome: String, wounds: float, resume: Callable) -> void:
 	var combat: Dictionary = StoryLoader.get_scene(_current_scene_id).get("combat",{})
 	_journal_resume = resume
 	_book.show()
+	if _book._layout.has_method("journal_paper"):
+		_book._layout.journal_paper()
 	if outcome == "mort":
+		var fatal_text: String = combat.get("d20",{}).get("death_text","")
+		if not fatal_text.is_empty():
+			_book.set_headings("","","")
+			_book.set_page(fatal_text,[])
+			return
 		var defeat := StoryLoader.get_scene(combat.get("defeat_next",""))
 		if defeat.get("end",{}).get("narrate",false):
 			_book.set_headings("","","")
@@ -282,8 +289,12 @@ static func _journal_entry(outcome: String, wounds: float, enemy := "", finish :
 		"Persuader":"J’ai trouvé les mots pour qu’on en reste là.",
 		"Intimider":"J’ai bluffé. Pour une fois, ça a suffi."
 	}
+	if enemy == "boar":
+		lines.défaite = "Je lui ai laissé la route et pris le fossé."
 	if outcome == "victoire":
-		if enemy == "wolves":
+		if enemy == "boar":
+			lines.victoire = "Je me suis battu avec un sanglier pour une route que personne ne veut prendre."
+		elif enemy == "wolves":
 			lines.victoire = "Le second a bondi avant que le premier touche terre."
 		elif finish == "riposte":
 			lines.victoire = "J’ai laissé le loup bondir avant de frapper." if enemy == "wolf" else "J’ai attendu l’ouverture et frappé en retour."
@@ -404,6 +415,8 @@ func _render_reading(scene: Dictionary) -> void:
 			"degats_actuels": Duel.weapon_damage(vars.force, vars.arme),
 			"degats_offre": Duel.weapon_damage(vars.force, scene.compare_weapon)
 		})
+	if scene.has("wounded_tip") and vars.pv < vars.pv_max and vars.get("potions",0)>0:
+		text += "\n" + scene.wounded_tip
 	var illustration := StoryArt.texture(scene.get("illustration"), vars)
 	var character := StoryArt.texture(scene.get("character"), vars)
 	var handwritten := ""
@@ -438,6 +451,10 @@ func _render_reading(scene: Dictionary) -> void:
 			var prefix := HunterCheck.prefix(choice.roll,vars) if _hunter_check(choice) else ""
 			var title := prefix + EffectRunner.apply_templates(choice.get("text", ""), vars)
 			var hint := EffectRunner.apply_templates(choice.get("hint", ""), vars)
+			if vars.get("pv_max",0)>0 and vars.get("pv",0)*4<=vars.pv_max:
+				var target := StoryLoader.get_scene(choice.get("next",""))
+				if target.get("combat",{}).get("d20",{}).has("death_text"):
+					hint = "Gravement blessé · défaite mortelle"
 			choice_labels.append(title if hint.is_empty() else title + "\n" + hint)
 		if scene.has("atlas") and _book.show_atlas(scene.atlas, _current_choices, vars):
 			return

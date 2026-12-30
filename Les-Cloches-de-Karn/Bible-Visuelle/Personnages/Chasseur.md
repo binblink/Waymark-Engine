@@ -2,7 +2,7 @@
 
 [Sommaire visuel](../README.md) · [Fiche narrative](../../Personnages/Chasseur.md) · [Équipement des profils](../../../Waymark-Engine-main/scripts/modules/hunter_build.gd)
 
-**Apparence validée le 23 décembre 2026.** Cette planche fait foi pour le visage, la silhouette, la tenue de voyage et le côté de port des accessoires, y compris en combat. Le nom est choisi par le joueur. Les six profils représentent le même homme.
+**Apparence validée le 23 décembre 2026.** Cette planche fait foi pour le visage, la silhouette, la tenue de voyage et le côté de port des accessoires, y compris en combat. Le nom est choisi par le joueur. À la création, utiliser le portrait de voyage sans cotte de mailles. Les anciens portraits et celui du profil libre représentent le même homme.
 
 ![Planche validée du chasseur, silhouettes et expressions](Chasseur.png)
 
@@ -28,6 +28,7 @@ Carrure athlétique, épaules larges, vêtements pratiques. Cape en laine usée,
 
 | Profil | Détail autorisé quand visible |
 |---|---|
+| Le Chasseur | Épée et armure légère, sans cotte de mailles |
 | Vétéran | Épée longue et cotte de mailles |
 | Bretteur | Rapière et armure légère |
 | Traqueur | Épée courte et nécessaire de crochetage |

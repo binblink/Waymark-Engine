@@ -192,7 +192,7 @@
               "value": "combat"
             }
           ],
-          "hint": "Trois hommes · dialogue possible · défaite non mortelle"
+          "hint": "Dialogue possible · défaite non mortelle"
         },
         {
           "text": "Renoncer et rentrer.",
@@ -259,7 +259,7 @@
               "value": "combat"
             }
           ],
-          "hint": "Trois hommes · dialogue possible · défaite non mortelle"
+          "hint": "Dialogue possible · défaite non mortelle"
         },
         {
           "text": "Renoncer et rentrer.",
@@ -452,20 +452,23 @@
         "enemy_portrait": "res://assets/karn/peager.png",
         "enemy_name": "Les hommes du péage",
         "player_name": "{nom}",
-        "enemy_skill": 5,
-        "enemy_stamina": 33,
+        "enemy_skill": 4,
+        "enemy_stamina": 24,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
         "victory_next": "i1_debande",
         "defeat_next": "i1_revers",
         "d20": {
+          "gesture": "L’homme du péage prend son élan",
+          "strike": "blade",
+          "death_text": "Vous tombez dans le fossé. Au-dessus de vous, les hommes remettent la barrière en place.\n« Huit couronnes », dit le chef.\nLa dernière chose que vous entendez, c’est le cocher qui essaie de négocier.",
           "enemy": {
-            "pv": 33,
+            "pv": 24,
             "force": 3,
-            "agilite": 5,
+            "agilite": 4,
             "armor": 0,
-            "weapon": 5
+            "weapon": 4
           },
           "group": 3,
           "leader_portrait": true,

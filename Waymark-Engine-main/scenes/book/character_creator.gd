@@ -22,8 +22,9 @@ func _ready() -> void:
 	title = label(320,512,350,56,41)
 	title.add_theme_font_override("font",preload("res://assets/fonts/EBGaramond-Bold.ttf"))
 	title.add_theme_color_override("font_color",RED)
-	button(260,521,48,"‹",turn.bind(-1))
-	button(682,521,48,"›",turn.bind(1))
+	if custom_unlocked:
+		button(260,521,48,"‹",turn.bind(-1))
+		button(682,521,48,"›",turn.bind(1))
 	style = label(267,560,456,63,22)
 	style.add_theme_color_override("font_color",RED)
 	style.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -68,9 +69,10 @@ func _ready() -> void:
 	refresh()
 
 
-func turn(delta: int) -> void:
+func turn(_delta: int) -> void:
+	if not custom_unlocked: return
 	pages.flip(func():
-		build.index = posmod(build.index+delta,Build.PROFILES.size() if custom_unlocked else Build.CUSTOM)
+		build.index = Build.CUSTOM if build.index == Build.HUNTER else Build.HUNTER
 		refresh())
 
 func adjust(i: int, delta: int) -> void:
@@ -93,7 +95,7 @@ func reset() -> void:
 
 func refresh() -> void:
 	var p := build.index
-	art.set_shader_parameter("landscape_region",Vector4((p%3)/3.0,floorf(p/3.0)*0.5,1.0/3,0.5))
+	profile_art(p)
 	title.text = Build.PROFILES[p]
 	memory.text = Build.MEMORIES[p]
 	style.text = Build.STYLES[p]
@@ -116,11 +118,11 @@ func refresh() -> void:
 		arrow.visible = p == Build.CUSTOM
 	talent.text = Build.TALENTS[build.talent()]
 	effect.text = Build.EFFECTS[build.talent()]
-	kit.text = "  ·  ".join(Build.KITS[build.kit()])
+	kit.text = "  ·  ".join(build.equipment())
 	sign_button.disabled = left > 0 or not build.valid_name(hunter.text)
 	sign_button.text = "Répartir les points" if left else ("Signer le contrat" if build.valid_name(hunter.text) else "Indiquer un nom")
 
 func submit() -> void:
 	var data := build.character(hunter.text)
-	if not data.is_empty() and (build.index != Build.CUSTOM or custom_unlocked):
+	if not data.is_empty() and (build.index == Build.HUNTER or (build.index == Build.CUSTOM and custom_unlocked)):
 		completed.emit(data)

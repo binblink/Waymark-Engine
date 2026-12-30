@@ -35,6 +35,7 @@ func _ready() -> void:
 		check(story._creator != null, "Création")
 		story._creator.completed.emit(build.character("Aloïs"))
 		var branch := route % 4
+		var boar := route >> 2 # Galop, chute, victoire sans blessure, défaite.
 		var read_contract := route < 8
 		var search := route % 8 < 4
 		var order: Array = [[],[0],[1],[2],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]][route % 10]
@@ -63,10 +64,31 @@ func _ready() -> void:
 					checkpoints[key] = {"scene":id,"vars":story.vars.duplicate(true),"flags":story.flags.duplicate(true)}
 			if id in ["i4_fin_verite","fin_cinquante"]:
 				break
+			if id == "p_duel":
+				var arena = game._combat_panel.hunter
+				if game._combat_panel.presenting:
+					game._combat_panel._entrance.kill()
+					game._combat_panel._finish_intro()
+				arena.effects.skip()
+				check(boar != 0 and arena.duel.heavy and not arena.duel.opening and arena.tip.visible and arena.tip.text.contains("petite riposte"),"Charge annoncée")
+				check(not arena.duel.available("Fuite") and not arena.duel.available("Dialogue"),"Face au sanglier")
+				if boar == 1:
+					arena.duel.resolve("Défense",0)
+					arena.duel.resolve("Ennemi",15)
+				if boar == 3:
+					while story.vars.pv > 0: arena.duel.resolve("Ennemi",15)
+				else:
+					while arena.duel.foe.pv > 0: arena.duel.resolve("Attaque",15)
+				arena.end_duel()
+				arena.effects.skip()
+				story.select_choice(0)
+				check(story.get_current_scene_id()=="p_cloches","Issue du combat")
+				continue
 			if id == "i4_duel":
 				var arena = game._combat_panel.hunter
 				arena.duel.foe.pv = 0
 				arena.end_duel()
+				arena.effects.skip()
 				story.select_choice(0)
 				continue
 			if id == "i2_carte_quatre":
@@ -111,7 +133,7 @@ func _ready() -> void:
 				check(progress != null and progress.remaining == 2 and progress.accept.disabled, "Palier disponible")
 				progress.adjust(0,1)
 				progress.submit()
-				check(story.vars.force == 7 and not story.vars.has("palier"), "Pas de validation partielle")
+				check(story.vars.force == 5 and not story.vars.has("palier"), "Pas de validation partielle")
 				if route == 0:
 					story.session._save()
 					check(story.session._load_save(), "Reprise du palier")
@@ -127,7 +149,7 @@ func _ready() -> void:
 					progress.adjust(0,1)
 				progress.adjust(3,1)
 				progress.accept.pressed.emit()
-				check(story.vars.get("palier") == 1 and story.vars.pv_max == 41+3*(route%2), "PV et palier")
+				check(story.vars.get("palier") == 1 and story.vars.pv_max == 35+3*(route%2), "PV et palier")
 				continue
 			if id == "i1_carte":
 				if route == 9:
@@ -174,6 +196,13 @@ func _ready() -> void:
 			var journal := str(notes)
 			var prose := story_text(spread)
 			match id:
+				"p_cloches":
+					check(prose.contains(["déjà passé","quelques pas","quelques pas","ceinture"][boar]),"Issue du sanglier")
+					check(story.vars.pv==[35,31,35,12][boar] and bool(story.vars.get("duel_sanglier",0))==(boar!=0),"Retour sur la route")
+				"p_porte","p_seuil":
+					check(prose.contains("Vous saignez.") == (boar in [1,3] and (branch==0 or id=="p_seuil")),"Anselme et la blessure")
+				"i1_arrivee":
+					check(prose.contains("plus commode")== (boar!=0) and prose.contains("bien se porter")== (boar==0),"Sanglier de Berthe")
 				"p_route":
 					check(notes.is_empty(), "Carnet avant le contrat")
 				"i1_berthe":
@@ -192,13 +221,13 @@ func _ready() -> void:
 					check(prose.contains("deux semaines") and not journal.contains("Aldren"), "Durée de l’absence")
 				"i1_convocation":
 					check(prose.contains("prêtre") and prose.contains("frère Aldren") and prose.contains("remises à sonner"), "Convocation datée")
-			if not visited.has(id):
+			if not visited.has(id) or id in ["p_cloches","p_porte","p_seuil","i1_arrivee"]:
 				visited[id] = true
 				await get_tree().process_frame
 				await get_tree().process_frame
 				check(spread._heading.visible == (id in ["p_route","p_titre"]),id + " titre")
 				check(spread._chapter.visible == spread._heading.visible,id + " chapitre")
-				check(spread._plate.visible == (id in ["p_route","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_isolde","i4_portes","i4_pierre","i4_tresse","i1_aldren","i2_lettres"]), id + " illustration")
+				check(spread._plate.visible == (id in ["p_route","p_chute","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_isolde","i4_portes","i4_pierre","i4_tresse","i1_aldren","i2_lettres"]), id + " illustration")
 				check(spread._arrow.visible == story._in_continue_mode, id + " flèche")
 				check(not spread._body.scroll_active and not spread._left.scroll_active, id + " défilement")
 				var overflow = spread._body.get_content_height() - spread._body.size.y
@@ -295,7 +324,7 @@ func _ready() -> void:
 					check(prose.contains("rallumez la bougie") and prose.contains("aucun souvenir"), "Lecture du carnet à la bougie")
 					check(spread._body.get_parsed_text().begins_with("Demain, dormir chez Ysilde."),"Billet entier à droite")
 					check(journal.contains("dormir chez Ysilde") and not story.vars.has("palier"), "Note avant le palier")
-					check(story.vars.pv == ([27,22][route%2] if route >= 14 else 41),"Premier repos")
+					check(story.vars.pv == ([24,19][route%2] if route >= 14 else (30 if route==13 else 35)),"Premier repos")
 				"i2_matin_trois":
 					choice = route%2
 					var sum := 0
@@ -597,6 +626,7 @@ func _ready() -> void:
 						choice = spread._choices.get_child_count() - 1 - int(story.vars.questions_veyr < order.size())
 				"p_avance": choice = 0 if read_contract else 1
 				"p_virage": choice = 0 if search else 1
+				"p_sanglier": choice = int(boar < 2)
 				"p_choix": choice = branch
 			if spread.is_linear:
 				spread._arrow.pressed.emit()
@@ -604,6 +634,11 @@ func _ready() -> void:
 				spread._choices.get_child(choice).pressed.emit()
 				if not story._pending_roll.is_empty():
 					var trial = story.session.get_child(-1)
+					if id == "p_sanglier":
+						await trial.landed(8 if boar==0 else 7)
+						trial.keep.pressed.emit()
+						check(story.get_current_scene_id()==("p_cloches" if boar==0 else "p_chute"),"Agilité 13 au galop")
+						continue
 					if id in ["i3_avis","i3_partage"]:
 						await trial.landed(1 if route%2 else 20)
 						trial.keep.pressed.emit()

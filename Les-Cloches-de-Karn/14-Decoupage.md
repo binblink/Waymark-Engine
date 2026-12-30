@@ -25,7 +25,11 @@ Laisser le joueur découvrir la pluie, le cheval et les trois raisons de venir �
 
 ### P.02 · La roue de cuivre — 2 min
 
-Un cheval tire sur sa longe près d’une charrette abandonnée. La roue a été rafistolée avec une bande de cuivre. Proposer de vérifier les alentours ou de garder ses distances. De près, les traces de deux adultes continuent à pied. De loin, retenir seulement la silhouette de la charrette. Au jour 2, le mari pourra reconnaître la description ou fournir le détail manquant. Les bandits récupèrent les ridelles entre les deux passages. Ne proposer aucun combat ici.
+Un cheval tire sur sa longe près d’une charrette abandonnée. La roue a été rafistolée avec une bande de cuivre. Proposer de vérifier les alentours ou de garder ses distances. De près, les traces de deux adultes continuent à pied. De loin, retenir seulement la silhouette de la charrette. Au jour 2, le mari pourra reconnaître la description ou fournir le détail manquant. Les bandits récupèrent les ridelles entre les deux passages. La charrette est déserte.
+
+### P.02 bis · Le sanglier
+
+Après le pré ou les traces, la route s’enfonce entre les sapins. Dégainer ou passer au galop (Agilité 13). La chute mène au duel. La première charge est puissante et annoncée. Une défaite laisse 12 PV. Toutes les issues rejoignent la descente avant les cloches. Si le chasseur a perdu des PV, Anselme lui propose de passer le lendemain après l’aide, ou au seuil après l’escorte. Il aura disparu dans les deux cas. À l’auberge, le chasseur compare le sanglier sculpté à son adversaire uniquement après un combat.
 
 ### P.03 · L’homme à genoux — 4 min
 
@@ -159,7 +163,7 @@ Laisser le joueur relire la note. Couper avant de descendre à l’auberge. Au c
 |---|---|---|
 | III.01 · Deux chemins | À l’aube, compter seize noms déjà relevés depuis le début des appels, dont six recopiés pour Éléonore. Choisir la forêt ou l’ancienne route. | Au poste, voir les deux bols. À la lisière, Marrek en parle et a la feuille avec lui. Même rencontre, un seul lieu joué. |
 | III.02 · Les oignons | Marrek sait encore ce que déteste Colin. Son visage lui échappe. Le chasseur reconnaît son nom sur la feuille de service et l’ajoute au carnet. | Le septième nom est acquis avant tout jet. Proposer de chercher Colin, même si on ne l’a pas aidé au gué. |
-| III.03 · L’ordre du capitaine | [Ordre de détention, rapport, confidence, éloquence ou affrontement](Personnages/Marrek.md#le-poste-de-garde--jour-5). En forêt, le Traqueur repère l’embuscade (Perception ≥ 6). En cas de capture, le chasseur reprend ses effets au poste et fuit par la cour des écuries. | Refus public, délai, retrait, arrestation volontaire ou combat. Tous les chemins rejoignent le ravin. |
+| III.03 · L’ordre du capitaine | [Ordre de détention, rapport, confidence, éloquence ou affrontement](Personnages/Marrek.md#le-poste-de-garde--jour-5). En forêt, le chasseur repère l’embuscade (Perception ≥ 6). En cas de capture, le chasseur reprend ses effets au poste et fuit par la cour des écuries. | Refus public, délai, retrait, arrestation volontaire ou combat. Tous les chemins rejoignent le ravin. |
 | III.04 · Le coin de l’affiche | [Détour 9](../Ecriture-Karn/03-La-ou-les-morts-attendent/02-Le-coin-de-laffiche.md). Observer les mains (Perception 15) ou, après les écuries, examiner l’avis (Perception 18). En cas d’échec, descendre sans preuve ou continuer vers Karn. La comparaison des gravures permet encore de vérifier le signalement. | Les empreintes des appelés mènent à la brèche. Les soldats du parvis ont interdiction d’entrer. |
 | III.05 · Une ville en plein jour | L’enfant bouscule le chasseur. Lire l’ordonnance. Tendre une pièce ou accepter un morceau si la bourse est vide. La ville disparaît. | Récupérer la pièce le cas échéant. Veyr signe en premier. Le registre seul établit ce que sa famille a reçu. Aider Germain à porter son seau et lui transmettre le message de sa femme. |
 | III.06 · Les mains sur la lance | Au rempart, jouer [le souvenir du cordon](Personnages/Chasseur.md#au-pied-des-remparts). Conserver `pensee_cordon` (mains, maladie ou enfant) sans bonus. Dans la cour, vérifier la chaîne et le treuil. | Cette autre ville, quinze ans auparavant, explique son geste à venir. Les grandes portes restent fermées. |

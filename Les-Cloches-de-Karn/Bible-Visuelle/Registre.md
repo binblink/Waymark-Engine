@@ -6,8 +6,10 @@ Chaque ligne associe une scène à sa source effective. Pour une nouvelle scène
 
 | Scène | Image ou ressource | Raccord à contrôler |
 |---|---|---|
-| Menu principal | [Brumeval sous la pluie](../../Waymark-Engine-main/assets/karn/brumeval_titre.png) | En jeu, validation artistique en attente. Panorama inspiré de la vue d’arrivée. La tour carrée, les deux bannières et le clocher sans cloche visible sont sur la droite. Le [shader du titre](../../Waymark-Engine-main/scenes/story/title_rain.gdshader) anime les deux flammes, leur lumière, les deux panaches de fumée, la pluie et les rides sur les flaques. Si le cadrage change, recaler les sources sur la peinture de 1672 × 941 pixels. Le titre reste séparé. |
-| Création | [Six profils](../../Waymark-Engine-main/assets/book/profiles.png) | Même homme, tenue propre à chaque spécialisation. |
+| Menu principal | [Brumeval sous la pluie](../../Waymark-Engine-main/assets/karn/brumeval_titre.png) | En jeu, validation artistique en attente. Panorama inspiré de la vue d’arrivée. La tour carrée, les deux bannières et le clocher sans cloche visible sont sur la droite. Le [shader du titre](../../Waymark-Engine-main/scenes/story/title_rain.gdshader) anime les deux flammes légèrement inclinées vers la gauche, leur lumière et leurs reflets synchronisés dans les ornières, les deux panaches de fumée, la pluie et les rides sur les flaques. Si le cadrage change, recaler les sources sur la peinture de 1672 × 941 pixels. Le titre reste séparé. |
+| Création, fiche et paliers | [Le Chasseur](../../Waymark-Engine-main/assets/karn/chasseur_duel.png) | Tenue de voyage sans cotte de mailles, devant Brumeval. |
+| Profil libre et anciennes sauvegardes | [Six portraits](../../Waymark-Engine-main/assets/book/profiles.png) | Identifiants historiques conservés. |
+| Écrans de fin | Illustrations du récit | Silence, panneau de Karn. Vérité, portes de Karn. Sonneur, chasseur au clocher. Gardien, relève du garçon. Mercenaire, boiserie. Brumeval pour les morts et « Cinquante couronnes ». |
 | `p_route` | [Cavalier](../../Waymark-Engine-main/assets/karn/livre/route.png) | Vue arrière, capuche bordeaux, cheval bai sombre. Le grimoire affiche cette source en miroir pour placer la sacoche à droite et le fourreau à gauche. |
 | `p_pli` | [Papier et cachet du contrat](../../Waymark-Engine-main/assets/karn/livre/contrat.png) · [Composition](../../Waymark-Engine-main/scenes/book/layouts/folio_insert.gd) | Proposition en jeu. Deux plis, traces de pluie, V sur cire rouge ébréchée en bas à droite. Signature du joueur à gauche, ajoutée à la lecture. À l’auberge, le pli distinct que présente Gaspard porte le même V sur un cachet intact. |
 | `p_roue` | [Charrette](../../Waymark-Engine-main/assets/karn/livre/charrette.png) | Vue détaillée après examen uniquement. Le cuivre est visible. |
@@ -56,9 +58,18 @@ Les deux illustrations du marché sont proposées en jeu. Le cadrage a été vé
 
 - [Médaillon](Objets/Indices.md) · définir la gravure en gros plan avant de la montrer à Karn.
 
+## Carnet de chasse
+
+Rendu validé par l’auteur le 30 décembre 2026. Le [dessin au crayon](../../Waymark-Engine-main/scenes/combat/engraving.gdshader) utilise le décor et le portrait de l’adversaire définis dans chaque rencontre. Le cadre de droite (680 × 668 sur la composition de référence de 1280 × 720) exclut le chasseur. Les contours apparaissent avant les hachures sur le papier grainé de la page gauche, à bords irréguliers. Des coups de gomme font ressortir les yeux et les crocs. Aucun instantané de l’écran, aucun lettrage dans le dessin.
+
+Sur le dernier coup, garder le négatif 0,20 s. Tracer le dessin de 0,45 à 2,25 s et le montrer en entier jusqu’à 3,30 s. Cadrer l’adversaire de 3,30 à 4,20 s, puis revenir au livre de 4,60 à 5,70 s. Le texte apparaît ensuite en 0,50 s. Si le chasseur meurt, le dessin s’efface avant le texte de mort et la séquence dure 8 s. En cas d’accord ou de fuite, la page arrive directement.
+
+Contrôler la route sous la pluie, le péage, les pillards, le col, le manoir, la patrouille, le poste, la forêt, le ravin et la nef avec [le test de rendu](../../Waymark-Engine-main/tests/duel_fx_test.gd). Le [repère de garde](../../Waymark-Engine-main/assets/karn/parade.png) est une texture d’interface indépendante, exclue des portraits et des dessins au crayon.
+
 ## Jour 2 · Détours en jeu, visuels proposés
 
 - [Route du sud](../../Waymark-Engine-main/assets/karn/sud.png) · `i1_bandits`. Le fossé et les pâtures sont à gauche, le talus à droite. Les ridelles récupérées sur la charrette encadrent la perche. La charrette embourbée et la file sont derrière le point de vue. Le mari a déjà récupéré son cheval.
+- [Sanglier](../../Waymark-Engine-main/assets/karn/sanglier.png) et [route du sud sous la pluie](../../Waymark-Engine-main/assets/karn/route_pluie.png) · proposés et intégrés au prologue. Portrait détouré tourné vers la gauche, poil mouillé, ronce à l’oreille. Route forestière au crépuscule après la charrette, sans barrière ni ridelles. Aucun texte. La chute au galop montre le sanglier avant le duel.
 - [Chasseur](../../Waymark-Engine-main/assets/karn/chasseur_duel.png) et [chef du péage](../../Waymark-Engine-main/assets/karn/peager.png) · combat et carnet de combat. Le chasseur présente sa joue droite. La cicatrice du sourcil gauche est hors champ. Le chef au bonnet jaune représente le groupe, dont l’effectif est indiqué pendant le combat.
 - Sur la carte du marché, la forge proposée ouvre à l’ouest de la place, au bout des étals rouges. Pour aller au moulin, rejoindre le chemin du cimetière jusqu’à la bifurcation, puis traverser le pont vers la roue.
 - [Retour sur la place](../../Apercus/Grimoire/lecture_i2_carte.png) · `i2_carte`. Au jour 3, la même gravure reçoit les indications d’Aubin. Le lavoir est accessible par la galerie en amont du pont. Le tracé de l’atelier s’arrête devant les étals rouges. La sortie vers le gué emprunte la porte sud. Ces repères restent à valider par l’auteur.
@@ -131,6 +142,8 @@ Les cinq dessins intégrés le 28 décembre ont été retenus le 29 décembre 20
 | [i3_dix_huit](../../Apercus/Grimoire/lecture_i3_dix_huit.png) | [La rue à la première cloche](../../Waymark-Engine-main/assets/karn/livre/karn_sonnerie.png) | Vue de l’étage. Germain en chemise rapiécée a posé le seau. À gauche, la femme au balai. À droite, le pied nu devant les marches. Au fond, Perrine attend. Elle frappe [à la page suivante](../../Apercus/Grimoire/lecture_i3_reprise.png). On ne distingue ni la surface de l’étal ni ce que porte Perrine. |
 
 ## Jour 6 · Le Sonneur et Isolde
+
+[Entrée animée du Sonneur](../../Waymark-Engine-main/scenes/combat/bell_prelude.gd) validée par l’auteur le 30 décembre 2026 pour `i4_duel`. Dans la nef noire, quatre coups de cloche éclairent un poing, deux mains, le voile puis la silhouette entière. Conserver les quatre bras et le visage sous le voile. Ni cloche ni corde à l’image. Le haut de la tour reste hors champ pour réserver la découverte des cloches disparues au sommet. Les flammes consument la silhouette et révèlent le duel. Le dernier écho efface le nom du chasseur lettre par lettre avant son retour. Garder le même calcul de feu dans `bell_prelude.gdshader` et `vignette.gdshader` pour éviter un double contour.
 
 La [planche des deux visages](Personnages/Eleonore-Isolde.png) est validée. Les illustrations du Sonneur et d’Isolde, la silhouette de combat et la nef sont retenues pour le jeu le 29 décembre 2026. Les deux lavis occupent 562 unités dans le grimoire.
 

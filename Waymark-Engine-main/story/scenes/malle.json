@@ -411,6 +411,9 @@
         "victory_next": "i2_reprise",
         "defeat_next": "i2_perte",
         "d20": {
+          "gesture": "Un pillard change son couteau de main",
+          "strike": "blade",
+          "death_text": "Votre tête heurte la marche. Le bouclé se penche pour vous prendre le pouls.\n« Alors ? »\nIl secoue la tête et reprend son côté de la malle.",
           "enemy": {
             "pv": 26,
             "force": 3,

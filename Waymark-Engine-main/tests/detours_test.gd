@@ -242,7 +242,7 @@ func _ready() -> void:
 	game._combat_panel._open_page(true)
 	await get_tree().process_frame
 	var rules = game._combat_panel._content
-	check(rules.get_parsed_text().contains("une esquive réussie") and rules.get_content_height() <= rules.size.y, "Règles du duel (%s / %s)" % [rules.get_content_height(),rules.size.y])
+	check(rules.get_parsed_text().contains("esquive à +4") and rules.get_parsed_text().contains("35 %") and rules.get_content_height() <= rules.size.y, "Règles du duel (%s / %s)" % [rules.get_content_height(),rules.size.y])
 	game._combat_panel._close_page()
 	check(duel.count_alive() == 3,"Trois bandits")
 	duel.resolve("Persuader",20)
@@ -261,7 +261,7 @@ func _ready() -> void:
 	arena = game._combat_panel.hunter
 	duel = arena.duel
 	duel.reset()
-	duel.foe.pv = 10
+	duel.foe.pv = floori(duel.foe.pv_max/3.0)
 	check(duel.available("Reddition") and duel.count_alive() == 1,"Reddition")
 	duel.resolve("Attaque",20)
 	check(duel.foe.pv == 0,"Victoire")
@@ -486,7 +486,7 @@ func lise() -> void:
 		await play("malle barrer pillards")
 		var arena = game._combat_panel.hunter
 		var duel = arena.duel
-		check(arena.headline.text.contains("2 pillards"),"Nom du groupe")
+		check(arena.headline.text.contains("2 pillards") or (duel.heavy and arena.headline.text=="Attention !" and arena.note.text==duel.config.gesture),"Groupe ou geste annoncé")
 		check(duel.count_alive()==2,"Deux pillards")
 		if action == "défaite":
 			story.vars.pv = 0
@@ -729,6 +729,13 @@ func manor() -> void:
 			await play("doyen")
 		await play("ordre_ecrit hommes")
 		check(story._current_choices.size()==3,"Pas de paiement à crédit")
+		if action=="défaite":
+			check(story.vars.pv*4 <= story.vars.pv_max,"Après la capture, la défaite serait mortelle")
+			story.vars.potions = 1
+			story.session._show_sheet()
+			story.session.sheet.drink()
+			story.session.sheet.close()
+			check(story.vars.pv*4 > story.vars.pv_max,"Soin avant la patrouille")
 		await play("patrouille")
 		await resolve_manor(action,2)
 		if action=="défaite":

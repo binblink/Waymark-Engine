@@ -3,7 +3,28 @@
     {
       "id": "i1_arrivee",
       "heading": "",
-      "text": "À l’angle de la rue, deux hommes se passent une lanterne. Celui qui prend la relève vous indique l’auberge.\n« Vous verrez, il y a de la lumière. »\nVous jetez un œil aux fenêtres. Elles sont toutes éclairées.\nVous repérez le Sanglier boiteux à l’odeur des oignons qui dorent dans le beurre. Votre cheval trouve l’écurie tout seul.\nLe temps de le bouchonner, de lui donner du foin et d’accrocher la selle, vous avez de l’eau jusqu’aux chevilles.\nVous retirez une botte sur le seuil de l’auberge.\n« Dehors, s’il vous plaît ! » lance une femme depuis le comptoir.\nVous la videz dans la rue.\n« L’autre aussi. »\nElle reprend son torchon. Au-dessus de la cheminée, un sanglier taillé dans le bois file à toute allure.\n« Il a l’air de bien se porter, votre sanglier », dites-vous.\n« Vous auriez dû le voir avant. »",
+      "text": [
+        "À l’angle de la rue, deux hommes se passent une lanterne. Celui qui prend la relève vous indique l’auberge.\n« Vous verrez, il y a de la lumière. »\nVous jetez un œil aux fenêtres. Elles sont toutes éclairées.\nVous repérez le Sanglier boiteux à l’odeur des oignons qui dorent dans le beurre. Votre cheval trouve l’écurie tout seul.\nLe temps de le bouchonner, de lui donner du foin et d’accrocher la selle, vous avez de l’eau jusqu’aux chevilles.\nVous retirez une botte sur le seuil de l’auberge.\n« Dehors, s’il vous plaît ! » lance une femme depuis le comptoir.\nVous la videz dans la rue.\n« L’autre aussi. »\nElle reprend son torchon. Au-dessus de la cheminée, un sanglier taillé dans le bois file à toute allure.",
+        {
+          "condition": {
+            "var": "duel_sanglier",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "« J’en ai croisé un sur la route. Le vôtre a l’air plus commode. »"
+        },
+        {
+          "condition": {
+            "not": {
+              "var": "duel_sanglier",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "text": "« Il a l’air de bien se porter, votre sanglier », dites-vous."
+        },
+        "« Vous auriez dû le voir avant. »"
+      ],
       "next": "i1_berthe"
     },
     {

@@ -12,6 +12,10 @@ Après le troisième palier, le jour 6 mène au [Sonneur](Ecriture-Karn/04-La-de
 2. Attendre la fin de l’import des ressources.
 3. Appuyer sur **F5** pour commencer l’aventure.
 
+La première partie commence avec **Le Chasseur**. Donnez-lui un nom et signez le contrat. Une fin complète débloque le profil libre. Les anciennes sauvegardes conservent leur personnage.
+
+Les coups puissants adverses sont annoncés. La garde réduit les dégâts de 70 % et permet de riposter à demi-dégâts si vous survivez à un coup puissant. L’esquive gagne +4 contre ces coups et une réussite déclenche une riposte à pleine puissance. Le sanglier du prologue commence par une charge puissante. Ce combat reste non mortel. Ensuite, une défaite est mortelle si vous commencez le combat avec un quart de vos PV ou moins, et toujours contre le Sonneur. Voir [les règles](Les-Cloches-de-Karn/06-Jeu.md) et [les simulations](Les-Cloches-de-Karn/13-Equilibrage.md).
+
 **Échap** ouvre le menu. **Options** donne accès au son et au plein écran. Pendant un duel, **Reprendre** reprend le combat suspendu. Quitter le duel puis choisir **Continuer** ramène à la page qui le précède. L’enregistrement automatique laisse intacte la sauvegarde manuelle. À l’écran de fin, **Revenir au choix** restaure le contrat chez Ysilde, la décision de raccompagner Éléonore ou le dernier choix au clocher, selon le dénouement. Au menu principal, **Continuer** rouvre la sauvegarde automatique. Charger une autre scène demande confirmation avant de remplacer cette partie. Signer un nouveau contrat demande confirmation si cette sauvegarde existe.
 
 Pour tester un passage directement, ouvrir [Tester_Karn.tscn](Waymark-Engine-main/Tester_Karn.tscn) et appuyer sur **F6**. Choisir la scène dans le menu en haut à droite. **F3** relance le passage et **F2** masque ou affiche le menu. Pour le jour 6, choisir « IV · La dernière sonnerie ». Pour essayer les fins, choisir « Au clocher · les cinq voies », « Au clocher · sans livre ni remède » ou « Le refus après la vision ». Les aperçus laissent les sauvegardes de la partie intactes.

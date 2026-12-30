@@ -31,7 +31,7 @@ func _ready() -> void:
 	var panel := Control.new()
 	content.add_child(panel)
 	var p := maxi(0,Build.PROFILES.find(data.profil))
-	art.set_shader_parameter("landscape_region",Vector4((p%3)/3.0,floorf(p/3.0)*0.5,1.0/3,0.5))
+	profile_art(p)
 	var nameplate := label(255,499,480,56,39,data.nom)
 	nameplate.clip_text = true
 	nameplate.size.x = 480

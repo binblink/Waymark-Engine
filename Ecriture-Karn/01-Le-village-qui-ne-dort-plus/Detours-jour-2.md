@@ -162,7 +162,7 @@ Il siffle. Les deux autres le rejoignent.
 
 - Lui faire lever la barrière. *force 12* → Les tréteaux ou Le compte
 - Payer pour le couple (8 couronnes). → Huit couronnes *(couronnes ≥ 8)*
-- Dégainer. (Trois hommes · dialogue possible · défaite non mortelle) → Le combat
+- Dégainer. (Dialogue possible · défaite non mortelle) → Le combat
 - Renoncer et rentrer. → Le retour
 
 ### Le compte
@@ -183,7 +183,7 @@ Son poignet est bandé. Une tache de sang s’élargit sous son pouce.
 
 - Proposer une potion pour faire passer tout le monde. → Le poignet *(perception ≥ 5 et potions ≥ 1)*
 - Payer pour le couple (8 couronnes). → Huit couronnes *(couronnes ≥ 8)*
-- Dégainer. (Trois hommes · dialogue possible · défaite non mortelle) → Le combat
+- Dégainer. (Dialogue possible · défaite non mortelle) → Le combat
 - Renoncer et rentrer. → Le retour
 
 ### Les tréteaux

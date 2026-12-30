@@ -28,7 +28,15 @@ Vous la videz dans la rue.
 
 Elle reprend son torchon. Au-dessus de la cheminée, un sanglier taillé dans le bois file à toute allure.
 
+*Après le combat, gagné ou perdu*
+
+« J’en ai croisé un sur la route. Le vôtre a l’air plus commode. »
+
+*Si le chasseur a réussi à passer au galop*
+
 « Il a l’air de bien se porter, votre sanglier », dites-vous.
+
+*Dans les deux cas*
 
 « Vous auriez dû le voir avant. »
 

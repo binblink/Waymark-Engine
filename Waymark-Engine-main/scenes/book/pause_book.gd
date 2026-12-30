@@ -16,6 +16,8 @@ var message: Label
 var notice: Label
 var mute: Button
 var display: Button
+var effects: Button
+var reduced := false
 var levels := {}
 var config := ConfigFile.new()
 var config_path: String
@@ -71,6 +73,9 @@ func _ready() -> void:
 
 	_action("options",295,"Son",_switch.bind("audio"),true)
 	display = _action("options",385,"",_toggle_display)
+	effects = _action("options",475,"",_toggle_effects)
+	reduced = config.get_value("display","reduced_effects",false)
+	_update_effects()
 	if config.has_section_key("display","fullscreen"):
 		_fullscreen(config.get_value("display","fullscreen"))
 
@@ -85,6 +90,15 @@ func _is_fullscreen() -> bool:
 func _fullscreen(enabled: bool) -> void:
 	get_window().mode = Window.MODE_FULLSCREEN if enabled else Window.MODE_MAXIMIZED
 	display.text = "Passer en mode fenêtré" if enabled else "Passer en plein écran"
+
+func _update_effects() -> void:
+	effects.text = "Réduire les effets  ·  " + ("Oui" if reduced else "Non")
+
+func _toggle_effects() -> void:
+	reduced = not reduced
+	config.set_value("display","reduced_effects",reduced)
+	_write_settings()
+	_update_effects()
 
 func _toggle_display() -> void:
 	var enabled := not _is_fullscreen()
@@ -238,7 +252,7 @@ func _render(section: String) -> void:
 				message.text += "\n\nLa partie reprendra à la page qui précède le combat."
 			elif session.reading:
 				if session.slot_data("auto").get("scene","") == session.story.get_current_scene_id():
-					message.text += "\n\nVotre partie est enregistrée. « Continuer » la reprendra à cette page."
+					message.text += "\n\nVotre partie est enregistrée.\n« Continuer » reprendra ici."
 				else:
 					message.text += "\n\nCette page n’a pas été enregistrée."
 		"quit":

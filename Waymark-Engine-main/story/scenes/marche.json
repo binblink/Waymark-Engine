@@ -514,7 +514,7 @@
               "value": "garde"
             }
           ],
-          "hint": "Défense · 70 % de dégâts en moins"
+          "hint": "Défense · −70 % de dégâts, riposte à demi-dégâts"
         },
         {
           "text": "Esquiver",
@@ -530,6 +530,7 @@
             "practice": true,
             "stat": "agilite",
             "difficulty": 14,
+            "modifier": 4,
             "success_next": "i1_ouverture",
             "failure_next": "i1_ouverture",
             "success_effects": [
@@ -561,7 +562,7 @@
               }
             ]
           },
-          "hint": "Esquive · aucun dégât si le jet réussit"
+          "hint": "Esquive · +4 au jet, riposte si réussite"
         },
         {
           "text": "Poser le bâton.",
@@ -579,7 +580,7 @@
             "op": "eq",
             "value": "garde"
           },
-          "text": "Vous levez votre bâton en travers. Le choc vous secoue les bras.\n« Au moins, dit Colin, c’est pas votre tête qui a pris. »"
+          "text": "Vous levez votre bâton en travers. Le choc vous secoue les bras. Vous donnez un petit coup dans les côtes de Colin avant qu’il puisse baisser le sien.\n« Vous avez vu ? dit Colin aux recrues. J’ai encore le bâton en l’air et lui, il m’a déjà touché. »"
         },
         {
           "condition": {
@@ -587,7 +588,7 @@
             "op": "eq",
             "value": "reussi"
           },
-          "text": "Vous pivotez sur un talon. Le bâton passe à un doigt de votre nez.\n« Bien, dit Colin. Et maintenant ? »"
+          "text": "Vous pivotez sur un talon. Le bâton passe à un doigt de votre nez.\nVous lui tapez les côtes du bout du bâton.\n« Ça, dit Colin en se frottant le flanc, c’est le risque quand on frappe trop fort. »"
         },
         {
           "condition": {
@@ -611,7 +612,7 @@
             "op": "eq",
             "value": "vingt"
           },
-          "text": "Vous vous retrouvez dans le dos de Colin. Il doit faire un demi-tour complet pour vous retrouver.\n« Vous voulez bien rester devant, qu’ils voient un peu ? »"
+          "text": "Vous passez dans le dos de Colin et lui donnez une petite tape entre les épaules. Il doit faire un demi-tour complet pour vous retrouver.\n« Vous voulez bien rester devant, qu’ils voient un peu ? »"
         },
         "Pour la dernière passe, Colin avance le pied droit. Il laisse tout un côté à découvert. Un petit crochet derrière le genou suffirait à le faire tomber.\nÀ moins de le convaincre de faire la démonstration lui-même."
       ],

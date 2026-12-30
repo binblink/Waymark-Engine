@@ -108,18 +108,152 @@
       "id": "p_traces",
       "heading": "",
       "text": "Sous la toile huilée, deux chemises pliées, une poêle et une paire de souliers presque neufs.\nVous rabattez la toile.\nSous la caisse, à l’abri de la pluie, deux personnes ont laissé leurs empreintes. Derrière la roue, la plus lourde a creusé deux sillons avec les talons.\nVous connaissez l’exercice. On cale une épaule sous la ridelle, on pousse de toutes ses forces et on se retrouve assis dans la boue.\nLes deux pistes repartent vers le sud. Ces gens s’éloignaient de Brumeval.\nÀ pied. En laissant là une bonne paire de souliers et un cheval.\nIl reste du foin frais sous l’arbre.\nVous dégagez la longe, enroulée trois fois autour d’une branche. Le cheval va boire dans l’ornière.\nVous l’avez bien regardé marcher. Il ne boite même pas.",
-      "next": "p_cloches"
+      "next": "p_sanglier"
     },
     {
       "id": "p_pre",
       "heading": "",
       "text": "Vous quittez la route. Dès les premiers pas dans le pré, votre cheval s’enfonce dans la boue jusqu’aux boulets.\nSi quelqu’un vous attend sur le talus, il va devoir se mouiller les pieds.\nVous gardez les yeux sur la crête.\nPersonne.\nVous rejoignez la route. Derrière vous, le cheval de la charrette hennit. Le vôtre lui répond et s’arrête.\n« On va pas y retourner tous les deux », lui soufflez-vous.\nIl faut deux coups de talon pour le décider. Il repart, les oreilles tournées vers la charrette.\nAu tournant, vous vous retournez une dernière fois. De la charrette, vous ne voyez plus que le haut d’une roue.\nLe cheval, lui, vous l’entendez encore.",
-      "next": "p_cloches"
+      "next": "p_sanglier"
+    },
+    {
+      "id": "p_sanglier",
+      "heading": "",
+      "text": "La route s’enfonce entre les sapins. Votre cheval s’arrête net.\nVous lui donnez un coup de talon. Il recule.\nQuelque chose souffle dans les fougères.\n« Si c’est un lapin, il a bien mangé. »\nUn sanglier sort sur la route, le poil trempé, une ronce accrochée à l’oreille. Il vous regarde. Puis il baisse la tête et gratte la boue.",
+      "choices": [
+        {
+          "text": "Mettre pied à terre et dégainer.",
+          "hint": "Combat · défaite non mortelle",
+          "next": "p_duel",
+          "effects": [
+            {
+              "op": "set",
+              "var": "duel_sanglier",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Passer au galop.",
+          "roll": {
+            "dice": "1d20",
+            "stat": "agilite",
+            "difficulty": 13,
+            "success_next": "p_cloches",
+            "failure_next": "p_chute",
+            "failure_effects": [
+              {
+                "op": "set",
+                "var": "duel_sanglier",
+                "value": 1
+              }
+            ],
+            "success_effects": [
+              {
+                "op": "set",
+                "var": "galop_sanglier",
+                "value": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p_chute",
+      "heading": "",
+      "text": "Votre cheval dérape dans l’ornière. Vous, vous continuez sans lui. Quand vous vous relevez, le sanglier vous attend.",
+      "illustration": "res://assets/karn/sanglier.png",
+      "ink_on_paper": true,
+      "choices": [
+        {
+          "text": "Dégainer.",
+          "hint": "Combat · défaite non mortelle",
+          "next": "p_duel"
+        }
+      ]
+    },
+    {
+      "id": "p_duel",
+      "combat": {
+        "background": "res://assets/karn/route_pluie.png",
+        "player_portrait": "res://assets/karn/chasseur_duel.png",
+        "enemy_portrait": "res://assets/karn/sanglier.png",
+        "enemy_name": "Le sanglier",
+        "player_name": "{nom}",
+        "enemy_skill": 3,
+        "enemy_stamina": 22,
+        "player_skill_var": "agilite",
+        "player_stamina_var": "pv",
+        "player_luck_var": "destin",
+        "victory_next": "p_cloches",
+        "defeat_next": "p_cloches",
+        "d20": {
+          "gesture": "Le sanglier gratte la boue",
+          "strike": "charge",
+          "enemy": {
+            "pv": 22,
+            "force": 3,
+            "agilite": 3,
+            "armor": 0,
+            "weapon": 4
+          },
+          "recovery": 12,
+          "initiative": "surprise",
+          "first_heavy": true,
+          "first_tip": "Garde : coup amorti, petite riposte. Esquive : tout ou rien.",
+          "defeat_effects": [
+            {
+              "op": "set",
+              "var": "chute_sanglier",
+              "value": 1
+            }
+          ]
+        },
+        "journal_enemy": "boar"
+      }
     },
     {
       "id": "p_cloches",
       "heading": "",
-      "text": "La route descend entre deux murs de pierres sèches. Dans le ruisseau qui s’est formé au milieu du chemin, un petit sabot d’enfant fait la course avec vous.\nIl gagne.\nEnfin, les lumières de Brumeval. Encore quelques minutes et vous pourrez enlever ces foutues bottes.\nUne cloche couvre le bruit de la pluie.\nPuis une deuxième.\nVotre cheval se cabre. Vous vous couchez sur son encolure. En retombant, un de ses sabots projette un éclat de pierre contre le mur.\nAu bord du chemin, un vieil homme tombe à genoux dans la boue et se met à prier.\nVous retenez votre cheval à quelques pas de lui. L’eau dégoutte de sa barbe blanche. Deux fioles s’entrechoquent à sa ceinture. Une manche de son manteau brun lui couvre la main. L’autre lui laisse le poignet à l’air.",
+      "text": [
+        {
+          "condition": {
+            "var": "galop_sanglier",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Le sanglier charge. Vous êtes déjà passé.\nDerrière vous, il continue tout droit dans les ronces d’en face."
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "duel_sanglier",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "not": {
+                  "var": "chute_sanglier",
+                  "op": "eq",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          "text": "Le sanglier fait encore quelques pas vers les sapins. Puis il se couche dans les fougères.\nVous essuyez votre lame dans l’herbe. Votre cheval revient au pas.\n« Merci de ton aide », lui dites-vous."
+        },
+        {
+          "condition": {
+            "var": "chute_sanglier",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous vous retrouvez assis dans le fossé, de l’eau jusqu’à la ceinture.\nLe sanglier remonte vers les sapins. Il ne se presse même pas.\nVotre cheval vous attend un peu plus loin.\n« Merci de ton aide », lui dites-vous."
+        },
+        "La route descend entre deux murs de pierres sèches. Dans le ruisseau qui s’est formé au milieu du chemin, un petit sabot d’enfant fait la course avec vous.\nIl gagne.\nEnfin, les lumières de Brumeval. Encore quelques minutes et vous pourrez enlever ces foutues bottes.\nUne cloche couvre le bruit de la pluie.\nPuis une deuxième.\nVotre cheval se cabre. Vous vous couchez sur son encolure. En retombant, un de ses sabots projette un éclat de pierre contre le mur.\nAu bord du chemin, un vieil homme tombe à genoux dans la boue et se met à prier.\nVous retenez votre cheval à quelques pas de lui. L’eau dégoutte de sa barbe blanche. Deux fioles s’entrechoquent à sa ceinture. Une manche de son manteau brun lui couvre la main. L’autre lui laisse le poignet à l’air."
+      ],
       "next": "p_choix"
     },
     {
@@ -223,7 +357,41 @@
             "op": "eq",
             "value": "aide"
           },
-          "text": "Un médaillon d’étain. Vous devinez un oiseau, usé à force de passer sous les doigts. Seul le bout d’une aile accroche encore le pouce.\nVous lui montrez les traces de boue.\n« Pour la manche ? »\n« Pour avoir attendu. »\nIl s’essuie les mains dans l’herbe du talus. Quand vous vous remettez en selle, il a déjà repris le chemin du village, à petits pas prudents.\nVous le dépassez au premier tournant."
+          "text": "Un médaillon d’étain. Vous devinez un oiseau, usé à force de passer sous les doigts. Seul le bout d’une aile accroche encore le pouce.\nVous lui montrez les traces de boue.\n« Pour la manche ? »\n« Pour avoir attendu. »"
+        },
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "anselme",
+                "op": "eq",
+                "value": "aide"
+              },
+              {
+                "and": [
+                  {
+                    "var": "duel_sanglier",
+                    "op": "eq",
+                    "value": 1
+                  },
+                  {
+                    "var": "pv",
+                    "op": "lt",
+                    "value_var": "pv_max"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "« Vous saignez. »\n« Un sanglier. »\n« Passez me voir demain matin. J’ai ce qu’il faut. »"
+        },
+        {
+          "condition": {
+            "var": "anselme",
+            "op": "eq",
+            "value": "aide"
+          },
+          "text": "Il s’essuie les mains dans l’herbe du talus. Quand vous vous remettez en selle, il a déjà repris le chemin du village, à petits pas prudents.\nVous le dépassez au premier tournant."
         },
         {
           "condition": {
@@ -290,7 +458,27 @@
     {
       "id": "p_seuil",
       "heading": "",
-      "text": "Vous retrouvez la fenêtre jaune au bout de la rue. Votre compagnon s’arrête à la porte voisine. Sa clé trouve la serrure du premier coup.\n« Voilà, dites-vous. Jusqu’à votre porte. »\n« J’avais entendu. »\nIl passe un cordon par-dessus sa tête et vous tend un médaillon d’étain. Un oiseau y déploie une aile presque effacée. Le bout de l’autre vous accroche le pouce.\n« Prenez. J’ai eu peur tout le long du chemin que vous me laissiez à la porte du village. »\n« Je vous avais donné ma parole. »\n« On me l’a déjà donnée. »\nIl vous referme les doigts sur le médaillon et rentre chez lui.\nVous attendez d’entendre tourner la clé avant de repartir.",
+      "text": [
+        "Vous retrouvez la fenêtre jaune au bout de la rue. Votre compagnon s’arrête à la porte voisine. Sa clé trouve la serrure du premier coup.\n« Voilà, dites-vous. Jusqu’à votre porte. »\n« J’avais entendu. »\nIl passe un cordon par-dessus sa tête et vous tend un médaillon d’étain. Un oiseau y déploie une aile presque effacée. Le bout de l’autre vous accroche le pouce.\n« Prenez. J’ai eu peur tout le long du chemin que vous me laissiez à la porte du village. »\n« Je vous avais donné ma parole. »\n« On me l’a déjà donnée. »",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "duel_sanglier",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "pv",
+                "op": "lt",
+                "value_var": "pv_max"
+              }
+            ]
+          },
+          "text": "« Vous saignez. »\n« Un sanglier. »\n« Passez me voir demain matin. J’ai ce qu’il faut. »"
+        },
+        "Il vous referme les doigts sur le médaillon et rentre chez lui.\nVous attendez d’entendre tourner la clé avant de repartir."
+      ],
       "choices": [
         {
           "text": "Ranger le médaillon.",

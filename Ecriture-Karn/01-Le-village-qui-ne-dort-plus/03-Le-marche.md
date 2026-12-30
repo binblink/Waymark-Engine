@@ -236,23 +236,25 @@ Colin recule d’un pas et lève son bâton à deux mains.
 
 « Attention, celui-là va cogner. »
 
-- Lever la garde. *(Défense · 70 % de dégâts en moins)* → Dernière passe
-- Esquiver *(Esquive · aucun dégât si le jet réussit)* → Dernière passe (d20)
+- Lever la garde. *(Défense · −70 % de dégâts, riposte à demi-dégâts)* → Dernière passe
+- Esquiver *(Esquive · +4 au jet, riposte si réussite)* → Dernière passe (d20)
 - Poser le bâton. → Fin de l’exercice
 
 ## Dernière passe
 
 *Garde*
 
-Vous levez votre bâton en travers. Le choc vous secoue les bras.
+Vous levez votre bâton en travers. Le choc vous secoue les bras. Vous donnez un petit coup dans les côtes de Colin avant qu’il puisse baisser le sien.
 
-« Au moins, dit Colin, c’est pas votre tête qui a pris. »
+« Vous avez vu ? dit Colin aux recrues. J’ai encore le bâton en l’air et lui, il m’a déjà touché. »
 
 *Réussite*
 
 Vous pivotez sur un talon. Le bâton passe à un doigt de votre nez.
 
-« Bien, dit Colin. Et maintenant ? »
+Vous lui tapez les côtes du bout du bâton.
+
+« Ça, dit Colin en se frottant le flanc, c’est le risque quand on frappe trop fort. »
 
 *Échec*
 
@@ -270,7 +272,7 @@ Il vous aide à vous relever.
 
 *Réussite critique*
 
-Vous vous retrouvez dans le dos de Colin. Il doit faire un demi-tour complet pour vous retrouver.
+Vous passez dans le dos de Colin et lui donnez une petite tape entre les épaules. Il doit faire un demi-tour complet pour vous retrouver.
 
 « Vous voulez bien rester devant, qu’ils voient un peu ? »
 

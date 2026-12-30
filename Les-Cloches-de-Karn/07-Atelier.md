@@ -113,11 +113,11 @@
 
 59. Après un affaissement dû aux pluies, [Tobin](Personnages/Tobin.md) découvre trois cercueils lestés de pierres, sans dépouille et vérifie une quatrième tombe, occupée. L’Église avait simulé les funérailles de trois gardiens successifs pour cacher leur départ au clocher. Leurs pierres permettent de découvrir le cycle de vingt-sept ans avant les révélations d’Aldren.
 
-60. Décision révisée le 27 décembre 2026. À la [création](06-Jeu.md#création-du-personnage), le joueur choisit son nom et une spécialisation illustrée. Le souvenir et une phrase sur sa manière de jouer accompagnent ses scores fixes.
+60. À la [création](06-Jeu.md#création-du-personnage), le joueur nomme le Chasseur. En première partie, une seule double page présente son portrait en tenue de voyage, son souvenir, son talent et son équipement.
 
-61. Les [cinq spécialisations](06-Jeu.md#spécialisations-et-talents-passifs) sont le Vétéran, le Bretteur, le Traqueur, le Diplomate et l’Investigateur. Chacune associe deux points forts, un équipement initial et un talent passif. Le profil libre permet de choisir un de ces talents après une fin complète, y compris « Le mercenaire ». Le déblocage persiste séparément des sauvegardes. L’abandon au jour 3, les morts au combat et la fin de l’extrait sont exclus.
+61. Le Chasseur a 35 PV, 50 couronnes, 3 points de destin, une épée (4), une armure légère (1), Instinct et aucune potion ni accessoire. Les cinq anciennes spécialisations restent compatibles avec les sauvegardes. Une fin complète, dont « Le mercenaire », débloque durablement le choix entre le Chasseur et le profil libre. Les aperçus, les morts et « Cinquante couronnes » sont exclus.
 
-62. Les [caractéristiques de départ](06-Jeu.md#caractéristiques-de-départ) totalisent 22 points. Chaque spécialisation attribue ces 22 points dès le départ. Le profil personnalisé répartit les 22 points avec un minimum de 1 et un maximum de 8 par caractéristique, comme les autres profils. Le plafond passe à 10 en cours de partie.
+62. Force 5, Agilité 5, Intelligence 3, Éloquence 4 et Perception 5. Le profil libre conserve ses 22 points, entre 1 et 8 par caractéristique au départ. En fin de chapitre I, II et III, un point pour le corps et un pour l’esprit, plafond 10.
 
 63. Les [PV maximum et les états de santé](06-Jeu.md#points-de-vie-et-états-de-santé) dépendent de la Force et des PV restants. Le maximum vaut 20 + (Force × 3). Les seuils de 75 %, 50 %, 25 % et 0 PV délimitent cinq états narratifs sans malus automatique aux caractéristiques.
 
@@ -135,15 +135,15 @@
 
 70. Les six [actions de combat](06-Jeu.md#actions-de-combat) sont l’attaque normale, l’attaque puissante, la défense, l’esquive, l’utilisation d’un objet et la fuite si elle est permise. Certains adversaires humains peuvent aussi être amenés à négocier ou à se rendre en cours de combat.
 
-71. Avant de choisir son action, le joueur observe les [intentions adverses](06-Jeu.md#intentions-adverses). La posture et l’animation donnent des indices. La Perception détermine la précision du texte parmi trois descriptions prédéfinies.
+71. L’attaque puissante adverse est annoncée quelle que soit la Perception. Sa fréquence est de 35 %. Le premier coup d’un ennemi qui a l’initiative et le coup supplémentaire après un 1 en fuite sont normaux. Le sanglier laisse le chasseur agir avant sa première charge, toujours puissante.
 
 72. Le joueur [lance son D20](06-Jeu.md#lancer-du-d20) par clic ou par geste, en combat comme hors combat. Le geste influence le mouvement du dé sans modifier les probabilités. Les jets adverses sont automatiques. Les deux camps ont des dés distincts et les critiques des effets visuels et sonores dédiés.
 
-73. La [résolution des attaques](06-Jeu.md#résolution-des-attaques) est commune aux deux camps. La précision oppose 1d20 + Agilité à 8 + Agilité de la cible. L’attaque puissante coûte 4 en précision et multiplie les dégâts par 1,5. Un 20 naturel garantit la touche et double les dégâts. Un 1 naturel provoque une contre-attaque. Après armure, une touche inflige au moins 1 dégât.
+73. La [résolution des attaques](06-Jeu.md#résolution-des-attaques) dépend du type de coup. La précision oppose 1d20 + Agilité à 8 + Agilité de la cible. L’attaque puissante du chasseur coûte 4 en précision et multiplie les dégâts par 1,5. Celle de l’adversaire double les dégâts sans malus de précision. Un 20 naturel garantit la touche et double les dégâts. Un 1 naturel provoque une contre-attaque. Après armure, une touche inflige au moins 1 dégât.
 
-74. La [défense](06-Jeu.md#défense-et-esquive) réduit de 70 % les dégâts de la prochaine attaque adverse sans jet et se cumule avec l’armure. L’esquive oppose 1d20 + Agilité à 10 + Agilité adverse. Une réussite annule les dégâts, un 20 naturel accorde aussi une contre-attaque et un 1 naturel augmente les dégâts reçus de 50 %. Riposte accorde une contre-attaque à chaque esquive réussie. Les contre-attaques ne s’enchaînent jamais.
+74. La [défense](06-Jeu.md#défense-et-esquive) réduit de 70 % les dégâts de la prochaine attaque adverse sans jet et se cumule avec l’armure. L’esquive oppose 1d20 + Agilité à 10 + Agilité adverse. Une réussite annule les dégâts, un 20 naturel accorde aussi une contre-attaque et un 1 naturel augmente les dégâts reçus de 50 %. Riposte accorde une contre-attaque à chaque esquive réussie. Les contre-attaques ne s’enchaînent jamais. Face à un coup puissant, la garde déclenche une riposte à demi-dégâts si le chasseur survit. Un 1 de l’ennemi ne donne jamais deux ripostes. L’esquive bénéficie de +4 au jet et toute réussite déclenche une riposte à dégâts normaux.
 
-75. La [contre-attaque](06-Jeu.md#contre-attaques) est immédiate et gratuite. Elle touche sans jet et inflige la moitié des dégâts d’une attaque normale, arrondie à l’entier supérieur. Aucun critique ni enchaînement de contre-attaques. La riposte s’intègre à l’animation en cours.
+75. La [contre-attaque](06-Jeu.md#contre-attaques) est immédiate et gratuite. Elle touche sans jet. Sauf après une esquive réussie contre un coup puissant, elle inflige la moitié des dégâts d’une attaque normale, arrondie à l’entier supérieur. Aucun critique ni enchaînement de contre-attaques. La riposte s’intègre à l’animation en cours.
 
 76. L’[initiative contextuelle](06-Jeu.md#initiative-contextuelle) donne la priorité au chasseur s’il surprend l’ennemi ou détecte une embuscade, à l’adversaire si l’embuscade réussit. En rencontre ordinaire, la meilleure Agilité l’emporte et le chasseur commence en cas d’égalité. Aucun jet d’initiative.
 
@@ -151,7 +151,7 @@
 
 78. Le [dialogue en combat](06-Jeu.md#dialogue-contextuel) permet d’intimider, de persuader, de soudoyer ou d’obtenir une reddition. Chaque option est utilisable une fois par combat face à un adversaire capable de comprendre le chasseur. Un échec coûte le tour. Sous 30 % de ses PV, l’adversaire est plus facile à convaincre. Un indice décisif peut garantir la réussite.
 
-79. À 0 PV, chaque combat prévoit une [défaite non mortelle, une capture ou une mort](06-Jeu.md#défaite-à-zéro-pv). Un crâne signale le risque mortel avant l’affrontement. Après le texte de mort personnalisé, le joueur peut recommencer le combat, charger sa dernière sauvegarde si elle existe ou recommencer l’aventure.
+79. À 0 PV, chaque combat prévoit une [défaite non mortelle, une capture ou une mort](06-Jeu.md#défaite-à-zéro-pv). Le sanglier laisse 12 PV en cas de défaite. Ensuite, la défaite est mortelle contre le Sonneur ou si le chasseur commence le combat avec au plus un quart de ses PV. Le jeu le signale avant de dégainer. Après le texte de mort personnalisé, le joueur peut recommencer le combat, charger sa dernière sauvegarde si elle existe ou recommencer l’aventure.
 
 80. En [combat de groupe](06-Jeu.md#combats-de-groupe), plusieurs ennemis visibles forment une cible unique avec des PV communs et une seule action par tour. Les adversaires tombent progressivement. Le dernier survivant peut proposer sa reddition selon la rencontre.
 

@@ -16,6 +16,7 @@
     },
     {
       "id": "i4_seuil",
+      "wounded_tip": "Avant de vous décider, vous pouvez boire une potion dans votre fiche (I).",
       "heading": "",
       "text": [
         "« Qu’est-ce qu’il dit ? » demandez-vous.\n« Je sais pas. J’ai essayé de m’approcher pour entendre. »\nElle se frotte le poignet.\nVous passez la tête de l’autre côté du pilier. Le Sonneur tend une main dans votre direction, la paume ouverte.",
@@ -94,7 +95,7 @@
         "enemy_name": "Le Sonneur",
         "player_name": "{nom}",
         "enemy_skill": 6,
-        "enemy_stamina": 30,
+        "enemy_stamina": 36,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -102,12 +103,14 @@
         "defeat_next": "i4_mort",
         "victory_note": "J’ai frappé jusqu’à ce que ses mains s’ouvrent. Les miennes tremblent encore.",
         "d20": {
+          "gesture": "Le Sonneur lève toutes ses mains",
+          "strike": "bell",
           "enemy": {
-            "pv": 30,
+            "pv": 36,
             "force": 4,
             "agilite": 6,
             "armor": 0,
-            "weapon": 5
+            "weapon": 7
           }
         }
       }
@@ -897,6 +900,7 @@
       "id": "i4_mercenaire",
       "text": "",
       "end": {
+        "illustration": "res://assets/karn/livre/boiserie.png",
         "type": "victory",
         "title": "Le mercenaire",
         "eyebrow": "Fin",

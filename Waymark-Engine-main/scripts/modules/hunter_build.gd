@@ -2,15 +2,16 @@ extends RefCounted
 
 const STATS := ["Force", "Agilité", "Intelligence", "Éloquence", "Perception"]
 const KEYS := ["force", "agilite", "intelligence", "eloquence", "perception"]
-const PROFILES := ["Le Vétéran", "Le Bretteur", "Le Traqueur", "Le Diplomate", "L’Investigateur", "Profil libre"]
-const BASE := [[7,4,3,3,5], [5,7,3,4,3], [4,5,3,3,7], [3,3,5,7,4], [3,3,7,4,5], [1,1,1,1,1]]
+const PROFILES := ["Le Vétéran", "Le Bretteur", "Le Traqueur", "Le Diplomate", "L’Investigateur", "Profil libre", "Le Chasseur"]
+const BASE := [[7,4,3,3,5], [5,7,3,4,3], [4,5,3,3,7], [3,3,5,7,4], [3,3,7,4,5], [1,1,1,1,1], [5,5,3,4,5]]
 const STYLES := [
 	"Vous encaissez, puis vous frappez fort.",
 	"Vous esquivez et vous rendez le coup.",
 	"Vous repérez les pièges et vous voyez venir les coups.",
 	"Vous parlez avant de frapper. Parfois pendant.",
 	"Vous cherchez la faille. L’épée, c’est après.",
-	"Choisissez vos points forts, votre talent et votre équipement."
+	"Choisissez vos points forts, votre talent et votre équipement.",
+	"Vous retrouvez des gens qui auraient préféré rester perdus."
 ]
 const TALENTS := ["Endurci", "Riposte", "Instinct", "Marchandage", "Esprit analytique"]
 const EFFECTS := [
@@ -31,10 +32,13 @@ const MEMORIES := [
 	"Le déserteur avait effacé ses traces dans la neige. Son chien, lui, était ravi de vous montrer le chemin.",
 	"Une fois, vous avez négocié la reddition d’une garnison autour d’un pichet de vin. On vous doit encore le prix du pichet.",
 	"Le prévôt avait un témoin, un mobile et une confession. Vous aviez une lettre datée du lendemain du meurtre.",
-	"De vos années de guerre, vous avez gardé quelques leçons et une profonde méfiance envers ceux qui donnent les ordres."
+	"De vos années de guerre, vous avez gardé quelques leçons et une profonde méfiance envers ceux qui donnent les ordres.",
+	"Le déserteur avait effacé ses traces dans la neige. Son chien, lui, était ravi de vous montrer le chemin."
 ]
 const CUSTOM := 5
-var index := 0
+# Preserve historic indices for old saves and the six portraits on the atlas.
+const HUNTER := 6
+var index := HUNTER
 var allocations := BASE.duplicate(true)
 var custom_kit := 0
 var custom_talent := 0
@@ -53,10 +57,14 @@ func change(stat: int, delta: int) -> void:
 		allocations[index][stat] = target
 
 func talent() -> int:
+	if index == HUNTER: return TALENTS.find("Instinct")
 	return custom_talent if index == CUSTOM else index
 
 func kit() -> int:
 	return custom_kit if index == CUSTOM else index
+
+func equipment() -> Array:
+	return ["Épée","Armure légère"] if index == HUNTER else KITS[kit()]
 
 func health() -> int:
 	return 20 + 3 * int(allocations[index][0])
@@ -68,12 +76,14 @@ func valid_name(raw: String) -> bool:
 func character(raw: String) -> Dictionary:
 	if remaining() != 0 or not valid_name(raw):
 		return {}
+	var gear := equipment()
+	var accessory := index != HUNTER and kit() in [2,4]
 	var data := {
 		"nom":raw.strip_edges(), "profil":PROFILES[index], "talent":TALENTS[talent()],
-		"arme":KITS[kit()][0], "equipement":KITS[kit()][1], "pv":health(), "pv_max":health(),
+		"arme":gear[0], "equipement":gear[1], "pv":health(), "pv_max":health(),
 		"couronnes":50, "destin":3, "heros":"ranger", "potions":0,
-		"armure":KITS[kit()][1] if kit() in [0,1,3] else "",
-		"accessoire":KITS[kit()][1] if kit() in [2,4] else ""
+		"armure":gear[1] if not accessory else "",
+		"accessoire":gear[1] if accessory else ""
 	}
 	for i in KEYS.size():
 		data[KEYS[i]] = allocations[index][i]

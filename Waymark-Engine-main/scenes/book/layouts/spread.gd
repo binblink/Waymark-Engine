@@ -34,6 +34,7 @@ var _skin: BookTheme
 var _insert: Control
 var _left := RichTextLabel.new()
 var _plate_bounds: Rect2
+var _original_plate: Material
 var _arrow := preload("res://scenes/book/layouts/turn_arrow.gd").new()
 var continuation := ""
 var pending_choices: Array[String] = []
@@ -41,6 +42,7 @@ var pending_choices: Array[String] = []
 
 func _ready() -> void:
 	_plate_bounds = _plate.get_rect()
+	_original_plate = _plate.material
 	_left.position = Vector2(260,238)
 	_left.size = Vector2(474,450)
 	_left.scroll_active = false
@@ -228,6 +230,8 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 	_plate.position = _plate_bounds.position
 	_plate.size = _plate_bounds.size
 	_paint(landscape, actor, plate_data)
+	if wounds >= 0 and actor and landscape:
+		_plate.material = preload("res://scenes/combat/engraving.gd").make(landscape,actor)
 	if _insert:
 		_insert.queue_free()
 		_insert = null
@@ -326,6 +330,7 @@ func _fit_label(label: Label, pt: int) -> void:
 func _paint(landscape: Texture2D, actor: Texture2D, plate_data: Dictionary) -> void:
 	_plate.visible = landscape != null or actor != null
 	_plate.texture = landscape if landscape else actor
+	_plate.material = _original_plate
 	_plate.material.set_shader_parameter("ink_on_paper", plate_data.get("ink_on_paper", false))
 	_plate.flip_h = plate_data.get("flip_illustration", false)
 	var region := Vector4(0,0,1,1)

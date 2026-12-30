@@ -81,7 +81,7 @@ func update_hp(hp: int) -> void:
 	_float_text.show()
 	_scratch.direction = 1.0 if opponent else -1.0
 	_scratch.age = 0.0
-	_scratch.visible = delta_hp < 0
+	_scratch.visible = delta_hp < 0 and not hunter_mode
 	if delta_hp < 0:
 		wounded.emit()
 	_scratch.modulate.a = 1.0

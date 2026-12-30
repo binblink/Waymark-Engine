@@ -129,7 +129,7 @@ Vous dégagez la longe, enroulée trois fois autour d’une branche. Le cheval v
 
 Vous l’avez bien regardé marcher. Il ne boite même pas.
 
-*Reprendre à [La descente](#la-descente).*
+*Reprendre au [sanglier](#le-sanglier).*
 
 ### Par le pré
 
@@ -151,7 +151,50 @@ Au tournant, vous vous retournez une dernière fois. De la charrette, vous ne vo
 
 Le cheval, lui, vous l’entendez encore.
 
-*Reprendre à [La descente](#la-descente).*
+*Reprendre au [sanglier](#le-sanglier).*
+
+### Le sanglier
+
+La route s’enfonce entre les sapins. Votre cheval s’arrête net.
+
+Vous lui donnez un coup de talon. Il recule.
+
+Quelque chose souffle dans les fougères.
+
+« Si c’est un lapin, il a bien mangé. »
+
+Un sanglier sort sur la route, le poil trempé, une ronce accrochée à l’oreille. Il vous regarde. Puis il baisse la tête et gratte la boue.
+
+- Mettre pied à terre et dégainer. *(Combat · défaite non mortelle)*
+- Passer au galop. *(Agilité 13)*
+
+*Au galop, en cas de réussite, poursuivre avec la descente.*
+
+Le sanglier charge. Vous êtes déjà passé.
+
+Derrière vous, il continue tout droit dans les ronces d’en face.
+
+*En cas d’échec, dégainer.*
+
+Votre cheval dérape dans l’ornière. Vous, vous continuez sans lui. Quand vous vous relevez, le sanglier vous attend.
+
+*Victoire*
+
+Le sanglier fait encore quelques pas vers les sapins. Puis il se couche dans les fougères.
+
+Vous essuyez votre lame dans l’herbe. Votre cheval revient au pas.
+
+« Merci de ton aide », lui dites-vous.
+
+*Défaite, reprise à 12 PV*
+
+Vous vous retrouvez assis dans le fossé, de l’eau jusqu’à la ceinture.
+
+Le sanglier remonte vers les sapins. Il ne se presse même pas.
+
+Votre cheval vous attend un peu plus loin.
+
+« Merci de ton aide », lui dites-vous.
 
 ### La descente
 
@@ -211,6 +254,16 @@ Vous lui montrez les traces de boue.
 « Pour la manche ? »
 
 « Pour avoir attendu. »
+
+*Seulement si le sanglier a blessé le chasseur*
+
+« Vous saignez. »
+
+« Un sanglier. »
+
+« Passez me voir demain matin. J’ai ce qu’il faut. »
+
+*Dans tous les cas*
 
 Il s’essuie les mains dans l’herbe du talus. Quand vous vous remettez en selle, il a déjà repris le chemin du village, à petits pas prudents.
 
@@ -385,6 +438,16 @@ Il passe un cordon par-dessus sa tête et vous tend un médaillon d’étain. Un
 « Je vous avais donné ma parole. »
 
 « On me l’a déjà donnée. »
+
+*Seulement si le sanglier a blessé le chasseur*
+
+« Vous saignez. »
+
+« Un sanglier. »
+
+« Passez me voir demain matin. J’ai ce qu’il faut. »
+
+*Dans tous les cas*
 
 Il vous referme les doigts sur le médaillon et rentre chez lui.
 

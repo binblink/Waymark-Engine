@@ -4,6 +4,7 @@ const Build = preload("res://scripts/modules/hunter_build.gd")
 const INK := Color("382014")
 const RED := Color("762d1b")
 var pages: PageFlipPanel = preload("res://scenes/book/page_flip_panel.tscn").instantiate()
+var portrait := TextureRect.new()
 var art := ShaderMaterial.new()
 var content: Control
 
@@ -61,13 +62,23 @@ func setup_book(plate: Texture2D = preload("res://assets/book/profiles.png")) ->
 	paper.texture = preload("res://assets/book/folio.png")
 	paper.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	place(paper,0,0,1600,900)
-	var portrait := TextureRect.new()
 	portrait.texture = plate
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.shader = preload("res://scenes/book/layouts/illumination.gdshader")
 	art.set_shader_parameter("has_landscape",true)
 	portrait.material = art
 	place(portrait,275,88,444,444)
+
+func profile_art(index: int) -> void:
+	var hunter := index == Build.HUNTER
+	portrait.texture = preload("res://assets/karn/livre/village.png") if hunter else preload("res://assets/book/profiles.png")
+	art.set_shader_parameter("has_portrait",hunter)
+	if hunter:
+		art.set_shader_parameter("landscape_region",Vector4(0,0,1,1))
+		art.set_shader_parameter("portrait",preload("res://assets/karn/chasseur_duel.png"))
+		art.set_shader_parameter("portrait_scale",Vector2(1.48,0.987))
+	else:
+		art.set_shader_parameter("landscape_region",Vector4((index%3)/3.0,floorf(index/3.0)*0.5,1.0/3,0.5))
 
 func fit() -> void:
 	pages.size = Vector2(1600,900)

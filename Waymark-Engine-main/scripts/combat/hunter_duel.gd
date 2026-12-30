@@ -32,20 +32,20 @@ func reset() -> void:
 	match config.get("initiative","normal"):
 		"surprise": opening = false
 		"ambush": opening = hero.perception < config.get("detection",5)
-	prepare()
+	prepare(true)
 
-func prepare() -> void:
-	heavy = randf() < config.get("heavy_chance",0.35)
+func prepare(first := false) -> void:
+	heavy = not (first and opening) and ((first and config.get("first_heavy",false)) or randf() < 0.35)
 
 func count_alive() -> int:
 	return ceili(float(foe.pv) * config.get("group",1) / foe.pv_max)
 
+func lethal() -> bool:
+	return initial.pv * 4 <= initial.pv_max
+
 func hint() -> String:
-	if hero.perception < 3:
-		return "L’adversaire change de posture."
-	if hero.perception < 6:
-		return "L’adversaire prépare une attaque."
-	return "Attaque puissante en vue." if heavy else "Attaque normale en vue."
+	var warning := "Attaque puissante en vue." if heavy else "Attaque normale en vue."
+	return warning
 
 func talks() -> Dictionary:
 	return config.get("dialogue",{}).get(hero.get("ennemi",""),config.get("dialogue",{}).get("*",{}))
@@ -74,9 +74,9 @@ func test(action: String) -> Vector2i:
 		var stat := "force" if action == "Intimider" else "eloquence"
 		return Vector2i(hero[stat],talks()[action].get("dc",14) - (2 if foe.pv * 10 < foe.pv_max * 3 else 0))
 	if action in ["Fuite","Esquive"]:
-		return Vector2i(hero.agilite,10+foe.agilite)
+		return Vector2i(hero.agilite + (4 if heavy and action == "Esquive" else 0),10+foe.agilite)
 	if action == "Ennemi":
-		return Vector2i(foe.agilite - (4 if heavy else 0),8+hero.agilite)
+		return Vector2i(foe.agilite,8+hero.agilite)
 	return Vector2i(hero.agilite - (4 if action == "Puissante" else 0),8+foe.agilite)
 
 static func weapon_damage(strength: int, weapon: String) -> int:
@@ -85,7 +85,7 @@ static func weapon_damage(strength: int, weapon: String) -> int:
 func damage(enemy: bool, power := false, factor := 1.0, counter := false) -> int:
 	var base: int = foe.force + foe.weapon if enemy else weapon_damage(hero.force,hero.arme)
 	var armor: int = ARMOUR.get(hero.get("armure",""),0) + int(hero.talent == "Endurci") if enemy else foe.get("armor",0)
-	var raw := ceilf(base * 0.5) if counter else base * (1.5 if power else 1.0) * factor
+	var raw := ceilf(base * 0.5) if counter else base * ((2.0 if enemy else 1.5) if power else 1.0) * factor
 	var amount := maxi(1,ceili((raw - armor) * (0.30 if enemy and guard else 1.0)))
 	var target := hero if enemy else foe
 	amount = mini(amount,target.pv)
@@ -118,6 +118,8 @@ func resolve(action: String, face: int) -> Dictionary:
 			result.replies = 0
 			if not ok:
 				result.message = "Esquive manquée  ·  −%d PV" % damage(true,heavy,1.5 if face == 1 else 1.0)
+			elif heavy:
+				result.message = "Esquive et riposte  ·  ennemi −%d PV" % damage(false)
 			elif face == 20 or hero.talent == "Riposte":
 				result.message = "Esquive et riposte  ·  ennemi −%d PV" % damage(false,false,1.0,true)
 			else:
@@ -132,7 +134,10 @@ func resolve(action: String, face: int) -> Dictionary:
 				result.message = "%s  ·  −%d PV" % ["Vous êtes touché" if enemy else "Ennemi touché",loss]
 			else:
 				result.message = "L’adversaire rate son coup." if enemy else "Votre coup manque sa cible."
-			if enemy: guard = false
+			if enemy:
+				if guard and heavy and face != 1 and hero.pv > 0:
+					result.message += "  ·  Riposte −%d PV" % damage(false,false,1.0,true)
+				guard = false
 		_:
 			used.append(action)
 			if action == "Corrompre": hero.couronnes -= talks()[action].price

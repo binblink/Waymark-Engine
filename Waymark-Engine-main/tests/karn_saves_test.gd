@@ -24,6 +24,7 @@ func _ready() -> void:
 	session.file_path = "user://test_slots_%d.json" % Time.get_ticks_usec()
 	game._book._layout._page_flip.enabled = false
 	var states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	await test_wounds(game,states.i1_marche)
 	story.restore(states.i1_marche.duplicate(true))
 	session._save()
 	story.restore(states.i4_choix.duplicate(true))
@@ -66,7 +67,11 @@ func _ready() -> void:
 	check(session.music.volume_linear==0 and session.sound.volume_linear==0,"Coupure du son")
 	pause.mute.pressed.emit()
 	check(session.music.volume_linear>0 and session.sound.volume_linear>session.music.volume_linear,"Volumes distincts")
+	var previous: bool = pause.reduced
+	pause.effects.pressed.emit()
 	var prefs := ConfigFile.new()
+	check(prefs.load(pause.config_path)==OK and prefs.get_value("display","reduced_effects")==(not previous),"Réduction des effets persistante")
+	pause.effects.pressed.emit()
 	check(prefs.load(pause.config_path)==OK and prefs.get_value("audio","master")==72,"Conservation des réglages")
 	DirAccess.remove_absolute(pause.config_path)
 	pause.back()
@@ -105,7 +110,13 @@ func _ready() -> void:
 	check(not session.has_custom_profile() and not story._creator.custom_unlocked,"Pas de bonus après abandon")
 	var creator = story._creator
 	creator.hunter.text = "Aloïs"
-	for i in creator.build.CUSTOM:
+	check(creator.build.index==creator.build.HUNTER,"Chasseur unique par défaut")
+	creator.turn(1)
+	check(creator.build.index==creator.build.HUNTER,"Profil libre verrouillé")
+	var primary: Dictionary = creator.build.character("Aloïs")
+	check(primary.force==5 and primary.agilite==5 and primary.perception==5 and primary.intelligence==3 and primary.eloquence==4,"Caractéristiques du chasseur")
+	check(primary.pv==35 and primary.armure=="Armure légère" and primary.arme=="Épée" and primary.talent=="Instinct" and primary.accessoire=="","Équipement du chasseur")
+	for i in [creator.build.HUNTER]:
 		creator.build.index = i
 		creator.refresh()
 		creator.build.change(0,-1)
@@ -114,7 +125,7 @@ func _ready() -> void:
 		await capture("profil_"+str(i))
 		await get_tree().process_frame
 		check(creator.memory.position.y+creator.memory.size.y < 734 and creator.style.position.y+creator.style.size.y <= creator.memory.position.y,"Souvenir lisible "+str(i))
-	creator.build.index = 0
+	creator.build.index = creator.build.HUNTER
 	creator.refresh()
 	var before := FileAccess.get_file_as_string(session._path("auto"))
 	story._on_created(original.duplicate(true))
@@ -167,6 +178,7 @@ func _ready() -> void:
 		arena.duel.resolve("Potion",1)
 		arena.duel.hero.pv = 0
 		arena.end_duel()
+		arena.effects.skip()
 		var spread = game._book._layout._spread
 		check(game._book.visible and not panel.visible and spread.continuation.is_empty(),"Dernière page du Sonneur")
 		var prose: String = spread._left.get_parsed_text()+spread._body.get_parsed_text()
@@ -204,7 +216,9 @@ func _ready() -> void:
 	story.restart()
 	check(story._creator.custom_unlocked,"Bonus indépendant des sauvegardes")
 	var custom = story._creator
-	custom.build.index = custom.build.CUSTOM
+	custom.pages.enabled = false
+	custom.turn(1)
+	check(custom.build.index==custom.build.CUSTOM,"Accès au profil libre après une fin complète")
 	custom.refresh()
 	check(custom.build.remaining()==17 and custom.reset_button.visible,"Profil libre disponible")
 	for stat in [0,1]:
@@ -231,3 +245,53 @@ func _ready() -> void:
 	await get_tree().process_frame
 	print("Sauvegardes de Karn, erreurs ",failures)
 	get_tree().quit(int(failures > 0))
+
+func test_wounds(game,fixture: Dictionary) -> void:
+	var story = game._narrative
+	var panel = game._combat_panel
+	var state := fixture.duplicate(true)
+	state.scene = "i1_barriere"
+	state.vars.pv = 8
+	state.vars.potions = 1
+	story.restore(state)
+	story.session._save()
+	await get_tree().process_frame
+	var choices = game._book._layout._spread._choices
+	var found := false
+	for button in choices.get_children():
+		if button.has_node("Hint") and button.get_node("Hint").text.contains("défaite mortelle"):
+			found = true
+	check(found,"Avertissement avant de dégainer")
+	await capture("blessure")
+	for id in ["i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i3_garde_route","i3_garde_foret","i3_chasseuse"]:
+		story.vars.pv = 8
+		story.vars.potions = 1
+		story._play_scene(id)
+		var arena = panel.hunter
+		if panel.presenting:
+			panel._entrance.kill()
+			panel._finish_intro()
+		if panel._delay: panel._delay.kill()
+		arena.duel.resolve("Potion",0)
+		check(arena.duel.lethal() and story.vars.pv==23,"Seuil fixé avant la potion "+id)
+		story.vars.pv = 0
+		arena.end_duel()
+		arena.effects.skip()
+		var spread = game._book._layout._spread
+		check(game._book.visible and not panel.visible and spread._left.get_parsed_text().contains(arena.duel.config.death_text.get_slice("\n",0)),"Mort "+id)
+		story.select_choice(0)
+		check(panel.visible and arena.buttons.get_child_count()==4,"Actions de mort "+id)
+		arena.buttons.get_child(0).pressed.emit()
+		check(story.vars.pv==8 and story.vars.potions==1,"Nouvel essai "+id)
+		panel.hide_combat()
+		await get_tree().process_frame
+	var builder = preload("res://scripts/modules/hunter_build.gd").new()
+	for index in builder.CUSTOM:
+		builder.index = index
+		var legacy: Dictionary = builder.character("Ancien")
+		var snapshot := fixture.duplicate(true)
+		snapshot.vars.merge(legacy,true)
+		story.restore(snapshot)
+		story.session._save()
+		check(story.session._load_save() and story.vars.profil==legacy.profil and story.vars.arme==legacy.arme and story.vars.talent==legacy.talent and story.vars.force==legacy.force,"Ancien profil "+legacy.profil)
+	DirAccess.remove_absolute(story.session.file_path)

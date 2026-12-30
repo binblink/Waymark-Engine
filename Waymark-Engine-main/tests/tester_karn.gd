@@ -70,7 +70,7 @@ const LABELS := {
 	"i3_etal":"L’étal de pommes",
 	"i3_escalier":"L’entrée des catacombes",
 	"i1_caisse":"Péage · les trois reçus",
-	"forge_remise":"Forge · remise du Traqueur",
+	"forge_remise":"Forge · remise du Chasseur",
 	"forge_comptant":"Forge · acheter sans jet",
 	"i3_paves":"Karn · les pavés",
 	"i3_ordonnance":"Karn · les signatures",
@@ -185,6 +185,9 @@ const LABELS := {
 	"i1_gaspard":"Gaspard",
 	"i1_arrivee":"Auberge",
 	"p_route":"Prologue",
+	"p_sanglier":"Prologue · le sanglier",
+	"p_duel":"Prologue · la charge",
+	"p_chute":"Prologue · la chute",
 	"p_porte":"Prologue · la porte de Brumeval"
 }
 var states: Dictionary
@@ -301,12 +304,6 @@ func _ready() -> void:
 		battle.vars.issue_marrek = "combat"
 		states[battle.scene] = battle
 	states.patrouille_copie = states.i2_hommes.duplicate(true)
-	var investigator := preload("res://scripts/modules/hunter_build.gd").new()
-	investigator.index = 4
-	var player := investigator.character(states.i2_hommes.vars.nom)
-	player.agilite += 1
-	player.perception += 1
-	states.patrouille_copie.vars.merge(player,true)
 	states.patrouille_copie.vars.merge({"ordre_detention":1,"garcon_entendu":1,"couronnes":12},true)
 	for id in ["i2_livraison","i2_garde_veyr","i2_patrouille"]:
 		var visit: Dictionary = (states.i2_hommes if id=="i2_patrouille" else states.i2_grilles).duplicate(true)
@@ -347,19 +344,12 @@ func _ready() -> void:
 	var negotiation: Dictionary = states.i1_forge.duplicate(true)
 	negotiation.scene = "i1_etabli"
 	negotiation.vars.fer = "aucun"
-	var build = preload("res://scripts/modules/hunter_build.gd").new()
-	build.index = 1
-	var hero: Dictionary = build.character(negotiation.vars.nom)
-	hero.couronnes = negotiation.vars.couronnes
-	negotiation.vars.merge(hero,true)
 	states.forge_marche = negotiation
 	states.i1_caisse = states.carte_souper.duplicate(true)
 	states.i1_caisse.scene = "i1_caisse"
 	states.i1_caisse.vars.fin_peage = "dispute"
 	states.forge_remise = negotiation.duplicate(true)
-	build.index = 2
 	states.forge_remise.scene = "i1_offre"
-	states.forge_remise.vars.merge(build.character(negotiation.vars.nom),true)
 	states.forge_remise.vars.merge({"fer":"deux","solution_fer":"gabarit","couronnes":37,"tarif":37,"prix_fer":"fixe"},true)
 	states.forge_comptant = states.forge_remise.duplicate(true)
 	states.forge_comptant.scene = "i1_etabli"
@@ -476,7 +466,7 @@ func _verify(start: String) -> void:
 	bar.hide()
 	await get_tree().process_frame
 	if DisplayServer.get_name() != "headless":
-		await get_tree().create_timer(5.5 if start in ["i4_duel","i3_chasseuse","i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i3_garde_route","i3_garde_foret"] else 1.0).timeout
+		await get_tree().create_timer(5.5 if start in ["p_duel","i4_duel","i3_chasseuse","i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i3_garde_route","i3_garde_foret"] else 1.0).timeout
 		if start == "i1_bandits" and "--rules" in OS.get_cmdline_user_args():
 			game._combat_panel._open_page(true)
 			await get_tree().process_frame
