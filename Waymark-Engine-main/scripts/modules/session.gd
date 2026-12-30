@@ -20,6 +20,9 @@ var current_track := ""
 var shortcut := Button.new()
 var ledger := Button.new()
 var sheet
+const Journal = preload("res://scripts/modules/karn_journal.gd")
+var journal_section := Journal.PEOPLE
+var journal_read := {}
 var title_screen
 var curtain: ColorRect
 var busy := false
@@ -120,7 +123,11 @@ func _show_sheet() -> void:
 	sheet.data = story.vars
 	sheet.quests = options.get("quest_items",{})
 	if options.get("journal") == "karn":
-		sheet.notes = preload("res://scripts/modules/karn_journal.gd").entries(story.vars,story.get_current_scene_id())
+		sheet.notes = Journal.entries(story.vars,story.get_current_scene_id())
+		sheet.section = journal_section
+		sheet.read_notes = journal_read
+		sheet.section_changed.connect(func(index): journal_section = index)
+		sheet.note_read.connect(_save_reading)
 	sheet.healed.connect(_update_ledger)
 	sheet.healed.connect(story.refresh_reading)
 	sheet.closed.connect(func(): sheet = null)
@@ -254,6 +261,8 @@ func _begin_character(data: Dictionary) -> void:
 
 
 func reset_run() -> void:
+	journal_read = {}
+	journal_section = Journal.PEOPLE
 	music.stop()
 	sound.stop()
 	current_track = ""
@@ -339,8 +348,27 @@ func _path(slot: String) -> String:
 	return file_path if slot == "manual" else file_path.get_basename()+"_"+slot+".json"
 
 
+func restore_journal(data: Dictionary) -> void:
+	if options.get("journal") != "karn": return
+	journal_read = {}
+	if data.get("journal_read") is Dictionary:
+		journal_read = data.journal_read.duplicate()
+	else:
+		# Only notes already available at the time of this legacy save count as read.
+		for note in Journal.entries(data.vars,data.scene):
+			journal_read[note.id] = Journal.revision(note)
+
+
+func _save_reading() -> void:
+	if reading and not preview and options.get("saves",false) and options.get("autosave",false):
+		_save("auto")
+
+
 func _snapshot() -> Dictionary:
-	return {"scene":story.get_current_scene_id(),"vars":story.vars,"flags":story.flags}
+	var snapshot := {"scene":story.get_current_scene_id(),"vars":story.vars,"flags":story.flags}
+	if options.get("journal") == "karn":
+		snapshot.journal_read = journal_read.duplicate()
+	return snapshot
 
 
 func _save(slot := "manual") -> bool:

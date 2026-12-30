@@ -953,7 +953,8 @@ func eleonore() -> void:
 		check(page_text().contains("Je vais être en retard")==bool(i%2) and page_text().contains("main propre")== (i%2==0),"Colin signalé au capitaine")
 		var notes := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i3_message_colin"))
 		check(not notes.contains("Prévenir Marrek") and not notes.contains("J’en emporte"),"Carnet après départ")
-		check(notes.contains("promis de rendre")==bag and notes.contains("confié la boîte à Éléonore")==box,"Dépôt après reprise")
+		var handoff := ("Sa tournée était prête. " if story.vars.get("courrier_examine",0) else "") + "Éléonore a promis de rendre sa sacoche à Perrine."
+		check(notes.contains(handoff)==bag and notes.contains("confié la boîte à Éléonore")==box,"Dépôt après reprise")
 		check(not story.vars.get("souvenir_perrine",0) and not story.vars.get("souvenir_isolde",0),"Aucun souvenir anticipé")
 		await play("depart_veyr")
 		check(page_text().contains("Sa chaise") and page_text().contains("fiole dans sa poche")== (i%3==1),"Visite chez Ysilde")
@@ -1005,7 +1006,10 @@ func eleonore() -> void:
 		var restored := mini(maximum,before_rest+roundi(maximum*0.5))
 		check(story.get_current_scene_id()=="i3_matin_karn" and story.vars.jour==6 and story.vars.pv==restored,"Repos après le palier, plafonné aux PV maximum")
 		var diary := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i3_matin_karn"))
-		check(diary.contains("Dix-huitième appel") and diary.contains("rendu sa sacoche")== (satchel==0) and diary.contains("gardé sa sacoche")== (satchel==1),"Carnet du lendemain")
+		var tour := "Sa tournée était prête. " if i<3 else ""
+		var returned := tour + "Je lui ai rendu sa sacoche. Elle a tout de suite vu la marque de la chope."
+		var kept := tour + "J’ai vu Perrine à Karn. J’ai gardé sa sacoche."
+		check(diary.contains("Dix-huitième appel") and diary.contains(returned)== (satchel==0) and diary.contains(kept)== (satchel==1),"Carnet du lendemain")
 		story.session._save()
 		check(story.session._load_save() and story.vars.palier==3 and not story._progress,"Reprise après attribution")
 		check(story.vars.pv==restored,"Pas de deuxième soin à la reprise")

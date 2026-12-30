@@ -2,11 +2,27 @@ extends "res://scenes/book/hunter_book.gd"
 
 signal closed
 signal healed
+signal section_changed(index: int)
+signal note_read
+
 const TABS := ["Personnage", "Équipement", "Inventaire", "Carnet"]
+const Journal = preload("res://scripts/modules/karn_journal.gd")
+const Paper = preload("res://scenes/book/journal_paper.gd")
+const BOLD = preload("res://assets/fonts/EBGaramond-Bold.ttf")
+const SECTIONS := ["Les gens","Les pistes","Mes affaires"]
+const ROWS := 9
+const SPREAD := ROWS*2
+
 var data: Dictionary
 var quests: Dictionary
 var notes: Array[Dictionary] = []
-var note_index := 0
+var group: Array[Dictionary] = []
+var section := 0
+var note_index := -1
+var list_page := 0
+var read_notes := {}
+var default_focus: Button
+var profile := Control.new()
 var tabs: Array[Button] = []
 var current := 0
 var condition: Label
@@ -14,7 +30,14 @@ var purse: Label
 var vitality: ColorRect
 
 func _ready() -> void:
+	var backdrop := ColorRect.new()
+	backdrop.color = Color("100a07")
+	backdrop.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	add_child(backdrop)
 	setup_book()
+	var root := content
+	root.add_child(profile)
+	content = profile
 	condition = label(255,594,480,45,27)
 	var track := ColorRect.new()
 	track.color = Color("49251644")
@@ -23,15 +46,17 @@ func _ready() -> void:
 	vitality.color = RED
 	place(vitality,325,644,340,9)
 	purse = label(260,674,470,44,25)
+	content = root
 	for i in TABS.size():
-		var tab := button(1377,191+i*78,177,TABS[i],switch.bind(i),true)
+		var tab := button(30,191+i*78,177,TABS[i],switch.bind(i),true,Trim.SPINE)
 		tab.size.y = 58
 		tabs.append(tab)
-	button(1377,625,177,"Retour  ·  Échap",close,true)
+	button(30,625,177,"Retour  ·  Échap",close,true,Trim.SHORTCUT)
 	var panel := Control.new()
 	content.add_child(panel)
 	var p := maxi(0,Build.PROFILES.find(data.profil))
 	profile_art(p)
+	content = profile
 	var nameplate := label(255,499,480,56,39,data.nom)
 	nameplate.clip_text = true
 	nameplate.size.x = 480
@@ -40,6 +65,7 @@ func _ready() -> void:
 	label(255,553,480,40,27,data.profil).add_theme_color_override("font_color",RED)
 	content = panel
 	draw_section()
+	tabs[0].grab_focus()
 
 func close() -> void:
 	pages.cancel()
@@ -50,6 +76,9 @@ func close() -> void:
 func switch(index: int) -> void:
 	if index != current:
 		current = index
+		note_index = -1
+		list_page = 0
+		tabs[index].grab_focus()
 		pages.flip(draw_section)
 
 func heading(y: int, caption: String) -> void:
@@ -60,13 +89,18 @@ func draw_section() -> void:
 		content.remove_child(child)
 		child.queue_free()
 	for i in tabs.size():
-		tabs[i].position.x = 1360 if i == current else 1383
-		tabs[i].get_theme_stylebox("normal").bg_color = RED if i == current else Color("273930")
+		tabs[i].position.x = 52 if i == current else 30
+		Trim.select(tabs[i],i == current)
 	var quarter := ceili(4.0 * data.pv / data.pv_max)
 	var state := ["Hors de combat","Gravement blessé","Blessé","Légèrement blessé","En bonne santé"]
 	condition.text = "%s   ·   %d / %d PV" % [state[clampi(quarter,0,4)],data.pv,data.pv_max]
 	vitality.size.x = clampf(340.0 * data.pv / data.pv_max,0,340)
 	purse.text = "%d couronnes    ·    Destin   %d / 3" % [data.couronnes,data.destin]
+	profile.show()
+	portrait.show()
+	if current == 3:
+		draw_note()
+		return
 	label(860,117,470,60,41,TABS[current]).add_theme_font_override("font",preload("res://assets/fonts/EBGaramond-Bold.ttf"))
 	heading(176,"✦")
 	match current:
@@ -106,31 +140,161 @@ func draw_section() -> void:
 			list.add_theme_color_override("default_color",INK)
 			list.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			list.text = "\n".join(items) if items.size() else "Aucun objet de quête."
-		3:
-			draw_note()
 
+
+func unread(note: Dictionary) -> bool:
+	return read_notes.get(note.id,"") != Journal.revision(note)
+
+func choose_section(index: int) -> void:
+	if section == index and note_index >= 0:
+		back_to_list()
+		return
+	section = index
+	note_index = -1
+	list_page = 0
+	section_changed.emit(section)
+	pages.flip(draw_section)
+	focus_journal()
+
+func show_note(index: int) -> void:
+	if index < 0 or index >= group.size(): return
+	note_index = index
+	list_page = index / SPREAD
+	var note := group[index]
+	if unread(note):
+		read_notes[note.id] = Journal.revision(note)
+		note_read.emit()
+	pages.flip(draw_section)
+	focus_journal()
+
+func back_to_list() -> void:
+	note_index = -1
+	pages.flip(draw_section)
+	focus_journal()
+
+func turn_note(step: int) -> void:
+	if note_index >= 0:
+		show_note(note_index+step)
+	else:
+		list_page = clampi(list_page+step,0,(group.size()-1)/SPREAD)
+		pages.flip(draw_section)
+		focus_journal()
+
+func focus_journal() -> void:
+	if is_instance_valid(default_focus):
+		default_focus.grab_focus()
+
+func ornament(x: int) -> void:
+	var line := Paper.new()
+	line.rule = true
+	place(line,x,169,480,4)
+
+func tab_for(index: int, fresh: bool) -> void:
+	var active := section == index
+	var w := 219 if active else 191
+	var x := 1368 if active else 1388
+	var y := 232+index*125
+	var tab := button(x,y,w,tr(SECTIONS[index]),choose_section.bind(index),false,Trim.PAPER,index)
+	tab.name = "Section%d" % index
+	tab.size.y = 85
+	tab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tab.add_theme_font_override("font",BOLD)
+	tab.add_theme_font_size_override("font_size",24)
+	Trim.select(tab,active)
+	if fresh:
+		tab.tooltip_text = tr("Notes à lire")
+		var mark := Paper.new()
+		mark.fresh = true
+		place(mark,x+4,y,40,85)
 
 func draw_note() -> void:
+	default_focus = null
 	if notes.is_empty():
+		heading(142,"Carnet")
 		label(885,326,420,150,28,"Les pages de votre carnet sont encore vierges.").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		return
-	var note := notes[note_index]
-	heading(217,note.title)
-	var body := label(862,268,466,360,25)
+	var available := {}
+	for note in notes:
+		available[note.section] = unread(note) or available.get(note.section,false)
+	if not available.has(section):
+		section = available.keys().min()
+	for index in SECTIONS.size():
+		if available.has(index):
+			tab_for(index,available[index])
+	group = notes.filter(func(n): return n.section == section)
+	var start := list_page*SPREAD
+	var count := mini(SPREAD,group.size()-start)
+	profile.visible = note_index < 0 and count <= ROWS
+	portrait.visible = profile.visible
+	if note_index >= 0:
+		var first := note_index / ROWS * ROWS
+		column(257,first,mini(ROWS,group.size()-first))
+		detail()
+	elif count <= ROWS:
+		column(855,start,count)
+	else:
+		var left := ceili(count*.5)
+		column(257,start,left,true)
+		column(855,start+left,count-left)
+	if note_index < 0 and group.size()>SPREAD:
+		navigation(list_page,ceili(float(group.size())/SPREAD))
+
+func column(x: int, start: int, count: int, cover := false) -> void:
+	var title := label(x,96,480,60,41,tr("Carnet") if cover else tr(SECTIONS[section]))
+	title.add_theme_font_override("font",BOLD)
+	ornament(x)
+	for row in count:
+		var i := start+row
+		var note := group[i]
+		var y := 193+row*54
+		var entry := button(x,y,480,note.title,show_note.bind(i),false,Trim.ROW)
+		entry.name = "Entry%d" % i
+		entry.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		entry.size.y = 52
+		entry.add_theme_font_size_override("font_size",29)
+		if i==note_index:
+			Trim.select(entry,true)
+			entry.add_theme_font_override("font",BOLD)
+		if unread(note):
+			var mark := Paper.new()
+			mark.fresh = true
+			mark.name = "New%d" % i
+			place(mark,x,y,44,52)
+		if i==note_index or not default_focus:
+			default_focus = entry
+
+func detail() -> void:
+	var note := group[note_index]
+	var title := label(850,96,490,60,36,note.title)
+	title.add_theme_font_override("font",BOLD)
+	while title.get_minimum_size().x > 490 and title.get_theme_font_size("font_size")>24:
+		title.add_theme_font_size_override("font_size",title.get_theme_font_size("font_size")-1)
+	title.size.x = 490
+	ornament(855)
+	var body := label(865,202,460,440,33)
 	body.name = "Note"
+	body.add_theme_font_override("font",preload("res://assets/fonts/Caveat.ttf"))
 	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.text = note.text
-	if notes.size() > 1:
-		button(871,653,143,"Précédente",turn_note.bind(-1)).disabled = note_index == 0
-		label(1015,653,160,42,24,"%d / %d" % [note_index+1,notes.size()])
-		button(1176,653,143,"Suivante",turn_note.bind(1)).disabled = note_index == notes.size()-1
+	while body.get_minimum_size().y > 440 and body.get_theme_font_size("font_size")>22:
+		body.add_theme_font_size_override("font_size",body.get_theme_font_size("font_size")-1)
+	body.size.y = 440
+	navigation(note_index,group.size())
 
-
-func turn_note(step: int) -> void:
-	note_index = clampi(note_index+step,0,notes.size()-1)
-	pages.flip(draw_section)
+func navigation(index: int, total: int) -> void:
+	var prev := button(862,672,150,"Précédente",turn_note.bind(-1))
+	var next := button(1178,672,150,"Suivante",turn_note.bind(1))
+	prev.disabled = index==0
+	next.disabled = index==total-1
+	prev.size.y = 51
+	next.size.y = 51
+	if note_index >= 0:
+		var back := button(1026,672,138,"Liste",back_to_list,true)
+		back.size.y = 51
+	else:
+		label(1026,672,138,51,25,"%d / %d" % [index+1,total])
 
 func can_drink() -> bool:
 	return data.potions > 0 and data.pv > 0 and data.pv < data.pv_max

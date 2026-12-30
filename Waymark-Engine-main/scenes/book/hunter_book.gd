@@ -1,5 +1,6 @@
 extends Control
 
+const Trim = preload("res://scenes/book/folio_trim.gd")
 const Build = preload("res://scripts/modules/hunter_build.gd")
 const INK := Color("382014")
 const RED := Color("762d1b")
@@ -23,30 +24,15 @@ func label(x,y,w,h,point_size,caption := "") -> Label:
 	place(item,x,y,w,h,point_size)
 	return item
 
-func button(x,y,w,caption,action: Callable,primary := false) -> Button:
+func button(x,y,w,caption,action: Callable,primary := false,style := Trim.AUTO,variation := -1) -> Button:
 	var item := Button.new()
 	item.text = caption
 	item.pressed.connect(func():
 		if not pages.turning:
 			action.call())
-	for state in ["normal","hover","pressed","disabled","focus"]:
-		var box := StyleBoxFlat.new()
-		box.bg_color = Color("294438") if primary else Color("58280014")
-		if state in ["hover","pressed"]:
-			box.bg_color = RED
-		if state == "disabled":
-			box.bg_color = Color("45241023")
-		if state == "focus":
-			box.bg_color = Color.TRANSPARENT
-		box.set_border_width_all(2 if state == "focus" else 1)
-		box.border_color = Color("b58040") if state == "focus" else Color("51291365")
-		box.set_corner_radius_all(4)
-		item.add_theme_stylebox_override(state,box)
 	place(item,x,y,w,42,24 if w > 55 else 30)
-	item.add_theme_color_override("font_color",Color("fff0ca") if primary else INK)
-	item.add_theme_color_override("font_focus_color",Color("fff0ca") if primary else INK)
-	item.add_theme_color_override("font_disabled_color",Color("674634"))
-	item.add_theme_color_override("font_hover_color",Color("fff0ca"))
+	if style == Trim.AUTO: style = Trim.LEATHER if primary else Trim.STAMP
+	Trim.dress(item,style,y%7 if variation<0 else variation)
 	return item
 
 func setup_book(plate: Texture2D = preload("res://assets/book/profiles.png")) -> void:

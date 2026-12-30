@@ -150,6 +150,8 @@ func restore(data: Dictionary) -> void:
 	_end_screen.hide()
 	vars = data.vars
 	flags = data.flags
+	if session:
+		session.restore_journal(data)
 	_play_scene(data.scene)
 
 

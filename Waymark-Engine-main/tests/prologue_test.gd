@@ -39,6 +39,7 @@ func _ready() -> void:
 		var read_contract := route < 8
 		var search := route % 8 < 4
 		var order: Array = [[],[0],[1],[2],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]][route % 10]
+		var known := {}
 		var stayed := false
 		for step in 330:
 			if layout._page_flip.turning:
@@ -194,6 +195,27 @@ func _ready() -> void:
 				continue
 			var notes := preload("res://scripts/modules/karn_journal.gd").entries(story.vars,id)
 			var journal := str(notes)
+			var seen := {}
+			var round_trip = JSON.parse_string(JSON.stringify(story.session._snapshot()))
+			check(notes==preload("res://scripts/modules/karn_journal.gd").entries(round_trip.vars,round_trip.scene),"Notes après reprise "+id)
+			for note in notes:
+				check(not seen.has(note.title), "Note en double "+note.title+" "+id)
+				seen[note.title] = true
+				if note.section == 0:
+					if note.id != "fils" and (note.id != "perrine" or id.begins_with("i1_")) and known.has(note.id):
+						check(note.text.begins_with(known[note.id]),"Ligne disparue "+note.title+" "+id)
+					known[note.id] = note.text
+			check(known.size() == notes.filter(func(n): return n.section==0).size(),"Fiche disparue "+id)
+			check(not seen.has("La place du marché"),"Ancienne note du marché")
+			if seen.has("Colin"):
+				check(known.colin.contains("Apprend")==bool(story.vars.get("exercice_colin",0)),"Entraînement de Colin")
+				check(known.colin.contains("Cinq couronnes")==bool(story.vars.get("colin_paye",0)),"Paiement de Colin")
+				check(known.colin.contains("menacé")== (story.vars.get("acces_tobin")=="menace"),"Menace à la grille")
+			if seen.has("Éléonore Veyr"):
+				check(known.eleonore.contains("dent")==bool(story.vars.get("question_portrait",0)),"Signalement d’Éléonore")
+				check(known.gaspard.contains("conseil")==bool(story.vars.get("question_prime",0)),"Discrétion de Gaspard")
+			if seen.has("Ysilde"):
+				check(known.ysilde.contains("cuisine")== (story.vars.get("question_courrier",0)!=1),"Père de Perrine")
 			var prose := story_text(spread)
 			match id:
 				"p_cloches":
@@ -342,10 +364,15 @@ func _ready() -> void:
 					choice = [0,0,1,2][route%4]
 				"i2_courrier":
 					check(not story.vars.has("sacoche_perrine"), "Examiner ne donne pas la sacoche")
+					check(journal.contains("Sa tournée était prête.") and not journal.contains("J’ai sa sacoche.") and not journal.contains("J’ai laissé sa sacoche à Berthe."), "Tournée avant le choix de la sacoche")
 					choice = route%2
 				"i2_gue":
 					check(prose.contains("sacoche à votre épaule") == (route%2 == 0), "Regard d’Ysilde au gué")
-					check(journal.contains("J’ai sa sacoche") == (route%2 == 0), "Choix de la sacoche")
+					var bag_line := "J’ai sa sacoche. La lui rendre si je la retrouve." if route%2 == 0 else "J’ai laissé sa sacoche à Berthe."
+					check(journal.contains("Sa tournée était prête.") == (route%4 < 2), "Tournée seulement après lecture du courrier")
+					if route%4 < 2:
+						bag_line = "Sa tournée était prête. " + bag_line
+					check(journal.contains(bag_line), "Choix de la sacoche")
 					check(prose.contains("Au sec") == bool(story.vars.get("botte_recousue",0)), "Botte au gué")
 					if route < 4:
 						story.session._save()
@@ -396,6 +423,8 @@ func _ready() -> void:
 					var sheet = story.session.sheet
 					sheet.pages.enabled = false
 					sheet.switch(3)
+					sheet.choose_section(2)
+					sheet.show_note(0)
 					await get_tree().process_frame
 					var body: Label = sheet.content.get_node("Note")
 					check(body.text == notes[0].text and body.get_rect().end.y < 650, "Contrat lisible dans le carnet")
@@ -514,10 +543,11 @@ func _ready() -> void:
 						var sheet = story.session.sheet
 						sheet.pages.enabled = false
 						sheet.switch(3)
-						sheet.turn_note(notes.size()-1)
+						sheet.choose_section(1)
+						sheet.show_note(sheet.group.find_custom(func(n): return n.title=="Le signet d’Éléonore"))
 						await get_tree().process_frame
 						var body: Label = sheet.content.get_node("Note")
-						check(body.text == notes[-1].text and body.get_rect().end.y < 650, "Signet lisible dans le carnet")
+						check(body.text.contains("écouter les vivants") and body.get_rect().end.y < 650, "Signet lisible dans le carnet")
 						sheet.close()
 				"i1_garcon":
 					check(prose.contains("date") == bool(story.vars.get("date_convocation",0)), "Date recopiée devant Aldren")
@@ -583,19 +613,17 @@ func _ready() -> void:
 					check(journal.contains("tampon") == bool(story.vars.get("tampon_lise",0)), "Pain dessiné")
 					sheet.pages.enabled = false
 					sheet.switch(3)
-					for i in notes.size():
-						if i:
-							sheet.turn_note(1)
-						await get_tree().process_frame
-						var body: Label = sheet.content.get_node("Note")
-						check(body.text == notes[i].text and body.get_rect().end.y < 650 and body.get_rect().end.x < 1350, "Cadrage du carnet " + notes[i].title)
-						if route == 0 and DisplayServer.get_name() != "headless":
-							await RenderingServer.frame_post_draw
-							var capture := get_viewport().get_texture().get_image()
-							capture.resize(980,540,Image.INTERPOLATE_LANCZOS)
-							capture.save_png("res://.godot/carnet_%d.png" % i)
-					sheet.turn_note(-1)
-					check(sheet.note_index == notes.size()-2, "Retour dans le carnet")
+					for section in 3:
+						sheet.choose_section(section)
+						for i in sheet.group.size():
+							if i==0: sheet.show_note(0)
+							else: sheet.turn_note(1)
+							await get_tree().process_frame
+							var body: Label = sheet.content.get_node("Note")
+							check(body.text == sheet.group[i].text and body.get_rect().end.y < 650 and body.get_rect().end.x < 1350, "Cadrage du carnet " + sheet.group[i].title)
+						if sheet.group.size()>1:
+							sheet.turn_note(-1)
+							check(sheet.note_index == sheet.group.size()-2, "Retour dans le carnet")
 					sheet.close()
 				"i1_arrivee":
 					if route == 15:

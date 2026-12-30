@@ -803,6 +803,12 @@
           "effects": [
             {
               "op": "set",
+              "var": "exercice_apres_grille",
+              "value": 1,
+              "condition": {"var": "vu_grille", "op": "eq", "value": 1}
+            },
+            {
+              "op": "set",
               "var": "exercice_colin",
               "value": 1
             }

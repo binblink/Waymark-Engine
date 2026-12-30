@@ -441,7 +441,19 @@ L’aventure vise 2 à 3 heures en ligne directe, 3 à 4 heures pour une premiè
 
 ## Appartenance et carnet
 
-Suivre l’intégration du héros par des signes narratifs, sans jauge visible. Le carnet reste fiable et consultable. Pendant l’enquête, l’onglet Carnet de la fiche (I) reconstitue les notes à partir de la scène et des variables de partie. Le contrat, les témoignages et les pistes déjà découvertes s’y feuillettent sans défilement. Les variantes incluent notamment la piste de Karn, le témoignage sur Anselme, l’épi de Lise, la date recopiée et le rapprochement entre les parents. Après l’engagement dans une des quatre fins du clocher, les scènes marquées `epilogue` masquent la fiche et ses actions. Le menu de sauvegarde reste accessible. Ne conditionner aucun choix déjà acquis à une relecture des notes. Voir [les règles de mémoire](08-Memoire.md).
+Suivre l’intégration du héros par des signes narratifs, sans jauge visible. Le carnet reste fiable. Le chasseur y consigne ce qu’il a vu ou entendu, sans anticiper une découverte. « De ma propre main » reste sa seule lacune. Voir [les règles de mémoire](08-Memoire.md).
+
+Dans la fiche (I), l’onglet **Carnet** rouvre la liste de la dernière rubrique consultée pendant la partie. Les intercalaires de droite apparaissent avec la première note de chaque rubrique. Le titre reste lisible sur chacun et l’intercalaire actif dépasse davantage.
+
+- **Les gens** réunit les personnes rencontrées ou nommées du prologue à `i1_palier`. Le vieil homme de la route prend le nom d’Anselme au témoignage de la voisine. Les détails de la place du marché rejoignent la couturière, Aubin et Lise. Les notes sur la sacoche de Perrine et la mèche d’Isolde prolongent leurs fiches.
+- **Les pistes** conserve les sonneries du Sanglier boiteux, la charrette, le moulin, « De ma propre main » et les autres pistes, y compris celles des chapitres suivants.
+- **Mes affaires** regroupe le contrat, le péage et la forge.
+
+Ouvrir une note à la souris ou au clavier. « Liste » ou un nouvel appui sur l’intercalaire actif ramène au sommaire de la rubrique. Précédente et Suivante restent dans la rubrique, y compris au-delà de dix-huit entrées. Les pages tournent sans défilement. Aucune entrée cachée ne laisse de place réservée.
+
+La scène et les variables déterminent les lignes de chaque fiche, y compris avant le choix qui enregistre un fait. `exercice_apres_grille` conserve l’ordre des observations sur Colin quand le chasseur revient s’entraîner après le cimetière. Une plume signale les notes nouvelles ou modifiées et les rubriques qui en contiennent. L’ouverture de la note enregistre sa version dans `journal_read`, séparément des variables du récit. Une ancienne sauvegarde considère comme lues les seules notes déjà accessibles au chargement. Aucune lecture ne conditionne un choix.
+
+Après l’engagement dans une des quatre fins du clocher, les scènes marquées `epilogue` masquent la fiche et ses actions. Le menu de sauvegarde reste accessible.
 
 ## Option reportée · Blessures persistantes
 
