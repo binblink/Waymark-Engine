@@ -2,7 +2,7 @@
 
 [Sommaire visuel](../README.md) · [Fiche narrative](../../Personnages/Eleonore.md) · [Sept noms](../../../Ecriture-Karn/03-La-ou-les-morts-attendent/05-Sept-noms.md)
 
-**Portrait en jeu.** Conserver le visage de la scène à la lampe. L’auteur a validé la [planche commune avec Isolde](Eleonore-Isolde.png) le 28 décembre 2026.
+**Portrait en jeu.** Conserver le visage de la scène à la lampe. L’auteur a validé la [planche commune avec Constance](Eleonore-Constance.png) le 28 décembre 2026.
 
 ![Éléonore à la lampe](../../../Waymark-Engine-main/assets/karn/livre/eleonore.png)
 
@@ -12,7 +12,7 @@ Pour la prochaine scène, joindre le portrait ci-dessus et la [planche de Gaspar
 
 Veste couleur aubergine, boutons clairs, reprises au fil écru et col de lin ouvert. La lumière chaude vient de la petite lampe à huile, à gauche du dessin. La poussière dans les sourcils vient du travail sur le mur.
 
-Petit grain de beauté sur sa joue gauche, sous le coin extérieur de l’œil. De face, il se trouve à droite du dessin. Isolde a le même. Une petite dent de la mâchoire inférieure est de travers, à gauche. Le portrait à la lampe garde la bouche fermée. À la page suivante, le chasseur remarque la dent quand Éléonore sourit s’il a demandé son portrait à Gaspard.
+Petit grain de beauté sur sa joue gauche, sous le coin extérieur de l’œil. De face, il se trouve à droite du dessin. Constance a le même. Une petite dent de la mâchoire inférieure est de travers, à gauche. Le portrait à la lampe garde la bouche fermée. À la page suivante, le chasseur remarque la dent quand Éléonore sourit s’il a demandé son portrait à Gaspard.
 
 ## Dans les catacombes
 
@@ -20,6 +20,6 @@ La question sur la prime et les deux réponses possibles se jouent dans le noir.
 
 ## Étude commune pour le clocher
 
-![Éléonore à gauche et Isolde à droite](Eleonore-Isolde.png)
+![Éléonore à gauche et Constance à droite](Eleonore-Constance.png)
 
-À gauche, Éléonore regarde son interlocuteur. À droite, [Isolde](../../Personnages/Isolde.md) paraît avoir 27 ans. Sur la [page du clocher](../../../Apercus/Grimoire/lecture_i4_isolde.png), elle a les cheveux dénoués, une robe bleu grisé et un regard qui peine à se fixer. Au clocher, garder les cernes à cette intensité. La posture et le regard portent la fatigue. Éléonore paraît légèrement plus âgée que sa mère. Les fines chaînes d’argent restent hors champ dans cette étude des visages. Elles la relient aux murs du clocher.
+À gauche, Éléonore regarde son interlocuteur. À droite, [Constance](../../Personnages/Constance.md) paraît avoir 27 ans. Sur la [page du clocher](../../../Apercus/Grimoire/lecture_i4_constance.png), elle a les cheveux dénoués, une robe bleu grisé et un regard qui peine à se fixer. Au clocher, garder les cernes à cette intensité. La posture et le regard portent la fatigue. Éléonore paraît légèrement plus âgée que sa mère. Les fines chaînes d’argent restent hors champ dans cette étude des visages. Elles la relient aux murs du clocher.

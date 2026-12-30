@@ -237,7 +237,7 @@ Le garçon regarde la porte ouverte.
 
 « La mère d’Éléonore ? »
 
-« Isolde. Ça fait vingt-sept ans qu’elle garde les morts de Karn dans sa tête. Il paraît que maintenant elle ne reconnaîtrait même plus sa fille. »
+« Constance. Ça fait vingt-sept ans qu’elle garde les morts de Karn dans sa tête. Il paraît que maintenant elle ne reconnaîtrait même plus sa fille. »
 
 *dates_tobin = 1*
 
@@ -283,7 +283,7 @@ Vous restez assis à côté de lui.
 
 - L’aider à sortir et lui conseiller de fuir. → La sortie
 - Lui promettre de chercher une autre solution. → Une autre solution
-- L’encourager à aller voir Isolde, libre de refuser. → Voir Isolde
+- L’encourager à aller voir Constance, libre de refuser. → Voir Constance
 
 ## La sortie
 
@@ -345,7 +345,7 @@ Il tend la main pour vous serrer la vôtre. Sa manche lui tombe sur les doigts.
 
 - Refermer la cellule à sa demande. → La clé rendue
 
-## Voir Isolde
+## Voir Constance
 
 « Allez la voir. Demandez à Aldren de vous y conduire. »
 

@@ -20,4 +20,4 @@ Manteau de velours vert presque noir à motifs de grenades, galon d’or vieilli
 
 ## Famille Veyr
 
-Comparer la [planche mère et fille](Eleonore-Isolde.png) avec celle du père. Éléonore a les sourcils et les pommettes de Gaspard. Son grain de beauté sur la joue gauche la rapproche d’Isolde. Au clocher, Isolde paraît avoir 27 ans et sa fille 28 ans.
+Comparer la [planche mère et fille](Eleonore-Constance.png) avec celle du père. Éléonore a les sourcils et les pommettes de Gaspard. Son grain de beauté sur la joue gauche la rapproche de Constance. Au clocher, Constance paraît avoir 27 ans et sa fille 28 ans.

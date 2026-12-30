@@ -24,13 +24,13 @@ Les proches peuvent réapprendre des faits. Les ancrages agissent sur les appel�
 - Au quatrième jour, les archers tirent. Les survivants barrent les grandes portes de l’intérieur. Le treuil permet au chasseur de les ouvrir même avec une Force de 1.
 - Les fondateurs rouvrent leur passage après la mort des derniers habitants. Il dessert le pied du clocher. Aldren peut donc escorter le garçon. La brèche, plus récente, se trouve en suivant les empreintes. Voir [les trois accès](04-Atlas.md#les-trois-accès).
 - Le Sonneur prend corps entre le départ de l’escorte à J−13 et l’arrivée d’Éléonore. L’effondrement à J−1 donne accès aux quatre vers dictés par le premier gardien. L’interdiction conservée par l’Église ne suffisait pas à reconstituer les trois gestes.
-- Les 1 842 morts restent liés même si des voix sont dispersées. Ni la berceuse ni les sept noms de vivants ni une conversation dans les rues ne détachent un mort. La première réponse au recensement devant Isolde, après reconnaissance de l’abandon, exclut la relève. La confirmation du joueur précède cette réponse.
+- Les 1 842 morts restent liés même si des voix sont dispersées. Ni la berceuse ni les sept noms de vivants ni une conversation dans les rues ne détachent un mort. La première réponse au recensement devant Constance, après reconnaissance de l’abandon, exclut la relève. La confirmation du joueur précède cette réponse.
 
 ## 3. Ce que chacun peut établir
 
 | Indice | Limite de la preuve |
 |---|---|
-| Cercueils de −81, −54 et −27 | Les pierres expliquent le poids de celui qu’a porté Tobin. La fausse sépulture d’Isolde laisse son sort inconnu. |
+| Cercueils de −81, −54 et −27 | Les pierres expliquent le poids de celui qu’a porté Tobin. La fausse sépulture de Constance laisse son sort inconnu. |
 | Registre d’Ysilde | Les traces permettent de recenser les appels. Le garçon et Éléonore restent deux absences distinctes. |
 | Registre des transferts d’Aldren | Les dix précédents éclairent le risque. Le relevé quotidien est un document distinct. Mathilde relève du souvenir du garçon, Perrine de la lecture du jour 3. |
 | Ordre signé de détention | Dans l’antichambre avec la clé et le relevé. La copie suffit au manoir et au poste. Si le chasseur ignore la cellule, Aldren révèle sa responsabilité au retour dans la fin de vérité. |
@@ -44,4 +44,4 @@ Marrek ignore le pacte. Il surveille les voies d’accès et doit arrêter le ch
 
 ## 5. Les volontaires
 
-Le terme des vingt-sept ans rend la relève possible. Ysilde redoute la garde et veut rendre sa vie à Isolde. Gaspard craint de la tuer et cherche Éléonore. Aldren se réfugie dans son devoir envers le garçon. Mortemer se croit indispensable. Éléonore veut rompre le cycle. Ces raisons laissent au chasseur et au garçon la responsabilité de leur propre choix.
+Le terme des vingt-sept ans rend la relève possible. Ysilde redoute la garde et veut rendre sa vie à Constance. Gaspard craint de la tuer et cherche Éléonore. Aldren se réfugie dans son devoir envers le garçon. Mortemer se croit indispensable. Éléonore veut rompre le cycle. Ces raisons laissent au chasseur et au garçon la responsabilité de leur propre choix.

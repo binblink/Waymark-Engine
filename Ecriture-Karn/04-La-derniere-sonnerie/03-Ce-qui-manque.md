@@ -187,7 +187,7 @@ Elle vous rend le carnet.
 
 ## Le maillon
 
-Isolde fait glisser un maillon entre le pouce et l’index. Il y a une marque rouge à l’intérieur de son poignet.
+Constance fait glisser un maillon entre le pouce et l’index. Il y a une marque rouge à l’intérieur de son poignet.
 
 *chaines_vues ≠ 1 et refus_garcon ≠ 1*
 
@@ -215,7 +215,7 @@ Pour une fois, le prêtre se tait.
 
 « C’est mieux ? »
 
-Isolde remue le poignet. Elle hoche la tête.
+Constance remue le poignet. Elle hoche la tête.
 
 - Rendre leurs noms aux morts. → [Le dernier instant](07-Les-trois-gestes.md#le-dernier-instant) · *registre = 1 et fiole_ysilde = 1*
 - Parler de la relève au garçon. → [La question](05-Les-deux-releves.md#la-question) · *choix_garcon = voyage et refus_garcon ≠ 1*

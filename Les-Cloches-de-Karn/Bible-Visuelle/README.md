@@ -13,7 +13,7 @@
 | [Mortemer](Personnages/Mortemer.md) | [Planche du doyen](Personnages/Mortemer.png) | Validée le 23 décembre 2026 |
 | [Gaspard](Personnages/Gaspard.md) | [Planche du marchand](Personnages/Gaspard.png) | Validée le 23 décembre 2026 |
 | [Éléonore](Personnages/Eleonore.md) | [Portrait à la lampe](../../Waymark-Engine-main/assets/karn/livre/eleonore.png) et planche de Gaspard | Portrait retenu pour le jeu le 29 décembre 2026 |
-| [Éléonore et Isolde](Personnages/Eleonore.md#étude-commune-pour-le-clocher) | [Les deux visages](Personnages/Eleonore-Isolde.png) | Planche validée par l’auteur le 28 décembre 2026, hors jeu |
+| [Éléonore et Constance](Personnages/Eleonore.md#étude-commune-pour-le-clocher) | [Les deux visages](Personnages/Eleonore-Constance.png) | Planche validée par l’auteur le 28 décembre 2026, hors jeu |
 | [Route du sud et Brumeval](Lieux/Vallee.md) | [Planche des paysages](../../Waymark-Engine-main/assets/karn/planches.png), cases indiquées sur la fiche | Références de composition |
 | [Le Sanglier boiteux](Lieux/Sanglier-boiteux.md) | [Soir](Lieux/Sanglier-boiteux.png) et [matin du jour 3](Lieux/Sanglier-matin.png) | Vues et agencement validés le 23 décembre 2026 |
 | [Médaillon et charrette](Objets/Indices.md) | Description narrative et détail de la roue | Médaillon à illustrer |
@@ -51,7 +51,7 @@ Le [registre](Registre.md#jour-5--karn) relie les originaux aux pages du grimoir
 
 ### Chapitre IV · La nef et le clocher
 
-Les [deux lavis et le duel](Registre.md#jour-6--le-sonneur-et-isolde) ont été retenus pour le jeu le 29 décembre 2026. Pour le Sonneur, conserver les quatre bras et le voile dans les deux cadrages. Pour Isolde, reprendre les traits et le regard de la planche mère et fille.
+Les [deux lavis et le duel](Registre.md#jour-6--le-sonneur-et-constance) ont été retenus pour le jeu le 29 décembre 2026. Pour le Sonneur, conserver les quatre bras et le voile dans les deux cadrages. Pour Constance, reprendre les traits et le regard de la planche mère et fille.
 
 ### Les fins
 
@@ -59,4 +59,4 @@ Le 29 décembre 2026, l’auteur a validé neuf dessins, dont [Aldren et les let
 
 ### Famille Veyr
 
-Pour les portraits de famille, comparer le père, [Éléonore](../Personnages/Eleonore.md) et [Isolde](../Personnages/Isolde.md). Au clocher, la mère a 54 ans et en paraît 27. Sa fille en a 28. Rendre l’épuisement d’Isolde par son regard et sa posture.
+Pour les portraits de famille, comparer le père, [Éléonore](../Personnages/Eleonore.md) et [Constance](../Personnages/Constance.md). Au clocher, la mère a 54 ans et en paraît 27. Sa fille en a 28. Rendre l’épuisement de Constance par son regard et sa posture.

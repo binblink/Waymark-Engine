@@ -23,7 +23,7 @@ const LABELS := {
 	"seuil_sans_fiole":"Le seuil · sans la fiole",
 	"i4_duel":"Le Sonneur · duel",
 	"i4_poutres":"Au sommet de la tour",
-	"i4_isolde":"Isolde",
+	"i4_constance":"Constance",
 	"i4_meche":"La mèche de cheveux",
 	"i4_berceuse":"Le deuxième refrain",
 	"i4_garcon":"Dix-neuf ans",
@@ -39,7 +39,7 @@ const LABELS := {
 	"i4_solde_haut":"La mèche · retour du clocher",
 	"i4_poignets":"Le gardien du pacte · les poignets",
 	"i4_tresse":"Colin · la tresse jaune",
-	"i4_pierre":"Isolde · le jardin",
+	"i4_pierre":"Constance · le jardin",
 	"i4_lecture":"Les noms de Karn",
 	"i4_portes":"Le poids de la vérité · les portes",
 	"i4_marche":"Le dernier sonneur · le chasseur",
@@ -57,7 +57,7 @@ const LABELS := {
 	"i3_vers":"L’inscription du premier gardien",
 	"i3_signature":"Le premier signataire",
 	"i3_clocher":"Le choix d’Éléonore",
-	"i3_sa_place":"La relève d’Isolde",
+	"i3_sa_place":"La relève de Constance",
 	"i3_rentrer":"Le mercenaire · solde à payer",
 	"retour_registre":"Le mercenaire · solde cédé",
 	"retour_sans_livre":"Le mercenaire · sans registre",
@@ -129,7 +129,7 @@ const LABELS := {
 	"i2_berge_gue":"Colin · le registre",
 	"i2_lisiere":"Sur les traces d’Aubin",
 	"souper_evasion":"Ysilde · après l’évasion",
-	"souper_isolde":"Ysilde · après le prisonnier",
+	"souper_constance":"Ysilde · après le prisonnier",
 	"i2_abri":"Nuit 16 · chez Ysilde",
 	"i2_lit":"Ysilde · le mur des noms",
 	"i2_crue":"Le sauvetage au gué",
@@ -332,7 +332,7 @@ func _ready() -> void:
 	supper.vars.rencontre_garcon = 1
 	supper.vars.choix_garcon = "promesse"
 	supper.vars.ordre_detention = 1
-	states.souper_isolde = supper
+	states.souper_constance = supper
 	states.souper_evasion = supper.duplicate(true)
 	states.souper_evasion.vars.choix_garcon = "libre"
 	states.i2_pillards = states.i2_barrer.duplicate(true)
@@ -427,7 +427,7 @@ func _launch(index: int) -> void:
 func _check_plates() -> void:
 	bar.hide()
 	var errors := 0
-	for id in ["i1_aldren","i2_lettres","i3_boiserie","boiserie_lise","i4_poignets","i4_tresse","i4_pierre","i4_portes","i4_marche","i4_panneau","i4_appel","i4_isolde","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","clocher_vide","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue"]:
+	for id in ["i1_aldren","i2_lettres","i3_boiserie","boiserie_lise","i4_poignets","i4_tresse","i4_pierre","i4_portes","i4_marche","i4_panneau","i4_appel","i4_constance","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","clocher_vide","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue"]:
 		var index := -1
 		for i in selector.item_count:
 			if selector.get_item_metadata(i)==id:
@@ -443,7 +443,7 @@ func _check_plates() -> void:
 		var spread = game._book._layout._spread
 		var plate: Rect2 = spread._plate.get_rect()
 		var valid: bool = spread._plate.visible and spread.continuation.is_empty() and spread._plate.texture != null
-		valid = valid and plate.size.x >= (562 if id in ["i1_aldren","i2_lettres","i3_boiserie","boiserie_lise","i4_poignets","i4_tresse","i4_pierre","i4_portes","i4_marche","i4_panneau","i4_appel","i4_isolde","i1_forge","clocher_vide","i2_aubin","i2_lavoir","i2_perron","i2_chemise_bleue","i2_releve_poste","i3_pain","i3_paves","i3_sept","i3_dix_huit"] else 300)
+		valid = valid and plate.size.x >= (562 if id in ["i1_aldren","i2_lettres","i3_boiserie","boiserie_lise","i4_poignets","i4_tresse","i4_pierre","i4_portes","i4_marche","i4_panneau","i4_appel","i4_constance","i1_forge","clocher_vide","i2_aubin","i2_lavoir","i2_perron","i2_chemise_bleue","i2_releve_poste","i3_pain","i3_paves","i3_sept","i3_dix_huit"] else 300)
 		if spread._left.visible:
 			valid = valid and plate.end.y <= spread._left.position.y and spread._left.get_content_height() <= spread._left.size.y+1
 		valid = valid and spread._body.get_content_height() <= spread._body.size.y+1

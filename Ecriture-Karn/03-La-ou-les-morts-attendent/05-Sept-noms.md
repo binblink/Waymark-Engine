@@ -426,13 +426,13 @@ Gaspard passe la main sur la couverture.
 
 Il la détache de sa ceinture.
 
-*boite_confiee = 1 et souvenir_isolde ≠ 1*
+*boite_confiee = 1 et souvenir_constance ≠ 1*
 
 Vous sortez la boîte à musique. Gaspard la pousse vers sa fille.
 
 « Tu la lui feras écouter. »
 
-*boite_confiee = 1 et souvenir_isolde = 1*
+*boite_confiee = 1 et souvenir_constance = 1*
 
 Vous sortez la boîte à musique.
 

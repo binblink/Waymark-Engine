@@ -277,10 +277,10 @@
     {
       "id": "i2_tiroir",
       "heading": "",
-      "text": "Dans la bibliothèque, la clé tourne dans le vide. En dessous de la serrure, le bois a éclaté.\nGaspard sort une page de son journal du tiroir. Du bout de l’index, il vous montre la date. Vingt-sept ans plus tôt.\n« C’est ce que j’ai écrit le soir où j’ai laissé ma femme au clocher. Lisez la dernière ligne. »\nIsolde a demandé à garder une mèche de cheveux de la petite.\n« J’ai dit à ma fille que sa mère était morte de fièvre. Elle avait un an. »\n« Et quand elle a lu ça ? »\n« Elle est venue me demander si sa mère avait eu la mèche. »\n« Vous l’avez fait ? »\n« Oui. »\nIl replie la page.\n« Elle m’a dit merci. Ça, je m’y attendais pas. »",
+      "text": "Dans la bibliothèque, la clé tourne dans le vide. En dessous de la serrure, le bois a éclaté.\nGaspard sort une page de son journal du tiroir. Du bout de l’index, il vous montre la date. Vingt-sept ans plus tôt.\n« C’est ce que j’ai écrit le soir où j’ai laissé ma femme au clocher. Lisez la dernière ligne. »\nConstance a demandé à garder une mèche de cheveux de la petite.\n« J’ai dit à ma fille que sa mère était morte de fièvre. Elle avait un an. »\n« Et quand elle a lu ça ? »\n« Elle est venue me demander si sa mère avait eu la mèche. »\n« Vous l’avez fait ? »\n« Oui. »\nIl replie la page.\n« Elle m’a dit merci. Ça, je m’y attendais pas. »",
       "choices": [
         {
-          "text": "Parler de la tombe d’Isolde.",
+          "text": "Parler de la tombe de Constance.",
           "next": "i2_gardienne"
         }
       ]
@@ -303,7 +303,7 @@
             "op": "eq",
             "value": 0
           },
-          "text": "« Tobin m’a montré le relevé. Il n’y avait pas de corps dans le cercueil d’Isolde. »"
+          "text": "« Tobin m’a montré le relevé. Il n’y avait pas de corps dans le cercueil de Constance. »"
         },
         "« Je sais. J’étais au premier rang. »\n« Et au clocher, qu’est-ce qu’elle fait ? »\n« Elle garde les morts de Karn, dit Gaspard. Leurs noms, leurs souvenirs. Tant qu’elle les tient, ils nous laissent tranquilles. »\n« Et quand elle n’y arrive plus ? »\n« Vous avez vu ce qui se passe au village. »\nIl ouvre le tiroir du dessous.\nVingt-sept lettres, toutes adressées à la même femme.\nAucune n’est cachetée."
       ],
@@ -313,7 +313,7 @@
       "id": "i2_lettres",
       "heading": "",
       "ink_on_paper": true,
-      "illustration": "res://assets/karn/livre/lettres_isolde.png",
+      "illustration": "res://assets/karn/livre/lettres_constance.png",
       "text": [
         "« J’en écris une à chacun de ses anniversaires. »",
         {
@@ -350,7 +350,7 @@
       "ink_on_paper": true,
       "illustration": "res://assets/karn/livre/boite.png",
       "heading": "",
-      "text": "Vous tirez une chaise. Gaspard reste un moment avec la boîte sur les genoux.\n« Je la lui ai offerte le jour où notre fille est née. Isolde chantait par-dessus. Toujours trop vite. Elle arrivait au deuxième refrain et le mécanisme était encore au premier. »\nIl ouvre la boîte et remonte la clé d’un demi-tour.\n« Si vous la retrouvez… Faites-lui écouter ceci. »\nVous prenez la boîte. Il ne la lâche pas tout de suite.\n« Je ne sais pas si elle se souvient encore de moi. »\nIl détourne le regard.\n« Mais peut-être qu’elle se souvient de cette chanson. »",
+      "text": "Vous tirez une chaise. Gaspard reste un moment avec la boîte sur les genoux.\n« Je la lui ai offerte le jour où notre fille est née. Constance chantait par-dessus. Toujours trop vite. Elle arrivait au deuxième refrain et le mécanisme était encore au premier. »\nIl ouvre la boîte et remonte la clé d’un demi-tour.\n« Si vous la retrouvez… Faites-lui écouter ceci. »\nVous prenez la boîte. Il ne la lâche pas tout de suite.\n« Je ne sais pas si elle se souvient encore de moi. »\nIl détourne le regard.\n« Mais peut-être qu’elle se souvient de cette chanson. »",
       "choices": [
         {
           "text": "Ranger la boîte avec précaution.",
@@ -375,7 +375,7 @@
           "next": "i2_peur"
         },
         {
-          "text": "Demander comment Isolde a été choisie.",
+          "text": "Demander comment Constance a été choisie.",
           "next": "i2_urne_veyr"
         }
       ]
@@ -386,7 +386,7 @@
       "text": "« Depuis le refus du garçon, vous auriez pu prendre sa place. »\n« Oui. »\n« Pourquoi vous ne l’avez pas fait ? »\n« Si le transfert la tue ? Si le conseil vient chercher ma fille pendant que je suis là-haut ? »\nVous attendez.\nIl se lève et va fermer la porte de la bibliothèque.\n« Parce que j’ai eu peur. »\nIl reste près de la porte.\n« Éléonore m’a posé la même question. Je lui ai fait une réponse beaucoup plus longue. »",
       "choices": [
         {
-          "text": "Revenir au tirage d’Isolde.",
+          "text": "Revenir au tirage de Constance.",
           "next": "i2_urne_veyr",
           "effects": [
             {
@@ -401,7 +401,7 @@
     {
       "id": "i2_urne_veyr",
       "heading": "",
-      "text": "« La première fois, c’est Ysilde qui a été tirée au sort. Dix-neuf ans. Plus de famille. Isolde a découvert que le conseil s’était arrangé pour que ce soit elle. »\n« Et votre femme les a dénoncés ? »\n« Elle leur en a laissé le choix. Recommencer ou la laisser raconter ça sur la place. »\nIl regarde la porte.\n« Ils ont recommencé. Cette fois, son nom est sorti. »\n« Celui d’Isolde ? »\n« Je lui ai proposé d’acheter un troisième tirage. Elle m’a demandé quel nom je voulais mettre dans l’urne. »\n« Vous lui avez dit quoi ? »\n« Rien. J’étais bien content qu’elle ne sache pas à qui je pensais. »",
+      "text": "« La première fois, c’est Ysilde qui a été tirée au sort. Dix-neuf ans. Plus de famille. Constance a découvert que le conseil s’était arrangé pour que ce soit elle. »\n« Et votre femme les a dénoncés ? »\n« Elle leur en a laissé le choix. Recommencer ou la laisser raconter ça sur la place. »\nIl regarde la porte.\n« Ils ont recommencé. Cette fois, son nom est sorti. »\n« Celui de Constance ? »\n« Je lui ai proposé d’acheter un troisième tirage. Elle m’a demandé quel nom je voulais mettre dans l’urne. »\n« Vous lui avez dit quoi ? »\n« Rien. J’étais bien content qu’elle ne sache pas à qui je pensais. »",
       "choices": [
         {
           "text": "Lui parler du conseil.",
@@ -532,7 +532,7 @@
     {
       "id": "i2_brouillon",
       "heading": "",
-      "text": "Pour le second tirage. Isolde Veyr sur tous les billets. Plier deux fois, écriture à l’intérieur.\n« C’est la main de Théobald, dit Gaspard. C’est lui qui tenait l’urne. »\n« Depuis quand vous avez ça ? »\n« Depuis mon retour de Karn. »\n« Et vous l’avez gardé dans votre poche pendant vingt-sept ans ? »\n« Si je parlais, je perdais les archives. Et qui allait protéger ma fille ? »\nVous lui rendez le papier.\n« Ceux qui viennent de faire tirer le fils de la couturière, apparemment. »",
+      "text": "Pour le second tirage. Constance Veyr sur tous les billets. Plier deux fois, écriture à l’intérieur.\n« C’est la main de Théobald, dit Gaspard. C’est lui qui tenait l’urne. »\n« Depuis quand vous avez ça ? »\n« Depuis mon retour de Karn. »\n« Et vous l’avez gardé dans votre poche pendant vingt-sept ans ? »\n« Si je parlais, je perdais les archives. Et qui allait protéger ma fille ? »\nVous lui rendez le papier.\n« Ceux qui viennent de faire tirer le fils de la couturière, apparemment. »",
       "choices": [
         {
           "text": "Demander à voir les comptes de Karn.",
@@ -833,7 +833,7 @@
     {
       "id": "i2_deux_ordres",
       "heading": "",
-      "text": "Vous ouvrez le carnet à la copie de l’ordre de Mortemer.\n« Le fils de la couturière. Disparu sur le papier. Enfermé sous l’église en attendant qu’il cède. »\nGaspard lit deux fois la dernière ligne. Puis il tire de son portefeuille une feuille jaunie.\n« Il y a vingt-sept ans, son secrétaire a gardé le brouillon de celui-ci. »\nPour le second tirage. Isolde Veyr sur tous les billets. Plier deux fois, écriture à l’intérieur.\n« Vous le saviez ? »\n« Je l’ai appris à mon retour de Karn. Si j’avais parlé, on m’aurait fermé les archives. Et il me restait une fille à protéger. »\nIl range le papier.\n« Voyez comme j’ai réussi. »",
+      "text": "Vous ouvrez le carnet à la copie de l’ordre de Mortemer.\n« Le fils de la couturière. Disparu sur le papier. Enfermé sous l’église en attendant qu’il cède. »\nGaspard lit deux fois la dernière ligne. Puis il tire de son portefeuille une feuille jaunie.\n« Il y a vingt-sept ans, son secrétaire a gardé le brouillon de celui-ci. »\nPour le second tirage. Constance Veyr sur tous les billets. Plier deux fois, écriture à l’intérieur.\n« Vous le saviez ? »\n« Je l’ai appris à mon retour de Karn. Si j’avais parlé, on m’aurait fermé les archives. Et il me restait une fille à protéger. »\nIl range le papier.\n« Voyez comme j’ai réussi. »",
       "choices": [
         {
           "text": "Revenir au registre.",

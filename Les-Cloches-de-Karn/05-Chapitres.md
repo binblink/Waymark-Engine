@@ -51,15 +51,15 @@ Un court épilogue révèle le sort du village quelques mois plus tard.
 
 | Fin | Décision | Conséquence |
 |---|---|---|
-| Le gardien du pacte | Demander au jeune homme de prendre la place d’Isolde. | La relève exige sa présence au clocher et son consentement final. |
-| Le Silence de Brumeval | Briser les chaînes d’argent pour délivrer Isolde avant d’avoir apaisé les morts. | La substitution frappe tout le village. Ses habitants croient vivre à Karn. |
-| Le poids de la vérité | Restituer les noms grâce au registre des biens confisqués du manoir Veyr, reconnaître l’abandon des victimes, ouvrir les portes et apporter le remède d’Ysilde. | Les morts sont libérés. Les cloches se taisent sans nouvelle relève. Isolde survit avec des séquelles. [La berceuse de la boîte à musique](Personnages/Isolde.md#le-deuxième-refrain) peut préserver une partie de ses souvenirs. |
+| Le gardien du pacte | Demander au jeune homme de prendre la place de Constance. | La relève exige sa présence au clocher et son consentement final. |
+| Le Silence de Brumeval | Briser les chaînes d’argent pour délivrer Constance avant d’avoir apaisé les morts. | La substitution frappe tout le village. Ses habitants croient vivre à Karn. |
+| Le poids de la vérité | Restituer les noms grâce au registre des biens confisqués du manoir Veyr, reconnaître l’abandon des victimes, ouvrir les portes et apporter le remède d’Ysilde. | Les morts sont libérés. Les cloches se taisent sans nouvelle relève. Constance survit avec des séquelles. [La berceuse de la boîte à musique](Personnages/Constance.md#le-deuxième-refrain) peut préserver une partie de ses souvenirs. |
 | Le mercenaire | Remplir le contrat et quitter la région. | Gaspard verse les 150 couronnes restantes sauf si le chasseur y a renoncé en échange du registre. |
 | Le dernier sonneur | Reconnu comme membre de Brumeval et informé du prix du pacte, le chasseur se porte volontaire à la place du jeune homme. | Il abandonne sa liberté pour vingt-sept ans et risque de perdre son identité. |
 
 Pour chaque épilogue, revenir sur le sort d’Éléonore, le village et au moins une personne dont le joueur a changé la vie. Dernière image possible à décliner selon la fin, la route du sud au matin.
 
-Dans les épilogues où Isolde retrouve sa liberté et survit, montrer le retour progressif de ses 54 ans. La berceuse agit sur ses souvenirs. Son apparence évolue de la même façon dans les deux variantes.
+Dans les épilogues où Constance retrouve sa liberté et survit, montrer le retour progressif de ses 54 ans. La berceuse agit sur ses souvenirs. Son apparence évolue de la même façon dans les deux variantes.
 
 ### Les retrouvailles dans les catacombes
 
@@ -69,11 +69,11 @@ Le chasseur retrouve Éléonore au jour 5, avant la nuit dans les ruines. Transm
 
 ### Le mercenaire · Rentrer avec Éléonore
 
-Le retour est jouable depuis les catacombes au jour 5, puis au seuil et auprès d’Isolde au jour 6. Il reste possible jusqu’à un engagement irréversible. Voir [le départ du jour 5 et les pages communes du manoir](../Ecriture-Karn/03-La-ou-les-morts-attendent/05-Sept-noms.md#rentrer-à-brumeval) et [les départs du jour 6](../Ecriture-Karn/04-La-derniere-sonnerie/04-Le-retour.md).
+Le retour est jouable depuis les catacombes au jour 5, puis au seuil et auprès de Constance au jour 6. Il reste possible jusqu’à un engagement irréversible. Voir [le départ du jour 5 et les pages communes du manoir](../Ecriture-Karn/03-La-ou-les-morts-attendent/05-Sept-noms.md#rentrer-à-brumeval) et [les départs du jour 6](../Ecriture-Karn/04-La-derniere-sonnerie/04-Le-retour.md).
 
 Sans le registre, le chasseur veut le récupérer au manoir. Si la fiole est restée chez Ysilde, il propose de la chercher. Avec les deux objets, ils cherchent du renfort. Avant la montée, le Sonneur leur barre le passage. Au sommet, les hommes de Mortemer surveillent les grandes portes. Si la première voix répond au recensement et que le passage reste fermé, la relève sera perdue. Éléonore regarde sa mère enchaînée et demande combien de lits il manquera à Perrine à leur retour.
 
-Éléonore accepte de rentrer pour reprendre les recherches. Elle guide le chasseur par la brèche et le ravin, hors de vue du parvis. Dans cet épilogue du jour 5, ils entendent les cloches dans le ravin. Éléonore compte « Dix-huit ». Aucun des deux ne connaît le nom de la personne appelée. Elle connaît le sentier par lequel elle a quitté le domaine à J−3. Ils évitent ainsi le poste et rejoignent le manoir par les jardins. Au jour 6, en repassant la brèche, ils voient Germain traverser la rue avec son seau. Le chasseur ramène Éléonore à Gaspard et remplit son contrat. Après la rencontre au clocher, elle dit à son père qu’Isolde a gardé la mèche. Le registre et la fiole rapportés restent sur le bureau de Gaspard. Si le chasseur a la boîte à musique ou la sacoche, il les confie à Éléonore pour Isolde et Perrine. Il reconnaît le livre volé le cas échéant. Le marchand verse le solde de 150 couronnes, sauf si le chasseur y a renoncé en échange du registre. Le pacte demeure en souffrance et les appels continuent.
+Éléonore accepte de rentrer pour reprendre les recherches. Elle guide le chasseur par la brèche et le ravin, hors de vue du parvis. Dans cet épilogue du jour 5, ils entendent les cloches dans le ravin. Éléonore compte « Dix-huit ». Aucun des deux ne connaît le nom de la personne appelée. Elle connaît le sentier par lequel elle a quitté le domaine à J−3. Ils évitent ainsi le poste et rejoignent le manoir par les jardins. Au jour 6, en repassant la brèche, ils voient Germain traverser la rue avec son seau. Le chasseur ramène Éléonore à Gaspard et remplit son contrat. Après la rencontre au clocher, elle dit à son père que Constance a gardé la mèche. Le registre et la fiole rapportés restent sur le bureau de Gaspard. Si le chasseur a la boîte à musique ou la sacoche, il les confie à Éléonore pour Constance et Perrine. Il reconnaît le livre volé le cas échéant. Le marchand verse le solde de 150 couronnes, sauf si le chasseur y a renoncé en échange du registre. Le pacte demeure en souffrance et les appels continuent.
 
 Au jour 6, ils ont déjà rendu la lampe et entendu le dix-huitième appel. Le retour se fait de jour. Si la berceuse a joué, Éléonore raconte le deuxième refrain à son père. Quelques jours plus tard, une fois le chasseur parti, Berthe apporte au manoir la lettre de la sœur de Lise. Éléonore grave le nom avant le premier trait des nuits passées chez son père. Gaspard lui tend un couteau neuf.
 
@@ -89,7 +89,7 @@ Si le chasseur lui rend sa sacoche, Perrine remarque la tache de bière. La tour
 
 ### La confrontation au seuil du clocher
 
-Avant de rejoindre Isolde, le chasseur rencontre [le Sonneur](Personnages/Sonneur.md), incarnation des derniers appels au secours de Karn. Il peut engager le combat ou utiliser les découvertes de son enquête pour l’apaiser. Prévenir du [risque de mort et de la reprise du duel](Personnages/Sonneur.md#défaite-mortelle). La victoire et l’apaisement donnent accès au sommet du clocher. Le sort des morts et celui d’Isolde restent à décider.
+Avant de rejoindre Constance, le chasseur rencontre [le Sonneur](Personnages/Sonneur.md), incarnation des derniers appels au secours de Karn. Il peut engager le combat ou utiliser les découvertes de son enquête pour l’apaiser. Prévenir du [risque de mort et de la reprise du duel](Personnages/Sonneur.md#défaite-mortelle). La victoire et l’apaisement donnent accès au sommet du clocher. Le sort des morts et celui de Constance restent à décider.
 
 Dans la scène [Les secours sont arrivés](Personnages/Sonneur.md#les-secours-sont-arrivés), le chasseur présente le remède au Sonneur et répond enfin aux appels de Karn. Le silence qui suit rend d’autant plus saisissante la sonnerie au sommet du clocher sans cloches.
 
@@ -97,7 +97,7 @@ Après une victoire en combat, jouer [La dernière supplication](Personnages/Son
 
 ### L’arrivée du successeur
 
-Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils empruntent le passage des fondateurs et attendent en bas de l’escalier. Ils rejoignent le chasseur une fois le Sonneur vaincu ou apaisé. Jouer alors [la confrontation devant Isolde](Personnages/Successeur.md#face-à-isolde). La venue du jeune homme laisse les autres dénouements ouverts. Aldren situe le premier refus au pied de l’escalier. Le garçon découvre Isolde en haut pour la première fois au jour 6. Quand le chasseur connaît le trucage, Éléonore regarde Aldren après avoir appris que tous les billets portaient le nom de sa mère. Sans cette preuve, le garçon interroge le prêtre. Le chasseur répond à sa demande de le regarder en face en lui proposant d’abord d’écouter ce qu’ils ont trouvé.
+Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils empruntent le passage des fondateurs et attendent en bas de l’escalier. Ils rejoignent le chasseur une fois le Sonneur vaincu ou apaisé. Jouer alors [la confrontation devant Constance](Personnages/Successeur.md#face-à-constance). La venue du jeune homme laisse les autres dénouements ouverts. Aldren situe le premier refus au pied de l’escalier. Le garçon découvre Constance en haut pour la première fois au jour 6. Quand le chasseur connaît le trucage, Éléonore regarde Aldren après avoir appris que tous les billets portaient le nom de sa mère. Sans cette preuve, le garçon interroge le prêtre. Le chasseur répond à sa demande de le regarder en face en lui proposant d’abord d’écouter ce qu’ils ont trouvé.
 
 [Au bilan](../Ecriture-Karn/04-La-derniere-sonnerie/03-Ce-qui-manque.md), Éléonore précise être redescendue dans les catacombes pendant la nuit. Le bas de l’inscription restait enterré sous les quatre vers du jour 5. Si un mort répond, personne ne pourra plus remplacer sa mère. Anselme attend le remède devant les grandes portes. Sans les deux objets réunis, la relève est le moyen d’arrêter les appels aujourd’hui.
 
@@ -115,7 +115,7 @@ Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils e
 >
 > Vous cherchez votre nom dans le carnet. Il est là, de votre main. Vous ne savez plus à qui il appartient.
 >
-> Vous retirez votre main. La chaîne est intacte. Isolde respire encore devant vous.
+> Vous retirez votre main. La chaîne est intacte. Constance respire encore devant vous.
 >
 > « Tout Brumeval était comme Germain avec son seau, dites-vous. Et moi avec. »
 >
@@ -136,7 +136,7 @@ Si le jeune homme a accepté de venir, Aldren l’escorte jusqu’à Karn. Ils e
 
 Avant la rupture, revenir brièvement à la veille au soir dans la cuisine de la sœur de Lise. À peine les deux sœurs assises à table, Lise se lève pour nourrir les gens du rempart. Ses souliers restent sous la chaise. Ne pas faire parvenir de lettre après la substitution.
 
-> La dernière chaîne cède. Isolde s’effondre dans les bras de sa fille.
+> La dernière chaîne cède. Constance s’effondre dans les bras de sa fille.
 >
 > Pendant quelques secondes, rien ne se produit.
 >
@@ -148,7 +148,7 @@ Avant la rupture, revenir brièvement à la veille au soir dans la cuisine de la
 >
 > Vous n’y parvenez plus.
 
-*Tourner la page. Une partie de la journée a passé. Le chasseur, descendu jusqu’aux portes, revit les premiers jours de la quarantaine à travers un garde de l’intérieur. Éléonore et Isolde ont elles aussi subi la substitution.*
+*Tourner la page. Une partie de la journée a passé. Le chasseur, descendu jusqu’aux portes, revit les premiers jours de la quarantaine à travers un garde de l’intérieur. Éléonore et Constance ont elles aussi subi la substitution.*
 
 > Vous montez la garde devant les grandes portes de Karn.
 >
@@ -176,7 +176,7 @@ Avant la rupture, revenir brièvement à la veille au soir dans la cuisine de la
 
 ### Au clocher · Le pari
 
-Donner d’abord le temps d’observer Isolde, de lui faire entendre la berceuse, de questionner Éléonore et, si le garçon est là, de jouer [Dix-neuf ans](Personnages/Isolde.md#dix-neuf-ans). La vision au contact de l’argent avertit du danger de rompre les chaînes. Le chasseur peut retirer sa main. Le joueur peut encore examiner les autres solutions.
+Donner d’abord le temps d’observer Constance, de lui faire entendre la berceuse, de questionner Éléonore et, si le garçon est là, de jouer [Dix-neuf ans](Personnages/Constance.md#dix-neuf-ans). La vision au contact de l’argent avertit du danger de rompre les chaînes. Le chasseur peut retirer sa main. Le joueur peut encore examiner les autres solutions.
 
 Éléonore a trouvé, sous l’inscription, la consigne de relève reproduite dans les notes d’Aldren. Elle en a pris un frottis. Si le chasseur a consulté les notes, il reconnaît lui-même la ligne. Dans le cas contraire, elle la lui lit. Le frottis reste un détail du dialogue.
 
@@ -216,7 +216,7 @@ Avec le registre et la fiole, rappeler les raisons de croire à la réparation. 
 
 **Avant de lire le premier nom**, proposer une confirmation distincte.
 
-> Si les morts répondent, personne ne pourra plus reprendre la charge d’Isolde. Vous comptez sur l’ouverture des portes et sur le remède pour achever ce que vous aurez commencé.
+> Si les morts répondent, personne ne pourra plus reprendre la charge de Constance. Vous comptez sur l’ouverture des portes et sur le remède pour achever ce que vous aurez commencé.
 
 - « Je vais ouvrir les portes. Vous pouvez commencer. »
 - « Attendez. Je veux encore réfléchir. »
@@ -225,19 +225,19 @@ La seconde réponse restitue tous les choix disponibles. L’engagement est irr�
 
 ### Le gardien du pacte et Le dernier sonneur
 
-Le transfert rassemble d’un coup toutes les voix, même celles des appelés éloignés. Les personnages ignorent si Isolde va survivre. Après l’accord du successeur, ménager un silence.
+Le transfert rassemble d’un coup toutes les voix, même celles des appelés éloignés. Les personnages ignorent si Constance va survivre. Après l’accord du successeur, ménager un silence.
 
 > Éléonore pose deux doigts sous la mâchoire de sa mère. Elle attend. Ses lèvres bougent sans qu’on entende un mot.
 >
 > — Elle respire.
 >
-> Isolde ouvre les yeux.
+> Constance ouvre les yeux.
 >
 > — Où est l’infirmière ?
 
 Les appels cessent pour vingt-sept ans. Les morts restent liés au nouveau gardien. Lise s’arrête en chemin. Les autres appelés doivent rentrer à pied, parfois accompagnés. Les grandes portes restent barrées. Si le garçon a fait le voyage, Aldren ouvre le passage des fondateurs aux appelés. Le garçon ne ressort avec eux que si le chasseur a pris la garde. En l’absence du prêtre, le groupe repasse par la brèche. Les familles les accueillent avec soulagement ou hésitation selon les souvenirs qui leur restent. Prévoir [le retour de Perrine](#le-retour-de-perrine) et les visites de Gaspard après la scène propre à chaque relève.
 
-**Le gardien du pacte.** Après un moment seul avec Isolde, le garçon accepte si le chasseur s’engage à dire lui-même à sa mère où il est et qui lui a demandé de prendre la garde. Sinon, le garçon refuse et les autres voies restent ouvertes. Au retour, le chasseur tient la promesse faite au garçon en allant dire la vérité à la couturière. Elle exige que le greffier inscrive son nom et la raison de son absence au registre du village. Mortemer tente de lui dicter « parti servir la communauté ». Elle lui prend la plume.
+**Le gardien du pacte.** Après un moment seul avec Constance, le garçon accepte si le chasseur s’engage à dire lui-même à sa mère où il est et qui lui a demandé de prendre la garde. Sinon, le garçon refuse et les autres voies restent ouvertes. Au retour, le chasseur tient la promesse faite au garçon en allant dire la vérité à la couturière. Elle exige que le greffier inscrive son nom et la raison de son absence au registre du village. Mortemer tente de lui dicter « parti servir la communauté ». Elle lui prend la plume.
 
 > Elle inscrit l’adresse de son fils. Cathédrale de Karn, dernière marche.
 
@@ -249,7 +249,7 @@ Plus tard, sans Aldren, Perrine et le chasseur passent par la brèche. Elle lui 
 
 Au retour à Brumeval, si le garçon est toujours détenu, Aldren ouvre la cellule et le ramène à sa mère. Éléonore lui transmet le message uniquement en cas de promesse. Si le chasseur ignorait la détention, Aldren avoue devant la couturière et Éléonore qu’il gardait son fils sous clé. À sa visite suivante au clocher, Éléonore en fait le récit au chasseur. Si le garçon a fait le voyage, il redescend avec Aldren et retrouve sa mère. S’il était déjà libre, sa mère et lui apprennent ensemble qui a pris la garde.
 
-*Au clocher, juste après le transfert, avant ces scènes de retour.* Une fois Isolde à l’abri auprès des premiers villageois revenus à eux, Éléonore remonte chercher le chasseur. Il est toujours assis, les poignets pris dans l’argent.
+*Au clocher, juste après le transfert, avant ces scènes de retour.* Une fois Constance à l’abri auprès des premiers villageois revenus à eux, Éléonore remonte chercher le chasseur. Il est toujours assis, les poignets pris dans l’argent.
 
 > Vous lui montrez du menton le carnet qui dépasse de votre poche.
 >
@@ -269,7 +269,7 @@ Dans les deux cas, Éléonore garde la preuve du sacrifice. Le doyen doit désor
 
 ### Les visites de Gaspard
 
-Dans les deux relèves, Isolde retrouve peu à peu ses cinquante-quatre ans. Elle a besoin d’aide pour manger, se vêtir et retrouver sa chambre. Éléonore et Ysilde organisent ses soins.
+Dans les deux relèves, Constance retrouve peu à peu ses cinquante-quatre ans. Elle a besoin d’aide pour manger, se vêtir et retrouver sa chambre. Éléonore et Ysilde organisent ses soins.
 
 > Chaque matin, Gaspard rendait visite à son épouse.
 >
@@ -287,7 +287,7 @@ Dans les deux relèves, Isolde retrouve peu à peu ses cinquante-quatre ans. Ell
 >
 > — Un peu.
 
-Si la berceuse a été jouée au clocher, ajouter le soir où Isolde demande le deuxième refrain. Elle ne reconnaît toujours pas l’homme qui remonte la boîte.
+Si la berceuse a été jouée au clocher, ajouter le soir où Constance demande le deuxième refrain. Elle ne reconnaît toujours pas l’homme qui remonte la boîte.
 
 ### Le retour de Perrine
 
@@ -345,7 +345,7 @@ Une fois le rituel choisi, enchaîner la lecture, l’ouverture des portes et la
 >
 > Bientôt, toute la cité murmure ses propres noms.
 >
-> Et Isolde, pour la première fois depuis vingt-sept ans, n’entend plus aucune voix dans sa tête.
+> Et Constance, pour la première fois depuis vingt-sept ans, n’entend plus aucune voix dans sa tête.
 
 ### Le poids de la vérité · Les grandes portes
 
@@ -395,7 +395,7 @@ Sur le parvis, les hommes du doyen reculent. L’un d’eux laisse tomber sa lan
 >
 > Et les cloches se taisent.
 >
-> Là-haut, dans le clocher, les chaînes d’argent se défont d’elles-mêmes. Pour la première fois depuis vingt-sept ans, Isolde est libre.
+> Là-haut, dans le clocher, les chaînes d’argent se défont d’elles-mêmes. Pour la première fois depuis vingt-sept ans, Constance est libre.
 
 **Si le chasseur lui a montré le médaillon**
 
@@ -439,9 +439,9 @@ Quand Éléonore les rejoint sur le parvis, après la remise du remède, termine
 
 Jouer ensuite [le retour de Perrine](#le-retour-de-perrine), que le chasseur ait rendu la sacoche ou non.
 
-### Le poids de la vérité · Isolde au jardin
+### Le poids de la vérité · Constance au jardin
 
-La libération progressive a épargné à Isolde le choc du transfert. Elle vieillit et garde de lourdes séquelles. Elle apprend à retrouver seule le chemin du jardin. Tobin lui apporte en brouette la pierre du cimetière. L’inscription reprend mot pour mot celle que le chasseur a lue au cimetière au jour 2. Isolde lui demande de la laisser contre le mur. « Il y a des matins où ça peut servir. » Sans la berceuse, elle y accueille Éléonore comme une visiteuse familière et lui redemande son prénom. Si la mélodie a été jouée, elle garde certains souvenirs de famille.
+La libération progressive a épargné à Constance le choc du transfert. Elle vieillit et garde de lourdes séquelles. Elle apprend à retrouver seule le chemin du jardin. Tobin lui apporte en brouette la pierre du cimetière. L’inscription reprend mot pour mot celle que le chasseur a lue au cimetière au jour 2. Constance lui demande de la laisser contre le mur. « Il y a des matins où ça peut servir. » Sans la berceuse, elle y accueille Éléonore comme une visiteuse familière et lui redemande son prénom. Si la mélodie a été jouée, elle garde certains souvenirs de famille.
 
 > — Tu ne dormais jamais, petite.
 >
@@ -489,7 +489,7 @@ Elle referme doucement le registre.
 
 > — À peu près ce que nous leur devons.
 
-Gaspard accepte. Ensemble, ils consacrent une partie de leur fortune à la reconstruction de Karn. Le lendemain, sa fille le trouve devant les portes de l’église avec le grand livre et le brouillon jauni de l’ordre qui avait truqué le tirage d’Isolde.
+Gaspard accepte. Ensemble, ils consacrent une partie de leur fortune à la reconstruction de Karn. Le lendemain, sa fille le trouve devant les portes de l’église avec le grand livre et le brouillon jauni de l’ordre qui avait truqué le tirage de Constance.
 
 > — Ils vont vous demander depuis quand vous le saviez.
 >

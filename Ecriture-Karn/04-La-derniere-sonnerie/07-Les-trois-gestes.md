@@ -12,7 +12,7 @@ Vous prenez la fiole. Éléonore pose les deux mains sur la couverture du regist
 
 *choix_garcon = voyage*
 
-Le garçon regarde les poignets d’Isolde.
+Le garçon regarde les poignets de Constance.
 
 « Alors ni vous ni moi on pourra la relever. »
 
@@ -22,7 +22,7 @@ Le garçon regarde les poignets d’Isolde.
 
 « Je parlais des hommes qui nous attendent derrière. »
 
-Au bout de la poutre, Isolde essaie toujours de faire taire ses chaînes.
+Au bout de la poutre, Constance essaie toujours de faire taire ses chaînes.
 
 Éléonore glisse un doigt entre les pages.
 
@@ -57,7 +57,7 @@ Quelqu’un d’autre lit le troisième nom.
 
 Éléonore suit du doigt. Le quatrième. Le cinquième. Elle tourne la page. Elle en tourne une autre.
 
-Vous avez déjà descendu dix marches quand Isolde vous rappelle.
+Vous avez déjà descendu dix marches quand Constance vous rappelle.
 
 → La barre
 
@@ -135,7 +135,7 @@ Ses doigts se referment sur le verre.
 
 Les cloches se taisent.
 
-Là-haut, les chaînes d’argent tombent sur le plancher. Isolde se frotte les poignets.
+Là-haut, les chaînes d’argent tombent sur le plancher. Constance se frotte les poignets.
 
 Dans la cour, Anselme vous dévisage.
 
@@ -169,7 +169,7 @@ Il va chercher Colin. Quand il revient sur le parvis, il y a déjà six hommes d
 
 *choix_garcon = voyage*
 
-Aldren et le fils de la couturière soutiennent Isolde. Éléonore les suit avec le registre sous le bras.
+Aldren et le fils de la couturière soutiennent Constance. Éléonore les suit avec le registre sous le bras.
 
 *choix_garcon ≠ voyage*
 

@@ -74,6 +74,9 @@ func setup(controller: NarrativeController, view: Book, settings: Dictionary, te
 		menu.session = self
 		menu.hide()
 		add_child(menu)
+		if view._layout.has_method("set_reading_size"):
+			menu.reading_size_changed.connect(view._layout.set_reading_size)
+			view._layout.set_reading_size(menu.reading_size)
 		return
 	menu = Window.new()
 	menu.visible = false
@@ -125,6 +128,7 @@ func _show_sheet() -> void:
 	if options.get("journal") == "karn":
 		sheet.notes = Journal.entries(story.vars,story.get_current_scene_id())
 		sheet.section = journal_section
+		sheet.reading_size = menu.reading_size
 		sheet.read_notes = journal_read
 		sheet.section_changed.connect(func(index): journal_section = index)
 		sheet.note_read.connect(_save_reading)

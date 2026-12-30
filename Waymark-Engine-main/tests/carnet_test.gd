@@ -53,6 +53,7 @@ func capture(size: Vector2i, label: String) -> void:
 		if item is Button or item is Label:
 			check(screen.encloses(item.get_global_rect()),"Hors écran "+item.name)
 		if item is Label and item.name=="Note":
+			check(item.get_theme_font_size("font_size")>=26,"Taille "+label)
 			check(item.get_line_count()<=item.get_visible_line_count(),"Texte coupé "+label)
 			check(item.get_rect().end.y<650,"Hauteur "+label)
 		if item is Button and item.name.begins_with("Section"):
@@ -63,7 +64,43 @@ func capture(size: Vector2i, label: String) -> void:
 		check(im.get_size()==size,"Format "+str(im.get_size()))
 		check(im.save_png(folder+str(size.x)+"_"+label+".png")==OK,"Capture "+label)
 
+func son_entry(data: Dictionary, scene: String) -> String:
+	for note in Journal.entries(data,scene):
+		if note.id == "fils":
+			return note.text
+	return ""
+
+func test_son() -> void:
+	var data := {"contrat_relu":true,"convocation_vue":1,"entretien_aldren":1,"date_convocation":1}
+	var description := "Dix-neuf ans. Disparu depuis près de deux semaines. Chemise bleue, un bouton en moins au col, un autre au poignet gauche."
+	var date := "Rendez-vous le jour de la première sonnerie."
+	var original := description + "\n\nAldren me renvoie au conseil pour la charge honorifique. La mère garde la convocation.\n\n" + date
+	check(son_entry(data,"i2_main")==original,"Garçon jamais trouvé")
+	data.garcon_entendu = 1
+	check(son_entry(data,"i2_main")==original+"\nIl est vivant. Je l’ai entendu derrière la porte. Mortemer a signé l’ordre de l’enfermer.","Garçon seulement entendu")
+	data.erase("garcon_entendu")
+	data.rencontre_garcon = 1
+	var known := description+"\n"+date+"\nIl devait remplacer Constance au clocher de Karn. Éléonore l’a averti.\n"
+	var outcomes := {
+		"libre":"Il est sorti. Il retrouvera sa mère ce soir.",
+		"promesse":"Je lui ai promis de chercher un autre moyen de faire taire les cloches.",
+		"voyage":"Il ira à Karn avec Aldren. Il s’est réservé le droit de refuser."
+	}
+	for choice in outcomes:
+		data.choix_garcon = choice
+		check(son_entry(data,"i2_main")==known+outcomes[choice],"Fin de la piste de la convocation "+choice)
+	data.choix_garcon = "voyage"
+	data.meche_vue = 1
+	var tower := known+"Il est monté au clocher. Il veut que je le regarde dans les yeux avant de lui demander quoi que ce soit."
+	check(son_entry(data,"i4_tirage")==known+outcomes.voyage,"Voyage avant la demande")
+	check(son_entry(data,"i4_regard")==tower,"Demande au clocher")
+	data.refus_garcon = 1
+	check(son_entry(data,"i4_choix")==tower+"\nJe n’ai pas voulu lui promettre de dire à sa mère que c’était moi. Il a dit non.","Fiche après le refus")
+	data.erase("date_convocation")
+	check(not son_entry(data,"i4_choix").contains(date),"Date non découverte")
+
 func _ready() -> void:
+	test_son()
 	var game = load("res://scenes/story/game_demo.tscn").instantiate()
 	add_child(game)
 	story = game._narrative
@@ -77,7 +114,7 @@ func _ready() -> void:
 		"i1_feu":["mortemer"],"i1_gue":["mathilde"],"i1_table":["germain"],
 		"i1_perrine":["perrine"],"i1_course":["couturiere","aubin"],"i1_lise":["lise"],
 		"i1_colin":["colin"],"i1_convocation":["fils","aldren"],"i1_consigne":["tobin"],
-		"i1_dates":["isolde"],"i1_marrek":["marrek"],"i1_ysilde":["ysilde"]
+		"i1_dates":["constance"],"i1_marrek":["marrek"],"i1_ysilde":["ysilde"]
 	}
 	var expected := []
 	for key in states:
@@ -104,15 +141,62 @@ func _ready() -> void:
 	var mail: Dictionary = states.i3_matin_karn.duplicate(true)
 	mail.vars.courrier_examine = 1
 	variants.append(mail)
+	var full: Dictionary = states.i4_choix.duplicate(true)
+	full.vars.merge({"courrier_examine":1,"choix_garcon":"voyage","rencontre_garcon":1,"refus_garcon":1,
+		"date_convocation":1,"medaillon_montre_karn":1,"anselme":"aide","ysilde_peur":1,
+		"mortemer_releve":1,"exercice_colin":1,"acces_tobin":"menace","aide_colin":0,
+		"secours_gue":"retrait","colin_blesse":1,"issue_marrek":"retrait"},true)
+	variants.append(full)
+	var old: Dictionary = full.vars.duplicate(true)
+	old.erase("ysilde_peur")
+	old.erase("mortemer_releve")
+	var prior := str(Journal.entries(old,"i4_choix"))
+	check(not prior.contains("continuer à gouverner") and not prior.contains("Quarante-six ans"),"Questions facultatives non présumées")
+	var present := str(Journal.entries(full.vars,"i4_choix"))
+	check(present.contains("continuer à gouverner") and present.contains("Quarante-six ans"),"Questions facultatives retenues")
+	check(present.contains("Il a dit non.") and present.contains("Je mentais."),"Refus et promesse au garçon")
+	old.erase("refus_garcon")
+	for phase in ["i4_voix","i4_garcon","i4_tirage","i4_regard","i4_choix"]:
+		var before := str(Journal.entries(old,phase))
+		check(before.contains("je le regarde dans les yeux")== (phase in ["i4_regard","i4_choix"]) and not before.contains("Il a dit non."),"Parole du garçon "+phase)
+	old.erase("choix_garcon")
+	old.erase("rencontre_garcon")
+	old.erase("entretien_veyr")
+	old.garcon_entendu = 1
+	old.copie_saisie = 1
+	var heard := str(Journal.entries(old,"i4_choix"))
+	check(heard.contains("Je mentais.") and heard.contains("Je l’ai entendu derrière la porte.") and not heard.contains("Il devait remplacer Constance"),"Garçon entendu, copie saisie")
+	check(heard.contains("Vivante, au clocher") and not heard.contains("La mère d’Éléonore. Vivante"),"Filiation sans entretien")
 	for state in variants:
 		var notes := Journal.entries(state.vars,state.scene)
+		for note in notes:
+			check(note.title not in ["Germain, charpentier","Le médecin de Karn","Sur le rempart","Chez Lise","Le courrier de Karn","Au gué","Sous l’église","Le refus"],"Doublon "+note.title)
+			if note.title=="Les pommes rouges":
+				check(not note.text.contains("Mathilde"),"Identité de la petite laissée au lecteur")
+			if note.id=="mathilde":
+				check(not note.text.contains("étal"),"Aucun rapprochement avec l’étal")
 		var restored = JSON.parse_string(JSON.stringify(state))
 		check(notes == Journal.entries(restored.vars,restored.scene),"Reprise "+state.scene)
+		# Only select a screenshot where the player can actually open the journal.
+		var page: Dictionary = StoryLoader.get_scene(state.scene)
+		if page.get("epilogue",false) or page.has("end") or page.has("combat") or page.has("advancement"):
+			continue
 		for note in notes:
 			if note.section==0 and note.text.length()>longest.get("text","").length():
 				longest = note
 				sample = state
 	print(states.size()," étapes, fiche la plus longue ",longest.title," ",longest.text.length()," caractères")
+	story.restore(full.duplicate(true))
+	open()
+	check(not sheet.notes.any(sheet.unread),"Ancienne sauvegarde après déplacement")
+	session.journal_read["Sur le rempart"] = "ancienne note"
+	session.journal_read["colin"] = "ancienne fiche"
+	var enriched: Dictionary = session._snapshot().duplicate(true)
+	sheet.close()
+	story.restore(enriched)
+	open()
+	check(sheet.notes.filter(sheet.unread).map(func(n): return n.id)==["colin"],"Seule la fiche enrichie porte une plume")
+	sheet.close()
 	story.restore(states.p_route.duplicate(true))
 	open()
 	check(sheet.notes.is_empty() and not sheet.content.has_node("Section0"),"Vide")
@@ -171,6 +255,12 @@ func _ready() -> void:
 		open()
 		sheet.show_note(sheet.group.find_custom(func(n): return n.id==longest.id))
 		await capture(size,"longue")
+		sheet.close()
+		story.restore(full.duplicate(true))
+		open()
+		for id in ["perrine","fils","route","colin","constance","aldren"]:
+			sheet.show_note(sheet.group.find_custom(func(n): return n.id==id))
+			await capture(size,"anselme" if id=="route" else id)
 		sheet.close()
 		story.restore(states.i1_palier.duplicate(true))
 		session.journal_read.erase("ysilde")

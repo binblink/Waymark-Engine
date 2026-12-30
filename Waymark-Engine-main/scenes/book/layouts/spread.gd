@@ -29,6 +29,7 @@ class Handwriting extends RichTextEffect:
 
 var _writing := Handwriting.new()
 var is_linear := false
+var reading_size := 0
 var button_color := ""
 var _skin: BookTheme
 var _insert: Control
@@ -38,13 +39,16 @@ var _original_plate: Material
 var _arrow := preload("res://scenes/book/layouts/turn_arrow.gd").new()
 var continuation := ""
 var pending_choices: Array[String] = []
+var pending_note := ""
 
 
 func _ready() -> void:
 	_plate_bounds = _plate.get_rect()
 	_original_plate = _plate.material
-	_left.position = Vector2(260,238)
-	_left.size = Vector2(474,450)
+	_left.position = Vector2(248,238)
+	_left.size = Vector2(500,450)
+	_body.position.x = 854
+	_body.size.x = 500
 	_left.scroll_active = false
 	_left.bbcode_enabled = true
 	_left.add_theme_constant_override("line_separation",1)
@@ -87,50 +91,75 @@ func _cut(page: RichTextLabel, text: String, initial: bool, height: float) -> in
 
 func _note_spread(text: String, note: String) -> bool:
 	var offset := text.find(note)
-	if offset <= 0:
+	if offset < 0:
 		return false
-	_write(_left,text.left(offset).strip_edges(),false)
-	_body.clear()
-	_body.push_font(preload("res://assets/fonts/Caveat.ttf"),38)
-	_body.push_color(WINE)
-	_body.add_text(note)
-	_body.pop()
-	_body.pop()
-	_body.add_text("\n\n"+text.substr(offset+note.length()).strip_edges())
+	var page := _left if offset==0 else _body
+	if offset>0: _write(_left,text.left(offset).strip_edges(),false)
+	page.clear()
+	page.push_font(preload("res://assets/fonts/Caveat.ttf"),38+reading_size*3)
+	page.push_color(WINE)
+	page.add_text(note)
+	page.pop()
+	page.pop()
+	var after := text.substr(offset+note.length()).strip_edges()
+	if offset==0:
+		_write(_body,after,false)
+	else:
+		_body.add_text("\n"+after)
 	return _left.get_content_height() <= _left.size.y and _body.get_content_height() <= _body.size.y
 
 
-func _fill_left(text: String, initial: bool) -> String:
-	var line := _skin.font_regular.get_height(_left.get_theme_font_size("normal_font_size")) + _left.get_theme_constant("line_separation")
-	var height := _left.size.y
-	var cut := _cut(_left, text, initial, height)
-	# Keep the last few lines together on the facing page.
-	while height > line * 4:
-		_write(_body, text.substr(cut).strip_edges(), false)
-		if _body.get_content_height() >= minf(line * 3.5, _body.size.y * 0.8):
-			break
-		height -= line
-		cut = _cut(_left, text, initial, height)
-	# Keep a sentence together when it costs at most one line on the left.
-	var boundary := cut
-	while boundary > 0 and boundary < text.length():
-		if text[boundary] == "\n":
-			break
-		if text[boundary] == " " and text[boundary - 1] in ".!?…»":
-			# A lowercase continuation can be a speech tag, even after a closing quote.
-			var following := text.substr(boundary + 1).strip_edges()
-			if not following.is_empty() and following[0] == following[0].to_upper():
-				break
-		boundary -= 1
-	if boundary > 0 and boundary < cut:
-		_write(_left, text.left(cut), initial)
+func _sentence_cut(text: String, limit: int, floor_at: int) -> int:
+	if limit >= text.length(): return text.length()
+	for i in range(limit,maxi(0,floor_at),-1):
+		if text[i]=="\n": return i
+		if text[i]==" " and text[i-1] in ".!?…»" and i+1<text.length() and text[i+1]==text[i+1].to_upper():
+			return i
+	return limit
+
+
+func _fill_left(text: String, initial: bool, balance := false) -> String:
+	var cut := _cut(_left,text,initial,_left.size.y)
+	_write(_body,text.substr(cut).strip_edges(),false)
+	var line := _skin.font_regular.get_height(_left.get_theme_font_size("normal_font_size"))
+	var room := _body.size.y
+	# On a short spread, give the facing page several lines of its own.
+	if balance or _body.get_content_height() < minf(line*4.0,room*0.8):
+		var height := _left.size.y
+		while height > line*2:
+			height -= line*0.65
+			var trial := _cut(_left,text,initial,height)
+			_write(_left,text.left(trial).strip_edges(),initial)
+			var filled := _left.get_content_height()
+			_write(_body,text.substr(trial).strip_edges(),false)
+			if _body.get_content_height() > room: break
+			if filled < 120 and cut < text.length() and not text.substr(cut).strip_edges().is_empty(): break
+			cut = trial
+			if _body.get_content_height() >= maxf(120,minf(filled*0.86,line*4.5 if not balance else height)): break
+	# A brief exchange can fit in five lines at full width. Give it wider
+	# margins so both speakers have room without stranding a reply.
+	if not initial and not balance and cut<text.length() and room>=200:
+		_write(_body,text.substr(cut).strip_edges(),false)
+		if _body.get_content_height()<120 and _body.size.x>440:
+			_write(_left,text.left(cut).strip_edges(),false)
+			if _left.get_content_height()<300:
+				for page in [_left,_body]:
+					page.position.x += 36
+					page.size.x -= 72
+				return _fill_left(text,initial,true)
+	var boundary := _sentence_cut(text,cut,cut-135)
+	if boundary < cut:
+		_write(_left,text.left(cut),initial)
 		var used := _left.get_content_height()
-		_write(_left, text.left(boundary), initial)
-		_write(_body, text.substr(boundary).strip_edges(), false)
-		if used - _left.get_content_height() <= line + 2 and _left.get_content_height() >= 120 and _body.get_content_height() <= _body.size.y:
+		_write(_left,text.left(boundary),initial)
+		_write(_body,text.substr(boundary).strip_edges(),false)
+		var speech := text.left(cut).get_slice_count("«") > text.left(cut).get_slice_count("»") or text[cut-1]=="»"
+		var minimum := 120 if speech else maxi(120,mini(500,used-40))
+		if _left.get_content_height()>=minimum and _body.get_content_height()<=room:
 			cut = boundary
-	_write(_left, text.left(cut).strip_edges(), initial)
+	_write(_left,text.left(cut).strip_edges(),initial)
 	return text.substr(cut).strip_edges()
+
 
 
 # Keep a large plate when possible. Otherwise place the opening sentences
@@ -149,10 +178,10 @@ func _flow_under_plate(text: String) -> String:
 		for cut in boundaries:
 			_write(_left, text.left(cut).strip_edges(), false)
 			var height := _left.get_content_height()
-			if height < 120:
+			if height < (95 if reading_size>0 else 120):
 				continue
 			var side := _left.offset_bottom - height - _plate_bounds.position.y - 12
-			if side < 300:
+			if side < (340 if reading_size>0 and pending_choices.size()>=3 else 392):
 				break
 			var rest := text.substr(cut).strip_edges()
 			_write(_body, rest, false)
@@ -165,40 +194,64 @@ func _flow_under_plate(text: String) -> String:
 			return rest
 	_left.clear()
 	for column in [_left, _body]:
-		column.add_theme_constant_override("line_separation", 4)
+		column.add_theme_constant_override("line_separation", 2)
 	return text
 
 
-func _fill_right(text: String, initial: bool) -> String:
-	var cut := _cut(_body, text, initial, _body.size.y)
-	if cut == text.length():
-		return ""
-	# A long personalised name can add one line opposite an illustration.
-	if not _left.visible:
-		for spacing in [3, 2, 1]:
-			_body.add_theme_constant_override("line_separation", spacing)
-			_write(_body, text, initial)
-			if _body.get_content_height() <= _body.size.y:
-				return ""
-		_body.add_theme_constant_override("line_separation", 4)
-	# Choices move to the last spread. Use the freed space for prose, keeping
-	# enough text on the next spread to introduce those choices.
+# Reserve the choices only on the last spread. If they push a paragraph
+# off the page, redistribute the whole passage instead of leaving a tail.
+func _paginate(source: String, has_title: bool, under_plate: bool, note: String) -> void:
+	var two := _left.visible
+	var initial := has_title and not two
+	var text := source.replace("\n\n","\n")
+	var right := text
+	for compact in [false,true]:
+		if compact:
+			for page in [_left,_body]:
+				page.add_theme_constant_override("line_separation",0)
+				page.add_theme_constant_override("paragraph_separation",roundi(page.get_theme_font_size("normal_font_size")*0.42))
+		if two:
+			if not note.is_empty() and _note_spread(text,note): return
+			right = _fill_left(text,has_title)
+		_write(_body,right,initial)
+		if note.is_empty() and _body.get_content_height()<=_body.size.y and (not two or not right.is_empty() or _actions.visible and _body.size.y<145):
+			return
+	if under_plate:
+		right = _flow_under_plate(text)
+		if _left.visible:
+			_write(_body,right,false)
+			return
 	_body.offset_bottom = 689
-	var full := _cut(_body, text, initial, _body.size.y)
-	_write(_body, text.substr(full).strip_edges(), false)
-	if full == text.length() or _body.get_content_height() < 260:
-		var height := _body.size.y
-		var line := _skin.font_regular.get_height(_body.get_theme_font_size("normal_font_size")) + _body.get_theme_constant("line_separation")
-		while height > line * 3:
-			height -= line
-			full = _cut(_body, text, initial, height)
-			_write(_body, text.substr(full).strip_edges(), false)
-			if _body.get_content_height() >= line * 6 or full < text.length() and height <= line * 6:
-				break
-		if full == text.length():
-			full = cut
-	_write(_body, text.left(full).strip_edges(), initial)
-	return text.substr(full).strip_edges()
+	_write(_body,text,initial)
+	var total := _body.get_content_height()
+	var fraction := 0.57 if two else 0.44
+	var capacity := _body.size.y + (_left.size.y if two else 0.0)
+	var goal := minf(total*fraction,capacity-32)
+	var split := _cut(_body,text,initial,goal)
+	split = _sentence_cut(text,split,maxi(split-125,split*2/3))
+	if not two and total < 760 and not has_title:
+		# A short illustrated opening should not strand a single sentence on the back.
+		var paragraph := text.find("\n")
+		if paragraph>0:
+			_write(_body,text.left(paragraph),initial)
+			if _body.get_content_height()>=120 and _body.get_content_height()<=_body.size.y:
+				split = paragraph
+	if has_title and not two:
+		split = _sentence_cut(text,split,0)
+	# Keep the handwritten message intact, including on an enlarged page.
+	if not note.is_empty() and text.find(note)>0:
+		split = text.find(note)
+	var first := text.left(split).strip_edges()
+	right = _fill_left(first,has_title,true) if two else first
+	_write(_body,right,initial)
+	if _body.get_content_height()>_body.size.y:
+		var limit := _cut(_body,right,initial,_body.size.y)
+		split = first.length()-right.length()+limit
+		_write(_body,right.left(limit).strip_edges(),initial)
+	continuation = text.substr(split).strip_edges()
+	if not note.is_empty() and continuation.contains(note):
+		pending_note = note
+
 
 
 func apply_theme(skin: BookTheme) -> void:
@@ -249,72 +302,66 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 	_body.clear()
 	_body.rotation = 0.0
 	continuation = ""
-	pending_choices = []
-	match choices.size():
-		0, 1: _actions.offset_top = 574 if _plate.visible and choices.size() == 1 and choices[0].length() > 30 else 614
-		2: _actions.offset_top = 502
-		3: _actions.offset_top = 408
-		_: _actions.offset_top = 352
+	pending_note = ""
+	pending_choices = choices
+	_prepare_choices(choices)
 	_body.offset_bottom = 689 if choices.is_empty() else _actions.offset_top - 3
 	_left.clear()
+	_left.position.x = 248
+	_body.position.x = 854
+	_left.size.x = 500
+	_body.size.x = 500
 	_left.visible = not _plate.visible and not _insert and wounds < 0 and caption.is_empty()
 	for column in [_left, _body]:
-		column.add_theme_constant_override("line_separation", 4 if wounds < 0 else 1)
+		column.add_theme_constant_override("line_separation", 2 if wounds < 0 else 1)
+		column.add_theme_constant_override("paragraph_separation", roundi(column.get_theme_font_size("normal_font_size") * 0.53))
 	_heading.position.x = 238 if _left.visible else 840
 	_chapter.position.x = 303 if _left.visible else 905
 	var has_title := _heading.visible or _chapter.visible
-	_left.offset_top = 238 if has_title else 104
-	_body.offset_top = (150 if _left.visible else 238) if has_title else 104
+	_left.offset_top = 238 if has_title else 92
+	_body.offset_top = (150 if _left.visible else 238) if has_title else 92
 	var note: String = plate_data.get("handwritten","")
-	var handwritten := false
-	if _left.visible:
-		text = text.replace("\n\n","\n")
-		handwritten = not note.is_empty() and choices.is_empty() and _note_spread(text,note)
-		if not handwritten:
-			text = _fill_left(text, has_title)
-	elif _plate.visible and plate_data.get("ink_on_paper",false) and not has_title and caption.is_empty() and not _insert and wounds < 0 and not actor:
-		text = _flow_under_plate(text.replace("\n\n","\n"))
-		if _left.visible:
-			_paint(landscape, actor, plate_data)
+	var under_plate: bool = _plate.visible and plate_data.get("ink_on_paper",false) and not has_title and caption.is_empty() and not _insert and not actor
+	_actions.visible = not choices.is_empty()
 	if wounds >= 0.0:
 		_body.rotation = deg_to_rad(-0.45-1.1*wounds)
-		_body.push_font(preload("res://assets/fonts/Caveat.ttf"),maxi(38,_body.get_theme_font_size("normal_font_size")))
+		_body.push_font(preload("res://assets/fonts/Caveat.ttf"),38+reading_size*3)
 		_body.push_customfx(_writing,{"wounds":wounds})
 		_body.add_text(text)
 		_body.pop()
 		_body.pop()
-	elif not handwritten:
-		continuation = _fill_right(text, not _left.visible and has_title)
+	else:
+		_paginate(text,has_title,under_plate,note)
+		if under_plate and _left.visible:
+			_paint(landscape,actor,plate_data)
 		if not continuation.is_empty():
-			pending_choices = choices
 			choices = []
-	for child in _choices.get_children():
-		_choices.remove_child(child)
-		child.queue_free()
 	is_linear = choices.is_empty()
 	_arrow.visible = is_linear
 	_actions.visible = not is_linear
 	if not is_linear:
 		_actions.offset_top = minf(_actions.offset_top, _body.offset_top + _body.get_content_height() + 34)
 		_choices.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var entries: Array[String] = choices.duplicate()
+	_actions.scroll_vertical = 0
+	queue_redraw()
+
+
+func _prepare_choices(entries: Array[String]) -> void:
+	for child in _choices.get_children():
+		_choices.remove_child(child)
+		child.queue_free()
+	var gap := 8 if entries.size() >= 4 else 12
+	_choices.add_theme_constant_override("separation",gap)
+	var height := maxi(0,entries.size()-1)*gap
 	for index in entries.size():
 		var button := PageChoice.new()
 		button.configure(entries[index], _skin.font_bold)
-		if entries.size() >= 2:
-			button.add_theme_font_size_override("font_size",24)
-		if entries.size() >= 4 and not button.has_node("Hint"):
-			button.custom_minimum_size.y = 58
-			for state in ["normal","focus","hover","pressed","hover_pressed"]:
-				var box := button.get_theme_stylebox(state)
-				box.content_margin_top = 5
-				box.content_margin_bottom = 5
+		height += button.fit_reading(_actions.size.x,entries.size(),reading_size)
 		if button_color != "":
 			button.get_theme_stylebox("normal").bg_color = Color.from_string(button_color, JADE)
 		button.pressed.connect(_select.bind(index))
 		_choices.add_child(button)
-	_actions.scroll_vertical = 0
-	queue_redraw()
+	_actions.offset_top = _actions.offset_bottom - height - 6
 
 
 func _select(index: int) -> void:

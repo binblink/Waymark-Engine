@@ -112,7 +112,7 @@ Le lendemain, le doyen reçoit la couturière. Elle pose devant lui l’avis de 
 
 Les appels ont cessé pour vingt-sept ans. Les morts de Karn parlent encore. Une seule personne les entend.
 
-Il a fallu quelques semaines à Isolde pour retrouver ses cinquante-quatre ans. Il faut toujours quelqu’un pour l’aider à s’habiller, à manger, à retrouver sa chambre. Ysilde et Éléonore se relaient.
+Il a fallu quelques semaines à Constance pour retrouver ses cinquante-quatre ans. Il faut toujours quelqu’un pour l’aider à s’habiller, à manger, à retrouver sa chambre. Ysilde et Éléonore se relaient.
 
 Chaque matin, Gaspard rend visite à sa femme.
 
@@ -130,7 +130,7 @@ Gaspard sourit.
 
 « Un peu. »
 
-*souvenir_isolde = 1*
+*souvenir_constance = 1*
 
 Le soir, elle demande à l’homme qui remonte la boîte de lui rejouer le deuxième refrain. Puis elle lui redemande son nom.
 

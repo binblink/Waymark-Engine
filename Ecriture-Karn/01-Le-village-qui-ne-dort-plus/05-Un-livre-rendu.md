@@ -4,7 +4,7 @@
 
 La lettre est acquise chez Gaspard dans tous les parcours. Son examen préalable modifie la reconnaissance du geste. Le chasseur recopie le signet et remet le papier dans le traité de l’église. La note privée du manoir et le sort du garçon restent inconnus.
 
-Les mentions en italique indiquent les variantes. Si Tobin a montré les dates, le joueur peut interroger Aldren sur Isolde. Dans l’autre ordre, la comparaison se fait en quittant le cimetière. Le joueur peut la laisser de côté dans les deux cas.
+Les mentions en italique indiquent les variantes. Si Tobin a montré les dates, le joueur peut interroger Aldren sur Constance. Dans l’autre ordre, la comparaison se fait en quittant le cimetière. Le joueur peut la laisser de côté dans les deux cas.
 
 ## Frère Aldren
 
@@ -95,12 +95,12 @@ Aldren vous regarde.
 
 « Il reste une cathédrale là-bas. Et tout autour, les ruines d’une ville. »
 
-- « Isolde Veyr a été enterrée la même année. Pourquoi ? » → Les funérailles *(dates_tobin = 1)*
+- « Constance Veyr a été enterrée la même année. Pourquoi ? » → Les funérailles *(dates_tobin = 1)*
 - Demander les livres d’Éléonore. → Le registre de prêt
 
 ## Les funérailles
 
-« Qui vous a parlé d’Isolde ? » demande Aldren.
+« Qui vous a parlé de Constance ? » demande Aldren.
 
 « Tobin. Il se souvient très bien de l’enterrement. Et vous ? »
 
@@ -120,7 +120,7 @@ Le prêtre se lève et pousse la porte de l’église pour la fermer. Il revient
 
 « Il m’a fait prévenir ce matin. »
 
-« C’est pas ce matin qu’on a enterré Isolde. »
+« C’est pas ce matin qu’on a enterré Constance. »
 
 « J’ai dit la messe », répond Aldren.
 
@@ -128,7 +128,7 @@ Le prêtre se lève et pousse la porte de l’église pour la fermer. Il revient
 
 Aldren ne répond pas tout de suite.
 
-« Vous savez ce que je me rappelle de cette messe ? Gaspard a gardé le manteau d’Isolde sur les genoux tout du long. »
+« Vous savez ce que je me rappelle de cette messe ? Gaspard a gardé le manteau de Constance sur les genoux tout du long. »
 
 « Frère Aldren, est-ce qu’on a sonné pour elle ? »
 
@@ -286,7 +286,7 @@ Cette fois, il ferme la porte.
 
 En redescendant vers le marché, vous vous arrêtez sur les marches du poste. Vous posez le carnet sur votre genou.
 
-En face du nom d’Isolde Veyr, vous écrivez ce que vous a dit Aldren. Il y a vingt-sept ans, on a descendu la cloche de Brumeval. La même année, on a enterré Isolde.
+En face du nom de Constance Veyr, vous écrivez ce que vous a dit Aldren. Il y a vingt-sept ans, on a descendu la cloche de Brumeval. La même année, on a enterré Constance.
 
 *ordre_cloche = 1*
 

@@ -33,7 +33,7 @@ Elle ouvre sa boîte de remèdes.
 
 À côté de la fiche d’Aubin, vous remarquez un bout de papier jauni, épinglé à part.
 
-Isolde Veyr
+Constance Veyr
 
 Elle m’a donné une vie.
 
@@ -49,7 +49,7 @@ Je lui en dois une.
 
 « Qu’est-ce que vous lui devez ? »
 
-« Ma place ici. J’avais dix-neuf ans quand on a tiré mon nom pour le clocher de Karn. Isolde a découvert que c’était truqué. Elle les a fait recommencer. C’est son nom qui est sorti. »
+« Ma place ici. J’avais dix-neuf ans quand on a tiré mon nom pour le clocher de Karn. Constance a découvert que c’était truqué. Elle les a fait recommencer. C’est son nom qui est sorti. »
 
 Ysilde reprend son pilon.
 
@@ -80,7 +80,7 @@ Elle regarde le vieux papier.
 
 Elle passe un doigt sur le bord du mortier.
 
-« Isolde a refusé qu’on m’enferme dans ce clocher. Je crois pas qu’elle apprécierait beaucoup que j’y entre pour lui faire plaisir. »
+« Constance a refusé qu’on m’enferme dans ce clocher. Je crois pas qu’elle apprécierait beaucoup que j’y entre pour lui faire plaisir. »
 
 Elle reprend son pilon.
 

@@ -203,7 +203,10 @@ func _ready() -> void:
 				seen[note.title] = true
 				if note.section == 0:
 					if note.id != "fils" and (note.id != "perrine" or id.begins_with("i1_")) and known.has(note.id):
-						check(note.text.begins_with(known[note.id]),"Ligne disparue "+note.title+" "+id)
+						var prior: String = known[note.id]
+						if note.id=="colin" and story.vars.get("message_colin",0):
+							prior = prior.trim_suffix("Prévenir Marrek.")
+						check(note.text.begins_with(prior),"Ligne disparue "+note.title+" "+id)
 					known[note.id] = note.text
 			check(known.size() == notes.filter(func(n): return n.section==0).size(),"Fiche disparue "+id)
 			check(not seen.has("La place du marché"),"Ancienne note du marché")
@@ -249,8 +252,8 @@ func _ready() -> void:
 				await get_tree().process_frame
 				check(spread._heading.visible == (id in ["p_route","p_titre"]),id + " titre")
 				check(spread._chapter.visible == spread._heading.visible,id + " chapitre")
-				check(spread._plate.visible == (id in ["p_route","p_chute","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_isolde","i4_portes","i4_pierre","i4_tresse","i1_aldren","i2_lettres"]), id + " illustration")
-				check(spread._arrow.visible == story._in_continue_mode, id + " flèche")
+				check(spread._plate.visible == (id in ["p_route","p_chute","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_constance","i4_portes","i4_pierre","i4_tresse","i1_aldren","i2_lettres"]), id + " illustration")
+				check(spread._arrow.visible == (story._in_continue_mode or not spread.continuation.is_empty()), id + " flèche")
 				check(not spread._body.scroll_active and not spread._left.scroll_active, id + " défilement")
 				var overflow = spread._body.get_content_height() - spread._body.size.y
 				var actions = spread._choices.size.y - spread._actions.size.y if spread._actions.visible else 0
@@ -282,13 +285,12 @@ func _ready() -> void:
 						await RenderingServer.frame_post_draw
 						get_viewport().get_texture().get_image().save_png("res://.godot/p_pli_long.png")
 					signed_copy.set_signature("Aloïs")
-			check(spread.continuation.is_empty(),id + " suite imprévue")
 			if SPEECH_TAGS.has(id):
 				var phrase: String = SPEECH_TAGS[id]
 				check(spread._left.get_parsed_text().contains(phrase) or spread._body.get_parsed_text().contains(phrase), id + " incise isolée")
 			if id == "p_porte":
 				check(not spread._body.get_parsed_text().begins_with("lanterne s’arrête."), "Phrase de la lanterne coupée")
-			if spread._left.visible and not spread._plate.visible and spread.is_linear:
+			if spread._left.visible and not spread._plate.visible and spread.is_linear and spread.continuation.is_empty():
 				# Short turns preserve a reveal on the facing illustration.
 				if id in ["i2_gardienne","i4_retour_colin"]:
 					var turn := story_text(spread)
@@ -311,8 +313,21 @@ func _ready() -> void:
 					var printed: String = column.get_parsed_text()
 					check(not printed.contains("\u2003") and not printed.contains("\u2014") and not printed.contains("\u2013"), id + " typographie")
 					check(column.get_content_height() >= 120,id + " page trop courte")
+			while not spread.continuation.is_empty():
+				var remaining: String = spread.continuation
+				check(spread._arrow.visible and not spread._actions.visible,id+" suite avant le choix")
+				spread._arrow.pressed.emit()
+				if layout._page_flip.turning: await layout._page_flip.flip_finished
+				await get_tree().process_frame
+				await get_tree().process_frame
+				check(story.get_current_scene_id()==id and not spread._plate.visible,id+" même scène sans répéter la planche")
+				check(spread.continuation.length()<remaining.length(),id+" progression")
+				for col in [spread._left,spread._body]:
+					check(col.get_content_height()<=col.size.y+1 and col.get_content_height()>=120,id+" suite cadrée")
+				prose += " "+story_text(spread)
+			check(spread.is_linear==story._in_continue_mode,id+" choix finaux")
 			if id == "p_porte":
-				var passage = spread._left.get_parsed_text()+spread._body.get_parsed_text()
+				var passage = prose
 				check(passage.contains("trois pas") == (branch == 1),"Escorte")
 				check(passage.contains("Pour la manche") == (branch == 0),"Aide")
 				check(passage.contains("du coin de l’œil") == (branch == 3),"Départ")
@@ -344,7 +359,7 @@ func _ready() -> void:
 					check(not journal.contains("dormir chez Ysilde"),"Aucun souvenir anticipé")
 				"i1_reveil_cloches":
 					check(prose.contains("rallumez la bougie") and prose.contains("aucun souvenir"), "Lecture du carnet à la bougie")
-					check(spread._body.get_parsed_text().begins_with("Demain, dormir chez Ysilde."),"Billet entier à droite")
+					check(spread._body.get_parsed_text().begins_with("Demain, dormir chez Ysilde.") or spread._left.get_parsed_text().begins_with("Demain, dormir chez Ysilde."),"Billet entier en tête de page")
 					check(journal.contains("dormir chez Ysilde") and not story.vars.has("palier"), "Note avant le palier")
 					check(story.vars.pv == ([24,19][route%2] if route >= 14 else (30 if route==13 else 35)),"Premier repos")
 				"i2_matin_trois":
@@ -448,7 +463,7 @@ func _ready() -> void:
 				"i2_abri":
 					check(prose.contains("manger votre part") and not story.vars.get("soins_ysilde_j3",0),"Arrivée avant le souper")
 				"i2_souper":
-					check(not prose.contains("Isolde est vivante") and prose.contains("Et Éléonore, toujours rien"),"Souper sans visite")
+					check(not prose.contains("Constance est vivante") and prose.contains("Et Éléonore, toujours rien"),"Souper sans visite")
 				"i2_crue":
 					check(prose.contains("à bout de bras"),"Souliers hors de l’eau")
 					check(story._current_choices.size() == 3+int(story.vars.botte_recousue),"Couture au gué")
@@ -467,7 +482,7 @@ func _ready() -> void:
 					choice = 1 if route%4==0 else 0
 				"i4_carnet":
 					var note: String = StoryLoader.get_scene("i1_reveil_cloches").text[1]
-					check(spread._body.get_parsed_text().begins_with(note),"Même billet entier à droite au clocher")
+					check(spread._body.get_parsed_text().begins_with(note) or spread._left.get_parsed_text().begins_with(note),"Même billet entier au clocher")
 				"i3_matin_karn":
 					var total := 0
 					for key in build.KEYS:
@@ -504,9 +519,12 @@ func _ready() -> void:
 				"i2_grilles":
 					check(story.vars.get("preparatifs_finis",0) == 1 and not story.vars.has("sort_recu") and not story.vars.has("sort_loups"),"Manoir sans détours")
 				"i2_seize":
+					check(known.aubin.contains("Perdu à la lisière") and known.aubin.contains("la couture de ma botte")== (story.vars.secours_gue=="botte"),"Aubin au gué")
+					check(known.colin.contains("blessé à la main")== (route%4==3),"Main de Colin au gué")
 					check(prose.contains("vu Ysilde les écrire"),"Écriture de la fiche de Perrine")
 					check(story.vars.get("rapport_gue") == 1 and story.vars.aide_colin == int(route%4 != 3),"Rapport de Colin")
 				"i2_releve":
+					check(not journal.contains("Prévenir Marrek") and not journal.contains("Vivante, au clocher") and not journal.contains("Je mentais."),"Enquête interrompue")
 					check(prose.contains("nom de son fils") and not story.vars.sacoche_perrine and not story.vars.get("souvenir_perrine",0), "Épilogue de la couturière")
 				"i1_aldren":
 					check(not journal.contains("descendue il y a 27 ans"),"La date attend la réponse d’Aldren")
@@ -517,10 +535,10 @@ func _ready() -> void:
 					check(route/2%2 == 1 and prose.contains("étriers") and spread._plate.visible,"Clocher visible après la montée uniquement")
 				"i1_cloche":
 					check(prose.contains("Karn"), "Nom de Karn sur le chemin commun")
-					check(story._current_choices.size() == 1 + route%2,"Isolde après Tobin uniquement")
+					check(story._current_choices.size() == 1 + route%2,"Constance après Tobin uniquement")
 					check(prose.contains("linge") == (route/2%2 == 1),"Attache ou ordre")
 					choice = route/4%2 if route%2 else 0
-				"i1_isolde_aldren":
+				"i1_constance_aldren":
 					check(prose.contains("pierres") == bool(story.vars.get("lest_connu",0)), "Lest devant Aldren")
 				"i1_relais":
 					check(prose.contains("fourreau") == (route in [11,12]), "Souvenir de la menace")
@@ -656,6 +674,10 @@ func _ready() -> void:
 				"p_virage": choice = 0 if search else 1
 				"p_sanglier": choice = int(boar < 2)
 				"p_choix": choice = branch
+			# Loading a save above reopens the scene on its first spread.
+			while not spread.continuation.is_empty():
+				spread._arrow.pressed.emit()
+				if layout._page_flip.turning: await layout._page_flip.flip_finished
 			if spread.is_linear:
 				spread._arrow.pressed.emit()
 			else:
@@ -692,7 +714,7 @@ func _ready() -> void:
 					trial.keep.pressed.emit()
 					check(story.vars.jet_colin == ["un","vingt","rate","reussi"][route % 4],"Jet de Colin")
 		var departed := route%8 < 2
-		check(story.get_current_scene_id() == ("fin_cinquante" if departed else "i4_fin_verite"), "Fin")
+		check(story.get_current_scene_id() == ("fin_cinquante" if departed else "i4_fin_verite"), "Fin parcours %d, arrêt %s" % [route,story.get_current_scene_id()])
 		check(game._end_screen._title_label.text == ("Cinquante couronnes" if departed else "Le poids de la vérité"), "Écran de fin")
 		check(story.vars.get("vu_parvis") == 1 and story.vars.get("vu_grille") == 1, "Deux approches")
 		check(story.vars.get("signet_lu") == 1 and story.vars.get("entretien_aldren") == 1,"Église")

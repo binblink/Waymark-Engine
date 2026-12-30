@@ -278,7 +278,7 @@
           },
           "text": "Vous étalez le relevé sur la pelle, en travers de la brouette. Tobin vous indique les trois lignes qui vous intéressent."
         },
-        "Vous recopiez les dates dans votre carnet. Les premières funérailles ont eu lieu il y a quatre-vingt-un ans. Les suivantes, il y a cinquante-quatre ans. Les dernières, il y a vingt-sept ans.\nVous relisez le dernier nom.\n« Isolde Veyr, épouse aimée et mère dévouée. »\n« Vous la connaissiez ? » demandez-vous.\n« Assez pour qu’on me demande de porter son cercueil », dit Tobin."
+        "Vous recopiez les dates dans votre carnet. Les premières funérailles ont eu lieu il y a quatre-vingt-un ans. Les suivantes, il y a cinquante-quatre ans. Les dernières, il y a vingt-sept ans.\nVous relisez le dernier nom.\n« Constance Veyr, épouse aimée et mère dévouée. »\n« Vous la connaissiez ? » demandez-vous.\n« Assez pour qu’on me demande de porter son cercueil », dit Tobin."
       ],
       "choices": [
         {
@@ -320,7 +320,7 @@
             "op": "eq",
             "value": 1
           },
-          "text": "Vous faites les deux soustractions dans la marge. Vingt-sept ans entre les deux premiers enterrements. Encore vingt-sept jusqu’à celui d’Isolde."
+          "text": "Vous faites les deux soustractions dans la marge. Vingt-sept ans entre les deux premiers enterrements. Encore vingt-sept jusqu’à celui de Constance."
         },
         {
           "condition": {
@@ -328,7 +328,7 @@
             "op": "eq",
             "value": 0
           },
-          "text": "Vous soulignez le nom d’Isolde. Voilà une question à poser à Gaspard quand il vous demandera où en sont vos recherches."
+          "text": "Vous soulignez le nom de Constance. Voilà une question à poser à Gaspard quand il vous demandera où en sont vos recherches."
         },
         "« Vous l’avez vue dans le cercueil ? » demandez-vous.\nTobin fronce les sourcils.\n« J’ai dit que j’avais porté le cercueil. Pour ce qu’il y avait dedans, on m’a pas demandé mon avis. Le couvercle était déjà cloué quand on est arrivés, les trois autres et moi. »"
       ],
@@ -392,7 +392,7 @@
       "text": "« Une seule, reconnaît Tobin. Pour être sûr. »\n« Et la quatrième ? »\n« Parfaitement occupée. J’ai présenté mes excuses. »\nIl ramasse un clou rouillé sur sa manche.\n« Celle-là, j’ai pu la refermer tout de suite. Pour les trois autres, le capitaine veut que j’attende le prêtre. »\n« Il est au courant ? »\n« Je lui ai envoyé un gamin ce matin. Le petit est revenu avec du linge pour couvrir les fosses. J’attends toujours le prêtre. »",
       "choices": [
         {
-          "text": "« Le cercueil d’Isolde était léger ? »",
+          "text": "« Le cercueil de Constance était léger ? »",
           "next": "i1_lest",
           "effects": [
             {
@@ -616,7 +616,7 @@
       "text": "« J’ai vu le clocher en montant à l’église. Vous savez ce qu’ils ont fait de la cloche ? »\n« Faudra demander au frère Aldren, dit Tobin. Tout ce que j’ai pu récupérer, moi, c’est la corde. »\n« Vous étiez là quand ils ont descendu la cloche ? »\n« La corde, je l’ai rachetée le mois dernier. Un marchand de reliques. Le vendeur m’a juré sur sa tête qu’elle était unique. »\n« Vous l’avez toujours ? »\n« La corde, oui. Pour sa tête, demandez aux six autres acheteurs. »\n« Vous vous en servez ? » demandez-vous.\n« Bien sûr. Je m’en sers pour descendre les cercueils. »\nIl vous montre ses paumes.\n« Avant, j’avais une corde trop fine qui me coupait les mains. Celle-là, on peut s’y mettre à quatre. Il m’a eu sur la relique, mais sur la corde, c’est moi qui ai fait une affaire. »",
       "choices": [
         {
-          "text": "« Le cercueil d’Isolde était léger ? »",
+          "text": "« Le cercueil de Constance était léger ? »",
           "next": "i1_lest",
           "effects": [
             {

@@ -157,7 +157,7 @@ Il entre le premier.
 
 Devant les familles, Gaspard explique d’où vient le livre. Puis il lit l’ordre de Mortemer.
 
-Le même nom sur chaque billet. Celui d’Isolde.
+Le même nom sur chaque billet. Celui de Constance.
 
 Une femme se lève.
 
@@ -211,15 +211,15 @@ Sur la route du sud, Lise s’était arrêtée à l’instant où Anselme avait 
 
 ## Au jardin
 
-Un matin, Ysilde va chercher Isolde dans sa chambre. Le lit est vide.
+Un matin, Ysilde va chercher Constance dans sa chambre. Le lit est vide.
 
 On la retrouve au jardin, assise à côté du puits. Elle s’est habillée toute seule. Il lui reste deux boutons à fermer dans le dos.
 
 « Je voulais voir ce qui avait poussé. »
 
-En quelques semaines, Isolde a retrouvé ses cinquante-quatre ans. Il y a des jours où elle a encore besoin qu’on l’aide à manger. Mais elle retrouve seule le jardin.
+En quelques semaines, Constance a retrouvé ses cinquante-quatre ans. Il y a des jours où elle a encore besoin qu’on l’aide à manger. Mais elle retrouve seule le jardin.
 
-Isolde montre à Ysilde les petites marques sur le mur du couloir.
+Constance montre à Ysilde les petites marques sur le mur du couloir.
 
 « C’est vous qui les avez faites ? »
 
@@ -231,17 +231,17 @@ Tobin est venu avec une brouette. Contre le mur du jardin, il a déposé une pie
 
 ## La pierre de Tobin
 
-Isolde Veyr, épouse aimée et mère dévouée.
+Constance Veyr, épouse aimée et mère dévouée.
 
 « Je savais pas trop quoi en faire », dit-il.
 
-Isolde relit son nom.
+Constance relit son nom.
 
 « Laissez-la là. Il y a des matins où ça peut servir. »
 
-*souvenir_isolde = 1*
+*souvenir_constance = 1*
 
-Isolde fait de la place à Éléonore.
+Constance fait de la place à Éléonore.
 
 « Tu ne dormais jamais, petite. »
 
@@ -249,9 +249,9 @@ Sa fille s’assied près d’elle.
 
 « Raconte-moi. »
 
-*souvenir_isolde ≠ 1*
+*souvenir_constance ≠ 1*
 
-Isolde fait de la place à Éléonore.
+Constance fait de la place à Éléonore.
 
 « Ah, c’est vous. J’espérais bien que vous passeriez. Rappelez-moi votre prénom ? »
 

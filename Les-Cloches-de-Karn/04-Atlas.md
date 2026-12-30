@@ -78,7 +78,7 @@ Laisser au joueur le temps d’observer la charpente avant que le son familier d
 
 Au jour 6, la lampe est déjà retournée chez la femme au balai. La lumière passe entre les lattes. Depuis la dernière marche, les anciennes entailles du bois se voient avant la sonnerie. Une poutre basse sépare cette marche du plancher. La fenêtre a perdu son volet. Le chasseur se place dans l’ouverture pour arrêter le courant d’air.
 
-Isolde est assise contre une poutre, reliée aux murs par de fines chaînes d’argent. Éléonore peut s’agenouiller devant sa mère et déplier ses notes à côté d’elle. Si Aldren et le garçon empruntent le passage des fondateurs, ils attendent en bas de l’escalier puis montent par le même accès.
+Constance est assise contre une poutre, reliée aux murs par de fines chaînes d’argent. Éléonore peut s’agenouiller devant sa mère et déplier ses notes à côté d’elle. Si Aldren et le garçon empruntent le passage des fondateurs, ils attendent en bas de l’escalier puis montent par le même accès.
 
 ## Le refuge d’Ysilde
 

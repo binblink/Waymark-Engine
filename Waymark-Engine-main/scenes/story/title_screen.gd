@@ -90,6 +90,23 @@ func _choice(words: String,action: Callable) -> Button:
 	for state in ["normal","focus","pressed","hover","hover_pressed"]:
 		item.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	item.add_theme_color_override("font_color",IVORY)
+	item.add_theme_color_override("font_shadow_color",Color("130902ed"))
+	item.add_theme_constant_override("shadow_offset_y",2)
+	var wash := TextureRect.new()
+	wash.mouse_filter = MOUSE_FILTER_IGNORE
+	wash.show_behind_parent = true
+	var glow := GradientTexture2D.new()
+	glow.width = 480
+	glow.height = 66
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(.5,.5)
+	glow.fill_to = Vector2(1.,.5)
+	glow.gradient = Gradient.new()
+	glow.gradient.colors = [Color("dc7b2442"),Color("dc7b2400")]
+	wash.texture = glow
+	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	item.add_child(wash)
+	wash.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	for state in ["hover","pressed","focus","hover_pressed"]:
 		item.add_theme_color_override("font_"+state+"_color",GOLD)
 	column.add_child(item)
@@ -99,11 +116,22 @@ func _choice(words: String,action: Callable) -> Button:
 		if not session.busy and not session.menu.visible:
 			item.grab_focus())
 	item.draw.connect(func():
-		if item.has_focus():
-			for side in [-1,1]:
-				var p := Vector2(item.size.x*.5+side*156,item.size.y*.5)
-				item.draw_colored_polygon(PackedVector2Array([p+Vector2.UP*5,p+Vector2.RIGHT*5,p+Vector2.DOWN*5,p+Vector2.LEFT*5]),GOLD)
-				item.draw_line(p+Vector2(side*8,0),p+Vector2(side*33,0),GOLD,1.,true))
+		wash.visible = item.has_focus()
+		if not item.has_focus(): return
+		var width := ROMAN.get_string_size(item.text,HORIZONTAL_ALIGNMENT_CENTER,-1,36).x
+		var gap := clampf(width*.5+27,98,165)
+		for side in [-1,1]:
+			var p := item.size*.5+Vector2(side*gap,0)
+			item.draw_set_transform(p,0,Vector2(side,1))
+			var jewel := PackedVector2Array([Vector2(-7,0),Vector2(0,-5),Vector2(7,0),Vector2(0,5)])
+			item.draw_colored_polygon(jewel,GOLD)
+			item.draw_circle(Vector2.ZERO,1.8,IVORY)
+			var span := 211-gap
+			for edge in [-1,1]:
+				item.draw_polyline(PackedVector2Array([Vector2(3,edge*8),Vector2(13,edge*3),Vector2(span*.65,0)]),Color(GOLD,.79),1.2,true)
+			item.draw_line(Vector2(9,0),Vector2(span,0),GOLD,1.25,true)
+			item.draw_circle(Vector2(span,0),2,GOLD)
+			item.draw_set_transform(Vector2.ZERO))
 	item.focus_entered.connect(_select.bind(item))
 	return item
 

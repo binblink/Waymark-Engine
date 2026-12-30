@@ -18,7 +18,7 @@ Au pied du clocher, cadrer les mains et laisser le sommet hors de vue. Le joueur
 
 La souffrance accumulée pendant trois siècles prend corps après le refus à J−13, une fois le garçon et les initiés repartis. À l’arrivée d’Éléonore, le Sonneur barre déjà l’escalier. Les appelés peuvent encore parcourir les rues. Il guette le secours promis aux habitants enfermés. Son geste et le son qui l’accompagne rejouent le même appel. Il ne choisit pas les victimes et ne cherche pas à se venger.
 
-Le chasseur peut le vaincre ou l’apaiser grâce à son enquête. Dans les deux cas, le passage s’ouvre. Le souvenir des appels persiste et peut encore résonner au sommet. Le pacte tient jusqu’à la décision du chasseur devant Isolde.
+Le chasseur peut le vaincre ou l’apaiser grâce à son enquête. Dans les deux cas, le passage s’ouvre. Le souvenir des appels persiste et peut encore résonner au sommet. Le pacte tient jusqu’à la décision du chasseur devant Constance.
 
 ## La dernière supplication
 

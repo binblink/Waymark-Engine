@@ -208,7 +208,7 @@ Gaspard sort une page de son journal du tiroir. Du bout de l’index, il vous mo
 
 « C’est ce que j’ai écrit le soir où j’ai laissé ma femme au clocher. Lisez la dernière ligne. »
 
-Isolde a demandé à garder une mèche de cheveux de la petite.
+Constance a demandé à garder une mèche de cheveux de la petite.
 
 « J’ai dit à ma fille que sa mère était morte de fièvre. Elle avait un an. »
 
@@ -224,9 +224,9 @@ Il replie la page.
 
 « Elle m’a dit merci. Ça, je m’y attendais pas. »
 
-- Parler de la tombe d’Isolde. → Ce qu’Isolde garde
+- Parler de la tombe de Constance. → Ce que Constance garde
 
-## Ce qu’Isolde garde
+## Ce que Constance garde
 
 *grille_ouverte = 1*
 
@@ -234,7 +234,7 @@ Il replie la page.
 
 *grille_ouverte = 0*
 
-« Tobin m’a montré le relevé. Il n’y avait pas de corps dans le cercueil d’Isolde. »
+« Tobin m’a montré le relevé. Il n’y avait pas de corps dans le cercueil de Constance. »
 
 « Je sais. J’étais au premier rang. »
 
@@ -279,7 +279,7 @@ Gaspard acquiesce.
 
 Vous tirez une chaise. Gaspard reste un moment avec la boîte sur les genoux.
 
-« Je la lui ai offerte le jour où notre fille est née. Isolde chantait par-dessus. Toujours trop vite. Elle arrivait au deuxième refrain et le mécanisme était encore au premier. »
+« Je la lui ai offerte le jour où notre fille est née. Constance chantait par-dessus. Toujours trop vite. Elle arrivait au deuxième refrain et le mécanisme était encore au premier. »
 
 Il ouvre la boîte et remonte la clé d’un demi-tour.
 
@@ -320,7 +320,7 @@ Il frotte la craie sur son pantalon.
 « C’est trois de plus que rien. »
 
 - « Pourquoi ne pas prendre sa place ? » → La réponse
-- Demander comment Isolde a été choisie. → Deux tirages
+- Demander comment Constance a été choisie. → Deux tirages
 
 ## La réponse
 
@@ -342,11 +342,11 @@ Il reste près de la porte.
 
 « Éléonore m’a posé la même question. Je lui ai fait une réponse beaucoup plus longue. »
 
-- Revenir au tirage d’Isolde. → Deux tirages
+- Revenir au tirage de Constance. → Deux tirages
 
 ## Deux tirages
 
-« La première fois, c’est Ysilde qui a été tirée au sort. Dix-neuf ans. Plus de famille. Isolde a découvert que le conseil s’était arrangé pour que ce soit elle. »
+« La première fois, c’est Ysilde qui a été tirée au sort. Dix-neuf ans. Plus de famille. Constance a découvert que le conseil s’était arrangé pour que ce soit elle. »
 
 « Et votre femme les a dénoncés ? »
 
@@ -356,7 +356,7 @@ Il regarde la porte.
 
 « Ils ont recommencé. Cette fois, son nom est sorti. »
 
-« Celui d’Isolde ? »
+« Celui de Constance ? »
 
 « Je lui ai proposé d’acheter un troisième tirage. Elle m’a demandé quel nom je voulais mettre dans l’urne. »
 
@@ -444,7 +444,7 @@ Gaspard tire un vieux papier de son portefeuille.
 
 ## Tous les billets
 
-Pour le second tirage. Isolde Veyr sur tous les billets. Plier deux fois, écriture à l’intérieur.
+Pour le second tirage. Constance Veyr sur tous les billets. Plier deux fois, écriture à l’intérieur.
 
 « C’est la main de Théobald, dit Gaspard. C’est lui qui tenait l’urne. »
 
@@ -623,7 +623,7 @@ Gaspard lit deux fois la dernière ligne. Puis il tire de son portefeuille une f
 
 « Il y a vingt-sept ans, son secrétaire a gardé le brouillon de celui-ci. »
 
-Pour le second tirage. Isolde Veyr sur tous les billets. Plier deux fois, écriture à l’intérieur.
+Pour le second tirage. Constance Veyr sur tous les billets. Plier deux fois, écriture à l’intérieur.
 
 « Vous le saviez ? »
 

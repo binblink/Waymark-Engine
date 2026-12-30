@@ -105,7 +105,7 @@ func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 		_day_three(state)
 		return
 	_pin("i1_parvis","Église",Vector2(506,216),"Voir frère Aldren. Qui a convoqué le garçon ?" if state.get("date_convocation",0) else "Demander à Aldren les livres d’Éléonore.", "Le signet est bien de la main d’Éléonore.")
-	_pin("i1_grille","Cimetière",Vector2(1162,117),"Pourquoi garder un cimetière ?", "Isolde Veyr. Son cercueil ne contenait que des pierres." if state.get("lest_connu",0) else ("Isolde Veyr. Tobin a porté son cercueil." if state.get("dates_tobin",0) else "Colin garde la grille."))
+	_pin("i1_grille","Cimetière",Vector2(1162,117),"Pourquoi garder un cimetière ?", "Constance Veyr. Son cercueil ne contenait que des pierres." if state.get("lest_connu",0) else ("Constance Veyr. Tobin a porté son cercueil." if state.get("dates_tobin",0) else "Colin garde la grille."))
 	if actions.has("i1_relais"):
 		_pin("i1_relais","Colin",Vector2(1096,216),"Trois passes dans la cour. C’est lui qui tombe.")
 	var inn := "i1_derniere" if actions.has("i1_derniere") else "inn"

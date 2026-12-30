@@ -54,7 +54,7 @@ La femme tourne la tête.
 
 Éléonore attend.
 
-Isolde tire sur une fine chaîne d’argent fixée à son poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.
+Constance tire sur une fine chaîne d’argent fixée à son poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.
 
 Éléonore vient s’agenouiller près de sa mère. Elle cherche quelque chose des yeux, au creux de son col.
 
@@ -72,7 +72,7 @@ Vous repensez à la dernière ligne du journal de Gaspard.
 
 « C’étaient mes cheveux, vous souffle Éléonore. J’avais un an. »
 
-Isolde lui prend la main.
+Constance lui prend la main.
 
 « Faites attention. Vous allez me la perdre. »
 
@@ -82,26 +82,26 @@ Isolde lui prend la main.
 
 « Oui. »
 
-- Ouvrir la boîte à musique de Gaspard. → Le second refrain · *boite_musique = 1 · souvenir_isolde = 1, meche_vue = 1*
+- Ouvrir la boîte à musique de Gaspard. → Le second refrain · *boite_musique = 1 · souvenir_constance = 1, meche_vue = 1*
 - Rester un moment avec elles. → Les lits · *meche_vue = 1*
 
 ## Le second refrain
 
 Vous remontez la boîte et vous la posez sur la poutre.
 
-Isolde incline la tête. Ses lèvres commencent à suivre la mélodie.
+Constance incline la tête. Ses lèvres commencent à suivre la mélodie.
 
 À la fin du refrain, vous tendez la main vers le couvercle.
 
 « Pas encore. »
 
-Isolde regarde la boîte.
+Constance regarde la boîte.
 
 « Elle ne s’endormait jamais avant le deuxième refrain. »
 
 Éléonore baisse la tête. Vous retirez votre main.
 
-La mélodie reprend. Cette fois, Isolde la fredonne tout bas.
+La mélodie reprend. Cette fois, Constance la fredonne tout bas.
 
 Le ressort s’arrête.
 
@@ -115,7 +115,7 @@ Vous poussez la boîte vers elle.
 
 ## Les lits
 
-Isolde se tourne vers vous.
+Constance se tourne vers vous.
 
 « Combien vous en reste-t-il ? »
 
@@ -129,13 +129,13 @@ Isolde se tourne vers vous.
 
 Elle lui lit le nombre.
 
-« Et pour les deux qu’on vient de rentrer ? » demande Isolde.
+« Et pour les deux qu’on vient de rentrer ? » demande Constance.
 
 Éléonore regarde le chiffre, corrigé quatre fois.
 
 « Maman, qui te demande ça ? »
 
-Isolde penche la tête, comme pour mieux entendre.
+Constance penche la tête, comme pour mieux entendre.
 
 « Vous voulez tous leurs noms ? »
 
@@ -154,11 +154,11 @@ Derrière lui, le prêtre reprend son souffle.
 
 « On est venus par le passage des fondateurs. On a attendu en bas. Quand j’ai vu qu’il n’y avait plus que le voile… »
 
-« Quel âge a-t-il ? » demande Isolde.
+« Quel âge a-t-il ? » demande Constance.
 
 « Dix-neuf ans, maman. »
 
-Les doigts d’Isolde se referment sur l’argent.
+Les doigts de Constance se referment sur l’argent.
 
 « Ysilde aussi… »
 
@@ -179,7 +179,7 @@ Le garçon tend la main pour l’aider, puis la laisse retomber.
 
 « Et pour Ysilde ? »
 
-« On n’avait pas encore quitté Brumeval quand Isolde a exigé qu’on recommence. »
+« On n’avait pas encore quitté Brumeval quand Constance a exigé qu’on recommence. »
 
 « Et cette fois-là, c’est le nom de maman qui est sorti », dit Éléonore.
 
@@ -207,7 +207,7 @@ Vous faites un pas vers lui.
 
 « Restez là. »
 
-Il se place entre vous et Isolde. Il a du mal à trouver où poser les pieds sans marcher sur une chaîne.
+Il se place entre vous et Constance. Il a du mal à trouver où poser les pieds sans marcher sur une chaîne.
 
 « Dans la cellule, je vous ai dit que je savais pas si j’arriverais à dire non en la voyant. »
 

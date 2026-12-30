@@ -78,7 +78,7 @@ Elle retourne à son mortier.
 
 ## Le mur des noms
 
-*Ysilde a quatorze fiches récentes au mur à l’arrivée du chasseur. Le vieux papier d’Isolde est à part. Le chasseur rapporte l’absence de Perrine, la sacoche laissée au Sanglier et le visage que Berthe n’arrive plus à décrire. Il peut raconter ces faits même s’il n’a pas pris la sacoche.*
+*Ysilde a quatorze fiches récentes au mur à l’arrivée du chasseur. Le vieux papier de Constance est à part. Le chasseur rapporte l’absence de Perrine, la sacoche laissée au Sanglier et le visage que Berthe n’arrive plus à décrire. Il peut raconter ces faits même s’il n’a pas pris la sacoche.*
 
 > Ysilde tire un carré de papier de dessous son mortier.
 >
@@ -106,7 +106,7 @@ Au premier regard, on pourrait prendre ces papiers pour les fiches de ses patien
 
 Parmi les feuillets récents, un parchemin jauni. Réserver sa lecture pour le moment où le joueur peut interroger Ysilde sur son passé.
 
-> **Isolde Veyr**  
+> **Constance Veyr**\
 > Elle m’a donné une vie.  
 > Je lui en dois une.
 
@@ -114,6 +114,6 @@ Parmi les feuillets récents, un parchemin jauni. Réserver sa lecture pour le m
 
 Avant la seconde nuit, faire entendre le nom d’Ysilde et établir que le chasseur tient un carnet. Prévoir une réponse sobre à la place de chaque plaisanterie proposée au joueur. Au matin du jour 3, le mur passe de quatorze à quinze fiches récentes au cours de leur échange. À l’arrivée, Ysilde ouvre la porte au chasseur. Il lui demande à quoi sert la corde qu’il a vue au gué. La nuit tombe avant le repas.
 
-Pendant le souper du jour 3, seul un chasseur qui a parlé au prisonnier peut interroger Ysilde sur Isolde. Entendre la voix à travers la porte ou recopier l’ordre ne suffit pas. Sans entretien, le chasseur demande des nouvelles d’Éléonore. Ysilde regarde la porte sans lui dire où elle est. Si le garçon s’est évadé, le chasseur suppose qu’il a rejoint sa mère à la nuit tombée. Il ne l’a pas vu rentrer. Si le garçon est resté, le chasseur rapporte sa question sur les morts. Montrer la copie de l’ordre, si elle existe, avant de parler d’Isolde. Ysilde savait Isolde vivante. La destination d’Éléonore reste une hypothèse jusqu’à la confidence éventuelle du jour 4. Après le sauvetage, Ysilde épingle la seizième fiche, celle d’Aubin.
+Pendant le souper du jour 3, seul un chasseur qui a parlé au prisonnier peut interroger Ysilde sur Constance. Entendre la voix à travers la porte ou recopier l’ordre ne suffit pas. Sans entretien, le chasseur demande des nouvelles d’Éléonore. Ysilde regarde la porte sans lui dire où elle est. Si le garçon s’est évadé, le chasseur suppose qu’il a rejoint sa mère à la nuit tombée. Il ne l’a pas vu rentrer. Si le garçon est resté, le chasseur rapporte sa question sur les morts. Montrer la copie de l’ordre, si elle existe, avant de parler de Constance. Ysilde savait Constance vivante. La destination d’Éléonore reste une hypothèse jusqu’à la confidence éventuelle du jour 4. Après le sauvetage, Ysilde épingle la seizième fiche, celle d’Aubin.
 
 Avant le départ pour Karn, elle l’aide à recopier dans son carnet les noms relevés depuis le départ d’Éléonore. La feuille de service de Marrek complétera la liste avec le nom de Colin.

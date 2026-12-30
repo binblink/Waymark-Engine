@@ -17,14 +17,14 @@ Relecture documentaire. Les parcours décrivent les résultats attendus lors de 
 
 La mort au duel est une défaite avec [options de reprise](Personnages/Sonneur.md#défaite-mortelle). Elle ne compte pas parmi les six dénouements.
 
-## Isolde après chaque forme de libération
+## Constance après chaque forme de libération
 
 | Scène | Sans musique au clocher | Avec musique au clocher |
 |---|---|---|
-| Les deux relèves | Isolde respire. Elle dépend de soins quotidiens et ne reconnaît plus Gaspard. | Même dépendance. Elle retrouve le deuxième refrain. |
+| Les deux relèves | Constance respire. Elle dépend de soins quotidiens et ne reconnaît plus Gaspard. | Même dépendance. Elle retrouve le deuxième refrain. |
 | La vérité | La libération progressive lui laisse davantage d’autonomie. | Des fragments de vie familiale lui reviennent. |
 
-Les sept décès et les trois survivants des transmissions précédentes expliquent la peur des personnages. Les deux relèves ont une issue écrite. La musique ne détermine jamais la survie. La rupture substitue une identité à celle d’Isolde comme à celles des autres membres.
+Les sept décès et les trois survivants des transmissions précédentes expliquent la peur des personnages. Les deux relèves ont une issue écrite. La musique ne détermine jamais la survie. La rupture substitue une identité à celle de Constance comme à celles des autres membres.
 
 ## Parcours de contrôle avant intégration
 
@@ -33,8 +33,8 @@ Ces vérifications sont à rejouer une fois le graphe écrit. Elles ne supposent
 | Cas | Résultat attendu |
 |---|---|
 | Aider le vieil homme, garder le médaillon sans le montrer | À la remise du remède, il ne reconnaît pas le chasseur. Aucun blocage de la libération. |
-| Montrer le médaillon et oublier la boîte | Le vieil homme reconnaît le chasseur. Isolde survit avec les séquelles de la variante sans berceuse. |
-| Obtenir la boîte sans l’ouvrir | Même résultat pour Isolde que sans boîte. La musique entendue au manoir ne déclenche aucun souvenir au clocher. |
+| Montrer le médaillon et oublier la boîte | Le vieil homme reconnaît le chasseur. Constance survit avec les séquelles de la variante sans berceuse. |
+| Obtenir la boîte sans l’ouvrir | Même résultat pour Constance que sans boîte. La musique entendue au manoir ne déclenche aucun souvenir au clocher. |
 | Acquérir le registre par n’importe laquelle des six approches, puis revoir Ysilde | La fiole reste accessible quelle que soit la relation avec Gaspard. La voie de l’infiltration ne doit pas obliger à reconstituer une conversation qui n’a pas eu lieu. |
 | Renoncer au solde puis choisir « Le mercenaire » | Aucun second versement. Dans les autres parcours rémunérés, 50 d’avance + 150 de solde = 200. |
 | Apaiser le Sonneur avec la fiole et la connaissance du crime | La fiole est récupérée. Apaiser le Sonneur ne suffit pas à apaiser les morts. Briser les chaînes reste catastrophique. |
@@ -57,7 +57,7 @@ Relecture sur fiches. Les raccords ci-dessous actualisent les recommandations de
 |---|---|
 | Départ au jour 3 | Perrine a disparu. Le chasseur ignore encore le sort d’Aubin, de Colin et de Lise. Le relevé du doyen et la couturière concluent cette sortie. |
 | Aucun allié, aucun objet | Le clerc informe quand même Mortemer. La capture par Marrek permet une évasion. Le retour avec Éléonore est possible avant le duel et après sa victoire. |
-| Visite de la cellule, puis refus du jeune homme | Isolde confond les deux tirages. Personne n’a le pouvoir de recommencer. Le refus ferme seulement la demande au jeune homme. |
+| Visite de la cellule, puis refus du jeune homme | Constance confond les deux tirages. Personne n’a le pouvoir de recommencer. Le refus ferme seulement la demande au jeune homme. |
 | Volontariat malgré la possession du registre et de la fiole | Le chasseur a connaissance du risque et peut se porter volontaire jusqu’à la confirmation du rite. Le prix de la relève est explicite. |
 | Chaînes brisées | La vision et la confirmation précèdent la rupture. La scène de Mortemer sur la place précède le panneau KARN. |
 | Vérité après infiltration et victoire sur le Sonneur | Repasser chez Ysilde. Le frottis suffit pour expliquer le risque. Le témoignage de Gaspard ne dépend ni de sa confiance ni du mode d’acquisition du livre. |

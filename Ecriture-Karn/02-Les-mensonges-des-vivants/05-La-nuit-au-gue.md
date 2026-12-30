@@ -26,7 +26,7 @@ Vous avez promis à son fils de ne rien dire. Elle irait le chercher jusque dans
 
 *choix_garcon = voyage*
 
-Son fils veut voir Isolde. Sa mère irait le chercher sous l’église avant même qu’il ait pu en parler au prêtre. Vous lui avez promis de vous taire.
+Son fils veut voir Constance. Sa mère irait le chercher sous l’église avant même qu’il ait pu en parler au prêtre. Vous lui avez promis de vous taire.
 
 Vous lui faites signe que non.
 
@@ -116,7 +116,7 @@ Vous reposez votre cuillère.
 
 *rencontre_garcon = 1*
 
-« Il dit qu’Isolde est vivante. Là-haut, à Karn. Vous le saviez ? » demandez-vous.
+« Il dit que Constance est vivante. Là-haut, à Karn. Vous le saviez ? » demandez-vous.
 
 Ysilde reprend sa cuillère.
 

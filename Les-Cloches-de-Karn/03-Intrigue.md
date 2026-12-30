@@ -30,11 +30,11 @@ Après la mort des derniers malades, les fondateurs de Brumeval font rouvrir le 
 
 La garde dure vingt-sept ans incompressibles. Pendant ce cycle, personne ne peut remplacer le gardien. Au terme du cycle, la relève devient possible et le reste en cas de refus. Tant que le lien tient, le gardien ne peut ni quitter le clocher ni mourir. La réparation définitive libère les morts sans désigner de successeur.
 
-Le transfert brutal de la charge peut tuer le gardien sortant. Les survivants gardent des séquelles graves. **Pour l’auteur**, Isolde survit dans les deux relèves et requiert des soins quotidiens. Les personnages ignorent cette issue avant le choix. La berceuse agit seulement sur les souvenirs qui lui restent.
+Le transfert brutal de la charge peut tuer le gardien sortant. Les survivants gardent des séquelles graves. **Pour l’auteur**, Constance survit dans les deux relèves et requiert des soins quotidiens. Les personnages ignorent cette issue avant le choix. La berceuse agit seulement sur les souvenirs qui lui restent.
 
 Les notables truquent le tirage pour épargner leurs familles. Ils peuvent le recommencer jusqu’à la présentation du successeur au pied de l’escalier du clocher. La présentation suffit à clore le tirage, même si le candidat refuse de monter. Ensuite, le candidat présenté peut revenir sur son refus. Seul un adulte de la communauté qui se porte volontaire en connaissance de cause peut prendre sa place.
 
-Pendant sa garde, le pacte suspend le vieillissement physique d’Isolde. Elle a 54 ans et en paraît 27. Elle retrouve progressivement son âge réel une fois libre.
+Pendant sa garde, le pacte suspend le vieillissement physique de Constance. Elle a 54 ans et en paraît 27. Elle retrouve progressivement son âge réel une fois libre.
 
 ### Le consentement selon le pacte
 
@@ -43,11 +43,11 @@ Dans les deux cas, la personne doit être consciente et choisir elle-même d’a
 - **Successeur désigné.** Le pacte accepte son accord même si le conseil a truqué le tirage ou menti sur les conséquences. Les notables exploitent cette faille en présentant la charge comme un honneur et en taisant les séquelles.
 - **Volontaire de remplacement.** Il doit connaître toute la portée du sacrifice, y compris les vingt-sept années de captivité, la perte progressive de son identité et le risque de mourir lors du transfert.
 
-### Le tirage d’Isolde
+### Le tirage de Constance
 
-Il y a vingt-sept ans, le conseil désigne Ysilde, orpheline de dix-neuf ans. Isolde, qui l’a souvent aidée, découvre la fraude et menace de la rendre publique. Le conseil accepte de recommencer avant la présentation au clocher. Pour punir Isolde d’avoir défié son autorité, il truque le second tirage et fait sortir son nom. Persuadée que le tirage a été honnête, Isolde refuse que Gaspard fasse désigner quelqu’un d’autre. Il l’accompagne jusqu’à Karn. Éléonore a un an. Gaspard découvre la seconde fraude après le transfert.
+Il y a vingt-sept ans, le conseil désigne Ysilde, orpheline de dix-neuf ans. Constance, qui l’a souvent aidée, découvre la fraude et menace de la rendre publique. Le conseil accepte de recommencer avant la présentation au clocher. Pour punir Constance d’avoir défié son autorité, il truque le second tirage et fait sortir son nom. Persuadée que le tirage a été honnête, Constance refuse que Gaspard fasse désigner quelqu’un d’autre. Il l’accompagne jusqu’à Karn. Éléonore a un an. Gaspard découvre la seconde fraude après le transfert.
 
-## Les dix prédécesseurs d’Isolde
+## Les dix prédécesseurs de Constance
 
 Sept gardiens sont morts au moment de transmettre leur charge. L’Église a recueilli les trois survivants dans un monastère isolé qui accueillait officiellement des personnes souffrant de troubles mentaux. Leurs séquelles ont permis de discréditer leurs témoignages. Tous trois sont morts depuis.
 
@@ -57,9 +57,9 @@ Sept gardiens sont morts au moment de transmettre leur charge. L’Église a rec
 
 Le conseil désigne [un jeune homme de dix-neuf ans](Personnages/Successeur.md), issu d’une famille pauvre de Brumeval. Les notables lui présentent la charge de Gardien des Noms comme un immense honneur.
 
-Avant la première sonnerie, Éléonore lui révèle l’état d’Isolde et les risques que les notables lui ont cachés. Au pied de l’escalier du clocher, le jeune homme refuse la charge. Il ne monte pas et ne voit pas Isolde. Personne ne se porte volontaire pour le remplacer. Le transfert échoue et les responsables du village dissimulent ce refus.
+Avant la première sonnerie, Éléonore lui révèle l’état de Constance et les risques que les notables lui ont cachés. Au pied de l’escalier du clocher, le jeune homme refuse la charge. Il ne monte pas et ne voit pas Constance. Personne ne se porte volontaire pour le remplacer. Le transfert échoue et les responsables du village dissimulent ce refus.
 
-Éléonore voulait permettre un choix éclairé. Elle n’avait pas prévu les disparitions. Isolde n’a joué aucun rôle dans l’échec du rituel.
+Éléonore voulait permettre un choix éclairé. Elle n’avait pas prévu les disparitions. Constance n’a joué aucun rôle dans l’échec du rituel.
 
 Le jeune homme menace de parler. Pour protéger son secret, le conseil l’enferme sous l’église, le déclare disparu et le confie à [Aldren](Personnages/Aldren.md). Le prêtre espère le faire changer d’avis en lui rappelant chaque matin le coût humain du refus.
 
@@ -71,21 +71,21 @@ Le matin du jour 4, l’inventaire programmé de la bibliothèque donne à l’i
 
 ## Une âme de Karn pour un vivant de Brumeval
 
-Au terme de ses vingt-sept années de garde, Isolde arrive à saturation. Depuis l’échec de la relève, elle perd chaque nuit la capacité de retenir une identité supplémentaire. Les cloches retentissent et appellent un seul habitant à Karn. Isolde ne contrôle ni la sonnerie ni le choix de la victime.
+Au terme de ses vingt-sept années de garde, Constance arrive à saturation. Depuis l’échec de la relève, elle perd chaque nuit la capacité de retenir une identité supplémentaire. Les cloches retentissent et appellent un seul habitant à Karn. Constance ne contrôle ni la sonnerie ni le choix de la victime.
 
 Le [registre d’Aldren](Personnages/Aldren.md) donne la mesure du danger. Les portes de Karn se sont refermées sur 1 842 personnes. Brumeval compte 312 habitants. Même si tous devenaient des [réceptacles](08-Memoire.md), la Gardienne porterait encore 1 530 identités.
 
-La proximité des souvenirs détermine qui entend l’appel. L’identité qui échappe à Isolde attire un vivant lié au pacte dont l’expérience fait écho à la sienne. Les morts de Karn subissent eux aussi la rupture du pacte. La plupart se croient encore au temps de l’épidémie. Aucun ne choisit son hôte. Lors de rares [instants de lucidité](08-Memoire.md), certains découvrent avec effroi qu’ils effacent peu à peu une autre personne.
+La proximité des souvenirs détermine qui entend l’appel. L’identité qui échappe à Constance attire un vivant lié au pacte dont l’expérience fait écho à la sienne. Les morts de Karn subissent eux aussi la rupture du pacte. La plupart se croient encore au temps de l’épidémie. Aucun ne choisit son hôte. Lors de rares [instants de lucidité](08-Memoire.md), certains découvrent avec effroi qu’ils effacent peu à peu une autre personne.
 
 ## Ce que la vallée entend
 
-Les cloches de Karn ont disparu depuis des siècles. Quand une identité échappe à Isolde, elle emporte avec elle le souvenir des derniers appels au secours de la cité. Pendant quelques instants, ce souvenir devient audible dans la vallée. Personne ne tire les cordes.
+Les cloches de Karn ont disparu depuis des siècles. Quand une identité échappe à Constance, elle emporte avec elle le souvenir des derniers appels au secours de la cité. Pendant quelques instants, ce souvenir devient audible dans la vallée. Personne ne tire les cordes.
 
 Conserver la révélation pour le sommet du clocher de Karn. La cloche manquante de l’église de Brumeval, dont le chasseur apprend l’absence dès le prologue, a disparu bien plus tard, il y a vingt-sept ans.
 
 ## Les chaînes d’argent
 
-De fines chaînes d’argent relient Isolde aux murs du clocher. Elles la retiennent auprès des morts et maintiennent leurs souvenirs en elle. En les brisant pour délivrer Isolde, le chasseur rompt le pacte sans apaiser les morts. Cette décision conduit au « Silence de Brumeval ».
+De fines chaînes d’argent relient Constance aux murs du clocher. Elles la retiennent auprès des morts et maintiennent leurs souvenirs en elle. En les brisant pour délivrer Constance, le chasseur rompt le pacte sans apaiser les morts. Cette décision conduit au « Silence de Brumeval ».
 
 ## La libération des morts
 
@@ -106,15 +106,15 @@ Le registre de l’église donne le nombre de victimes. Le **registre des biens 
 
 La recette du remède refusé aux malades de Karn s’est transmise à Brumeval pendant près de trois siècles. [Ysilde](Personnages/Ysilde.md) l’utilise couramment pour soigner les villageois. Elle ignore d’où vient cette préparation.
 
-La fin « Le poids de la vérité » accomplit les trois gestes de l’inscription. Le chasseur remet le registre à Éléonore. Ensemble, ils reconnaissent l’abandon des 1 842 victimes. Éléonore commence la lecture des noms. Les morts répondent, puis reprennent eux-mêmes la lecture. Isolde entend enfin le silence. Pour achever la libération des morts, le chasseur ouvre les grandes portes de Karn, condamnées depuis 297 ans, puis apporte le remède préparé par Ysilde.
+La fin « Le poids de la vérité » accomplit les trois gestes de l’inscription. Le chasseur remet le registre à Éléonore. Ensemble, ils reconnaissent l’abandon des 1 842 victimes. Éléonore commence la lecture des noms. Les morts répondent, puis reprennent eux-mêmes la lecture. Constance entend enfin le silence. Pour achever la libération des morts, le chasseur ouvre les grandes portes de Karn, condamnées depuis 297 ans, puis apporte le remède préparé par Ysilde.
 
-La lecture rend leur identité aux morts. Les portes ouvertes leur donnent le passage, mais le médecin demeure auprès du vieil homme jusqu’à la remise du remède. À cet instant seulement, les morts trouvent le repos, les cloches se taisent et les chaînes d’argent se détachent d’elles-mêmes. Isolde est libre sans qu’un nouveau gardien doive prendre la relève. Les vivants qui reviennent de Karn peuvent encore porter les séquelles de la substitution.
+La lecture rend leur identité aux morts. Les portes ouvertes leur donnent le passage, mais le médecin demeure auprès du vieil homme jusqu’à la remise du remède. À cet instant seulement, les morts trouvent le repos, les cloches se taisent et les chaînes d’argent se détachent d’elles-mêmes. Constance est libre sans qu’un nouveau gardien doive prendre la relève. Les vivants qui reviennent de Karn peuvent encore porter les séquelles de la substitution.
 
 ### Pourquoi on ne peut pas essayer les deux
 
 Une relève transmet **ensemble** les voix que retient la Gardienne. La réparation commence à les lui retirer **une à une**. Dès que la première voix répond à son nom dans le clocher et rejoint la cité, la relève devient impossible. Les chaînes maintiennent le lien pendant les trois gestes. Elles se défont après la remise du remède.
 
-Préparer la règle par une mention du protocole dans les notes d’Aldren. « Nous passons la garde d’une seule voix. Que nul ne fasse l’appel des morts pendant la relève. » Éléonore rapproche cette interdiction des vers du premier gardien et en expose la portée au joueur, y compris si celui-ci n’a jamais consulté le prêtre. Lire un nom ailleurs, consulter le registre ou parler à un appelé n’engage rien. Il faut donner voix au recensement devant Isolde, après avoir reconnu l’abandon de Karn.
+Préparer la règle par une mention du protocole dans les notes d’Aldren. « Nous passons la garde d’une seule voix. Que nul ne fasse l’appel des morts pendant la relève. » Éléonore rapproche cette interdiction des vers du premier gardien et en expose la portée au joueur, y compris si celui-ci n’a jamais consulté le prêtre. Lire un nom ailleurs, consulter le registre ou parler à un appelé n’engage rien. Il faut donner voix au recensement devant Constance, après avoir reconnu l’abandon de Karn.
 
 Depuis le refus, chaque nuit disperse une voix sans la détacher du pacte. Même à l’aube du jour 6, les 1 842 morts restent liés à la garde, y compris les dix-huit dont l’hôte est à Karn ou en chemin. Une relève les reprend tous d’un coup. Seule la première réponse au recensement rituel rompt cette unité. Ni les paroles d’un appelé ni la lecture des sept noms de vivants dans les catacombes ne constituent cette réponse.
 
@@ -125,11 +125,11 @@ Depuis le refus, chaque nuit disperse une voix sans la détacher du pacte. Même
 | Moment | Événement |
 |---|---|
 | Il y a 297 ans | Chute de Karn. Les familles qui ont fui fondent Brumeval. Le pacte est conclu et le premier gardien entre au clocher. |
-| Il y a 27 ans | Au terme du dixième cycle, Isolde devient la onzième Gardienne des Noms. Pendant le transfert, la cloche de Brumeval sonne seule en réponse à Karn. Terrifié, Aldren ordonne son démontage. |
-| Après le sacrifice d’Isolde | Ysilde dénonce le conseil. Accusée de sorcellerie, elle échappe à une condamnation grâce à Gaspard. Elle se retire à la lisière de la forêt et poursuit ses recherches en secret. |
-| Pendant les 27 années de garde | Gaspard cherche en vain à libérer Isolde. Il rassemble ses recherches dans la bibliothèque privée du manoir. |
-| Avant la relève | Éléonore découvre dans les recherches de son père qu’Isolde vit encore au clocher. Elle avertit le jeune homme désigné pour lui succéder. |
-| J−13 | Au terme du onzième cycle, le jeune homme désigné refuse de devenir le douzième gardien au pied de l’escalier, sans avoir vu Isolde. Le garçon et son escorte ressortent par le passage des fondateurs. La première sonnerie nocturne suit leur départ. Le Sonneur prend forme au cours des nuits suivantes, avant l’arrivée d’Éléonore. |
+| Il y a 27 ans | Au terme du dixième cycle, Constance devient la onzième Gardienne des Noms. Pendant le transfert, la cloche de Brumeval sonne seule en réponse à Karn. Terrifié, Aldren ordonne son démontage. |
+| Après le sacrifice de Constance | Ysilde dénonce le conseil. Accusée de sorcellerie, elle échappe à une condamnation grâce à Gaspard. Elle se retire à la lisière de la forêt et poursuit ses recherches en secret. |
+| Pendant les 27 années de garde | Gaspard cherche en vain à libérer Constance. Il rassemble ses recherches dans la bibliothèque privée du manoir. |
+| Avant la relève | Éléonore découvre dans les recherches de son père que Constance vit encore au clocher. Elle avertit le jeune homme désigné pour lui succéder. |
+| J−13 | Au terme du onzième cycle, le jeune homme désigné refuse de devenir le douzième gardien au pied de l’escalier, sans avoir vu Constance. Le garçon et son escorte ressortent par le passage des fondateurs. La première sonnerie nocturne suit leur départ. Le Sonneur prend forme au cours des nuits suivantes, avant l’arrivée d’Éléonore. |
 | J−12 | Au matin, la première disparition est signalée. Éléonore comprend le lien avec le refus du successeur. |
 | J−11 à J−9 | Elle retourne en secret à la bibliothèque du manoir et annote les recherches de son père. |
 | J−8 | Elle demande l’aide d’Ysilde. |

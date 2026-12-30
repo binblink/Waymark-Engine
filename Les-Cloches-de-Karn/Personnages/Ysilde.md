@@ -21,9 +21,9 @@ Ysilde prépare régulièrement pour ses patients le remède que les fondateurs 
 
 ## Le tirage d’il y a vingt-sept ans
 
-À dix-neuf ans, orpheline, elle fut désignée par un tirage truqué. [Isolde](Isolde.md) lui a sauvé la vie. Elle conserve son nom sur le plus ancien papier du [mur des disparus](../09-Refuge.md).
+À dix-neuf ans, orpheline, elle fut désignée par un tirage truqué. [Constance](Constance.md) lui a sauvé la vie. Elle conserve son nom sur le plus ancien papier du [mur des disparus](../09-Refuge.md).
 
-Après le sacrifice d’Isolde, Ysilde tente de dénoncer le conseil. Les notables l’accusent de sorcellerie pour la discréditer. [Gaspard](Gaspard.md) intervient en secret et lui évite une condamnation. Elle lui reproche encore sa lâcheté le soir où il a accompagné Isolde à Karn. Elle sait aussi qu’elle lui doit la vie.
+Après le sacrifice de Constance, Ysilde tente de dénoncer le conseil. Les notables l’accusent de sorcellerie pour la discréditer. [Gaspard](Gaspard.md) intervient en secret et lui évite une condamnation. Elle lui reproche encore sa lâcheté le soir où il a accompagné Constance à Karn. Elle sait aussi qu’elle lui doit la vie.
 
 Depuis, elle poursuit ses recherches en secret. Elle a choisi sa cabane au-delà des terres du pacte et rentre avant la nuit. Elle laisse les villageois croire qu’elle craint les loups. Elle préserve ses souvenirs, mais reste exposée à l’appel. Dès le troisième jour, elle héberge le chasseur.
 
@@ -37,7 +37,7 @@ Perrine portait leurs lettres. Ysilde a gardé la lettre des trois disparitions,
 
 ## La dette d’Ysilde
 
-À poser en regard du vieux feuillet d’Isolde. Depuis l’échec du renouvellement, Ysilde pourrait se présenter comme volontaire.
+À poser en regard du vieux feuillet de Constance. Depuis l’échec du renouvellement, Ysilde pourrait se présenter comme volontaire.
 
 > — Pourquoi vous ne prenez pas sa place ?
 >
@@ -55,7 +55,7 @@ Perrine portait leurs lettres. Ysilde a gardé la lettre des trois disparitions,
 >
 > Elle passe un doigt sur le bord du mortier.
 >
-> — Isolde a refusé qu’on m’enferme dans ce clocher. Je ne crois pas qu’elle apprécierait beaucoup que j’y entre pour lui faire plaisir.
+> — Constance a refusé qu’on m’enferme dans ce clocher. Je ne crois pas qu’elle apprécierait beaucoup que j’y entre pour lui faire plaisir.
 >
 > Elle reprend son pilon.
 >

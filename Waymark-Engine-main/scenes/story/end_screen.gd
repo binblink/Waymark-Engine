@@ -102,6 +102,7 @@ func show_end(end_data: Dictionary, vars: Dictionary) -> void:
 
 	visible = true
 	if folio:
+		folio.portrait.texture = load(end_data.get("illustration","res://assets/karn/livre/village.png"))
 		_layout_end()
 
 

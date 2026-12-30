@@ -1,4 +1,4 @@
-# Isolde Veyr
+# Constance Veyr
 
 [Distribution](../README.md#distribution) · [Le pacte](../03-Intrigue.md)
 
@@ -8,13 +8,13 @@
 
 Le pacte a suspendu son vieillissement physique le jour où elle a pris la relève. Au clocher, Éléonore, 28 ans, paraît légèrement plus âgée que sa mère.
 
-Pour le portrait, garder les traits d’une femme de 27 ans. Faire sentir l’épuisement et la confusion dans son regard, sa posture et ses hésitations. Comme [sa fille](Eleonore.md), elle porte un petit grain de beauté sous le coin extérieur de l’œil gauche, sur la joue. Voir [la planche commune validée](../Bible-Visuelle/Personnages/Eleonore-Isolde.png).
+Pour le portrait, garder les traits d’une femme de 27 ans. Faire sentir l’épuisement et la confusion dans son regard, sa posture et ses hésitations. Comme [sa fille](Eleonore.md), elle porte un petit grain de beauté sous le coin extérieur de l’œil gauche, sur la joue. Voir [la planche commune validée](../Bible-Visuelle/Personnages/Eleonore-Constance.png).
 
-## Le choix d’Isolde
+## Le choix de Constance
 
 Elle exige un tirage honnête pour défendre [Ysilde](Ysilde.md). Le conseil truque aussi le second tirage pour la punir. Quand son propre nom sort, elle croit que chacun a couru le même risque. Elle accepte la charge et refuse de faire porter son sort à une autre famille.
 
-> — Tu voulais que nous soyons tous égaux devant cette chose, Isolde. Pas que notre fille grandisse sans sa mère.  
+> — Tu voulais que nous soyons tous égaux devant cette chose, Constance. Pas que notre fille grandisse sans sa mère.  
 > — Les autres aussi avaient des enfants, Gaspard.
 
 ## Aujourd’hui
@@ -25,9 +25,9 @@ Tout le monde sait que la relève risque de la tuer. Dans les deux relèves écr
 
 ## La mèche
 
-Le soir de la relève, Isolde a demandé à garder une mèche de cheveux d’Éléonore, qui avait un an. Gaspard la lui a donnée. Vingt-sept ans plus tard, après avoir lu cette page de son journal, Éléonore est venue lui demander si sa mère avait bien reçu la mèche.
+Le soir de la relève, Constance a demandé à garder une mèche de cheveux d’Éléonore, qui avait un an. Gaspard la lui a donnée. Vingt-sept ans plus tard, après avoir lu cette page de son journal, Éléonore est venue lui demander si sa mère avait bien reçu la mèche.
 
-**Au clocher, IV.03.** Isolde a encore la mèche, nouée d’un fil et glissée à l’abri dans un pli de son col. En s’agenouillant près de sa mère, Éléonore la cherche des yeux. Quand elle aperçoit le fil, elle dégage doucement la mèche du bout du doigt. Si le chasseur ignore l’histoire, elle lui souffle « C’étaient mes cheveux. J’avais un an. » Isolde craint qu’on lui perde la mèche. Elle ne reconnaît pas sa fille. Seule la boîte à musique déclenche le souvenir du deuxième refrain.
+**Au clocher, IV.03.** Constance a encore la mèche, nouée d’un fil et glissée à l’abri dans un pli de son col. En s’agenouillant près de sa mère, Éléonore la cherche des yeux. Quand elle aperçoit le fil, elle dégage doucement la mèche du bout du doigt. Si le chasseur ignore l’histoire, elle lui souffle « C’étaient mes cheveux. J’avais un an. » Constance craint qu’on lui perde la mèche. Elle ne reconnaît pas sa fille. Seule la boîte à musique déclenche le souvenir du deuxième refrain.
 
 ## Les chaînes d’argent
 
@@ -41,7 +41,7 @@ Si le jeune homme est venu, Éléonore répond à une question de sa mère avant
 >
 > — Dix-neuf ans, maman.
 >
-> Les doigts d’Isolde se referment sur l’argent.
+> Les doigts de Constance se referment sur l’argent.
 >
 > — Ysilde aussi…
 >
@@ -59,7 +59,7 @@ Au clocher, si le chasseur ouvre la boîte à musique de Gaspard, laisser entend
 
 > Les voix baissent assez pour laisser passer la mélodie.
 >
-> Isolde incline légèrement la tête.
+> Constance incline légèrement la tête.
 >
 > Ses lèvres commencent à accompagner la mélodie.
 >
@@ -69,11 +69,11 @@ Au clocher, si le chasseur ouvre la boîte à musique de Gaspard, laisser entend
 
 ## Le premier silence
 
-Quand les morts reprennent la lecture commencée par Éléonore, leurs voix résonnent dans les rues de Karn. Dans l’esprit d’Isolde, elles se taisent enfin. Il reste à ouvrir les portes et à apporter le remède pour achever leur libération.
+Quand les morts reprennent la lecture commencée par Éléonore, leurs voix résonnent dans les rues de Karn. Dans l’esprit de Constance, elles se taisent enfin. Il reste à ouvrir les portes et à apporter le remède pour achever leur libération.
 
 ## Après sa libération
 
-Dès qu’Isolde est libérée de sa charge, les vingt-sept années passées au clocher la rattrapent progressivement. Elle retrouve l’apparence de ses 54 ans. Si elle rejoint Gaspard, âgé de 56 ans, ils peuvent enfin vieillir ensemble.
+Dès que Constance est libérée de sa charge, les vingt-sept années passées au clocher la rattrapent progressivement. Elle retrouve l’apparence de ses 54 ans. Si elle rejoint Gaspard, âgé de 56 ans, ils peuvent enfin vieillir ensemble.
 
 ## Les deux relèves
 
@@ -81,4 +81,4 @@ Le choc de la transmission simultanée lui laisse des séquelles aussi lourdes q
 
 ## Le poids de la vérité
 
-Quand le chasseur libère définitivement les morts, Isolde survit. Sans ancrage, ses souvenirs personnels restent profondément altérés. Si le chasseur lui a fait entendre la berceuse, elle conserve une partie de ses souvenirs familiaux. Dans les deux cas, les vingt-sept années passées au clocher lui laissent des séquelles durables.
+Quand le chasseur libère définitivement les morts, Constance survit. Sans ancrage, ses souvenirs personnels restent profondément altérés. Si le chasseur lui a fait entendre la berceuse, elle conserve une partie de ses souvenirs familiaux. Dans les deux cas, les vingt-sept années passées au clocher lui laissent des séquelles durables.

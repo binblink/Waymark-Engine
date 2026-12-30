@@ -38,7 +38,7 @@ Un des gardes reconnaît Éléonore.
 
 *issue_marrek = refus*
 
-Marrek étend son manteau sur la civière pour qu’on y couche Isolde.
+Marrek étend son manteau sur la civière pour qu’on y couche Constance.
 
 « Il en faut combien d’autres ? »
 
@@ -158,7 +158,7 @@ Mathilde garde au creux de sa paume la pierre qu’elle réservait.
 
 Il s’arrête.
 
-Isolde a passé une main entre les brancards. Elle a pris la sienne.
+Constance a passé une main entre les brancards. Elle a pris la sienne.
 
 « Vous voulez bien me montrer où je dors ? »
 
@@ -166,7 +166,7 @@ Il l’accompagne jusqu’à sa chambre sans lui lâcher la main.
 
 *fiole_ysilde = 1 ou fiole_remise = 1*
 
-Ysilde, venue pour Isolde, récupère sa fiole intacte.
+Ysilde, venue pour Constance, récupère sa fiole intacte.
 
 *registre = 1 ou (fin_karn = sonneur et registre_remis = 1)*
 

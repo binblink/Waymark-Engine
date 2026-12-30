@@ -14,6 +14,8 @@ var _wounds := -1.0
 var _plate_data := {}
 var _atlas: Control
 var _desk := ColorRect.new()
+var _base_size := 27
+var _current_page := Callable()
 
 
 func set_plate(inscription: String, signature: String, title: String, handwritten := "") -> void:
@@ -66,10 +68,19 @@ func configure(options: Dictionary) -> void:
 	_page_flip.enabled = options.get("animate", true)
 	_page_flip.duration = options.get("duration", 0.94)
 	_spread.button_color = options.get("button_color", "")
-	var pt := int(options.get("font_size", 27))
+	_base_size = int(options.get("font_size", 27))
+	set_reading_size(_spread.reading_size)
+
+
+func set_reading_size(index: int) -> void:
+	_spread.reading_size = index
+	var pt := _base_size + 4 * index
 	for key in ["normal_font_size","bold_font_size"]:
 		_spread._body.add_theme_font_size_override(key,pt)
 		_spread._left.add_theme_font_size_override(key,pt)
+	# Reflow from the first word of the visible spread, without replaying the scene.
+	if _current_page.is_valid() and not _atlas and is_visible_in_tree() and not _page_flip.turning:
+		_current_page.call()
 
 
 func set_headings(chapter: String, heading: String, caption: String) -> void:
@@ -92,6 +103,7 @@ func set_page(text: String, choices: Array[String], illustration: Texture2D = nu
 			_atlas.queue_free()
 			_atlas = null
 		_spread.show()
+		_current_page = render
 		render.call()
 	_plate_data = {}
 	if _number == 1:
@@ -125,6 +137,7 @@ func show_atlas(atlas: String, choices: Array, state: Dictionary) -> bool:
 func _on_choice(index: int) -> void:
 	if is_visible_in_tree() and not _page_flip.turning:
 		if not _atlas and not _spread.continuation.is_empty():
+			_plate_data = {"handwritten":_spread.pending_note}
 			_caption = ""
 			_heading = ""
 			_chapter = ""

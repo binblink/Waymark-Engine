@@ -18,16 +18,22 @@ float noise(vec2 p) {
 	           mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
 }
 
+const float RIGHT_OFFSET = 7.82;
+
+float intensity(float t) {
+	return noise(vec2(t*6.,8.))+.38*noise(vec2(t*13.,41.));
+}
+
 // Keep the iron basket still. The hot core and the outer tongue rise at
 // different speeds, with separate gusts at the two ends of the arch.
 vec3 torch(vec3 paint, vec2 p, float t) {
 	float h = -p.y;
-	float flicker = noise(vec2(t*6.,8.))+.38*noise(vec2(t*13.,41.));
+	float flicker = intensity(t);
 	float light = .12+.27*flicker;
 	paint += vec3(1.,.51,.105)*light*exp(-length(p+vec2(0,10))*.044);
 	if (h>4. && h<44. && abs(p.x)<16.) {
 		float rise = h*.106-t*5.;
-		float wind = .24+.18*sin(2.4*t);
+		float wind = -.06+.12*sin(2.4*t);
 		float sway = sin(rise)+.47*sin(1.6*rise+2.*t);
 		float x = p.x-h*(wind+.18*sway);
 		float y = h/(23.+13.*flicker);
@@ -88,7 +94,7 @@ float ripple(vec2 p, float t) {
 	float phase = fract(t*(.67+.34*seed)+seed);
 	vec2 pos = fract(grid)-.36-vec2(seed,fract(seed*53.))*.28;
 	float edge = abs(length(pos)-.29*sqrt(phase));
-	return (1.-smoothstep(.0,.069,edge))*(1.-phase)*step(.68,seed);
+	return (1.-smoothstep(.0,.084,edge))*(1.-phase*phase)*step(.62,seed);
 }
 
 void fragment() {
@@ -98,17 +104,27 @@ void fragment() {
 	float t = TIME;
 	if (p.x>1250. && p.y>450. && p.y<670.) {
 		paint = torch(paint,p-vec2(1350.2,568.),t);
-		paint = torch(paint,p-vec2(1461.3,565.),t+7.82);
+		paint = torch(paint,p-vec2(1461.3,565.),t+RIGHT_OFFSET);
 	}
 	if (p.y<490. && p.y>260. && p.x>930.) {
 		paint = smoke(paint,p-vec2(983.5,486.),t,.47);
 		paint = smoke(paint,p-vec2(1231.,375.),t+4.5,.51);
 	}
+	// Painted amber streaks in the two wheel tracks. Preserve their average
+	// brightness and use each torch's own clock, even on the white highlights.
+	if (p.y>689. && p.x>1110. && p.x<1400.) {
+		float gold = smoothstep(.44,.8,paint.r)*smoothstep(.3,.55,paint.g);
+		float a = length((p-vec2(1181.,810.))/vec2(49.,68.));
+		float b = length((p-vec2(1350.,797.))/vec2(39.,108.));
+		float left = (1.-smoothstep(.48,1.,a))*(intensity(t)-.69);
+		float right = (1.-smoothstep(.62,1.,b))*(intensity(t+RIGHT_OFFSET)-.69);
+		paint *= 1.+gold*(left+right)*vec3(.22,.31,.36);
+	}
 	float wet = smoothstep(710.,845.,p.y)*smoothstep(930.,1100.,p.x)*(1.-smoothstep(1330.,1410.,p.x));
 	if (wet>0.) {
 		// The dark raised ruts between the reflective pools stay dry.
 		float pool = smoothstep(.16,.38,paint.g);
-		paint += wet*pool*ripple(p,t)*vec3(.27,.235,.19);
+		paint += wet*pool*ripple(p,t)*vec3(.34,.30,.24);
 	}
 	float rain = .14*shower(p,t,vec2(9.,52.),365.,.68,pixels)
 	           + .21*shower(p,t,vec2(19.,94.),602.,1.,pixels)

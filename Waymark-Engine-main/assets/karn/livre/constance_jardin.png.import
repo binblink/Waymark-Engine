@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvrwd3xvi3dxv"
-path="res://.godot/imported/isolde.png-062350b197db9f701a75f972f6831280.ctex"
+uid="uid://jo3d5b4lmng6"
+path="res://.godot/imported/constance_jardin.png-d9d9d52f66b088bb019e734807f22a25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/karn/livre/isolde.png"
-dest_files=["res://.godot/imported/isolde.png-062350b197db9f701a75f972f6831280.ctex"]
+source_file="res://assets/karn/livre/constance_jardin.png"
+dest_files=["res://.godot/imported/constance_jardin.png-d9d9d52f66b088bb019e734807f22a25.ctex"]
 
 [params]
 

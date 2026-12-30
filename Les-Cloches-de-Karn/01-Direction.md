@@ -47,7 +47,7 @@ Donner une règle quand elle aide le joueur à interpréter une scène ou à cho
 | Le manoir et le refuge. | Le même livre donne les noms et la recette. Le remède est encore employé. |
 | Les catacombes et le clocher. | Les trois gestes offrent une issue incertaine aux yeux des personnages. Dire ce que chaque décision ferme, qui doit consentir et ce qui restera possible. |
 
-Réserver le détail des tirages successifs à la question sur la phrase d’Isolde. Pour les documents, nommer leur usage en dialogue. Ysilde garde les visages des disparus, Aldren connaît le nombre des victimes et le sort des gardiens, le grand livre des Veyr donne les noms de Karn. Aucun inventaire de registres à réciter au joueur.
+Réserver le détail des tirages successifs à la question sur la phrase de Constance. Pour les documents, nommer leur usage en dialogue. Ysilde garde les visages des disparus, Aldren connaît le nombre des victimes et le sort des gardiens, le grand livre des Veyr donne les noms de Karn. Aucun inventaire de registres à réciter au joueur.
 
 ## Scène témoin · La grille du cimetière
 

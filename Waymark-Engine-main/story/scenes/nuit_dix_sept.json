@@ -57,7 +57,7 @@
       "id": "i2_mur_soir",
       "heading": "",
       "text": [
-        "À côté de la fiche d’Aubin, vous remarquez un bout de papier jauni, épinglé à part.\nIsolde Veyr\nElle m’a donné une vie.\nJe lui en dois une.",
+        "À côté de la fiche d’Aubin, vous remarquez un bout de papier jauni, épinglé à part.\nConstance Veyr\nElle m’a donné une vie.\nJe lui en dois une.",
         {
           "condition": {
             "var": "entretien_veyr",
@@ -72,7 +72,7 @@
             "op": "eq",
             "value": 0
           },
-          "text": "« Qu’est-ce que vous lui devez ? »\n« Ma place ici. J’avais dix-neuf ans quand on a tiré mon nom pour le clocher de Karn. Isolde a découvert que c’était truqué. Elle les a fait recommencer. C’est son nom qui est sorti. »"
+          "text": "« Qu’est-ce que vous lui devez ? »\n« Ma place ici. J’avais dix-neuf ans quand on a tiré mon nom pour le clocher de Karn. Constance a découvert que c’était truqué. Elle les a fait recommencer. C’est son nom qui est sorti. »"
         },
         "Ysilde reprend son pilon.\n« Ça fait vingt-sept ans qu’elle garde les morts à ma place. »",
         {
@@ -96,6 +96,9 @@
       "choices": [
         {
           "text": "« Et aujourd’hui, vous pourriez prendre sa place ? »",
+          "effects": [
+            {"op": "set", "var": "ysilde_peur", "value": 1}
+          ],
           "next": "i2_dette"
         },
         {
@@ -107,7 +110,7 @@
     {
       "id": "i2_dette",
       "heading": "",
-      "text": "Le pilon s’immobilise.\n« Vous pensez que je me suis jamais posé la question ? »\nElle regarde le vieux papier.\n« À dix-neuf ans, j’étais terrifiée. J’en ai quarante-six aujourd’hui. »\n« Et ? »\n« Je suis toujours terrifiée. »\nElle passe un doigt sur le bord du mortier.\n« Isolde a refusé qu’on m’enferme dans ce clocher. Je crois pas qu’elle apprécierait beaucoup que j’y entre pour lui faire plaisir. »\nElle reprend son pilon.\n« Alors j’essaie de lui rendre sa vie. C’est nettement plus compliqué. »",
+      "text": "Le pilon s’immobilise.\n« Vous pensez que je me suis jamais posé la question ? »\nElle regarde le vieux papier.\n« À dix-neuf ans, j’étais terrifiée. J’en ai quarante-six aujourd’hui. »\n« Et ? »\n« Je suis toujours terrifiée. »\nElle passe un doigt sur le bord du mortier.\n« Constance a refusé qu’on m’enferme dans ce clocher. Je crois pas qu’elle apprécierait beaucoup que j’y entre pour lui faire plaisir. »\nElle reprend son pilon.\n« Alors j’essaie de lui rendre sa vie. C’est nettement plus compliqué. »",
       "choices": [
         {
           "text": "Lui raconter la visite au manoir.",

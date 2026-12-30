@@ -2318,7 +2318,7 @@
               },
               {
                 "not": {
-                  "var": "souvenir_isolde",
+                  "var": "souvenir_constance",
                   "op": "eq",
                   "value": 1
                 }
@@ -2336,7 +2336,7 @@
                 "value": 1
               },
               {
-                "var": "souvenir_isolde",
+                "var": "souvenir_constance",
                 "op": "eq",
                 "value": 1
               }

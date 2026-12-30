@@ -164,13 +164,13 @@
       "id": "i4_poutres",
       "heading": "",
       "text": "Au premier tournant, Éléonore vous passe devant.\nAu deuxième, vous la rattrapez. Elle est assise sur une marche.\n« Ça va ? »\n« Je sais plus ce que j’avais prévu de lui dire. »\n« Que c’était vous. »\nElle se relève.\nEn haut, le jour passe entre les lattes. Il faut enjamber une poutre pour entrer.\nVous cherchez les cloches.\nIl n’y en a plus. Plus de cordes non plus. Sur le bois, on voit encore les entailles qu’elles ont creusées.\nJuste au-dessus de votre tête, les deux cloches de la route du sud se mettent à sonner.\nAu pied des poutres, une femme lève les yeux.\n« Vous pouvez fermer la fenêtre ? »",
-      "next": "i4_isolde"
+      "next": "i4_constance"
     },
     {
-      "id": "i4_isolde",
+      "id": "i4_constance",
       "heading": "",
       "ink_on_paper": true,
-      "illustration": "res://assets/karn/livre/isolde.png",
+      "illustration": "res://assets/karn/livre/constance.png",
       "text": "Il ne reste que les gonds.\nVous enjambez la poutre et vous vous placez devant l’ouverture pour couper le courant d’air.\n« Merci. »\nVous regardez Éléonore, puis la femme assise par terre.\nElles ont le même grain de beauté sous l’œil gauche. Celle qui vous a demandé de fermer la fenêtre a l’air un peu plus jeune.\n« Maman ? »\nLa femme tourne la tête.\n« C’est moi. C’est Éléonore. »",
       "next": "i4_meche"
     },
@@ -178,7 +178,7 @@
       "id": "i4_meche",
       "heading": "",
       "text": [
-        "Éléonore attend.\nIsolde tire sur une fine chaîne d’argent fixée à son poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.\nÉléonore vient s’agenouiller près de sa mère. Elle cherche quelque chose des yeux, au creux de son col.\nDu bout de l’ongle, elle dégage un fil pris dans la couture. Il tient ensemble quelques cheveux fins, presque blancs dans la lumière.",
+        "Éléonore attend.\nConstance tire sur une fine chaîne d’argent fixée à son poignet. Vous la suivez des yeux jusqu’au mur. Il y en a d’autres, à peine visibles dans l’ombre.\nÉléonore vient s’agenouiller près de sa mère. Elle cherche quelque chose des yeux, au creux de son col.\nDu bout de l’ongle, elle dégage un fil pris dans la couture. Il tient ensemble quelques cheveux fins, presque blancs dans la lumière.",
         {
           "condition": {
             "var": "entretien_veyr",
@@ -197,7 +197,7 @@
           },
           "text": "« C’étaient mes cheveux, vous souffle Éléonore. J’avais un an. »"
         },
-        "Isolde lui prend la main.\n« Faites attention. Vous allez me la perdre. »\nÉléonore remet la mèche dans le pli du col.\n« Là. Vous la sentez ? »\n« Oui. »"
+        "Constance lui prend la main.\n« Faites attention. Vous allez me la perdre. »\nÉléonore remet la mèche dans le pli du col.\n« Là. Vous la sentez ? »\n« Oui. »"
       ],
       "choices": [
         {
@@ -211,7 +211,7 @@
           "effects": [
             {
               "op": "set",
-              "var": "souvenir_isolde",
+              "var": "souvenir_constance",
               "value": 1
             },
             {
@@ -237,13 +237,13 @@
     {
       "id": "i4_berceuse",
       "heading": "",
-      "text": "Vous remontez la boîte et vous la posez sur la poutre.\nIsolde incline la tête. Ses lèvres commencent à suivre la mélodie.\nÀ la fin du refrain, vous tendez la main vers le couvercle.\n« Pas encore. »\nIsolde regarde la boîte.\n« Elle ne s’endormait jamais avant le deuxième refrain. »\nÉléonore baisse la tête. Vous retirez votre main.\nLa mélodie reprend. Cette fois, Isolde la fredonne tout bas.\nLe ressort s’arrête.\nÉléonore tend la main vers la petite clé.\n« Vous permettez ? »\nVous poussez la boîte vers elle.",
+      "text": "Vous remontez la boîte et vous la posez sur la poutre.\nConstance incline la tête. Ses lèvres commencent à suivre la mélodie.\nÀ la fin du refrain, vous tendez la main vers le couvercle.\n« Pas encore. »\nConstance regarde la boîte.\n« Elle ne s’endormait jamais avant le deuxième refrain. »\nÉléonore baisse la tête. Vous retirez votre main.\nLa mélodie reprend. Cette fois, Constance la fredonne tout bas.\nLe ressort s’arrête.\nÉléonore tend la main vers la petite clé.\n« Vous permettez ? »\nVous poussez la boîte vers elle.",
       "next": "i4_voix"
     },
     {
       "id": "i4_voix",
       "heading": "",
-      "text": "Isolde se tourne vers vous.\n« Combien vous en reste-t-il ? »\n« De quoi ? »\n« De lits. »\nÉléonore sort la lettre de Perrine.\n« Je peux vous le dire. »\nElle lui lit le nombre.\n« Et pour les deux qu’on vient de rentrer ? » demande Isolde.\nÉléonore regarde le chiffre, corrigé quatre fois.\n« Maman, qui te demande ça ? »\nIsolde penche la tête, comme pour mieux entendre.\n« Vous voulez tous leurs noms ? »",
+      "text": "Constance se tourne vers vous.\n« Combien vous en reste-t-il ? »\n« De quoi ? »\n« De lits. »\nÉléonore sort la lettre de Perrine.\n« Je peux vous le dire. »\nElle lui lit le nombre.\n« Et pour les deux qu’on vient de rentrer ? » demande Constance.\nÉléonore regarde le chiffre, corrigé quatre fois.\n« Maman, qui te demande ça ? »\nConstance penche la tête, comme pour mieux entendre.\n« Vous voulez tous leurs noms ? »",
       "choices": [
         {
           "text": "Se retourner au bruit des pas.",
@@ -270,7 +270,7 @@
     {
       "id": "i4_garcon",
       "heading": "",
-      "text": "Quelqu’un bute sur la dernière marche.\n« Je peux monter tout seul, frère Aldren. »\nVous reconnaissez la voix du fils de la couturière. Il enjambe la poutre et s’arrête net.\nDerrière lui, le prêtre reprend son souffle.\n« On est venus par le passage des fondateurs. On a attendu en bas. Quand j’ai vu qu’il n’y avait plus que le voile… »\n« Quel âge a-t-il ? » demande Isolde.\n« Dix-neuf ans, maman. »\nLes doigts d’Isolde se referment sur l’argent.\n« Ysilde aussi… »\nElle regarde sa fille.\n« Il faut recommencer le tirage. »\nElle tend les mains, comme pour recevoir une urne.\nLe garçon tend la main pour l’aider, puis la laisse retomber.",
+      "text": "Quelqu’un bute sur la dernière marche.\n« Je peux monter tout seul, frère Aldren. »\nVous reconnaissez la voix du fils de la couturière. Il enjambe la poutre et s’arrête net.\nDerrière lui, le prêtre reprend son souffle.\n« On est venus par le passage des fondateurs. On a attendu en bas. Quand j’ai vu qu’il n’y avait plus que le voile… »\n« Quel âge a-t-il ? » demande Constance.\n« Dix-neuf ans, maman. »\nLes doigts de Constance se referment sur l’argent.\n« Ysilde aussi… »\nElle regarde sa fille.\n« Il faut recommencer le tirage. »\nElle tend les mains, comme pour recevoir une urne.\nLe garçon tend la main pour l’aider, puis la laisse retomber.",
       "choices": [
         {
           "text": "« On peut encore refaire le tirage ? »",
@@ -286,7 +286,7 @@
       "id": "i4_tirage",
       "heading": "",
       "text": [
-        "« Trop tard, répond Aldren. Une fois qu’on a présenté quelqu’un au clocher, on ne peut plus tirer un autre nom. C’est en bas de cet escalier qu’il nous a dit non. »\n« Et pour Ysilde ? »\n« On n’avait pas encore quitté Brumeval quand Isolde a exigé qu’on recommence. »\n« Et cette fois-là, c’est le nom de maman qui est sorti », dit Éléonore.",
+        "« Trop tard, répond Aldren. Une fois qu’on a présenté quelqu’un au clocher, on ne peut plus tirer un autre nom. C’est en bas de cet escalier qu’il nous a dit non. »\n« Et pour Ysilde ? »\n« On n’avait pas encore quitté Brumeval quand Constance a exigé qu’on recommence. »\n« Et cette fois-là, c’est le nom de maman qui est sorti », dit Éléonore.",
         {
           "condition": {
             "var": "seconde_fraude",
@@ -317,7 +317,7 @@
     {
       "id": "i4_regard",
       "heading": "",
-      "text": "« Vous m’avez demandé de venir la voir, dit le garçon. Je suis venu. »\nVous faites un pas vers lui.\n« Restez là. »\nIl se place entre vous et Isolde. Il a du mal à trouver où poser les pieds sans marcher sur une chaîne.\n« Dans la cellule, je vous ai dit que je savais pas si j’arriverais à dire non en la voyant. »\nIl lève enfin la tête.\n« Je veux que vous me regardiez dans les yeux avant de me demander de prendre sa place. »\nAldren ouvre la bouche.\n« Pas vous, frère Aldren. Vous, je vous ai déjà répondu. »",
+      "text": "« Vous m’avez demandé de venir la voir, dit le garçon. Je suis venu. »\nVous faites un pas vers lui.\n« Restez là. »\nIl se place entre vous et Constance. Il a du mal à trouver où poser les pieds sans marcher sur une chaîne.\n« Dans la cellule, je vous ai dit que je savais pas si j’arriverais à dire non en la voyant. »\nIl lève enfin la tête.\n« Je veux que vous me regardiez dans les yeux avant de me demander de prendre sa place. »\nAldren ouvre la bouche.\n« Pas vous, frère Aldren. Vous, je vous ai déjà répondu. »",
       "choices": [
         {
           "text": "« Écoutez d’abord ce qu’on a trouvé. »",
@@ -577,7 +577,7 @@
       "id": "i4_choix",
       "heading": "",
       "text": [
-        "Isolde fait glisser un maillon entre le pouce et l’index. Il y a une marque rouge à l’intérieur de son poignet.",
+        "Constance fait glisser un maillon entre le pouce et l’index. Il y a une marque rouge à l’intérieur de son poignet.",
         {
           "condition": {
             "and": [
@@ -624,7 +624,7 @@
               }
             ]
           },
-          "text": "Éléonore s’agenouille près de sa mère. Elle glisse un pan de sa jupe entre le poignet et l’argent.\n« C’est mieux ? »\nIsolde remue le poignet. Elle hoche la tête."
+          "text": "Éléonore s’agenouille près de sa mère. Elle glisse un pan de sa jupe entre le poignet et l’argent.\n« C’est mieux ? »\nConstance remue le poignet. Elle hoche la tête."
         }
       ],
       "choices": [

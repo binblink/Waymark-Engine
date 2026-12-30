@@ -45,10 +45,41 @@ func configure(title: String, font: Font) -> void:
 		accessibility_description = hint.text
 
 
+func fit_reading(width: float, count: int, level: int) -> int:
+	var point := (26 if count == 1 else 24) + 3*level
+	add_theme_font_size_override("font_size",point)
+	var font := get_theme_font("font")
+	var margin := 5 if count >= 4 else 10
+	var inset := 30 if level > 0 else 44
+	var bottom := margin
+	var hint := get_node_or_null("Hint") as Label
+	if hint:
+		var small := 19 + 3*level
+		hint.add_theme_font_size_override("font_size",small)
+		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hint.offset_left = 22
+		hint.offset_right = -22
+		var h := ceili(font.get_multiline_string_size(hint.text,HORIZONTAL_ALIGNMENT_CENTER,width-44,small).y)+3
+		hint.offset_bottom = -8
+		hint.offset_top = -8-h
+		bottom = h+8
+	for state in ["normal","focus","hover","pressed","hover_pressed"]:
+		var box := get_theme_stylebox(state)
+		box.content_margin_left = inset
+		box.content_margin_right = inset
+		box.content_margin_top = margin
+		box.content_margin_bottom = bottom
+	var text_height := ceili(font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_CENTER,width-2*inset,point).y)
+	var h := maxi(58 if count >= 4 else 68,text_height+margin+bottom+4)
+	custom_minimum_size.y = h
+	return h
+
+
 func _draw() -> void:
 	var gold := Color("dfbb75")
 	draw_rect(Rect2(Vector2(6,6),size-Vector2(12,12)),Color(gold,0.68),false,1.2,true)
+	var inset := minf(25.0,get_theme_stylebox("normal").content_margin_left-12.0)
 	for side in [-1,1]:
-		var p := Vector2(25 if side < 0 else size.x-25,size.y*0.5)
+		var p := Vector2(inset if side < 0 else size.x-inset,size.y*0.5)
 		draw_colored_polygon(PackedVector2Array([p+Vector2(-5,0),p+Vector2(0,-9),p+Vector2(5,0),p+Vector2(0,9)]),gold)
 		draw_circle(p,2,Color("412819"))

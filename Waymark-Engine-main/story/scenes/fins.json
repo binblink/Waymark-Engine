@@ -42,7 +42,7 @@
           },
           "text": "« Il nous manque de quoi délivrer les morts. »\n« J’ai entendu. »"
         },
-        "« Et si vous refusez, je peux prendre sa place. »\n« Vous le feriez ? »\nVous regardez les poignets d’Isolde.\n« J’en sais rien. »\nIl vous laisse le temps de relever les yeux.\n« Bon. Posez votre question. »"
+        "« Et si vous refusez, je peux prendre sa place. »\n« Vous le feriez ? »\nVous regardez les poignets de Constance.\n« J’en sais rien. »\nIl vous laisse le temps de relever les yeux.\n« Bon. Posez votre question. »"
       ],
       "choices": [
         {
@@ -59,7 +59,7 @@
       "id": "i4_seul",
       "heading": "",
       "ending_path": true,
-      "text": "« J’aimerais rester un moment avec elle. »\nAldren vous précède dans l’escalier. Éléonore descend la dernière. Elle laisse sa main sur la poutre jusqu’à ce qu’elle ne puisse plus l’atteindre.\nEn haut, le garçon dit quelque chose à Isolde. Vous entendez très bien la réponse.\n« Je ne sais pas. Il faudrait demander à ma fille. »\nAu bout d’un moment, deux bottes apparaissent sur la marche au-dessus de vous.\n« Vous lui avez demandé quoi ? » dit Éléonore.\n« Si quelqu’un avait prévenu sa mère, à elle. »\nIl s’assied.\n« Vous irez voir la mienne ? Vous lui direz où je suis ? »\nVous allez répondre. Il lève la main.\n« Et vous lui direz aussi qui m’a demandé de rester ici ? »",
+      "text": "« J’aimerais rester un moment avec elle. »\nAldren vous précède dans l’escalier. Éléonore descend la dernière. Elle laisse sa main sur la poutre jusqu’à ce qu’elle ne puisse plus l’atteindre.\nEn haut, le garçon dit quelque chose à Constance. Vous entendez très bien la réponse.\n« Je ne sais pas. Il faudrait demander à ma fille. »\nAu bout d’un moment, deux bottes apparaissent sur la marche au-dessus de vous.\n« Vous lui avez demandé quoi ? » dit Éléonore.\n« Si quelqu’un avait prévenu sa mère, à elle. »\nIl s’assied.\n« Vous irez voir la mienne ? Vous lui direz où je suis ? »\nVous allez répondre. Il lève la main.\n« Et vous lui direz aussi qui m’a demandé de rester ici ? »",
       "choices": [
         {
           "text": "« Oui. Je lui dirai que c’était moi. »",
@@ -98,7 +98,7 @@
       "text": "Le garçon retire son pied pour vous laisser passer.\n« Alors non. »\nAldren fait un pas vers lui.\n« Il a répondu, dites-vous. »\n« J’allais simplement lui demander s’il voulait un peu d’eau. »\nLe garçon prend la gourde. Il boit une première gorgée, s’arrête, boit tout le reste.\n« Pardon, frère Aldren. »\nLe prêtre soupèse la gourde vide.\n« Il y a une fontaine en bas. »",
       "choices": [
         {
-          "text": "Remonter auprès d’Isolde.",
+          "text": "Remonter auprès de Constance.",
           "next": "i4_choix"
         }
       ]
@@ -108,7 +108,7 @@
       "heading": "",
       "ending_path": true,
       "epilogue": true,
-      "text": "« Vous savez où elle habite ? »\n« Je sais où elle passe ses matinées. »\nIl se relève. Il aide Éléonore à remonter.\nDevant Isolde, il défait le bouton de sa manche droite. À gauche, il passe le pouce dans la boutonnière vide.\n« Dites-lui qu’elle a bien fait de pas me le recoudre. Ça m’arrange. »",
+      "text": "« Vous savez où elle habite ? »\n« Je sais où elle passe ses matinées. »\nIl se relève. Il aide Éléonore à remonter.\nDevant Constance, il défait le bouton de sa manche droite. À gauche, il passe le pouce dans la boutonnière vide.\n« Dites-lui qu’elle a bien fait de pas me le recoudre. Ça m’arrange. »",
       "next": "i4_poignets"
     },
     {
@@ -118,7 +118,7 @@
       "epilogue": true,
       "ink_on_paper": true,
       "illustration": "res://assets/karn/livre/releve_garcon.png",
-      "text": "Il remonte ses manches.\nAldren attend.\n« Je prends la garde à la place d’Isolde Veyr, dit le garçon. Pour vingt-sept ans. C’est moi qui le demande. »\nPersonne ne bouge.\nLe garçon tend les poignets.",
+      "text": "Il remonte ses manches.\nAldren attend.\n« Je prends la garde à la place de Constance Veyr, dit le garçon. Pour vingt-sept ans. C’est moi qui le demande. »\nPersonne ne bouge.\nLe garçon tend les poignets.",
       "choices": [
         {
           "text": "Rester près de lui.",
@@ -165,7 +165,7 @@
           },
           "text": "Éléonore garde la main sur le registre.\n« On a encore le livre et la fiole. »"
         },
-        "Vous tendez la main vers Isolde. Elle la prend."
+        "Vous tendez la main vers Constance. Elle la prend."
       ],
       "choices": [
         {
@@ -217,7 +217,7 @@
           },
           "text": "« Et vous, dites-vous au garçon, rentrez chez votre mère. Elle a assez attendu. »"
         },
-        "Éléonore rouvre le sac et vous rend le carnet.\n« Celui-là, gardez-le. »\nVous le glissez dans votre poche et vous vous asseyez à côté d’Isolde.\n« Je m’appelle {nom}. Je suis de Brumeval. Je prends votre place pour les vingt-sept prochaines années. »"
+        "Éléonore rouvre le sac et vous rend le carnet.\n« Celui-là, gardez-le. »\nVous le glissez dans votre poche et vous vous asseyez à côté de Constance.\n« Je m’appelle {nom}. Je suis de Brumeval. Je prends votre place pour les vingt-sept prochaines années. »"
       ],
       "choices": [
         {
@@ -304,7 +304,7 @@
       "ending_path": true,
       "epilogue": true,
       "text": [
-        "Dans l’escalier, un peu de poussière tombe d’une marche à l’autre.\nIsolde ouvre les mains.",
+        "Dans l’escalier, un peu de poussière tombe d’une marche à l’autre.\nConstance ouvre les mains.",
         {
           "condition": {
             "var": "fin_karn",
@@ -321,7 +321,7 @@
           },
           "text": "Vous n’avez pas vu les chaînes changer de mains. Vous avez mal jusqu’aux épaules.\nUne femme vous demande de l’eau. Un enfant réclame sa couverture. Vous essayez de leur dire de parler chacun leur tour.\nVous avez mille huit cent quarante-deux réponses."
         },
-        "Sur la route du sud, à des lieues de là, Lise s’arrête. Elle s’assied dans l’herbe, les deux pieds en sang.\nAu clocher, Éléonore a posé deux doigts sous la mâchoire de sa mère. Ses lèvres bougent. Elle recommence à compter.\n« Elle respire. »\nIsolde ouvre les yeux.\n« Où est l’infirmière ? »"
+        "Sur la route du sud, à des lieues de là, Lise s’arrête. Elle s’assied dans l’herbe, les deux pieds en sang.\nAu clocher, Éléonore a posé deux doigts sous la mâchoire de sa mère. Ses lèvres bougent. Elle recommence à compter.\n« Elle respire. »\nConstance ouvre les yeux.\n« Où est l’infirmière ? »"
       ],
       "choices": [
         {
@@ -492,7 +492,7 @@
       "ending_path": true,
       "epilogue": true,
       "text": [
-        "Ce matin, au clocher de Karn, vous glissez la pointe de votre épée dans la fente d’un maillon. Vous tournez.\nL’argent cède.\nIsolde s’effondre dans les bras de sa fille.\nQuelques secondes passent.\nVous avez juste le temps de penser que vous vous êtes trompé.\nToutes les cloches sonnent à la fois.",
+        "Ce matin, au clocher de Karn, vous glissez la pointe de votre épée dans la fente d’un maillon. Vous tournez.\nL’argent cède.\nConstance s’effondre dans les bras de sa fille.\nQuelques secondes passent.\nVous avez juste le temps de penser que vous vous êtes trompé.\nToutes les cloches sonnent à la fois.",
         {
           "condition": {
             "not": {
@@ -559,6 +559,7 @@
       "id": "i4_fin_silence",
       "text": "",
       "end": {
+        "illustration": "res://assets/karn/livre/panneau_karn.png",
         "type": "victory",
         "title": "Le Silence de Brumeval",
         "eyebrow": "Fin",
@@ -578,7 +579,7 @@
             "op": "eq",
             "value": "voyage"
           },
-          "text": "Le garçon regarde les poignets d’Isolde.\n« Alors ni vous ni moi on pourra la relever. »"
+          "text": "Le garçon regarde les poignets de Constance.\n« Alors ni vous ni moi on pourra la relever. »"
         },
         {
           "condition": {
@@ -590,7 +591,7 @@
           },
           "text": "« Le treuil marche. Je l’ai essayé. »\n« Je parlais des hommes qui nous attendent derrière. »"
         },
-        "Au bout de la poutre, Isolde essaie toujours de faire taire ses chaînes.\nÉléonore glisse un doigt entre les pages.\n« Vous croyez qu’ils nous entendent ? »"
+        "Au bout de la poutre, Constance essaie toujours de faire taire ses chaînes.\nÉléonore glisse un doigt entre les pages.\n« Vous croyez qu’ils nous entendent ? »"
       ],
       "choices": [
         {
@@ -626,7 +627,7 @@
       "heading": "",
       "ending_path": true,
       "epilogue": true,
-      "text": "Vous vous approchez de la fenêtre.\n« Vous avez demandé des secours. Ceux qui les avaient vous ont enfermés ici. Nous savons ce qu’ils vous ont fait. »\nUne tuile glisse du toit d’en face et se brise dans la rue.\nÉléonore ouvre le registre.\n« Alaric, fils de Thomas. »\nUne voix monte de la rue.\n« Présent. »\nÉléonore relève la tête.\n« Marguerite, épouse d’Étienne. »\n« Présente. »\nQuelqu’un d’autre lit le troisième nom.\nÉléonore suit du doigt. Le quatrième. Le cinquième. Elle tourne la page. Elle en tourne une autre.\nVous avez déjà descendu dix marches quand Isolde vous rappelle.",
+      "text": "Vous vous approchez de la fenêtre.\n« Vous avez demandé des secours. Ceux qui les avaient vous ont enfermés ici. Nous savons ce qu’ils vous ont fait. »\nUne tuile glisse du toit d’en face et se brise dans la rue.\nÉléonore ouvre le registre.\n« Alaric, fils de Thomas. »\nUne voix monte de la rue.\n« Présent. »\nÉléonore relève la tête.\n« Marguerite, épouse d’Étienne. »\n« Présente. »\nQuelqu’un d’autre lit le troisième nom.\nÉléonore suit du doigt. Le quatrième. Le cinquième. Elle tourne la page. Elle en tourne une autre.\nVous avez déjà descendu dix marches quand Constance vous rappelle.",
       "next": "i4_treuil"
     },
     {
@@ -697,7 +698,7 @@
       "ending_path": true,
       "epilogue": true,
       "text": [
-        "Au pied du rempart, le vieil homme vous retient par le bras.\n« Vous apportez les remèdes ? »\nCette fois, vous avez une réponse.\n« Oui. »\nVous déposez la fiole dans ses mains tremblantes.\n« Nous avions commencé à croire que vous ne viendriez jamais. »\n« Je suis désolé pour le retard. »\nIl vous sourit.\n« Vous êtes là. C’est l’essentiel. »\nSes doigts se referment sur le verre.\nLes cloches se taisent.\nLà-haut, les chaînes d’argent tombent sur le plancher. Isolde se frotte les poignets.\nDans la cour, Anselme vous dévisage.",
+        "Au pied du rempart, le vieil homme vous retient par le bras.\n« Vous apportez les remèdes ? »\nCette fois, vous avez une réponse.\n« Oui. »\nVous déposez la fiole dans ses mains tremblantes.\n« Nous avions commencé à croire que vous ne viendriez jamais. »\n« Je suis désolé pour le retard. »\nIl vous sourit.\n« Vous êtes là. C’est l’essentiel. »\nSes doigts se referment sur le verre.\nLes cloches se taisent.\nLà-haut, les chaînes d’argent tombent sur le plancher. Constance se frotte les poignets.\nDans la cour, Anselme vous dévisage.",
         {
           "condition": {
             "var": "medaillon_montre_karn",
@@ -732,7 +733,7 @@
             "op": "eq",
             "value": "voyage"
           },
-          "text": "Aldren et le fils de la couturière soutiennent Isolde. Éléonore les suit avec le registre sous le bras."
+          "text": "Aldren et le fils de la couturière soutiennent Constance. Éléonore les suit avec le registre sous le bras."
         },
         {
           "condition": {
@@ -812,7 +813,7 @@
             "op": "eq",
             "value": "refus"
           },
-          "text": "Marrek étend son manteau sur la civière pour qu’on y couche Isolde.\n« Il en faut combien d’autres ? »\nIl regarde le sentier.\n« Allez chercher la charrette. »"
+          "text": "Marrek étend son manteau sur la civière pour qu’on y couche Constance.\n« Il en faut combien d’autres ? »\nIl regarde le sentier.\n« Allez chercher la charrette. »"
         }
       ],
       "next": "i4_tresse"
@@ -999,7 +1000,7 @@
       "ending_path": true,
       "epilogue": true,
       "text": [
-        "À la grille du manoir, Gaspard voit arriver la civière. Il vient en courant.\n« Éléonore ! »\n« Je suis là, papa. De l’autre côté. »\nIl s’arrête.\nIsolde a passé une main entre les brancards. Elle a pris la sienne.\n« Vous voulez bien me montrer où je dors ? »\nIl l’accompagne jusqu’à sa chambre sans lui lâcher la main.",
+        "À la grille du manoir, Gaspard voit arriver la civière. Il vient en courant.\n« Éléonore ! »\n« Je suis là, papa. De l’autre côté. »\nIl s’arrête.\nConstance a passé une main entre les brancards. Elle a pris la sienne.\n« Vous voulez bien me montrer où je dors ? »\nIl l’accompagne jusqu’à sa chambre sans lui lâcher la main.",
         {
           "condition": {
             "or": [
@@ -1015,7 +1016,7 @@
               }
             ]
           },
-          "text": "Ysilde, venue pour Isolde, récupère sa fiole intacte."
+          "text": "Ysilde, venue pour Constance, récupère sa fiole intacte."
         },
         {
           "condition": {
@@ -1391,11 +1392,11 @@
       "epilogue": true,
       "text": [
         "Les appels ont cessé pour vingt-sept ans. Les morts de Karn parlent encore. Une seule personne les entend.",
-        "Il a fallu quelques semaines à Isolde pour retrouver ses cinquante-quatre ans. Il faut toujours quelqu’un pour l’aider à s’habiller, à manger, à retrouver sa chambre. Ysilde et Éléonore se relaient.",
+        "Il a fallu quelques semaines à Constance pour retrouver ses cinquante-quatre ans. Il faut toujours quelqu’un pour l’aider à s’habiller, à manger, à retrouver sa chambre. Ysilde et Éléonore se relaient.",
         "Chaque matin, Gaspard rend visite à sa femme.\nChaque matin, il lui apporte des fleurs.\nElle lui demande son nom. Il le lui donne.\nUn jour, elle lui demande pourquoi il revient sans cesse.\n« Parce que je vous l’ai promis. »\n« Nous nous connaissions ? »\nGaspard sourit.\n« Un peu. »",
         {
           "condition": {
-            "var": "souvenir_isolde",
+            "var": "souvenir_constance",
             "op": "eq",
             "value": 1
           },
@@ -1453,6 +1454,7 @@
       "id": "i4_fin_gardien",
       "text": "",
       "end": {
+        "illustration": "res://assets/karn/livre/releve_garcon.png",
         "type": "victory",
         "title": "Le gardien du pacte",
         "eyebrow": "Fin",
@@ -1559,6 +1561,7 @@
       "id": "i4_fin_sonneur",
       "text": "",
       "end": {
+        "illustration": "res://assets/karn/livre/chasseur_clocher.png",
         "type": "victory",
         "title": "Le dernier sonneur",
         "eyebrow": "Fin",
@@ -1802,7 +1805,7 @@
       "ending_path": true,
       "epilogue": true,
       "text": [
-        "Devant les familles, Gaspard explique d’où vient le livre. Puis il lit l’ordre de Mortemer.\nLe même nom sur chaque billet. Celui d’Isolde.\nUne femme se lève.\n« Et le jour où on a tiré mon père ? »\nPersonne ne sait lui répondre. Une autre main se lève.\nLe conseil est suspendu. À l’enquête, les hommes du parvis racontent ce qu’ils ont vu et ce qu’on leur avait ordonné de faire si Éléonore sortait de Karn.",
+        "Devant les familles, Gaspard explique d’où vient le livre. Puis il lit l’ordre de Mortemer.\nLe même nom sur chaque billet. Celui de Constance.\nUne femme se lève.\n« Et le jour où on a tiré mon père ? »\nPersonne ne sait lui répondre. Une autre main se lève.\nLe conseil est suspendu. À l’enquête, les hommes du parvis racontent ce qu’ils ont vu et ce qu’on leur avait ordonné de faire si Éléonore sortait de Karn.",
         {
           "condition": {
             "var": "issue_marrek",
@@ -1865,8 +1868,8 @@
       "ending_path": true,
       "epilogue": true,
       "text": [
-        "Un matin, Ysilde va chercher Isolde dans sa chambre. Le lit est vide.\nOn la retrouve au jardin, assise à côté du puits. Elle s’est habillée toute seule. Il lui reste deux boutons à fermer dans le dos.\n« Je voulais voir ce qui avait poussé. »",
-        "En quelques semaines, Isolde a retrouvé ses cinquante-quatre ans. Il y a des jours où elle a encore besoin qu’on l’aide à manger. Mais elle retrouve seule le jardin.\nIsolde montre à Ysilde les petites marques sur le mur du couloir.\n« C’est vous qui les avez faites ? »\n« Oui, et dites à la fille qui passe avec son seau de ne plus me les laver. »\nTobin est venu avec une brouette. Contre le mur du jardin, il a déposé une pierre."
+        "Un matin, Ysilde va chercher Constance dans sa chambre. Le lit est vide.\nOn la retrouve au jardin, assise à côté du puits. Elle s’est habillée toute seule. Il lui reste deux boutons à fermer dans le dos.\n« Je voulais voir ce qui avait poussé. »",
+        "En quelques semaines, Constance a retrouvé ses cinquante-quatre ans. Il y a des jours où elle a encore besoin qu’on l’aide à manger. Mais elle retrouve seule le jardin.\nConstance montre à Ysilde les petites marques sur le mur du couloir.\n« C’est vous qui les avez faites ? »\n« Oui, et dites à la fille qui passe avec son seau de ne plus me les laver. »\nTobin est venu avec une brouette. Contre le mur du jardin, il a déposé une pierre."
       ],
       "next": "i4_pierre"
     },
@@ -1876,26 +1879,26 @@
       "ending_path": true,
       "epilogue": true,
       "ink_on_paper": true,
-      "illustration": "res://assets/karn/livre/isolde_jardin.png",
+      "illustration": "res://assets/karn/livre/constance_jardin.png",
       "text": [
-        "Isolde Veyr, épouse aimée et mère dévouée.\n« Je savais pas trop quoi en faire », dit-il.\nIsolde relit son nom.\n« Laissez-la là. Il y a des matins où ça peut servir. »",
+        "Constance Veyr, épouse aimée et mère dévouée.\n« Je savais pas trop quoi en faire », dit-il.\nConstance relit son nom.\n« Laissez-la là. Il y a des matins où ça peut servir. »",
         {
           "condition": {
-            "var": "souvenir_isolde",
+            "var": "souvenir_constance",
             "op": "eq",
             "value": 1
           },
-          "text": "Isolde fait de la place à Éléonore.\n« Tu ne dormais jamais, petite. »\nSa fille s’assied près d’elle.\n« Raconte-moi. »"
+          "text": "Constance fait de la place à Éléonore.\n« Tu ne dormais jamais, petite. »\nSa fille s’assied près d’elle.\n« Raconte-moi. »"
         },
         {
           "condition": {
             "not": {
-              "var": "souvenir_isolde",
+              "var": "souvenir_constance",
               "op": "eq",
               "value": 1
             }
           },
-          "text": "Isolde fait de la place à Éléonore.\n« Ah, c’est vous. J’espérais bien que vous passeriez. Rappelez-moi votre prénom ? »\n« Éléonore. »\n« Je savais que j’aimais bien ce prénom. »"
+          "text": "Constance fait de la place à Éléonore.\n« Ah, c’est vous. J’espérais bien que vous passeriez. Rappelez-moi votre prénom ? »\n« Éléonore. »\n« Je savais que j’aimais bien ce prénom. »"
         }
       ],
       "next": "i4_dispensaire"
@@ -1993,6 +1996,7 @@
       "id": "i4_fin_verite",
       "text": "",
       "end": {
+        "illustration": "res://assets/karn/livre/portes_karn.png",
         "type": "victory",
         "title": "Le poids de la vérité",
         "eyebrow": "Fin",

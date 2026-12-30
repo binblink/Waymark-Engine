@@ -182,7 +182,7 @@ Dans « Le poids de la vérité », la remise du remède libère le médecin. Si
 
 ## Le Silence de Brumeval
 
-La rupture des chaînes avant la réparation entraîne une substitution générale immédiate. Tous les membres liés à Brumeval sont atteints, y compris les absents, Ysilde, le chasseur, Éléonore et Isolde libérée. La limite géographique protège uniquement de l’effacement nocturne. Les appelés déjà porteurs gardent leur unique identité étrangère. Ceux qui sont encore en chemin reçoivent la leur sur place. Aucun nouvel appel individuel ne retentit. La sœur de Lise apparaît avant la rupture, sans lettre postérieure.
+La rupture des chaînes avant la réparation entraîne une substitution générale immédiate. Tous les membres liés à Brumeval sont atteints, y compris les absents, Ysilde, le chasseur, Éléonore et Constance libérée. La limite géographique protège uniquement de l’effacement nocturne. Les appelés déjà porteurs gardent leur unique identité étrangère. Ceux qui sont encore en chemin reçoivent la leur sur place. Aucun nouvel appel individuel ne retentit. La sœur de Lise apparaît avant la rupture, sans lettre postérieure.
 
 Les 1 842 victimes de Karn sont bien plus nombreuses que les 312 habitants de Brumeval. La disparition du pacte ne suffit donc pas à donner un hôte à chaque mort ni à leur rendre la paix.
 

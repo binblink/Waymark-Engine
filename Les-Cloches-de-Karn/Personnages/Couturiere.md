@@ -2,7 +2,7 @@
 
 [Distribution](../README.md#distribution) · [Le fils disparu](Successeur.md)
 
-**Commerçante du marché · Mère du jeune homme désigné pour succéder à Isolde**
+**Commerçante du marché · Mère du jeune homme désigné pour succéder à Constance**
 
 Chaque jour, elle réclame aux gardes de poursuivre les recherches. À force de la voir revenir, certains villageois commencent à la croire folle. Elle veut qu’on retrouve son fils. Le conseil lui a fait croire que les cloches l’avaient emporté.
 

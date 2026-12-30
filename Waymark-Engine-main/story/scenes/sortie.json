@@ -116,7 +116,7 @@
       "text": "« C’est bien vous qui avez fait éclairer le gué. »\n« Oui. Pourquoi ? »\n« Cette nuit, un homme est tombé dans la rivière. Colin l’a vu à temps. »\nLe doyen sort la feuille de sa manche.\n« Vous croyez qu’il en faudrait d’autres ? »\nIl a déjà pris de quoi écrire.",
       "choices": [
         {
-          "text": "« Parlons plutôt du tirage d’Isolde. »",
+          "text": "« Parlons plutôt du tirage de Constance. »",
           "next": "i2_accusation",
           "condition": {
             "var": "seconde_fraude",
@@ -138,10 +138,13 @@
     {
       "id": "i2_accusation",
       "heading": "",
-      "text": "« L’urne que vous teniez il y a vingt-sept ans. Combien de billets au nom d’Isolde ? »\n« Vous avez vu le papier. »\nMortemer déplie sa feuille et passe le pouce sur le pli.\n« Vous me reprochez d’avoir choisi une femme pour en sauver trois cents. »\n« Vous avez surtout choisi la femme de quelqu’un d’autre. »\nIl marque le pli de l’ongle.\n« Naturellement. »",
+      "text": "« L’urne que vous teniez il y a vingt-sept ans. Combien de billets au nom de Constance ? »\n« Vous avez vu le papier. »\nMortemer déplie sa feuille et passe le pouce sur le pli.\n« Vous me reprochez d’avoir choisi une femme pour en sauver trois cents. »\n« Vous avez surtout choisi la femme de quelqu’un d’autre. »\nIl marque le pli de l’ongle.\n« Naturellement. »",
       "choices": [
         {
           "text": "« Et cette fois, pourquoi pas vous ? »",
+          "effects": [
+            {"op": "set", "var": "mortemer_releve", "value": 1}
+          ],
           "next": "i2_manchettes"
         },
         {
@@ -157,6 +160,9 @@
       "choices": [
         {
           "text": "« Pourquoi ne pas prendre la relève ? »",
+          "effects": [
+            {"op": "set", "var": "mortemer_releve", "value": 1}
+          ],
           "next": "i2_manchettes",
           "condition": {
             "or": [
@@ -182,7 +188,7 @@
     {
       "id": "i2_manchettes",
       "heading": "",
-      "text": "« Si je comprends bien, vous avez besoin de quelqu’un qui accepte la place d’Isolde. Vous savez ce qui l’attend. Vous êtes de Brumeval. »\n« C’est exact. »\n« Alors ? »\nThéobald lisse ses manchettes, l’une après l’autre.\n« Quelqu’un devait tout de même continuer à gouverner. »\nIl vous salue de la tête et remonte vers le poste.",
+      "text": "« Si je comprends bien, vous avez besoin de quelqu’un qui accepte la place de Constance. Vous savez ce qui l’attend. Vous êtes de Brumeval. »\n« C’est exact. »\n« Alors ? »\nThéobald lisse ses manchettes, l’une après l’autre.\n« Quelqu’un devait tout de même continuer à gouverner. »\nIl vous salue de la tête et remonte vers le poste.",
       "choices": [
         {
           "text": "Descendre vers la porte sud.",

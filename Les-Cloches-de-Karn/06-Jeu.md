@@ -371,11 +371,11 @@ Dans la fin anticipée **Cinquante couronnes**, le chasseur remet à Berthe, sou
 
 Dans les deux relèves et la fin de vérité, `souvenir_perrine` sélectionne [la scène de la bière](05-Chapitres.md#le-retour-de-perrine). Sinon, employer le paragraphe sans sacoche. Berthe a oublié Perrine dans les deux cas.
 
-### Isolde
+### Constance
 
-Au manoir, pendant la conversation sur Isolde, proposer « Laisser les questions de côté et écouter Gaspard ». Ce choix donne la [boîte à musique](Personnages/Gaspard.md#la-boîte-à-musique) sans jet de dés, condition de caractéristique ni seuil de confiance. L’obtention de la boîte est indépendante de celle du registre.
+Au manoir, pendant la conversation sur Constance, proposer « Laisser les questions de côté et écouter Gaspard ». Ce choix donne la [boîte à musique](Personnages/Gaspard.md#la-boîte-à-musique) sans jet de dés, condition de caractéristique ni seuil de confiance. L’obtention de la boîte est indépendante de celle du registre.
 
-Posséder la boîte reçue de Gaspard débloque le choix « Ouvrir la boîte à musique » au clocher. Faire entendre la berceuse à Isolde active le marqueur `souvenir_isolde`. Dans les deux relèves, Isolde survit avec de graves séquelles. Le marqueur lui rend le deuxième refrain. Dans la fin de vérité, il préserve aussi des bribes de vie familiale. Aucun jet de survie.
+Posséder la boîte reçue de Gaspard débloque le choix « Ouvrir la boîte à musique » au clocher. Faire entendre la berceuse à Constance active le marqueur `souvenir_constance`. Dans les deux relèves, Constance survit avec de graves séquelles. Le marqueur lui rend le deuxième refrain. Dans la fin de vérité, il préserve aussi des bribes de vie familiale. Aucun jet de survie.
 
 ## Le jugement d’Aldren
 
@@ -383,7 +383,7 @@ Dans « Le poids de la vérité », proposer deux réponses sans jet de dés. «
 
 ## Éléonore aux côtés du chasseur
 
-Des catacombes aux retrouvailles avec Isolde, Éléonore intervient dans les dialogues et les scènes de récit. Sa présence ne demande aucune gestion de compagnon. Si le joueur affronte le Sonneur, le duel conserve ses règles habituelles.
+Des catacombes aux retrouvailles avec Constance, Éléonore intervient dans les dialogues et les scènes de récit. Sa présence ne demande aucune gestion de compagnon. Si le joueur affronte le Sonneur, le duel conserve ses règles habituelles.
 
 ## Rencontres liées à l’enquête
 
@@ -418,7 +418,7 @@ Proposer « Rentrer à Brumeval avec Éléonore » dès les retrouvailles, avant
 
 ## Le consentement du successeur
 
-Parmi les [trois choix sous l’église](Personnages/Successeur.md#les-trois-choix-sous-léglise), seul l’encouragement à accepter la charge conduit le jeune homme à Karn. Distinguer dans les épilogues le garçon jamais rencontré, celui qui attend en cellule après la promesse, celui qui a retrouvé sa mère et celui qui a accepté le voyage. Sans sa venue, masquer la demande de relève. Sa présence débloque la demande. Seul son accord explicite devant Isolde déclenche « Le gardien du pacte ». Après son tête-à-tête avec Isolde, il demande au chasseur de dire lui-même à sa mère où il restera et qui lui a demandé de la relever. Si le chasseur le promet, le garçon accepte à voix haute. Le jeu distingue la promesse du chasseur (`parole_couturiere`) et l’accord du garçon (`accord_garcon`). Cette promesse engage le joueur et le récit l’honore au retour.
+Parmi les [trois choix sous l’église](Personnages/Successeur.md#les-trois-choix-sous-léglise), seul l’encouragement à accepter la charge conduit le jeune homme à Karn. Distinguer dans les épilogues le garçon jamais rencontré, celui qui attend en cellule après la promesse, celui qui a retrouvé sa mère et celui qui a accepté le voyage. Sans sa venue, masquer la demande de relève. Sa présence débloque la demande. Seul son accord explicite devant Constance déclenche « Le gardien du pacte ». Après son tête-à-tête avec Constance, il demande au chasseur de dire lui-même à sa mère où il restera et qui lui a demandé de la relever. Si le chasseur le promet, le garçon accepte à voix haute. Le jeu distingue la promesse du chasseur (`parole_couturiere`) et l’accord du garçon (`accord_garcon`). Cette promesse engage le joueur et le récit l’honore au retour.
 
 Sans cette promesse, le garçon dit non. `refus_garcon = 1` retire la demande de relève et laisse toutes les autres options disponibles. Au retour sur la page, sa réaction reste prioritaire sur le rappel de la vision, même si `chaines_vues = 1`. Revenir aux chaînes redonne l’avertissement. Se raviser avant de poser la question ne vaut pas refus. Pas de jet de persuasion.
 
@@ -430,7 +430,7 @@ Le registre complet et la fiole ouvrent [le pari du clocher](05-Chapitres.md#au-
 
 Pendant l’enquête, les archives et les dialogues indiquent que les chaînes retiennent les souvenirs des morts. Même si le joueur manque tous ces indices, le premier contact déclenche la vision complète, sans jet de dés. Le contact ne brise rien.
 
-Après la vision, nommer les personnes menacées, y compris le chasseur, Isolde, Éléonore et les membres absents de la communauté avant de proposer les deux choix. Laisser les chaînes intactes ramène aux autres actions du clocher. Seul le choix explicite de les briser déclenche « Le Silence de Brumeval ». Si le joueur revient sur sa décision plus tard, conserver l’avertissement avant toute rupture.
+Après la vision, nommer les personnes menacées, y compris le chasseur, Constance, Éléonore et les membres absents de la communauté avant de proposer les deux choix. Laisser les chaînes intactes ramène aux autres actions du clocher. Seul le choix explicite de les briser déclenche « Le Silence de Brumeval ». Si le joueur revient sur sa décision plus tard, conserver l’avertissement avant toute rupture.
 
 ## Conséquences à explorer
 
@@ -445,9 +445,15 @@ Suivre l’intégration du héros par des signes narratifs, sans jauge visible. 
 
 Dans la fiche (I), l’onglet **Carnet** rouvre la liste de la dernière rubrique consultée pendant la partie. Les intercalaires de droite apparaissent avec la première note de chaque rubrique. Le titre reste lisible sur chacun et l’intercalaire actif dépasse davantage.
 
-- **Les gens** réunit les personnes rencontrées ou nommées du prologue à `i1_palier`. Le vieil homme de la route prend le nom d’Anselme au témoignage de la voisine. Les détails de la place du marché rejoignent la couturière, Aubin et Lise. Les notes sur la sacoche de Perrine et la mèche d’Isolde prolongent leurs fiches.
+- **Les gens** réunit les 18 personnes rencontrées ou nommées du prologue à la fin du chapitre I. Le vieil homme de la route prend le nom d’Anselme au témoignage de la voisine. Les mêmes fiches s’enrichissent jusqu’au choix du clocher et dans les scènes jouables qui suivent. Le chasseur conserve ses premières observations et ajoute les réponses dans l’ordre où il les apprend. Seuls les rappels et les états évoluent, notamment la cachette du garçon, la sacoche de Perrine et le message à Marrek.
 - **Les pistes** conserve les sonneries du Sanglier boiteux, la charrette, le moulin, « De ma propre main » et les autres pistes, y compris celles des chapitres suivants.
 - **Mes affaires** regroupe le contrat, le péage et la forge.
+
+Les retrouvailles à Karn rejoignent Germain, Anselme et Colin. Le gué se partage entre Aubin et Colin. La malle, la cellule et le courrier rejoignent respectivement Lise, le fils de la couturière et Perrine. Les sept noms restent ensemble dans « Dix-septième appel ». Le chasseur ajoute « Sans oignons. » en arrivant au ravin. « Les pommes rouges » ne donne aucun nom à la petite de l’étal. Hugues et Margot restent dans « Le moulin ».
+
+Les questions facultatives à Mortemer et Ysilde inscrivent respectivement `mortemer_releve` et `ysilde_peur`. Si une ancienne partie ne les a pas enregistrées, le carnet ne suppose aucune réponse. Sans `journal_read`, les notes connues à la reprise sont lues. Avec cet historique, une fiche enrichie peut retrouver sa plume une fois. Seules les notes encore affichées comptent pour les intercalaires.
+
+Les fiches s’affichent sans défilement, en corps 26 au minimum. Les plus longues utilisent davantage de largeur et un interligne resserré. Toute coupe du texte doit être validée par l’auteur.
 
 Ouvrir une note à la souris ou au clavier. « Liste » ou un nouvel appui sur l’intercalaire actif ramène au sommaire de la rubrique. Précédente et Suivante restent dans la rubrique, y compris au-delà de dix-huit entrées. Les pages tournent sans défilement. Aucune entrée cachée ne laisse de place réservée.
 

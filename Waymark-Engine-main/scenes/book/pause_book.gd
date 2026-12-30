@@ -17,6 +17,10 @@ var notice: Label
 var mute: Button
 var display: Button
 var effects: Button
+const SIZES := ["Normale","Grande","Très grande"]
+var reading_size := 0
+var size_button: Button
+signal reading_size_changed(index: int)
 var reduced := false
 var levels := {}
 var config := ConfigFile.new()
@@ -71,9 +75,12 @@ func _ready() -> void:
 	_style_shortcut()
 	visibility_changed.connect(_visibility)
 
-	_action("options",295,"Son",_switch.bind("audio"),true)
-	display = _action("options",385,"",_toggle_display)
-	effects = _action("options",475,"",_toggle_effects)
+	_action("options",274,"Son",_switch.bind("audio"),true)
+	display = _action("options",350,"",_toggle_display)
+	effects = _action("options",426,"",_toggle_effects)
+	size_button = _action("options",502,"",_cycle_size)
+	reading_size = clampi(int(config.get_value("display","reading_size",0)),0,SIZES.size()-1)
+	_size_caption()
 	reduced = config.get_value("display","reduced_effects",false)
 	_update_effects()
 	if config.has_section_key("display","fullscreen"):
@@ -93,6 +100,16 @@ func _fullscreen(enabled: bool) -> void:
 
 func _update_effects() -> void:
 	effects.text = "Réduire les effets  ·  " + ("Oui" if reduced else "Non")
+
+func _size_caption() -> void:
+	size_button.text = "Taille du texte  ·  " + SIZES[reading_size]
+
+func _cycle_size() -> void:
+	reading_size = (reading_size+1) % SIZES.size()
+	config.set_value("display","reading_size",reading_size)
+	_write_settings()
+	_size_caption()
+	reading_size_changed.emit(reading_size)
 
 func _toggle_effects() -> void:
 	reduced = not reduced
@@ -114,12 +131,8 @@ func _style_shortcut() -> void:
 	get_viewport().size_changed.connect(_resize_shortcut)
 	_resize_shortcut()
 	item.text = "Menu  ·  Échap"
-	for state in ["normal","hover","pressed","focus"]:
-		var frame := Style.frame()
-		frame.set_border_width_all(1)
-		frame.shadow_size = 3
-		frame.bg_color = Color("321f17") if state == "normal" else RED
-		item.add_theme_stylebox_override(state,frame)
+	Trim.dress(item,Trim.SHORTCUT)
+	Trim.dress(session.ledger,Trim.SHORTCUT,0,20)
 
 func _resize_shortcut() -> void:
 	var size_px := get_viewport_rect().size

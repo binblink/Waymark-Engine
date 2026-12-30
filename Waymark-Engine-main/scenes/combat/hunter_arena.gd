@@ -97,9 +97,9 @@ func clear() -> void:
 		child.queue_free()
 	die.hide()
 
-func option(title: String, x: int, y: int, callback: Callable, enabled := true, wide := false) -> void:
+func option(title: String, x: int, y: int, callback: Callable, enabled := true, wide := false, gold := false) -> void:
 	var b := DuelButton.new()
-	b.kind = DuelButton.Kind.GOLD if title == "Attaque" else DuelButton.Kind.OUTLINE
+	b.kind = DuelButton.Kind.GOLD if gold else DuelButton.Kind.OUTLINE
 	b.text = title
 	b.position = Vector2(x,y)
 	b.size = Vector2(354 if wide else 176,54)
@@ -121,7 +121,8 @@ func menu(dialogue := false) -> void:
 	info.text = last
 	tip.text = duel.config.get("first_tip","").replace(". Esquive", ".\nEsquive")
 	tip.visible = duel.turn == 1 and not dialogue and not tip.text.is_empty()
-	if duel.heavy and not dialogue and duel.config.has("gesture"):
+	var warning: bool = duel.heavy and not dialogue and duel.config.has("gesture")
+	if warning:
 		headline.text = "Attention !"
 		note.text = duel.config.gesture
 		var font := note.get_theme_font("font")
@@ -147,7 +148,8 @@ func menu(dialogue := false) -> void:
 		if duel.config.has("first_tip") and not duel.available(key): continue
 		var title := key if key != "Potion" else "Potion  ·  %d" % duel.hero.potions
 		if duel.heavy and key == "Esquive": title = "Esquive  +4"
-		option(title,454+196*(i%2),(272 if tip.visible else 222)+74*floori(i/2.0),choose.bind(key),duel.available(key))
+		var gold: bool = key in ["Défense","Esquive"] if warning else key=="Attaque"
+		option(title,454+196*(i%2),(272 if tip.visible else 222)+74*floori(i/2.0),choose.bind(key),duel.available(key),false,gold)
 	if not duel.talks().is_empty():
 		option("Dialogue",463,444,menu.bind(true),duel.available("Dialogue"),true)
 

@@ -273,7 +273,7 @@
       "id": "i2_releve_karn",
       "heading": "",
       "text": [
-        "« C’est elle qui m’a dit pour sa mère. »\n« La mère d’Éléonore ? »\n« Isolde. Ça fait vingt-sept ans qu’elle garde les morts de Karn dans sa tête. Il paraît que maintenant elle ne reconnaîtrait même plus sa fille. »",
+        "« C’est elle qui m’a dit pour sa mère. »\n« La mère d’Éléonore ? »\n« Constance. Ça fait vingt-sept ans qu’elle garde les morts de Karn dans sa tête. Il paraît que maintenant elle ne reconnaîtrait même plus sa fille. »",
         {
           "condition": {
             "var": "dates_tobin",
@@ -327,7 +327,7 @@
           ]
         },
         {
-          "text": "L’encourager à aller voir Isolde, libre de refuser.",
+          "text": "L’encourager à aller voir Constance, libre de refuser.",
           "next": "i2_voyage_garcon",
           "effects": [
             {

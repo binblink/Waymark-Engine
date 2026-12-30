@@ -40,6 +40,13 @@ func click() -> void:
 	mouse.position = get_viewport().get_visible_rect().size*.5
 	panel._input(mouse)
 
+func check_colors(warning: bool) -> void:
+	var gold := []
+	for item in arena.buttons.get_children():
+		if item.kind==DuelButton.Kind.GOLD:
+			gold.append(item.text)
+	check(gold==(["Défense","Esquive  +4"] if warning else ["Attaque"]),"Priorités pendant l’assaut")
+
 func _ready() -> void:
 	game = load("res://scenes/story/game_demo.tscn").instantiate()
 	add_child(game)
@@ -99,6 +106,15 @@ func _ready() -> void:
 				check(fx.warning and fx.warning_duration==1.5 and arena.buttons.get_child_count()==0,"Bandeau")
 				click()
 				check(not fx.warning and arena.headline.text=="Attention !","Clic")
+				check_colors(true)
+				if mode=="full":
+					await RenderingServer.frame_post_draw
+					get_viewport().get_texture().get_image().save_png("res://.godot/attention.png")
+				arena.duel.heavy = false
+				arena.menu()
+				check_colors(false)
+				arena.duel.heavy = true
+				arena.menu()
 				arena.choose("Défense")
 				panel._delay.kill()
 				await get_tree().create_timer(.3).timeout

@@ -19,6 +19,9 @@ var notes: Array[Dictionary] = []
 var group: Array[Dictionary] = []
 var section := 0
 var note_index := -1
+var reading_size := 0
+var note_part := 0
+var parts: Array[String] = []
 var list_page := 0
 var read_notes := {}
 var default_focus: Button
@@ -156,8 +159,9 @@ func choose_section(index: int) -> void:
 	pages.flip(draw_section)
 	focus_journal()
 
-func show_note(index: int) -> void:
+func show_note(index: int, last_part := false) -> void:
 	if index < 0 or index >= group.size(): return
+	note_part = -1 if last_part else 0
 	note_index = index
 	list_page = index / SPREAD
 	var note := group[index]
@@ -174,7 +178,12 @@ func back_to_list() -> void:
 
 func turn_note(step: int) -> void:
 	if note_index >= 0:
-		show_note(note_index+step)
+		if note_part+step >= 0 and note_part+step < parts.size():
+			note_part += step
+			pages.flip(draw_section)
+			focus_journal()
+		else:
+			show_note(note_index+step,step<0)
 	else:
 		list_page = clampi(list_page+step,0,(group.size()-1)/SPREAD)
 		pages.flip(draw_section)
@@ -251,7 +260,10 @@ func column(x: int, start: int, count: int, cover := false) -> void:
 		entry.name = "Entry%d" % i
 		entry.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		entry.size.y = 52
-		entry.add_theme_font_size_override("font_size",29)
+		var point := 29 + reading_size*3
+		while point>29 and BOLD.get_string_size(note.title,HORIZONTAL_ALIGNMENT_LEFT,-1,point).x>422:
+			point -= 1
+		entry.add_theme_font_size_override("font_size",point)
 		if i==note_index:
 			Trim.select(entry,true)
 			entry.add_theme_font_override("font",BOLD)
@@ -271,23 +283,60 @@ func detail() -> void:
 		title.add_theme_font_size_override("font_size",title.get_theme_font_size("font_size")-1)
 	title.size.x = 490
 	ornament(855)
-	var body := label(865,202,460,440,33)
+	var body := label(865,202,460,440,33+reading_size*5)
 	body.name = "Note"
 	body.add_theme_font_override("font",preload("res://assets/fonts/Caveat.ttf"))
 	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.text = note.text
-	while body.get_minimum_size().y > 440 and body.get_theme_font_size("font_size")>22:
+	var minimum := (26 if section == 0 else 22) if reading_size==0 else 28+reading_size*5
+	if (section == 0 or reading_size>0) and body.get_minimum_size().y > 440:
+		body.position.x = 847
+		body.size.x = 496
+	while body.get_minimum_size().y > 440 and body.get_theme_font_size("font_size") > minimum:
 		body.add_theme_font_size_override("font_size",body.get_theme_font_size("font_size")-1)
+	if section == 0 and reading_size == 0:
+		var spacing := body.get_theme_constant("line_spacing")
+		while body.get_minimum_size().y > 440 and spacing > -6:
+			spacing -= 1
+			body.add_theme_constant_override("line_spacing",spacing)
+	parts = _note_pages(body,note.text)
+	if note_part < 0: note_part = parts.size()-1
+	body.text = parts[note_part]
 	body.size.y = 440
+	if parts.size()>1:
+		label(1260,152,90,35,23,"%d / %d" % [note_part+1,parts.size()])
 	navigation(note_index,group.size())
+
+func _note_pages(body: Label, text: String) -> Array[String]:
+	var result: Array[String] = []
+	while body.get_minimum_size().y > 440:
+		var low := 0
+		var high := text.length()
+		while high-low>1:
+			var mid := (low+high)/2
+			body.text = text.left(mid)
+			if body.get_minimum_size().y <= 440: low = mid
+			else: high = mid
+		var cut := maxi(1,maxi(text.rfind(" ",low),text.rfind("\n",low)))
+		# Balance the final pair, preferring a complete sentence.
+		var target := mini(cut,ceili(float(text.length())/ceili(float(text.length())/cut)))
+		var best := cut
+		for i in range(maxi(1,target*2/3),cut+1):
+			if text[i]=="\n" or (text[i]==" " and text[i-1] in ".!?…»"):
+				if best==cut or absi(i-target)<absi(best-target): best = i
+		result.append(text.left(best).strip_edges())
+		text = text.substr(best).strip_edges()
+		body.text = text
+	result.append(text)
+	return result
 
 func navigation(index: int, total: int) -> void:
 	var prev := button(862,672,150,"Précédente",turn_note.bind(-1))
 	var next := button(1178,672,150,"Suivante",turn_note.bind(1))
-	prev.disabled = index==0
-	next.disabled = index==total-1
+	prev.disabled = index==0 and (note_index<0 or note_part==0)
+	next.disabled = index==total-1 and (note_index<0 or note_part==parts.size()-1)
 	prev.size.y = 51
 	next.size.y = 51
 	if note_index >= 0:

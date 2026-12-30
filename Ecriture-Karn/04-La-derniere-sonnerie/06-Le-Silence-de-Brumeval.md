@@ -36,7 +36,7 @@ Ce matin, au clocher de Karn, vous glissez la pointe de votre épée dans la fen
 
 L’argent cède.
 
-Isolde s’effondre dans les bras de sa fille.
+Constance s’effondre dans les bras de sa fille.
 
 Quelques secondes passent.
 

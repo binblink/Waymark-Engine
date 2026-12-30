@@ -35,7 +35,7 @@
             "op": "eq",
             "value": "voyage"
           },
-          "text": "Son fils veut voir Isolde. Sa mère irait le chercher sous l’église avant même qu’il ait pu en parler au prêtre. Vous lui avez promis de vous taire."
+          "text": "Son fils veut voir Constance. Sa mère irait le chercher sous l’église avant même qu’il ait pu en parler au prêtre. Vous lui avez promis de vous taire."
         },
         "Vous lui faites signe que non.",
         {
@@ -161,7 +161,7 @@
             "op": "eq",
             "value": 1
           },
-          "text": "« Il dit qu’Isolde est vivante. Là-haut, à Karn. Vous le saviez ? » demandez-vous.\nYsilde reprend sa cuillère.\n« Oui. »\n« Et Éléonore ? Elle est partie retrouver sa mère ? »\n« Mangez. Ça va refroidir. »"
+          "text": "« Il dit que Constance est vivante. Là-haut, à Karn. Vous le saviez ? » demandez-vous.\nYsilde reprend sa cuillère.\n« Oui. »\n« Et Éléonore ? Elle est partie retrouver sa mère ? »\n« Mangez. Ça va refroidir. »"
         },
         {
           "condition": {

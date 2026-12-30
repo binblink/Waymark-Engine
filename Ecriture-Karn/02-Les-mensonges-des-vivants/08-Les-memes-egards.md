@@ -66,12 +66,12 @@ Le doyen sort la feuille de sa manche.
 
 Il a déjà pris de quoi écrire.
 
-- *seconde_fraude = 1* « Parlons plutôt du tirage d’Isolde. » → Le pli
+- *seconde_fraude = 1* « Parlons plutôt du tirage de Constance. » → Le pli
 - *seconde_fraude = 0* « Écrivez plutôt ce que vous me demandez. » → La parole du doyen
 
 ## Le pli
 
-« L’urne que vous teniez il y a vingt-sept ans. Combien de billets au nom d’Isolde ? »
+« L’urne que vous teniez il y a vingt-sept ans. Combien de billets au nom de Constance ? »
 
 « Vous avez vu le papier. »
 
@@ -105,7 +105,7 @@ Mortemer lisse sa manche.
 
 ## Les manchettes
 
-« Si je comprends bien, vous avez besoin de quelqu’un qui accepte la place d’Isolde. Vous savez ce qui l’attend. Vous êtes de Brumeval. »
+« Si je comprends bien, vous avez besoin de quelqu’un qui accepte la place de Constance. Vous savez ce qui l’attend. Vous êtes de Brumeval. »
 
 « C’est exact. »
 

@@ -40,17 +40,17 @@ Un chasseur de primes reçoit cinquante couronnes pour retrouver une jeune femme
 | Fiche | Ce qui relie le personnage à l’enquête |
 |---|---|
 | [Le chasseur de primes](Personnages/Chasseur.md) | Il a déjà gardé une porte de quarantaine. |
-| [Théobald de Mortemer](Personnages/Mortemer.md) | Le doyen du conseil a truqué le tirage d’Isolde. Il ordonne la traque. |
+| [Théobald de Mortemer](Personnages/Mortemer.md) | Le doyen du conseil a truqué le tirage de Constance. Il ordonne la traque. |
 | [Gaspard Veyr](Personnages/Gaspard.md) | Il finance les recherches et veut garder la main sur ce qui se saura. |
 | [Éléonore Veyr](Personnages/Eleonore.md) | Elle a lu les archives de sa famille. |
-| [Isolde Veyr](Personnages/Isolde.md) | La mère d’Éléonore porte la mémoire des morts au clocher. |
+| [Constance Veyr](Personnages/Constance.md) | La mère d’Éléonore porte la mémoire des morts au clocher. |
 | [Berthe](Personnages/Berthe.md) | Elle connaît les vivants et leurs habitudes. |
 | [Frère Aldren](Personnages/Aldren.md) | Il a participé au maintien du pacte. |
 | [Marrek](Personnages/Marrek.md) | Il doit décider jusqu’où obéir pour protéger ses hommes. |
 | [L’apothicaire, Perrine, Aubin, Colin et Lise](08-Memoire.md#les-cinq-nuits-du-chasseur) | Les cinq visages des appels successifs. |
 | [Ysilde](Personnages/Ysilde.md) | Elle pourrait éclairer la question du remède. |
 | [Tobin](Personnages/Tobin.md) | Il sait quelles tombes devraient être occupées. |
-| [Le successeur désigné](Personnages/Successeur.md) | Averti par Éléonore, il refuse de prendre la relève d’Isolde. |
+| [Le successeur désigné](Personnages/Successeur.md) | Averti par Éléonore, il refuse de prendre la relève de Constance. |
 | [La couturière](Personnages/Couturiere.md) | Près de deux semaines après la disparition de son fils, elle se souvient des boutons qui manquaient à sa chemise. |
 | [Le Sonneur](Personnages/Sonneur.md) | Les derniers appels au secours de Karn prennent corps au pied du clocher. |
 

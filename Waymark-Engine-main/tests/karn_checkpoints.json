@@ -5505,8 +5505,8 @@
 		},
 		"flags": {}
 	},
-	"i1_isolde_aldren": {
-		"scene": "i1_isolde_aldren",
+	"i1_constance_aldren": {
+		"scene": "i1_constance_aldren",
 		"vars": {
 			"accessoire": "",
 			"agilite": 5.0,
@@ -17505,8 +17505,8 @@
 		},
 		"flags": {}
 	},
-	"i4_isolde": {
-		"scene": "i4_isolde",
+	"i4_constance": {
+		"scene": "i4_constance",
 		"vars": {
 			"acces_tobin": "refus",
 			"accessoire": "",
@@ -17874,7 +17874,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -18000,7 +18000,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -18126,7 +18126,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -18252,7 +18252,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -18378,7 +18378,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -18504,7 +18504,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -18630,7 +18630,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -18756,7 +18756,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -18882,7 +18882,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0
 		},
 		"flags": {}
@@ -19008,7 +19008,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0
@@ -19136,7 +19136,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0
@@ -19264,7 +19264,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0
@@ -19392,7 +19392,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -19521,7 +19521,7 @@
 			"lettre_perrine": 1.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -19650,7 +19650,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -19780,7 +19780,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -19910,7 +19910,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -20041,7 +20041,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -20172,7 +20172,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -20303,7 +20303,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -20436,7 +20436,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -20570,7 +20570,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -20705,7 +20705,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -20840,7 +20840,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -20975,7 +20975,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -21110,7 +21110,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -21245,7 +21245,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -21380,7 +21380,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -21515,7 +21515,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -21650,7 +21650,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,
@@ -21786,7 +21786,7 @@
 			"lettre_perrine": 0.0,
 			"nuit_18": 1.0,
 			"issue_sonneur": "apaise",
-			"souvenir_isolde": 1.0,
+			"souvenir_constance": 1.0,
 			"meche_vue": 1.0,
 			"fin_karn": "verite",
 			"registre_remis": 1.0,

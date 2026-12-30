@@ -85,4 +85,4 @@ Le joueur peut dénoncer Aldren pour son rôle dans les sacrifices et la détent
 
 ## La cloche de Brumeval
 
-Aldren avait quarante et un ans quand Isolde a pris la relève. Pendant le transfert, il a entendu la cloche de son église répondre aux appels de Karn. Personne ne tirait la corde. Terrifié, il a ordonné qu’on démonte la cloche. Vingt-sept ans plus tard, chaque sonnerie venue de la vallée lui rappelle cette nuit.
+Aldren avait quarante et un ans quand Constance a pris la relève. Pendant le transfert, il a entendu la cloche de son église répondre aux appels de Karn. Personne ne tirait la corde. Terrifié, il a ordonné qu’on démonte la cloche. Vingt-sept ans plus tard, chaque sonnerie venue de la vallée lui rappelle cette nuit.

@@ -6,6 +6,7 @@ var game
 var failures := 0
 var base: Dictionary
 var visited := {}
+var read_prefix := ""
 
 func check(ok: bool, message: String) -> void:
 	if not ok:
@@ -13,11 +14,13 @@ func check(ok: bool, message: String) -> void:
 		push_error(story.get_current_scene_id()+" "+message)
 
 func reset() -> void:
+	read_prefix = ""
 	story.restore(base.duplicate(true))
 
 func play(path: String) -> void:
 	var prefix: String = story.get_current_scene_id().left(3)
 	for step in path.split(" "):
+		read_prefix = ""
 		var target: String = step.get_slice("/",0)
 		if not target.begins_with("i3_") and not target.begins_with("i4_"):
 			target = prefix+target
@@ -54,13 +57,15 @@ func play(path: String) -> void:
 			check(false,"Attendu "+target)
 			return
 		visited[target] = true
+		if target in ["i3_ordre","i3_refus_public","i3_delai","i3_retrait","i3_arrestation","i3_garde_route","i3_garde_foret","i3_ecuries","i3_ravin"]:
+			check_marrek(target)
 		if target in ["i4_duel","i3_chasseuse","i3_garde_route","i3_garde_foret","i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i2_carte_quatre",prefix+"carte"]:
 			continue
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var spread = layout._spread
 		if target == "i4_tirage":
-			check(page_text().contains("en bas de cet escalier"),"Refus avant de voir Isolde")
+			check(page_text().contains("en bas de cet escalier"),"Refus avant de voir Constance")
 		if target == "i4_tabouret":
 			check(page_text().contains("l’homme à la charrette") and page_text().contains("Sa femme tend un pied"),"Souliers rendus au Sanglier")
 			check(page_text().contains("le tanneur vient chercher sa fille"),"Mathilde retrouve son père")
@@ -84,7 +89,7 @@ func play(path: String) -> void:
 			check(page_text().contains("Rendez-moi mes six couronnes") == bool(story.vars.get("recu_paye",0)),"Réclamation après paiement")
 		if target in ["i2_chemise_bleue","i2_lavoir","i2_perron","i2_releve_poste","i4_portes","i4_marche","i4_panneau","i4_pierre","i4_tresse","i4_poignets","i2_lettres","i3_boiserie"]:
 			check(spread._plate.visible and spread._plate.size.x==562,"Planche en pleine taille")
-		if target in ["i3_etal","i3_sept","i3_dix_huit","i4_isolde","i4_appel"]:
+		if target in ["i3_etal","i3_sept","i3_dix_huit","i4_constance","i4_appel"]:
 			check(spread._plate.visible and spread._plate.size.x >= 392,"Lisibilité de l’illustration "+target)
 		if target == "i2_offres":
 			check(page_text().contains("premier de la liste") == (story.vars.get("offres_reprises",0)==0),"Première offre uniquement")
@@ -106,14 +111,18 @@ func play(path: String) -> void:
 		if target == "i2_doyen":
 			check(page_text().contains("De la lecture") == bool(story.vars.get("registre",0)),"Mortemer et le registre")
 		if target == "i2_mur_soir":
+			var wall := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,target))
+			check(wall.contains("Vivante, au clocher de Karn") and wall.contains("Constance a fait recommencer"),"Révélations du soir")
+			check(wall.contains("La mère d’Éléonore. Vivante")==bool(story.vars.get("entretien_veyr",0) or story.vars.get("rencontre_garcon",0)),"Parenté connue")
 			check(page_text().contains("une tombe") == (not story.vars.get("entretien_veyr",0) and not story.vars.get("rencontre_garcon",0)),"Découverte chez Ysilde")
 		if target == "i2_gardienne":
+			check(not str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,target)).contains("Une à chaque anniversaire"),"Fréquence des lettres encore inconnue")
 			check(page_text().contains("le relevé") == (not story.vars.get("grille_ouverte",0)),"Accès au cimetière")
 		if target == "i2_enclos":
 			check(page_text().contains("Ceux de la nuit"),"Témoignage des bergers")
 		if target == "i1_refus_route":
 			check(not spread._body.get_parsed_text().begins_with("mains."), "Phrase des rênes coupée")
-		check(spread.continuation.is_empty(),"Suite inattendue · "+spread.continuation.left(80))
+		await read_rest(spread)
 		check(spread._choices.size.y <= spread._actions.size.y+1 or spread.is_linear,"Choix coupés")
 		check(spread._body.get_content_height() <= spread._body.size.y+1,"Texte coupé")
 		if prefix == "i2_" or target.begins_with("i4_"):
@@ -233,7 +242,8 @@ func _ready() -> void:
 		story.restore(morning)
 		var page = layout._spread
 		check(page._plate.visible and page._plate.size.x >= 300, "Sacoche visible après la forge "+order)
-		var prose: String = page._left.get_parsed_text()+page._body.get_parsed_text()
+		await read_rest(page)
+		var prose: String = page_text()
 		check(page.continuation.is_empty() and prose.contains("gonds") == (order in ["deux","gonds"]) and prose.contains("mules") == (order in ["deux","fers"]) and prose.contains("paie") == (order == "mensonge"),"Répercussion de la forge "+order)
 	reset()
 	await play("peage barriere bandits")
@@ -427,9 +437,22 @@ func day_three() -> void:
 		check(journal.contains("Ouvrez…") == (i in [0,2,4]),"Écho facultatif")
 		await play("fin_visites carte")
 
+func read_rest(spread: GrimoireSpread) -> void:
+	read_prefix = ""
+	while not spread.continuation.is_empty():
+		read_prefix += spread._left.get_parsed_text()+" "+spread._body.get_parsed_text()+" "
+		check(spread._arrow.visible and not spread._actions.visible,"Suite avant les choix")
+		for col in [spread._left,spread._body]:
+			if col.visible: check(col.get_content_height()<=col.size.y+1,"Texte de la première page")
+		var remain := spread.continuation.length()
+		spread._arrow.pressed.emit()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		check(spread.continuation.length()<remain and not spread._plate.visible,"Suite sans nouvelle illustration")
+
 func page_text() -> String:
 	var spread = layout._spread
-	return spread._left.get_parsed_text()+" "+spread._body.get_parsed_text()
+	return (read_prefix+spread._left.get_parsed_text()+" "+spread._body.get_parsed_text()+" "+spread.continuation).strip_edges()
 
 func church() -> void:
 	var entrances := ["plateau descente/20 pupitre","plateau bruit/1 convocation_j3 pupitre","plateau convocation_j3 pupitre"]
@@ -445,15 +468,19 @@ func church() -> void:
 				check(story.get_current_scene_id()=="i2_carte" and not layout._atlas.actions.has("i2_plateau"),"Visite unique")
 				await play("fin_visites main")
 				check(page_text().contains("vous mentez"),"Mensonge après avoir entendu le garçon")
+				var book := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i2_main"))
+				check(book.contains("Je lui ai fait signe que non. Je mentais."),"Mensonge au carnet")
+				check(book.contains("Je l’ai entendu derrière la porte.")==(i==0),"Garçon entendu seulement")
+				check(book.contains("la place du garçon.")==(i in [2,3]),"Question à Aldren")
 				await play("abri souper")
 				var dinner := page_text()
 				check(dinner.contains("toujours rien") == (i==0),"Relance sur Éléonore sans entretien")
 				check(dinner.contains("fait sortir") == (i == 1),"Évasion racontée à Ysilde")
 				check(dinner.contains("laisser mourir") == (i in [2,3]),"Paroles du garçon resté en cellule")
 				if i != 0:
-					check(dinner.find("signature de Mortemer") < dinner.find("Isolde est vivante"),"Ordre avant Isolde")
+					check(dinner.find("signature de Mortemer") < dinner.find("Constance est vivante"),"Ordre avant Constance")
 					check(dinner.find("Ça va refroidir") > dinner.find("retrouver sa mère"),"Ysilde clôt la conversation")
-				check(page_text().contains("Isolde est vivante") == (i != 0),"Isolde seulement après l’entretien")
+				check(page_text().contains("Constance est vivante") == (i != 0),"Constance seulement après l’entretien")
 				check(page_text().contains("retrouver sa mère") == (i != 0),"Hypothèse sur Éléonore")
 				check(page_text().contains("signature de Mortemer") == copy,"Copie montrée uniquement si disponible")
 				check(page_text().contains("lu le nom de Perrine") == (i == 0),"Témoignage sans rencontre")
@@ -474,6 +501,8 @@ func lise() -> void:
 			story.vars.fin_peage = ["dispute","menace","combat","soin"][i]
 		await play(routes[i])
 		check(story.vars.get("malle_lise") == ("intacte" if i<3 else ("bourse" if i<5 else "perdue")),"Sort de la malle")
+		var line: String = {"intacte":"Même la bourse","bourse":"emporté la bourse","perdue":"repartis avec sa malle"}[story.vars.malle_lise]
+		check(str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,story.get_current_scene_id())).contains(line),"Malle au carnet")
 	reset()
 	story.vars.peage = "defaite"
 	story.vars.fin_peage = "combat"
@@ -759,6 +788,18 @@ func resolve_manor(action: String, count: int) -> void:
 		story.select_choice(0)
 	await get_tree().process_frame
 
+func check_marrek(scene: String) -> void:
+	var notes := preload("res://scripts/modules/karn_journal.gd").entries(story.vars,scene)
+	var text := str(notes)
+	check(text.contains("A donné l’ordre de m’arrêter."),"Ordre conservé "+scene)
+	check(text.contains("Sans oignons.") == (scene=="i3_ravin"),"Ajout au ravin "+scene)
+	var results := ["A refusé devant témoins","M’a laissé une demi-heure","A envoyé ses hommes","A soulevé le loquet","On s’est battus."]
+	var visible := results.filter(func(line): return text.contains(line))
+	check(visible.size()==int(scene in ["i3_ravin","i3_treve","i3_passage_force"]),"Issue de Marrek "+scene)
+	if scene=="i3_ravin":
+		var index: int = 3 if story.vars.get("passage_ecuries",0) else {"refus":0,"delai":1,"retrait":2,"combat":4}.get(story.vars.issue_marrek,-1)
+		check(visible==[results[index]],"Issue au ravin "+str(story.vars.issue_marrek))
+
 func marrek() -> void:
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_tresse
 	for road in ["route","foret"]:
@@ -812,6 +853,7 @@ func marrek() -> void:
 						await get_tree().process_frame
 						await get_tree().process_frame
 						check(layout._spread.continuation.is_empty(),"Sortie du combat")
+						check_marrek(story.get_current_scene_id())
 						if route=="capture":
 							check(story.vars.pv==5 and page_text().contains("loquet"),"Évasion par les écuries")
 						await play("ravin")
@@ -848,7 +890,7 @@ func karn() -> void:
 		await play("cordon cour/0/"+str(i))
 		check(story.vars.get("pensee_cordon")==["mains","maladie","enfant"][i],"Pensée au rempart")
 		var notes := str(journal.entries(story.vars,"i3_cour"))
-		check(notes.contains("Germain, charpentier") and notes.contains("Vivant."),"Germain vivant dans le carnet")
+		check(not notes.contains("Germain, charpentier") and notes.contains("Vivant. Les carreaux bleus"),"Germain vivant dans sa fiche")
 		check(notes.contains("ordonnance de Karn") and notes.contains("toute la rue")== (i==0),"Signatures au carnet")
 	base = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json")).i3_cour
 	for i in 12:
@@ -885,6 +927,8 @@ func karn() -> void:
 		check(bool(story.vars.medaillon)==bird and bool(story.vars.fiole_ysilde)==flask and story.vars.couronnes==0,"Objets conservés")
 		check(bool(story.vars.get("medaillon_montre_karn",0))==shown and bool(story.vars.fiole_presentee)==offered,"Souvenir et fiole indépendants")
 		var book := str(preload("res://scripts/modules/karn_journal.gd").entries(story.vars,"i3_escalier"))
+		check(book.contains("reconnu en voyant l’oiseau")==shown and book.contains("refusé la fiole")==offered,"Anselme au carnet")
+		check(book.contains("Toujours sa tresse au poignet") and book.contains("Prévenir Marrek."),"Colin au carnet")
 		check(book.contains("Les pommes rouges")== (i%3!=0) and book.contains("couvert l’étal")== (i%3==2),"Trace facultative de l’étal")
 
 func eleonore() -> void:
@@ -955,7 +999,7 @@ func eleonore() -> void:
 		check(not notes.contains("Prévenir Marrek") and not notes.contains("J’en emporte"),"Carnet après départ")
 		var handoff := ("Sa tournée était prête. " if story.vars.get("courrier_examine",0) else "") + "Éléonore a promis de rendre sa sacoche à Perrine."
 		check(notes.contains(handoff)==bag and notes.contains("confié la boîte à Éléonore")==box,"Dépôt après reprise")
-		check(not story.vars.get("souvenir_perrine",0) and not story.vars.get("souvenir_isolde",0),"Aucun souvenir anticipé")
+		check(not story.vars.get("souvenir_perrine",0) and not story.vars.get("souvenir_constance",0),"Aucun souvenir anticipé")
 		await play("depart_veyr")
 		check(page_text().contains("Sa chaise") and page_text().contains("fiole dans sa poche")== (i%3==1),"Visite chez Ysilde")
 		check(page_text().contains("insigne")==bool(i%2),"Refus public de Marrek")
@@ -1050,12 +1094,12 @@ func sonneur() -> void:
 				check(story.get_current_scene_id()=="i4_supplication","Dernière supplication")
 			else:
 				await play("secours")
-			await play("poutres isolde meche")
+			await play("poutres constance meche")
 			check(story.vars.issue_sonneur==("vaincu" if battle else "apaise") and bool(story.vars.fiole_ysilde)==remedy,"Fiole intacte")
 			check(page_text().contains("J’avais un an")!=heard,"Ce qu’on sait de la mèche")
 			check(story._current_choices.size()==1+int(i%4!=0),"Pas de berceuse sans boîte")
 			await play("berceuse voix" if opening else "voix")
-			check(story.vars.meche_vue==1 and bool(story.vars.get("souvenir_isolde",0))==opening,"La mèche et le souvenir sont distincts")
+			check(story.vars.meche_vue==1 and bool(story.vars.get("souvenir_constance",0))==opening,"La mèche et le souvenir sont distincts")
 			if visit:
 				await play("garcon")
 				if i==7:
@@ -1128,7 +1172,7 @@ func finales() -> void:
 		base.vars.merge({"choix_garcon":["","promesse","libre","voyage"][i%4],"garcon_entendu":int(i==4),
 			"registre":1,"fiole_ysilde":1,"lettre_perrine":1,"solde_abandonne":int(not paid),
 			"voie_registre":"vol" if paid else "negociation","medaillon_montre_karn":int(memento),
-			"souvenir_isolde":int(i%2==0),"boite_musique":1,"pensee_cordon":thought,
+			"souvenir_constance":int(i%2==0),"boite_musique":1,"pensee_cordon":thought,
 			"etal_couvert":int(not held),"sacoche_perrine":int(held),"souvenir_perrine":int(memento),
 			"nom_cloue":int(memento),"sort_alliances":["acte","lettres","silence"][i%3],
 			"issue_marrek":"refus" if memento else "combat","ordre_detention":int(memento),"copie_saisie":int(held)},true)
@@ -1159,7 +1203,7 @@ func finales() -> void:
 		await play("cuisine cassure")
 		check(not story.session.ledger.visible and page_text().contains("cellule")== (i%4<2),"Silence selon le lieu du garçon")
 		await play("dedans")
-		check(page_text().contains("sous l’œil gauche"),"Reconnaître Isolde malgré la substitution")
+		check(page_text().contains("sous l’œil gauche"),"Reconnaître Constance malgré la substitution")
 		check(not layout._spread._plate.visible and page_text().strip_edges().ends_with("encore là."),"Garder le panneau pour le voyageur")
 		await play("panneau")
 		check(page_text().strip_edges().ends_with("KARN."),"Dernier mot")
@@ -1199,7 +1243,7 @@ func finales() -> void:
 		await play("jardin")
 		check(page_text().contains("Tobin") and not layout._spread._plate.visible,"Tobin apporte la pierre avant sa révélation")
 		await play("pierre")
-		check(page_text().contains("Isolde Veyr, épouse aimée et mère dévouée."),"Retour de la pierre du cimetière")
+		check(page_text().contains("Constance Veyr, épouse aimée et mère dévouée."),"Retour de la pierre du cimetière")
 		check(page_text().contains("Tu ne dormais")== (i%2==0),"Souvenir de la berceuse")
 		await play("dispensaire metier "+home)
 		check(story.vars.avenir==["route","karn","brumeval"][i%3],"Dernière décision libre")

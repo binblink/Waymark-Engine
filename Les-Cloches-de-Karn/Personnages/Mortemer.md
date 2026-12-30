@@ -4,7 +4,7 @@
 
 **68 ans · Doyen du conseil de Brumeval**
 
-À quarante et un ans, Théobald a tenu l’urne du second tirage. Il savait qu’elle ne contenait que des billets au nom d’Isolde. Aujourd’hui encore, il sait plier un morceau de papier d’une seule main. Le faire remarquer au joueur avant de lui en apprendre la raison.
+À quarante et un ans, Théobald a tenu l’urne du second tirage. Il savait qu’elle ne contenait que des billets au nom de Constance. Aujourd’hui encore, il sait plier un morceau de papier d’une seule main. Le faire remarquer au joueur avant de lui en apprendre la raison.
 
 ## À l’arrivée
 
@@ -16,9 +16,9 @@ Il croit encore Éléonore partie de son plein gré pour une affaire de famille.
 
 ## Ce qu’il défend
 
-Théobald croit sincèrement qu’un gardien sauve le village. La terreur de perdre un proche, il la comprend assez bien pour avoir accordé à ses pairs le privilège de l’éviter. Il refuse de reconnaître qu’en punissant Isolde il a aussi protégé sa propre autorité.
+Théobald croit sincèrement qu’un gardien sauve le village. La terreur de perdre un proche, il la comprend assez bien pour avoir accordé à ses pairs le privilège de l’éviter. Il refuse de reconnaître qu’en punissant Constance il a aussi protégé sa propre autorité.
 
-Gaspard a retrouvé après le transfert le brouillon de l’ordre donné au secrétaire du conseil de recopier le même nom. Il a reconnu la main de Théobald et gardé le papier. Ce brouillon concerne le tirage truqué d’Isolde, vingt-sept ans plus tôt. Le grand livre des biens confisqués remonte à la fondation de Brumeval.
+Gaspard a retrouvé après le transfert le brouillon de l’ordre donné au secrétaire du conseil de recopier le même nom. Il a reconnu la main de Théobald et gardé le papier. Ce brouillon concerne le tirage truqué de Constance, vingt-sept ans plus tôt. Le grand livre des biens confisqués remonte à la fondation de Brumeval.
 
 ## En cas d’évasion au jour 3
 

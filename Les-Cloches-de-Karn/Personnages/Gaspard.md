@@ -24,7 +24,7 @@ Le montant inhabituel de la prime donne au chasseur une raison professionnelle d
 
 La recherche d’Éléonore peut s’ébruiter au premier soir. Gaspard cache son rôle dans le refus et soupçonne qu’elle est à Karn. Pressé de questions, il le reconnaît. Il craint qu’en guidant lui-même le chasseur il ne mène aussi les hommes du conseil à sa fille.
 
-Il ne pouvait interrompre le cycle d’Isolde. Depuis le refus, il redoute que sa candidature tue son épouse et laisse sa fille à la merci du conseil. Si le chasseur insiste, il finit par dire ce qu’il n’a pas avoué à Éléonore.
+Il ne pouvait interrompre le cycle de Constance. Depuis le refus, il redoute que sa candidature tue son épouse et laisse sa fille à la merci du conseil. Si le chasseur insiste, il finit par dire ce qu’il n’a pas avoué à Éléonore.
 
 > — Depuis le refus du garçon, vous auriez pu prendre sa place.
 >
@@ -36,15 +36,15 @@ Il ne pouvait interrompre le cycle d’Isolde. Depuis le refus, il redoute que s
 
 ## Le tirage d’il y a vingt-sept ans
 
-À 29 ans, il a accompagné [Isolde](Isolde.md) jusqu’à Karn. Il a voulu faire changer le résultat pour sauver son épouse. Isolde a refusé. Ce n’est qu’après le transfert qu’il a découvert que le conseil l’avait délibérément désignée pour la punir. Depuis, il en veut aux notables et se reproche d’avoir parfois souhaité qu’Ysilde parte à sa place. Il a dit à sa fille que sa mère était morte de fièvre quand elle avait un an. La date gravée au cimetière correspond à ce récit. Il espère retrouver Isolde vivante, sans savoir si elle survivra au transfert ni si elle le reconnaîtra.
+À 29 ans, il a accompagné [Constance](Constance.md) jusqu’à Karn. Il a voulu faire changer le résultat pour sauver son épouse. Constance a refusé. Ce n’est qu’après le transfert qu’il a découvert que le conseil l’avait délibérément désignée pour la punir. Depuis, il en veut aux notables et se reproche d’avoir parfois souhaité qu’Ysilde parte à sa place. Il a dit à sa fille que sa mère était morte de fièvre quand elle avait un an. La date gravée au cimetière correspond à ce récit. Il espère retrouver Constance vivante, sans savoir si elle survivra au transfert ni si elle le reconnaîtra.
 
 ## Son intervention en faveur d’Ysilde
 
-Quand le conseil accuse [Ysilde](Ysilde.md) de sorcellerie pour avoir dénoncé ses pratiques, Gaspard intervient discrètement et lui évite une condamnation. Par respect pour Isolde, il protège la jeune femme qu’elle a sauvée. Ysilde lui garde pourtant rancune de l’avoir laissée partir au clocher.
+Quand le conseil accuse [Ysilde](Ysilde.md) de sorcellerie pour avoir dénoncé ses pratiques, Gaspard intervient discrètement et lui évite une condamnation. Par respect pour Constance, il protège la jeune femme qu’elle a sauvée. Ysilde lui garde pourtant rancune de l’avoir laissée partir au clocher.
 
 ## Vingt-sept ans de recherches
 
-Gaspard a consacré une part considérable de sa fortune à chercher un moyen de libérer Isolde. Il a acquis des manuscrits anciens, financé des expéditions dans des ruines semblables à celles de Karn et consulté des érudits et des spécialistes du surnaturel. Aucune piste n’a abouti.
+Gaspard a consacré une part considérable de sa fortune à chercher un moyen de libérer Constance. Il a acquis des manuscrits anciens, financé des expéditions dans des ruines semblables à celles de Karn et consulté des érudits et des spécialistes du surnaturel. Aucune piste n’a abouti.
 
 Au fil des ans, il a réuni ses recherches dans la bibliothèque privée du manoir. C’est là qu’[Éléonore](Eleonore.md) a découvert le sort de sa mère. En cherchant à sauver son épouse, Gaspard a involontairement mis sa fille en danger.
 
@@ -58,11 +58,11 @@ Lors des retrouvailles avec le chasseur, tenir compte de [la façon dont il a ob
 
 ## La boîte à musique
 
-Gaspard a offert cette boîte à Isolde à la naissance d’Éléonore. Chaque soir, elle en jouait la mélodie pour endormir leur fille.
+Gaspard a offert cette boîte à Constance à la naissance d’Éléonore. Chaque soir, elle en jouait la mélodie pour endormir leur fille.
 
 Lors de la première visite au manoir, le chasseur entend quelques mesures avant d’entrer. À sa vue, Gaspard rabat brusquement le couvercle. Le joueur a le temps de retenir l’air sans encore en connaître l’histoire.
 
-Plus tard, lorsque Gaspard évoque Isolde, le joueur peut suspendre ses questions et prendre le temps de l’écouter. Ce geste de compassion suffit pour que Gaspard lui confie la boîte.
+Plus tard, lorsque Gaspard évoque Constance, le joueur peut suspendre ses questions et prendre le temps de l’écouter. Ce geste de compassion suffit pour que Gaspard lui confie la boîte.
 
 > — Si vous la retrouvez… Faites-lui écouter ceci.
 
@@ -74,11 +74,11 @@ Il détourne le regard.
 
 > — Mais peut-être qu’elle se souvient de cette chanson.
 
-La mélodie revient [au clocher](Isolde.md#le-deuxième-refrain) si le chasseur choisit d’ouvrir la boîte devant Isolde.
+La mélodie revient [au clocher](Constance.md#le-deuxième-refrain) si le chasseur choisit d’ouvrir la boîte devant Constance.
 
 ## Les trois survivants
 
-Gaspard connaît le contenu du registre confidentiel conservé par [Aldren](Aldren.md). Trois des dix prédécesseurs d’Isolde ont survécu à la relève. Ces trois cas suffisent à entretenir son espoir. Les descriptions de leur état nourrissent sa crainte qu’Isolde ne le reconnaisse plus.
+Gaspard connaît le contenu du registre confidentiel conservé par [Aldren](Aldren.md). Trois des dix prédécesseurs de Constance ont survécu à la relève. Ces trois cas suffisent à entretenir son espoir. Les descriptions de leur état nourrissent sa crainte que Constance ne le reconnaisse plus.
 
 ## La dette des Veyr
 

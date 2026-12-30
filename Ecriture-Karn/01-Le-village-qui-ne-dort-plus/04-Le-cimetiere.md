@@ -207,7 +207,7 @@ Vous recopiez les dates dans votre carnet. Les premières funérailles ont eu li
 
 Vous relisez le dernier nom.
 
-« Isolde Veyr, épouse aimée et mère dévouée. »
+« Constance Veyr, épouse aimée et mère dévouée. »
 
 « Vous la connaissiez ? » demandez-vous.
 
@@ -220,11 +220,11 @@ Vous relisez le dernier nom.
 
 *cycle_releve = 1*
 
-Vous faites les deux soustractions dans la marge. Vingt-sept ans entre les deux premiers enterrements. Encore vingt-sept jusqu’à celui d’Isolde.
+Vous faites les deux soustractions dans la marge. Vingt-sept ans entre les deux premiers enterrements. Encore vingt-sept jusqu’à celui de Constance.
 
 *cycle_releve = 0*
 
-Vous soulignez le nom d’Isolde. Voilà une question à poser à Gaspard quand il vous demandera où en sont vos recherches.
+Vous soulignez le nom de Constance. Voilà une question à poser à Gaspard quand il vous demandera où en sont vos recherches.
 
 « Vous l’avez vue dans le cercueil ? » demandez-vous.
 
@@ -253,7 +253,7 @@ Il ramasse un clou rouillé sur sa manche.
 
 « Je lui ai envoyé un gamin ce matin. Le petit est revenu avec du linge pour couvrir les fosses. J’attends toujours le prêtre. »
 
-- « Le cercueil d’Isolde était léger ? » → Le poids du cercueil *(lest_connu = 0)*
+- « Le cercueil de Constance était léger ? » → Le poids du cercueil *(lest_connu = 0)*
 - Parler du clocher vide. → La corde *(vu_parvis = 1 et corde_tobin = 0)*
 - Prendre congé de Tobin. → La relève de Marrek
 
@@ -368,6 +368,6 @@ Il vous montre ses paumes.
 
 « Avant, j’avais une corde trop fine qui me coupait les mains. Celle-là, on peut s’y mettre à quatre. Il m’a eu sur la relique, mais sur la corde, c’est moi qui ai fait une affaire. »
 
-- « Le cercueil d’Isolde était léger ? » → Le poids du cercueil *(lest_connu = 0)*
+- « Le cercueil de Constance était léger ? » → Le poids du cercueil *(lest_connu = 0)*
 - « À part ces trois tombes, vous en avez ouvert d’autres ? » → La quatrième tombe *(quatrieme_tombe = 0)*
 - Prendre congé de Tobin. → La relève de Marrek

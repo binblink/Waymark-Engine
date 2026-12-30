@@ -24,7 +24,7 @@ Vous le regardez dans les yeux.
 
 « Vous le feriez ? »
 
-Vous regardez les poignets d’Isolde.
+Vous regardez les poignets de Constance.
 
 « J’en sais rien. »
 
@@ -41,7 +41,7 @@ Il vous laisse le temps de relever les yeux.
 
 Aldren vous précède dans l’escalier. Éléonore descend la dernière. Elle laisse sa main sur la poutre jusqu’à ce qu’elle ne puisse plus l’atteindre.
 
-En haut, le garçon dit quelque chose à Isolde. Vous entendez très bien la réponse.
+En haut, le garçon dit quelque chose à Constance. Vous entendez très bien la réponse.
 
 « Je ne sais pas. Il faudrait demander à ma fille. »
 
@@ -82,7 +82,7 @@ Le prêtre soupèse la gourde vide.
 
 « Il y a une fontaine en bas. »
 
-- Remonter auprès d’Isolde. → [Le maillon](03-Ce-qui-manque.md#le-maillon)
+- Remonter auprès de Constance. → [Le maillon](03-Ce-qui-manque.md#le-maillon)
 
 ## Les manches
 
@@ -92,7 +92,7 @@ Le prêtre soupèse la gourde vide.
 
 Il se relève. Il aide Éléonore à remonter.
 
-Devant Isolde, il défait le bouton de sa manche droite. À gauche, il passe le pouce dans la boutonnière vide.
+Devant Constance, il défait le bouton de sa manche droite. À gauche, il passe le pouce dans la boutonnière vide.
 
 « Dites-lui qu’elle a bien fait de pas me le recoudre. Ça m’arrange. »
 
@@ -104,7 +104,7 @@ Il remonte ses manches.
 
 Aldren attend.
 
-« Je prends la garde à la place d’Isolde Veyr, dit le garçon. Pour vingt-sept ans. C’est moi qui le demande. »
+« Je prends la garde à la place de Constance Veyr, dit le garçon. Pour vingt-sept ans. C’est moi qui le demande. »
 
 Personne ne bouge.
 
@@ -140,7 +140,7 @@ Elle se tourne vers vous.
 
 « On a encore le livre et la fiole. »
 
-Vous tendez la main vers Isolde. Elle la prend.
+Vous tendez la main vers Constance. Elle la prend.
 
 - « Je prends la garde. » → Le serment · *Vous resterez au clocher pendant vingt-sept ans. · fin_karn = sonneur*
 - « Laissez-moi encore un instant. » → [Le maillon](03-Ce-qui-manque.md#le-maillon)
@@ -175,7 +175,7 @@ Vous posez la sacoche de Perrine sur le dessus.
 
 « Celui-là, gardez-le. »
 
-Vous le glissez dans votre poche et vous vous asseyez à côté d’Isolde.
+Vous le glissez dans votre poche et vous vous asseyez à côté de Constance.
 
 « Je m’appelle {nom}. Je suis de Brumeval. Je prends votre place pour les vingt-sept prochaines années. »
 
@@ -185,7 +185,7 @@ Vous le glissez dans votre poche et vous vous asseyez à côté d’Isolde.
 
 Dans l’escalier, un peu de poussière tombe d’une marche à l’autre.
 
-Isolde ouvre les mains.
+Constance ouvre les mains.
 
 *fin_karn = gardien*
 
@@ -207,7 +207,7 @@ Au clocher, Éléonore a posé deux doigts sous la mâchoire de sa mère. Ses l�
 
 « Elle respire. »
 
-Isolde ouvre les yeux.
+Constance ouvre les yeux.
 
 « Où est l’infirmière ? »
 

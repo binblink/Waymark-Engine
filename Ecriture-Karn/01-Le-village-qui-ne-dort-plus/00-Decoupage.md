@@ -100,13 +100,13 @@ Sur la voie discrète, une fois Marrek reparti, le chasseur peut convaincre Coli
 
 ### I.09 · La quatrième tombe · 4 min
 
-Les pluies ont déchaussé un cercueil. Tobin a vérifié les autres. Trois contenaient des pierres, la quatrième tombe était occupée. Après les excuses professionnelles du fossoyeur au quatrième défunt, lui laisser dire qu’il a lui-même porté le cercueil d’Isolde Veyr.
+Les pluies ont déchaussé un cercueil. Tobin a vérifié les autres. Trois contenaient des pierres, la quatrième tombe était occupée. Après les excuses professionnelles du fossoyeur au quatrième défunt, lui laisser dire qu’il a lui-même porté le cercueil de Constance Veyr.
 
 | Grille ouverte | Grille fermée |
 |---|---|
-| Le chasseur lit les trois dates, il y a 81, 54 et 27 ans. Il peut faire le rapprochement avec le démontage de la cloche et opposer la série à Aldren. | Tobin vient parler à Colin en sortant avec ses outils. Le chasseur peut l’interroger sur le seuil et apprend le nom d’Isolde et la date de ses funérailles. Il lui manque la série vérifiée sur place. |
+| Le chasseur lit les trois dates, il y a 81, 54 et 27 ans. Il peut faire le rapprochement avec le démontage de la cloche et opposer la série à Aldren. | Tobin vient parler à Colin en sortant avec ses outils. Le chasseur peut l’interroger sur le seuil et apprend le nom de Constance et la date de ses funérailles. Il lui manque la série vérifiée sur place. |
 
-La preuve porte sur les funérailles. Le sort d’Isolde reste inconnu. Si le joueur relève le nom des Veyr, il a maintenant une raison personnelle de chercher ce qu’Éléonore lisait à l’église.
+La preuve porte sur les funérailles. Le sort de Constance reste inconnu. Si le joueur relève le nom des Veyr, il a maintenant une raison personnelle de chercher ce qu’Éléonore lisait à l’église.
 
 ## Détours du jour 2
 
@@ -124,9 +124,9 @@ La preuve porte sur les funérailles. Le sort d’Isolde reste inconnu. Si le jo
 
 ### I.10 · Le livre rendu · 4 min
 
-À l’église, choisir par quoi attaquer l’entretien. Citer la fonction mentionnée sur la convocation oblige Aldren à préciser la version officielle. Si Colin a vérifié les consignes, le chasseur peut obtenir du prêtre un rendez-vous le lendemain pour examiner ensemble le relevé des absences. La série des dates lui interdit de réduire le cas Veyr à une seule tombe profanée. À défaut, le nom d’Isolde et la cloche démontée suffisent à ouvrir l’entretien. Il peut admettre avoir donné l’ordre du démontage. Garder pour plus tard la raison de sa peur.
+À l’église, choisir par quoi attaquer l’entretien. Citer la fonction mentionnée sur la convocation oblige Aldren à préciser la version officielle. Si Colin a vérifié les consignes, le chasseur peut obtenir du prêtre un rendez-vous le lendemain pour examiner ensemble le relevé des absences. La série des dates lui interdit de réduire le cas Veyr à une seule tombe profanée. À défaut, le nom de Constance et la cloche démontée suffisent à ouvrir l’entretien. Il peut admettre avoir donné l’ordre du démontage. Garder pour plus tard la raison de sa peur.
 
-Sur le chemin commun, demander quels livres Éléonore consultait pour son père. Aldren indique le traité rendu à l’église. Le signet donne enfin à entendre [la voix d’Éléonore](../../Les-Cloches-de-Karn/Personnages/Eleonore.md#sa-voix-avant-les-retrouvailles) et sa colère contre son père. Ce qu’on vient d’apprendre sur Isolde change le sens de sa remarque. Le livre privé contenant la note de J−14 est toujours au manoir. La cellule et l’ordre signé attendent le jour 3.
+Sur le chemin commun, demander quels livres Éléonore consultait pour son père. Aldren indique le traité rendu à l’église. Le signet donne enfin à entendre [la voix d’Éléonore](../../Les-Cloches-de-Karn/Personnages/Eleonore.md#sa-voix-avant-les-retrouvailles) et sa colère contre son père. Ce qu’on vient d’apprendre sur Constance change le sens de sa remarque. Le livre privé contenant la note de J−14 est toujours au manoir. La cellule et l’ordre signé attendent le jour 3.
 
 ### I.11 · La place qu’on vous garde · 3 min
 
