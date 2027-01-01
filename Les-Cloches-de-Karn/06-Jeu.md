@@ -2,6 +2,16 @@
 
 [Sommaire](README.md) · [Dialogue témoin](01-Direction.md)
 
+## Démo du premier chapitre
+
+Le premier assaut du sanglier annonce les dégâts de la charge, puis explique la garde et l’esquive. Les deux boutons pulsent uniquement à ce premier choix. Au deuxième, l’indice distingue la Puissante ordinaire de celle qui profite d’une ouverture. Les autres adversaires annoncent la menace sans suggérer de réponse. À la moitié de leurs PV ou en dessous, un geste propre à l’adversaire remplace le premier dans l’alerte et pendant le choix. Le Sonneur conserve ses propres signes. Aucun changement de probabilité ni de dégâts.
+
+Le dé ivoire et le dé adverse partagent les mêmes échantillons de [Casino Audio](https://kenney.nl/assets/casino-audio) sous licence CC0. Les impacts suivent la vitesse de contact et les derniers bruits suivent la rotation au sol. Le réglage des bruitages s’applique aux jets du récit et aux duels.
+
+Le mot de la fille de Gaspard et le signet sont manuscrits. À l’église, le double t de « mettant » et le t d’« écouter » apparaissent côte à côte, y compris sans examen préalable chez Gaspard.
+
+Après « Merde. », la flèche déclenche le fondu du livre. En démo, le carnet clôt l’extrait avant le palier, sans déverrouiller de profil ni compter une fin. La sauvegarde automatique reste sur le réveil. Dans le jeu complet, le même fondu mène à la progression du chapitre I.
+
 ## Intentions retenues
 
 L’aventure propose une difficulté unique, normale, sans sélecteur au lancement. Les seuils des épreuves varient selon l’action tentée. Le joueur dispose de trois points de destin et peut transporter trois potions de soin.
@@ -10,13 +20,13 @@ Un chasseur de primes au nom personnalisable. Des combats, du marchandage avec j
 
 ## Lecture et reprises
 
-La numérotation commence à 1 et 2 au nouveau contrat et continue après chaque duel et palier. Chaque sauvegarde mémorise le numéro de la première double page du passage, y compris si le joueur sauvegarde sur une suite. Une ancienne partie sans numéro reprend à 1 et 2. Boire une potion actualise la page en place. Le livre privilégie les fins de paragraphe, puis les fins de phrase hors dialogue. Il évite de séparer une réplique de son incise lorsque les deux colonnes le permettent. Pour une très courte scène à choix, le récit tient à gauche et les options lui font face. Au clocher comme dans les épilogues, une flèche peut remplacer un bouton de transition unique. Elle conserve les conditions et les conséquences de la transition. « Réduire les effets » remplace la page tournée par un fondu court.
+La numérotation commence à 1 et 2 au nouveau contrat et continue après chaque duel et palier. Chaque sauvegarde mémorise le numéro de la première double page du passage, y compris si le joueur sauvegarde sur une suite. Une ancienne partie sans numéro reprend à 1 et 2. Boire une potion actualise la page en place. Le livre privilégie les fins de paragraphe, puis les fins de phrase hors dialogue. Il évite de séparer une réplique de son incise lorsque les deux colonnes le permettent. Pour une très courte scène à choix, le récit tient à gauche et les options lui font face. Dès le prologue, une flèche remplace les transitions sans alternative. Un geste engageant, comme tenir la promesse faite à Anselme, copier le signet ou consommer une potion, garde son bouton. Elle conserve les conditions et les conséquences de la transition. « Réduire les effets » remplace la page tournée par un fondu court.
 
 Le menu Charger propose les chapitres terminés. Les entrées sont le titre à Brumeval, le réveil du jour 3, l’aube du jour 5 et le matin à Karn. La partie enregistre l’état à l’entrée du chapitre. Le palier validé ou la fin du chapitre IV rend cet état disponible. Une nouvelle partie conserve chaque reprise jusqu’à ce que ce chapitre soit de nouveau achevé. Les anciennes sauvegardes ne permettent pas de reconstituer les débuts de chapitre antérieurs.
 
 Le menu identifie déjà le chapitre I à la porte de Brumeval et le IV au réveil à Karn. La fiche rappelle le Destin. Chaque palier décrit l’usage des cinq caractéristiques. L’Agilité améliore la précision du chasseur et réduit les chances de toucher de ses adversaires. Elle sert aussi à esquiver, à fuir et à se déplacer discrètement. La bourse accorde « 1 couronne ». La négociation à la forge exige au minimum le prix d’une réussite critique, 35 couronnes ou 27 après remise.
 
-Au deuxième passage devant le Sanglier, les muletiers ont fini de rentrer les bêtes. Après le gué, les flèches conduisent à la lisière puis chez Ysilde. Le joueur peut raconter un souvenir d’Aubin ou laisser Colin répondre. Le rapport, la seizième fiche et le passage au jour 4 restent acquis dans les deux cas. Après avoir parlé des lanternes, le chasseur peut laisser Mortemer partir sans évoquer Constance ni réclamer un écrit.
+La première note signale la plume dans la fiche. À la première ouverture du plan, le joueur apprend à choisir le losange puis à confirmer le trajet. Avant le souper, rappeler les détours encore disponibles ce soir. Au deuxième passage devant le Sanglier, les muletiers ont fini de rentrer les bêtes. Après le gué, les flèches conduisent à la lisière puis chez Ysilde. Le joueur peut raconter un souvenir d’Aubin ou laisser Colin répondre. Le rapport, la seizième fiche et le passage au jour 4 restent acquis dans les deux cas. Après avoir parlé des lanternes, le chasseur peut laisser Mortemer partir sans évoquer Constance ni réclamer un écrit.
 
 Au clocher, la question sur les risques se lit à la fin du frottis. Si le chasseur a le registre et la fiole, il demande si le plan peut marcher, puis interroge Éléonore sur la relève à la fin du pari. Sinon, il passe directement à la question sur la relève. La question facultative à Constance et la réponse au garçon restent jouables. Le joueur découvre le prix de la relève avant de rouvrir le carnet.
 
@@ -142,7 +152,7 @@ Une scène peut prévoir un avantage supplémentaire sur un 20 naturel ou une co
 
 #### Affichage du jet
 
-Avant le choix, afficher la caractéristique et le niveau de difficulté en toutes lettres. Dès l’ouverture du lancer, montrer le seuil, la caractéristique et chaque bonus ou malus. Ne pas afficher de pourcentage de réussite.
+Avant le choix, afficher la caractéristique et le niveau de difficulté en toutes lettres. Dès l’ouverture du lancer, montrer le seuil, la caractéristique et chaque bonus ou malus. Donner ensuite la valeur minimale à obtenir sur le dé, en intégrant les bonus et les critiques. Un 1 échoue toujours et un 20 réussit toujours. Rappeler qu’on peut cliquer ou faire glisser le dé. Ne pas afficher de pourcentage de réussite.
 
 > **[Éloquence — Difficile]** Convaincre le garde de vous laisser passer.
 
@@ -152,7 +162,7 @@ Une fois l’action choisie, le dé attend le [lancer du joueur](#lancer-du-d20)
 
 #### Points de destin
 
-Le joueur commence chaque aventure avec **3 points de destin** pour ses épreuves hors combat. Uniquement après un premier échec, il peut le conserver ou dépenser 1 point pour « Défier le destin ». Afficher le solde à côté de cette option.
+Le joueur commence chaque aventure avec **3 points de destin** pour ses épreuves hors combat. Uniquement après un premier échec, il peut le conserver ou dépenser 1 point pour relancer. Le bouton indique le coût. Juste en dessous, afficher le solde et préciser que le second résultat est définitif.
 
 Une animation distincte accompagne la relance du D20. Le seuil et les bonus restent identiques. Le second résultat remplace le premier, même s’il est moins favorable. Il est définitif, y compris sur un résultat critique.
 

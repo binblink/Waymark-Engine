@@ -5,6 +5,7 @@ extends Control
 ## demo text.
 
 @export var with_title := false
+@export var demo_chapter_one := false
 
 @onready var _book: Book = $Book
 @onready var _dice_roller: DiceRoller = $DiceRoller
@@ -18,6 +19,7 @@ extends Control
 func _ready() -> void:
 	_dice_roller.visible = false
 	var session := preload("res://scripts/modules/session.gd").new()
+	session.demo = session.demo or demo_chapter_one
 	add_child(session)
 	_narrative.session = session
 	if scene_file_path == "res://scenes/story/preview.tscn" and OS.is_debug_build():

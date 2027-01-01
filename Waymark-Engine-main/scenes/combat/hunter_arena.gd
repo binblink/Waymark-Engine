@@ -75,6 +75,7 @@ func caption(y: int, width: int, point: int) -> Label:
 	return item
 
 func start() -> void:
+	if session: die.mixer = session.sound
 	panel._phase = CombatPanel.Phase.WAIT
 	for node in [panel._action,panel._die_a,panel._die_b,panel._caption,panel._summary,panel._round_label]:
 		node.hide()
@@ -147,6 +148,10 @@ func option(title: String, x: int, y: int, callback: Callable, enabled := true, 
 	buttons.add_child(b)
 	b.pressed.connect(callback)
 
+func warning_gesture() -> String:
+	var key := "wounded_gesture" if duel.foe.pv*2 <= duel.foe.pv_max else "gesture"
+	return duel.config.get(key,duel.config.get("gesture","Attaque puissante"))
+
 func menu(dialogue := false) -> void:
 	clear()
 	if panel.intro.finished and not effects.reduced(): panel.intro.show()
@@ -170,12 +175,19 @@ func menu(dialogue := false) -> void:
 		if duel.rematch_bonus and duel.turn == 1:
 			var rhythm := "Vous connaissez son rythme  ·  +%d" % duel.rematch_bonus
 			info.text = info.text+"\n"+rhythm if duel.hand_raised() or duel.opportunity else rhythm
-	tip.text = duel.config.get("first_tip","").replace(". Esquive", ".\nEsquive")
-	tip.visible = duel.turn == 1 and not dialogue and not tip.text.is_empty()
+	tip.visible = not dialogue and duel.config.has("first_tip") and duel.turn <= 2
+	if tip.visible:
+		if duel.turn == 1:
+			tip.text = duel.config.first_tip
+			info.text = "La charge inflige le double de dégâts."
+		elif duel.opportunity:
+			tip.text = "Le sanglier vous présente le flanc.\nPuissante frappe 50 % plus fort."
+		else:
+			tip.text = "Attaque est plus précise.\nPuissante frappe 50 % plus fort (−4 au jet)."
 	var warning: bool = duel.heavy and not dialogue and duel.config.has("gesture")
 	if warning:
 		headline.text = "Attention !"
-		note.text = duel.config.gesture
+		note.text = warning_gesture()
 		var font := note.get_theme_font("font")
 		var point := 23
 		while point>17 and font.get_string_size(note.text,HORIZONTAL_ALIGNMENT_LEFT,-1,point).x>note.size.x-4:

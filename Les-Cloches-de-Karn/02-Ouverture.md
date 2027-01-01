@@ -166,7 +166,7 @@ Quelque chose souffle dans les fougères.
 Un sanglier sort sur la route, le poil trempé, une ronce accrochée à l’oreille. Il vous regarde. Puis il baisse la tête et gratte la boue.
 
 - Mettre pied à terre et dégainer. *(Combat · défaite non mortelle)*
-- Passer au galop. *(Agilité 13)*
+- Passer au galop. *(Agilité 13)* En cas d’échec, il faudra combattre.
 
 *Au galop, en cas de réussite, poursuivre avec la descente.*
 

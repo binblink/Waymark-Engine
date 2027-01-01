@@ -100,14 +100,14 @@ Proposer deux visites principales, **le cimetière** et **l’église**, dans l�
 |---|---|---|
 | Exercice de Colin | Apprendre à lancer, se défendre ou parler. | À la place, sans perte de PV ni gain. Si Colin est déjà de service, un collègue le relaie le temps de l’exercice. Après une menace, même ratée, Colin exige que l’épée reste au fourreau. |
 | 1 · Charrette | Aider un couple ou plusieurs familles, affronter les bandits. | Si la barrière tombe sans soin du chef, rendre ou garder les 24 couronnes sous les yeux du marchand de sel. Berthe en reparle au souper. |
-| 2 · Forge | Sauver les deux commandes donne huit couronnes de remise sur l’épée. | Comptoir accessible jusqu’au souper, sans rejouer la dispute ni le jet. Les deux nuits sont payées. |
+| 2 · Forge | Sauver les deux commandes donne huit couronnes de remise sur l’épée. | Au retour, la réaction de l’apprentie accompagne les prix, sans rejouer la dispute ni le jet. Le comptoir reste accessible jusqu’au souper. Les deux nuits sont payées. |
 | 3 · Moulin | Remarquer les deux alliances et les tasses. | À la place. Le rapprochement avec Hugues attend le mur d’Ysilde. |
 
 ### I.09 · La grille et les trois pierres — 4 min
 
 Reprendre [les six réponses de la grille](01-Direction.md#scène-témoin--la-grille-du-cimetière) avec Colin. Garder sa réaction au trait sur les entrées et les sorties. Après un refus ou un départ volontaire, Tobin ressort avec sa brouette par le chemin public. Si la grille s’ouvre, il reçoit le chasseur entre les tombes. Jouer une seule rencontre.
 
-À l’intérieur, le joueur lit les trois dates sur les pierres. À l’extérieur, Tobin montre le relevé des sépultures qu’il vient de dresser. Le chasseur peut calculer l’intervalle de vingt-sept ans. S’il ne le fait pas, garder les dates pour une comparaison ultérieure. Le nom de Constance Veyr prouve seulement que des funérailles ont eu lieu. Interroger Tobin sur le poids du cercueil révèle les pierres de lest. Les trois questions sont indépendantes et ne se répètent pas. La corde reste réservée au passage après l’église. Seul un congé explicite termine l’échange.
+À l’intérieur, le joueur lit les trois dates sur les pierres. À l’extérieur, Tobin montre le relevé des sépultures qu’il vient de dresser. Le chasseur peut calculer l’intervalle de vingt-sept ans. S’il ne le fait pas, garder les dates pour une comparaison ultérieure. Le nom de Constance Veyr prouve seulement que des funérailles ont eu lieu. Interroger Tobin sur le poids du cercueil révèle les pierres de lest. La question du poids reste disponible après une digression. Si l’église a été visitée, interroger Tobin sur la corde exclut la quatrième tombe et inversement. Les deux boutons annoncent ce renoncement avant la décision. Le joueur peut partir plus tôt. Une fois les questions épuisées, la flèche conduit à Marrek.
 
 Marrek vient relever Colin. Il peut entendre la confidence du chasseur sur son ancien service au cordon ou se heurter à son silence. Le joueur garde le choix du jugement qu’il porte sur cette période jusqu’à Karn. Cette confidence pourra lui gagner une demi-heure au poste.
 

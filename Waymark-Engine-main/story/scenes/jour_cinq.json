@@ -501,6 +501,7 @@
         "d20": {
           "marrek": true,
           "gesture": "Un garde lève son épée",
+          "wounded_gesture": "Marrek crie : « Maintenant ! »",
           "strike": "blade",
           "death_text": "Vous tombez en travers des marches. Le bol de Colin roule à côté de vous.\n« Je le voulais vivant ! » crie Marrek.\nLe plus jeune garde regarde son épée. Puis il vous regarde.\nCette fois, il ne demande rien.",
           "enemy": {
@@ -545,6 +546,7 @@
         "d20": {
           "marrek": true,
           "gesture": "Un garde lève son épée",
+          "wounded_gesture": "Marrek crie : « Maintenant ! »",
           "strike": "blade",
           "death_text": "La souche vous arrive à hauteur des yeux. Vous aviez pourtant bien entendu l’ordre de Marrek.\nPoser votre épée dessus.\nVous la lâchez à ses pieds.",
           "enemy": {
@@ -1141,6 +1143,7 @@
         "defeat_next": "i3_revers_ravin",
         "d20": {
           "gesture": "La chasseuse change d’appui",
+          "wounded_gesture": "La chasseuse feinte à gauche",
           "strike": "blade",
           "death_text": "La chasseuse vous rattrape par le col. Elle vous assied dans le gravier, le dos contre la roche.\n« Vous auriez dû passer votre chemin. »\nVous mourez avant de pouvoir lui retourner le compliment.",
           "enemy": {

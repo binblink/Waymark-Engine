@@ -36,7 +36,18 @@
           },
           "text": "Les hommes du péage vont quitter la route."
         },
-        "La forge ferme à l’heure du souper."
+        {
+          "condition": {
+            "var": "moulin_visite",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "La forge et le moulin vont fermer."
+        },
+        {
+          "condition": {"var": "moulin_visite", "op": "eq", "value": 1},
+          "text": "La forge ferme à l’heure du souper."
+        }
       ],
       "choices": [
         {

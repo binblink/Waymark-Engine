@@ -53,6 +53,14 @@ En partie normale, **Reprendre la partie** charge l’enregistrement automatique
 
 Dans le JSON du choix, ajoute le champ facultatif `"hint": "Puissante · dégâts × 1,5"` à côté de `"text": "Frapper fort"`. Le grimoire affiche cette indication en plus petit et en doré sur la deuxième ligne du bouton. Elle ne modifie aucun jet. La difficulté affichée tient déjà compte de `roll.modifier`. Pour vérifier le résultat, ouvre `Tester_Karn.tscn`, lance **F6** et sélectionne **Colin · attaque**.
 
+Pour expliquer un renoncement, `"hint_if_available": "i1_corde"` sur un choix affiche son indication uniquement si un autre choix visible mène à cette destination.
+
+### Transitions de lecture
+
+- `"turn_page": true` sur la scène ou le choix remplace le bouton par la flèche quand une seule option reste visible. La flèche applique les effets du choix. Conserve un bouton explicite avant un combat ou une dépense.
+- `"join_next": true` sur une transition simple avec `next` enchaîne son texte avec celui de la scène à choix suivante. Le grimoire pagine le tout ensemble. La sauvegarde reste sur la transition jusqu’au choix. Réserve ce raccourci à deux passages de lecture, sans événement intermédiaire. Voir `i1_retour_forge` et `i1_etabli`.
+- Ajoute `"choices_only": true` à cette transition pour ne reprendre que les options disponibles. Après un essai à la forge, le joueur lit ainsi la réaction et peut aussitôt essayer une autre solution.
+
 ## Conserver une offre dans le JSON
 
 Dans `story/scenes/forge.json`, le jet fixe `tarif`. Une `condition` sur l’effet suivant applique la remise quand les deux commandes sont sauvées. Les effets se lisent dans l’ordre. Le résultat critique remplace le prix ordinaire avant d’appliquer sa propre remise.
@@ -97,6 +105,12 @@ Dans le lanceur F6, **Jour 4 · chez Ysilde** reprend au réveil. **Jour 4 · av
 Dans Tester_Karn, **Jour 4 · les grilles du manoir** donne le choix des deux entrées. **Le registre · négociation** permet de comparer les offres. **Le garde des Veyr · combat** et **La patrouille · combat** lancent les duels directement. Pour tester leurs conséquences à la suite, partir des grilles. **Le retour chez Ysilde** et **Nuit 17 · la ligne vide** reprennent au refuge.
 
 Pour vérifier les variantes sans rejouer les premiers jours, lancer `godot --headless --path . res://tests/detours_test.tscn -- --manoir` depuis le dossier du projet.
+
+### Indices du premier chapitre
+
+Dans un passage sans illustration, `handwritten_line` désigne la ligne manuscrite du texte affiché en comptant à partir de zéro, après résolution des conditions. Avec `compare_ink`, le livre affiche les deux graphies de la lettre t. Cette comparaison est conçue pour le signet français. En traduction, vérifier le mot de la lettre, le signet et le tracé ensemble.
+
+Dans `combat.d20`, `wounded_gesture` remplace `gesture` à la moitié des PV adverses ou moins. Les deux textes annoncent le même coup puissant. Le premier conseil du sanglier et la pulsation des boutons se règlent avec `first_tip` et `defense_pulse`.
 
 ### Nom des adversaires en groupe
 

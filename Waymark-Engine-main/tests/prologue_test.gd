@@ -299,6 +299,10 @@ func _ready() -> void:
 					else:
 						check(turn.contains("civière") and not turn.contains("tresse jaune"), "La petite attend au poste")
 					check(spread._left.get_content_height() >= 300 and spread._body.get_content_height() >= 150, id + " page trop courte")
+				elif id in ["i1_annee","i1_cloche","i1_fin_exercice","i1_parvis","i1_quatrieme","i1_retour_place","i1_silence_marrek","i1_survivant"]:
+					var lh: int = spread._left.get_content_height()
+					var rh: int = spread._body.get_content_height()
+					check(lh+rh>=440 and mini(lh,rh)>=150 and spread._left.offset_top==spread._body.offset_top,id+" transition courte "+str([lh,rh]))
 				elif id in ["i4_treuil","i4_sortie_eglise","i4_pari"]:
 					# Short dialogue before the chain and the final homecoming.
 					check(spread._left.get_content_height() >= 200 and spread._body.get_content_height() >= 120, id + " double page déséquilibrée")
@@ -595,10 +599,16 @@ func _ready() -> void:
 					check(prose.contains("relevé") == (gate not in [0,1,3,5]),"Source des dates")
 					choice = route % 2
 				"i1_tobin": choice = route % 3 if route < 8 else story._current_choices.size()-1
-				"i1_corde":
-					check(story._current_choices.size() == 3-int(story.vars.get("lest_connu",0))-int(story.vars.get("quatrieme_tombe",0)), "Questions restantes après la corde")
+				"i1_corde","i1_quatrieme":
+					check(story._current_choices.size() == 2-int(story.vars.get("lest_connu",0)), "Une digression chez Tobin, poids du cercueil toujours accessible")
+					check(story._in_continue_mode == bool(story.vars.get("lest_connu",0)), "Départ automatique après les pierres et une digression")
 					choice = 0
-				"i1_quatrieme","i1_lest": choice = 0
+				"i1_lest":
+					if story.vars.get("corde_tobin",0) or story.vars.get("quatrieme_tombe",0):
+						check(story._in_continue_mode,"Pas de seconde digression après les pierres")
+					choice = 0
+				"i1_chute","i1_fin_exercice":
+					check(prose.contains("tresse") and story._in_continue_mode,"Tresse et retour sans bouton")
 				"i1_marrek":
 					if route == 2:
 						check(story.vars.get("corde_tobin",0) and story.vars.get("lest_connu",0), "Pierres après le clocher")
@@ -622,7 +632,7 @@ func _ready() -> void:
 					choice = 2 if route == (4 if attack else 5) else route % 2
 				"i1_ouverture": choice = 2 if route == 6 else route % 2
 				"i1_survivant":
-					check(spread._choices.get_child_count() == (2 if search else 1),"Roue de cuivre")
+					check(story._current_choices.size() == (2 if search else 1) and story._in_continue_mode == not search,"Roue de cuivre")
 					choice = int(search and route % 2 == 1)
 				"i1_marches":
 					var testimony = spread._left.get_parsed_text()+spread._body.get_parsed_text()
@@ -682,7 +692,7 @@ func _ready() -> void:
 						choice = order[1] - int(order[0] < order[1])
 				"i1_portrait","i1_prime","i1_karn","i1_ecriture","i1_limites","i1_soupcon":
 					if route >= 10 or id in ["i1_ecriture","i1_limites","i1_soupcon"]:
-						choice = spread._choices.get_child_count() - 1 - int(story.vars.questions_veyr < order.size())
+						choice = story._current_choices.size() - 1 - int(story.vars.questions_veyr < order.size())
 				"p_avance": choice = 0 if read_contract else 1
 				"p_virage": choice = 0 if search else 1
 				"p_sanglier": choice = int(boar < 2)

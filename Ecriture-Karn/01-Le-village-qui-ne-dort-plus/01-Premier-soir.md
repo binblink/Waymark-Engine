@@ -503,6 +503,6 @@ Pour cinq couronnes, vous avez même droit à une bouillotte au fond du lit.
 
 Vous commencez à vous endormir quand la bouillotte s’étire, vous plante une griffe dans le gros orteil et descend réclamer qu’on lui ouvre la porte.
 
-- Laisser sortir le chat et dormir. → Le réveil
+- Tourner la page. *(Nuit payée et repos.)* → Le réveil
 
 [Suite au matin du jour 2](02-Le-reveil.md)

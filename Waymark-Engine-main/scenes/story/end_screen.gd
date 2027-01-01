@@ -137,7 +137,12 @@ func show_end(end_data: Dictionary, vars: Dictionary) -> void:
 	visible = true
 	if folio:
 		folio.portrait.texture = load(end_data.get("illustration","res://assets/karn/livre/village.png"))
-		_journal(vars,end_data.get("title",""))
+		if end_type == "chapter" and end_data.title == "Les Cloches de Karn":
+			names.text = "Perrine, la factrice."
+			memories.text = "Demain, dormir chez Ysilde.\nLes cloches n’y prennent pas les souvenirs.\nC’est Perrine qui me l’a dit."
+			archive.text = "Merci d’avoir joué au premier chapitre."
+		else:
+			_journal(vars,end_data.get("title",""))
 		_layout_end()
 
 

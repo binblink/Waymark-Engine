@@ -24,8 +24,8 @@ func begin_scene(first: int, instant: bool) -> void:
 	_number = first - 1
 	_instant = _instant or instant
 
-func set_plate(inscription: String, signature: String, title: String, handwritten := "") -> void:
-	_plate_data = {"inscription":inscription, "signature":signature, "title":title, "handwritten":handwritten}
+func set_plate(inscription: String, signature: String, title: String, handwritten := "", compare_ink := false) -> void:
+	_plate_data = {"inscription":inscription, "signature":signature, "title":title, "handwritten":handwritten, "compare_ink":compare_ink}
 
 
 func set_winch(step: int, blocked: Callable, bell: Callable) -> void:
@@ -163,7 +163,7 @@ func _on_choice(index: int) -> void:
 			set_page("",_spread.pending_choices,_spread._plate.texture)
 			return
 		if not _atlas and not _spread.continuation.is_empty():
-			_plate_data = {"handwritten":_spread.pending_note}
+			_plate_data = {"handwritten":_spread.pending_note,"compare_ink":_spread.compare_ink}
 			_caption = ""
 			_heading = ""
 			_chapter = ""

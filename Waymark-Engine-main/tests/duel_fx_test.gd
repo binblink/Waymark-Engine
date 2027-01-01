@@ -129,6 +129,15 @@ func _ready() -> void:
 		check_colors(false)
 		arena.duel.turn = 2
 		arena.menu()
+		check(arena.tip.visible and arena.tip.text.contains("−4"),"Précision avant le deuxième choix")
+		arena.duel.opportunity = true
+		arena.menu()
+		check(arena.info.text.contains("sans malus") and not arena.tip.text.contains("−4"),"Conseil adapté à l’ouverture")
+		arena.duel.foe.pv = 1
+		arena.duel.heavy = true
+		arena.menu()
+		fx._pulse_defenses(.05)
+		check(arena.note.text == arena.duel.config.wounded_gesture and arena.buttons.get_child(2).modulate == Color.WHITE,"Second geste sans conseil lumineux")
 		check(arena.buttons.get_child(0).position.y==button_y,"Boutons fixes après le conseil")
 		open("i4_duel")
 		arena.duel.opening = false

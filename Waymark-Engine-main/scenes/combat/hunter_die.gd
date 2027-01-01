@@ -26,8 +26,36 @@ var origin := Vector2.ZERO
 var trail: Array[Vector2] = []
 var pointer := Vector2.ZERO
 var pulse := 0.0
+const IMPACTS := [preload("res://assets/karn/sons/de_choc_1.wav"),preload("res://assets/karn/sons/de_choc_2.wav"),preload("res://assets/karn/sons/de_choc_3.wav")]
+const FACETS := [preload("res://assets/karn/sons/de_roule_1.wav"),preload("res://assets/karn/sons/de_roule_2.wav"),preload("res://assets/karn/sons/de_roule_3.wav")]
+var mixer: AudioStreamPlayer
+var voices: Array[AudioStreamPlayer] = []
+var texture_rng := RandomNumberGenerator.new()
+var next_click := 0.0
+var rotation_since_click := 0.0
+var hit_count := 0
+
+# Independent randomness keeps the sound from changing the next d20.
+func _contact(strength: float, impact := false) -> void:
+	if not is_instance_valid(mixer) or elapsed < next_click or not is_visible_in_tree(): return
+	next_click = elapsed + 0.036
+	var voice := voices[hit_count % voices.size()]
+	var clips := IMPACTS if impact else FACETS
+	voice.stream = clips[texture_rng.randi_range(0,clips.size()-1)]
+	voice.bus = mixer.bus
+	voice.volume_db = mixer.volume_db + linear_to_db(clampf(strength,0.06,0.86))
+	voice.pitch_scale = texture_rng.randf_range(0.88,1.05)
+	voice.play()
+	hit_count += 1
 
 func _ready() -> void:
+	for i in 3:
+		var voice := AudioStreamPlayer.new()
+		add_child(voice)
+		voices.append(voice)
+	visibility_changed.connect(func():
+		if not is_visible_in_tree():
+			for voice in voices: voice.stop())
 	size = HALF*2
 	focus_mode = FOCUS_ALL
 	add_child(model)
@@ -48,6 +76,9 @@ func prepare(auto: bool) -> void:
 	model.position = Vector2(-22,-22)
 	model.scale = Vector2.ONE
 	elapsed = 0
+	next_click = 0
+	rotation_since_click = 0
+	hit_count = 0
 	settle = 0
 	velocity = Vector2.ZERO
 	trail.clear()
@@ -182,6 +213,7 @@ func step(dt: float) -> void:
 			center[i] = move_toward(previous[i],edge[i],absf(velocity[i])*dt)
 			continue
 		if center[i] != next[i]:
+			if height < 25: _contact(absf(velocity[i])/2300.,true)
 			velocity[i] *= -0.62
 			angular[1-i] *= -0.8
 			angular.z *= -0.9
@@ -191,15 +223,21 @@ func step(dt: float) -> void:
 	if height <= 0:
 		height = 0
 		if rise < -75:
+			_contact(-rise/570.,true)
 			rise *= -0.44
 			velocity *= 0.76
 			angular *= 0.72
 		else:
 			rise = 0
+			rotation_since_click += angular.length()*dt
+			if rotation_since_click >= 0.58:
+				rotation_since_click = 0
+				_contact(minf(0.32,velocity.length()/1100.))
 			velocity *= exp(-dt*9.0)
 			angular *= exp(-dt*6.0)
 	model.pose((Basis(angular.normalized(),angular.length()*dt)*model.gem.basis).orthonormalized())
 	if height==0 and rise==0 and velocity.length()<70 and elapsed>0.39:
+		_contact(0.12)
 		start_frame = model.gem.basis
 		settle = 0.001
 

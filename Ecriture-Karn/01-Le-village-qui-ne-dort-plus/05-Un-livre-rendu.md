@@ -314,7 +314,7 @@ Il baisse les yeux. Une cuillère dépasse de sa poche.
 
 Cette fois, il ferme la porte.
 
-- Retourner au marché. → La carte
+- Tourner la page. → La carte
 
 ## La même année
 
@@ -332,4 +332,4 @@ D’après Tobin, il y avait des pierres dans le cercueil quand il l’a ouvert.
 
 Vous entourez les deux dates. La prochaine fois que vous verrez le prêtre, vous lui demanderez ce qu’il a fait le jour des funérailles.
 
-- Revenir sur la place. → La carte
+- Tourner la page. → La carte

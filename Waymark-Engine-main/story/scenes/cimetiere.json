@@ -347,6 +347,8 @@
         {
           "text": "« Vous en avez ouvert d’autres ? »",
           "next": "i1_quatrieme",
+          "hint_if_available": "i1_corde",
+          "hint": "Vous renoncez à parler du clocher.",
           "effects": [
             {
               "op": "set",
@@ -358,6 +360,7 @@
         {
           "text": "Parler du clocher vide.",
           "next": "i1_corde",
+          "hint": "Vous renoncez à parler des autres tombes.",
           "condition": {
             "and": [
               {
@@ -408,35 +411,11 @@
           }
         },
         {
-          "text": "Parler du clocher vide.",
-          "next": "i1_corde",
-          "condition": {
-            "and": [
-              {
-                "var": "vu_parvis",
-                "op": "eq",
-                "value": 1
-              },
-              {
-                "var": "corde_tobin",
-                "op": "eq",
-                "value": 0
-              }
-            ]
-          },
-          "effects": [
-            {
-              "op": "set",
-              "var": "corde_tobin",
-              "value": 1
-            }
-          ]
-        },
-        {
           "text": "Prendre congé de Tobin.",
           "next": "i1_marrek"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_lest",
@@ -448,6 +427,8 @@
         {
           "text": "« Vous en avez ouvert d’autres ? »",
           "next": "i1_quatrieme",
+          "hint_if_available": "i1_corde",
+          "hint": "Vous renoncez à parler du clocher.",
           "effects": [
             {
               "op": "set",
@@ -456,14 +437,24 @@
             }
           ],
           "condition": {
-            "var": "quatrieme_tombe",
-            "op": "eq",
-            "value": 0
+            "and": [
+              {
+                "var": "quatrieme_tombe",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "corde_tobin",
+                "op": "eq",
+                "value": 0
+              }
+            ]
           }
         },
         {
           "text": "Parler du clocher vide.",
           "next": "i1_corde",
+          "hint": "Vous renoncez à parler des autres tombes.",
           "condition": {
             "and": [
               {
@@ -473,6 +464,11 @@
               },
               {
                 "var": "corde_tobin",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "quatrieme_tombe",
                 "op": "eq",
                 "value": 0
               }
@@ -490,7 +486,8 @@
           "text": "Prendre congé de Tobin.",
           "next": "i1_marrek"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_marrek",
@@ -564,7 +561,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_silence_marrek",
@@ -608,7 +606,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_corde",
@@ -632,26 +631,11 @@
           }
         },
         {
-          "text": "« À part ces trois tombes, vous en avez ouvert d’autres ? »",
-          "next": "i1_quatrieme",
-          "effects": [
-            {
-              "op": "set",
-              "var": "quatrieme_tombe",
-              "value": 1
-            }
-          ],
-          "condition": {
-            "var": "quatrieme_tombe",
-            "op": "eq",
-            "value": 0
-          }
-        },
-        {
           "text": "Prendre congé de Tobin.",
           "next": "i1_marrek"
         }
-      ]
+      ],
+      "turn_page": true
     }
   ]
 }

@@ -160,6 +160,6 @@ Perrine reprend la courroie de sa sacoche.
 
 « Ils attendent la relève. »
 
-- Rendre sa sacoche à Perrine. → La place du marché
+- Tourner la page. → La place du marché
 
 [Lire la suite au marché](03-Le-marche.md)

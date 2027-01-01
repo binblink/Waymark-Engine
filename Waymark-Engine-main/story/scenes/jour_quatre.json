@@ -984,6 +984,7 @@
         "defeat_next": "i2_morsure",
         "d20": {
           "gesture": "Un loup se ramasse",
+          "wounded_gesture": "Un loup vise votre flanc",
           "strike": "claws",
           "death_text": "Vous cherchez votre épée dans la bruyère. Vos doigts se referment sur une touffe d’herbe.\nEn bas, le berger appelle ses chiens. Ils n’arriveront pas à temps.",
           "enemy": {

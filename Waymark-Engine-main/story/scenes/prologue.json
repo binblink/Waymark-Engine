@@ -169,7 +169,8 @@
                 "value": 1
               }
             ]
-          }
+          },
+          "hint": "En cas d’échec, il faudra combattre."
         }
       ]
     },
@@ -223,6 +224,7 @@
         "defeat_next": "p_cloches",
         "d20": {
           "gesture": "Le sanglier gratte la boue",
+          "wounded_gesture": "Le sanglier rabat les oreilles",
           "strike": "charge",
           "enemy": {
             "pv": 28,
@@ -235,7 +237,7 @@
           "initiative": "surprise",
           "first_heavy": true,
           "defense_pulse": true,
-          "first_tip": "Garde : coup amorti, petite riposte. Esquive : tout ou rien.",
+          "first_tip": "Défense : −70 % de dégâts, petite riposte.\nEsquive : aucun dégât si le jet réussit.",
           "defeat_effects": [
             {
               "op": "set",
@@ -378,7 +380,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "p_escorte",
@@ -501,7 +504,8 @@
               "value": "escorte"
             }
           },
-          "next": "i1_arrivee"
+          "next": "i1_arrivee",
+          "turn_page": true
         }
       ],
       "title_plate": "Les Cloches de Karn",
@@ -544,7 +548,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     }
   ]
 }

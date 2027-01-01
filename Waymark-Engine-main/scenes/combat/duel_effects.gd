@@ -51,7 +51,7 @@ func setup(combat) -> void:
 	print_layer.hide()
 	arena.add_child(banner)
 	banner.mouse_filter = MOUSE_FILTER_IGNORE
-	banner.geste = arena.duel.config.get("gesture","Attaque puissante")
+	banner.lesson = arena.duel.config.has("first_tip")
 	hide()
 
 func reduced() -> bool:
@@ -102,6 +102,7 @@ func announce() -> void:
 	arena.headline.text = ""
 	arena.note.text = ""
 	warning = true
+	banner.geste = arena.warning_gesture()
 	clock = 0.
 	warning_duration = 1.5 if warnings == 0 else .9
 	warnings += 1
@@ -154,7 +155,7 @@ func _process(delta: float) -> void:
 	if visible: param("area",panel._stage.size*panel._stage.scale/size)
 
 func _pulse_defenses(delta: float) -> void:
-	if arena.duel.config.get("defense_pulse",false) and arena.duel.heavy and not warning and arena.buttons.get_child_count()>=4 and arena.duel.hero.pv>0:
+	if arena.duel.config.get("defense_pulse",false) and arena.duel.turn == 1 and arena.duel.heavy and not warning and arena.buttons.get_child_count()>=4 and arena.duel.hero.pv>0:
 		pulse += delta
 		var bright := 1.2+.22*sin(6.*pulse)
 		for index in [2,3]:

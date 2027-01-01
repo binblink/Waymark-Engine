@@ -1,5 +1,24 @@
 # Équilibrage des Cloches de Karn
 
+## Essai des trois signes pour la démo
+
+Hypothèse testée uniquement dans le [simulateur](../Waymark-Engine-main/tests/signals_balance.gd). Le jeu conserve ses règles. Les [80 séries détaillées](../Apercus/Audit-jets/Signaux-combat.csv) comprennent les dix duels actuels et six variantes. Chaque série utilise les mêmes 10 000 graines, à pleine santé, épée et armure légère, sans potion ni revanche. Force/Agilité par étape du récit, de 5/5 à 5/6, 6/6 puis 6/7.
+
+Sur un coup puissant annoncé, trois signes équiprobables remplacent l’annonce commune. Contre un balayage, la garde riposte à pleine puissance. Seul le coup vertical conserve le +4 d’esquive. Contre une charge, toucher avec Attaque annule la réponse ennemie. Le sanglier, les deux combats de Marrek et le Sonneur servent uniquement de témoins.
+
+Hors annonce, tous attaquent et emploient Puissante sur une ouverture, une répétition prévisible d’Attaque ou la main levée. Les stratégies du tableau ne diffèrent que sur les annonces. Hasard tire à parts égales entre garde, esquive et attaque. Lecture choisit la réponse correspondant au signe. Dans le jeu actuel, sa référence est un tiers de gardes et deux tiers d’esquives, avec garde si Marrek anticipe l’esquive.
+
+| Victoires en % | Lecture actuelle | Essai esquive | Essai hasard | Essai lecture | Essai garde |
+|---|---:|---:|---:|---:|---:|
+| Péage | 88,06 | 79,24 | 83,29 | 88,95 | 93,95 |
+| Pillards | 84,70 | 76,99 | 78,76 | 85,49 | 88,81 |
+| Loups | 82,28 | 71,20 | 76,03 | 83,40 | 89,98 |
+| Garde du manoir | 83,65 | 75,82 | 75,31 | 84,20 | 84,97 |
+| Patrouille | 75,13 | 61,69 | 67,36 | 75,90 | 81,88 |
+| Chasseuse | 75,91 | 65,58 | 69,31 | 77,59 | 81,34 |
+
+La lecture gagne de 0,55 à 1,68 point par rapport à sa référence. L’écart avec l’esquive vient surtout de la perte du +4 sur deux signes sur trois. La garde systématique sur les annonces reste en tête dans les six séries, avec un écart trop faible pour conclure chez le garde du manoir. Recommandation pour la démo, conserver le système actuel.
+
 ## Essai d’esquive partielle, en attente de décision
 
 La règle jouable reste inchangée. Le [simulateur](../Waymark-Engine-main/tests/esquive_balance.gd) teste des marges de 0 à 3. À 2, une esquive manquée de 1 ou 2 points divise les dégâts après armure par deux, arrondis au supérieur, sans riposte. Un 1 naturel reste critique.

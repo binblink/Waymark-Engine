@@ -194,7 +194,14 @@ func _ready() -> void:
 		check(not layout._atlas.actions.has("i1_peage"),"Péage déjà joué")
 		await play("derniere souper")
 	reset()
-	await play("forge commandes chutes clous_rates/1 chutes coupe_ratee/1 chutes gabarit forge_issue etabli carte moulin tasses anneaux marche_moulin carte peage repli carte")
+	await play("forge commandes chutes clous_rates/1")
+	check(story._current_choices.size()==3 and not page_text().contains("gabarit pour les gonds"),"Retour direct aux solutions après les clous")
+	story.session._save()
+	reset()
+	check(story.session._load_save() and story._current_choices.size()==3 and story.vars.clous_tentes==1,"Reprise après le premier essai")
+	await play("coupe_ratee/1")
+	check(story._current_choices.size()==2 and not page_text().contains("gabarit pour les gonds"),"Deux solutions après les deux échecs")
+	await play("gabarit forge_issue etabli carte moulin tasses anneaux marche_moulin carte peage repli carte")
 	check(story.vars.get("fer") == "deux" and story.vars.get("initiales_moulin") == 1,"Indices après deux échecs")
 	story.session._save()
 	reset()
@@ -329,7 +336,7 @@ func economy() -> void:
 		await play("forge commandes chutes gabarit forge_issue etabli" if price==52 else "forge commandes etabli")
 		check(page_text().contains("7 → 9"),"Comparer sans négocier")
 		check(story._current_choices[1].text.contains(str(price)),"Prix ferme au comptoir")
-		await play("etabli/0/1 carte retour_forge etabli")
+		await play("etabli/0/1 carte retour_forge")
 		check(story.vars.couronnes==0 and story.vars.arme=="Épée longue" and not story.vars.get("prix_fer",0),"Prix ferme sans jet")
 		check(story._current_choices.size()==1,"Aucun second achat d’épée")
 	for face in [1,2,18,20]:
@@ -342,7 +349,7 @@ func economy() -> void:
 		await play("etabli carte")
 		if price<=37:
 			check(story.vars.couronnes==37-price and story.vars.arme=="Épée longue","Achat au prix négocié")
-			await play("retour_forge etabli")
+			await play("retour_forge")
 			check(not page_text().contains("repose sur le comptoir"),"Épée déjà vendue")
 			continue
 		await play("peage recu collecteur dispute caisse route_libre/0/1 carte")
@@ -350,7 +357,7 @@ func economy() -> void:
 		story.session._save()
 		story.vars.clear()
 		check(story.session._load_save(),"Retour au comptoir après sauvegarde")
-		await play("retour_forge etabli")
+		await play("retour_forge")
 		for option in story._current_choices:
 			check(not option.has("roll"),"Pas de seconde négociation")
 		await play("offre")
@@ -359,11 +366,13 @@ func economy() -> void:
 		check(page_text().contains("vingt-quatre") and story.vars.couronnes==(9 if price==52 else 61),"Berthe et le marchand de sel")
 	reset()
 	story.vars.merge({"couronnes":37,"arme":"Épée"},true)
-	await play("forge commandes etabli offre/2 etabli carte peage barriere menace_route/20 caisse route_libre/0/1 carte retour_forge etabli offre etabli")
+	await play("forge commandes etabli offre/2 etabli carte peage barriere menace_route/20 caisse route_libre/0/1 carte retour_forge offre etabli")
 	check(story.vars.couronnes==1 and story.vars.arme=="Épée longue","Achat à soixante après intimidation")
 	reset()
 	await play("forge commandes acompte forge_issue etabli carte retour_forge")
 	check(page_text().contains("couleur de la mule") and story.vars.couronnes==base.vars.couronnes+5,"Mensonge payé une seule fois")
+	await play("etabli")
+	check(not page_text().contains("couleur de la mule") and story.vars.potions==1,"La réaction ne se répète pas à l’achat")
 	for price in [1,26,27,34,35]:
 		for discount in [true,false]:
 			reset()

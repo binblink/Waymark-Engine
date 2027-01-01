@@ -185,7 +185,7 @@ Colin désigne le porche du menton.
 
 « Trois passes dans la cour du poste. On s’arrête quand vous voulez. »
 
-- S’entraîner avec Colin. → Première passe
+- S’entraîner avec Colin. *(Trois passes sans perdre de PV ni de Destin.)* → Première passe
 - Attendre la couturière sur la place. → Le survivant
 
 ## Première passe
@@ -328,7 +328,7 @@ Colin se remet sur ses pieds, une poignée de paille dans le col. Il désigne la
 
 L’autre s’avance à son tour.
 
-- Revenir sur la place. → Fin de l’exercice
+*Enchaîner sur la fin de l’exercice sur la même double page si la place le permet.*
 
 ## Fin de l’exercice
 
@@ -346,8 +346,8 @@ Il tire sur le nœud avec les dents. Vous lui tenez un bout de la tresse le temp
 
 « Merci. Si je rentre sans, j’en ai pour la soirée. »
 
-- Retourner au marché. → Le survivant (Exercice immédiat)
-- Retourner au marché. → Retour de la cour (Exercice différé)
+- Tourner la page. → Le survivant (Exercice immédiat)
+- Tourner la page. → Retour de la cour (Exercice différé)
 
 ## Le survivant
 
@@ -364,7 +364,7 @@ Il retourne à ses cageots. L’homme reste planté là, une longe enroulée aut
 « Votre charrette, elle est sur la route du sud ? » demandez-vous.
 
 - Décrire la réparation de la roue. → La roue de cuivre (Charrette examinée)
-- Le laisser raconter. → La roue de cuivre
+- Le laisser raconter. *(Flèche si la charrette n’a pas été examinée.)* → La roue de cuivre
 
 ## La roue de cuivre
 
@@ -563,7 +563,7 @@ Vous notez deux choses côte à côte dans votre carnet.
 
 Les boutons de la chemise. La question du dîner.
 
-Pour des gens censés oublier, ces deux-là ont plutôt bonne mémoire.
+*La note se termine sur la question du dîner.*
 
 *Réserves*
 
@@ -613,7 +613,7 @@ Il vous laisse choisir un bâton.
 
 « Trois passes. Si vous en avez assez, vous le posez. »
 
-- Entrer dans la cour. → Première passe
+- Tourner la page. → Première passe
 
 ## Retour de la cour
 
@@ -627,7 +627,7 @@ Il reprend son poste. En contrebas, les étals du marché disparaissent sous les
 
 Vous redescendez sur la place.
 
-- Ouvrir le carnet à la page de Brumeval. → La carte
+- Tourner la page. → La carte
 
 ## La carte
 
@@ -656,7 +656,7 @@ Il cale les livres contre sa poitrine.
 
 « Il tient un registre. Qu’il vous laisse le consulter, c’est une autre histoire. »
 
-- Entrer dans l’église. → [Frère Aldren](05-Un-livre-rendu.md#frère-aldren)
+- Tourner la page. → [Frère Aldren](05-Un-livre-rendu.md#frère-aldren)
 
 ## La grille
 

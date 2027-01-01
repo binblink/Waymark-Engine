@@ -32,6 +32,12 @@ Si vous rentrez maintenant, il sera trop tard pour la leçon avec Colin.
 
 Les hommes du péage vont quitter la route.
 
+*Si le moulin reste à visiter*
+
+La forge et le moulin vont fermer.
+
+*Sinon*
+
 La forge ferme à l’heure du souper.
 
 - Rentrer au Sanglier pour la soirée. → Les lunettes

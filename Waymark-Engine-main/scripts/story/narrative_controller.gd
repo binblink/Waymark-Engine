@@ -177,6 +177,9 @@ func select_choice(index: int) -> void:
 		return
 
 	if _in_continue_mode and _current_choices.is_empty():
+		if session and _current_scene_id == "i1_reveil_cloches" and _continue_next == "i1_palier":
+			session._change(_play_scene.bind(_continue_next),false,PageFlipPanel.reduced_motion)
+			return
 		_play_scene(_continue_next)
 		return
 
@@ -197,6 +200,7 @@ func select_choice(index: int) -> void:
 			_finish_check(true,0,choice)
 			return
 		var check := HunterCheck.new()
+		check.die.mixer = session.sound
 		check.roll = choice.roll
 		check.data = vars.duplicate(true) if choice.roll.get("practice",false) else vars
 		check.resolved.connect(_finish_check.bind(choice),CONNECT_ONE_SHOT)
@@ -362,6 +366,8 @@ func _play_scene(scene_id: String) -> void:
 	_clear_progress()
 	_current_scene_id = scene_id
 	var scene: Dictionary = StoryLoader.get_scene(scene_id)
+	if scene_id == "i1_palier" and session and session.demo:
+		scene = {"id":scene_id,"end":{"type":"chapter","eyebrow":"FIN DE LA DÉMO","title":"Les Cloches de Karn"}}
 	if scene.has("advancement") and vars.has("profil"):
 		var chapter := int(scene.advancement)
 		var transition: Dictionary = scene.choices[0]
@@ -421,6 +427,13 @@ func refresh_reading() -> void:
 func _render_reading(scene: Dictionary) -> void:
 	_book.show()
 	var text := _resolve_text(scene.get("text", ""))
+	# A short lead-in can share the next reading scene's text and choices.
+	# Keep the original id for saves and never mutate the loaded scenes.
+	if scene.get("join_next",false):
+		var choices_only := bool(scene.get("choices_only",false))
+		scene = StoryLoader.get_scene(scene.next)
+		if not choices_only:
+			text += "\n\n" + _resolve_text(scene.text)
 	if scene.has("compare_weapon"):
 		const Duel = preload("res://scripts/combat/hunter_duel.gd")
 		text = text.format({
@@ -432,6 +445,8 @@ func _render_reading(scene: Dictionary) -> void:
 	var illustration := StoryArt.texture(scene.get("illustration"), vars)
 	var character := StoryArt.texture(scene.get("character"), vars)
 	var handwritten := ""
+	if scene.has("handwritten_line"):
+		handwritten = text.get_slice("\n",int(scene.handwritten_line))
 	var block := int(scene.get("handwritten",-1))
 	if block >= 0 and scene.text is Array and block < scene.text.size() and scene.text[block] is String:
 		handwritten = EffectRunner.apply_templates(scene.text[block],vars)
@@ -439,7 +454,7 @@ func _render_reading(scene: Dictionary) -> void:
 		EffectRunner.apply_templates(scene.get("inscription", ""), vars),
 		EffectRunner.apply_templates(scene.get("signature", ""), vars),
 		EffectRunner.apply_templates(scene.get("title_plate", ""), vars),
-		scene.get("ink_on_paper", false), scene.get("flip_illustration", false), handwritten, scene.get("decision_plate",false))
+		scene.get("ink_on_paper", false), scene.get("flip_illustration", false), handwritten, scene.get("decision_plate",false),scene.get("compare_ink",false))
 	if scene.has("winch"):
 		_book.set_winch(scene.winch,session.blocked,session.ring_winch)
 	_book.set_headings(
@@ -454,7 +469,8 @@ func _render_reading(scene: Dictionary) -> void:
 		if ConditionEvaluator.is_visible(choice, flags, vars):
 			_current_choices.append(choice)
 
-	if _current_choices.is_empty() or (scene.get("turn_page",false) and _current_choices.size()==1):
+	var single_turn := _current_choices.size() == 1 and bool(_current_choices[0].get("turn_page", scene.get("turn_page",false)))
+	if _current_choices.is_empty() or single_turn:
 		_in_continue_mode = true
 		_continue_next = scene.get("next", "")
 		_book.set_page(text, [], illustration, character)
@@ -466,6 +482,8 @@ func _render_reading(scene: Dictionary) -> void:
 			var title := prefix + EffectRunner.apply_templates(choice.get("text", ""), vars)
 			if choice.get("icon","") == "skull": title = "[skull]"+title
 			var hint := EffectRunner.apply_templates(choice.get("hint", ""), vars)
+			if choice.has("hint_if_available") and not _current_choices.any(func(other): return other.get("next","") == choice.hint_if_available):
+				hint = ""
 			if vars.get("pv_max",0)>0 and vars.get("pv",0)*4<=vars.pv_max:
 				var target := StoryLoader.get_scene(choice.get("next",""))
 				if target.get("combat",{}).get("d20",{}).has("death_text"):

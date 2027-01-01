@@ -78,13 +78,14 @@ func _ready() -> void:
 		if amount:
 			bonus += amount
 			breakdown += "   ·   %s %+d" % [item,amount]
-	line(62,45,stat)
-	line(113,28,"Seuil %d" % roll.difficulty)
-	line(151,24,breakdown)
-	terms = line(478,25,"Maintenez le clic sur le dé, faites un geste puis relâchez.")
+	var required := clampi(int(roll.difficulty)-bonus,2,20)
+	line(51,43,stat)
+	line(104,24,"Seuil %d   ·   %s" % [roll.difficulty,breakdown])
+	line(148,30,"Il vous faut un 20." if required == 20 else "Il vous faut %d ou plus sur le dé." % required).name = "Target"
+	terms = line(478,25,"Cliquez sur le dé ou faites-le glisser puis relâchez.")
 	status = line(509,32,"")
 	keep = option(323,"Accepter le résultat",finish)
-	fate = option(654,"Défier le destin  ·  %d" % data.destin,reroll)
+	fate = option(654,"Relancer · 1 Destin",reroll)
 	fate.kind = DuelButton.Kind.OUTLINE
 	stage.add_child(die)
 	die.bounds = Rect2(85,199,1110,268)
@@ -119,7 +120,7 @@ func landed(result: int) -> void:
 	else:
 		keep.show()
 		fate.show()
-		line(639,22,"Hors combat, un point de Destin permet de relancer le dé. Le second résultat est définitif.").name = "FateHelp"
+		line(639,22,"Destin  %d / 3     ·     Le second résultat est définitif." % data.destin).name = "FateHelp"
 		keep.grab_focus()
 
 func reroll() -> void:

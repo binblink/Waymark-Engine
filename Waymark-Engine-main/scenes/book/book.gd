@@ -38,9 +38,9 @@ func set_theme_resource(new_theme: BookTheme) -> void:
 	theme_resource = new_theme
 
 
-func set_plate(inscription: String, signature: String, title: String, ink := false, flip := false, handwritten := "", decision := false) -> void:
+func set_plate(inscription: String, signature: String, title: String, ink := false, flip := false, handwritten := "", decision := false, compare_ink := false) -> void:
 	if _layout and _layout.has_method("set_plate"):
-		_layout.set_plate(inscription, signature, title, handwritten)
+		_layout.set_plate(inscription, signature, title, handwritten, compare_ink)
 	if _layout and _layout.has_method("set_plate_style"):
 		_layout.set_plate_style(ink, flip, decision)
 

@@ -18,6 +18,9 @@ func run() -> void:
 	root.add_child(stage)
 	stage.scale = Vector2.ONE*minf(0.75,root.size.x/1280.0)
 	die = load("res://scenes/combat/hunter_die.gd").new()
+	var mixer := AudioStreamPlayer.new()
+	stage.add_child(mixer)
+	die.mixer = mixer
 	stage.add_child(die)
 	die.landed.connect(func(_value): hits += 1)
 	assert(die.model.orientations.size()==20)
@@ -61,6 +64,9 @@ func run() -> void:
 	assert(die.rolling and not die.launch_button.visible)
 	if not await check_landing(expected+2):
 		return
+	stage.queue_free()
+	await process_frame
+	await create_timer(.25).timeout
 	print("D20 GESTURES PASS")
 	quit()
 
@@ -69,6 +75,8 @@ func check_landing(expected: int) -> bool:
 	var timeout := create_timer(3.0)
 	while not die.value and timeout.time_left > 0:
 		await process_frame
+	assert(die.hit_count >= 2)
+	assert(die.voices[0].stream != null)
 	if hits != expected or die.value not in range(1,21):
 		push_error("Lancer %d, signaux reçus %d, face %d" % [expected,hits,die.value])
 	elif not die.model.gem.basis.is_equal_approx(die.model.orientations[die.value-1]):

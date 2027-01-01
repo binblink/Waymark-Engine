@@ -56,7 +56,21 @@ var captions := {}
 var skin: BookTheme
 var note: Label
 var go: Button
+var travel_hint: Label
 var anim: Tween
+var ink := ShaderMaterial.new()
+var elapsed := 0.0
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree() or not ink.shader:
+		return
+	if PageFlipPanel.reduced_motion:
+		if elapsed == 0.0:
+			return
+		elapsed = 0.0
+	else:
+		elapsed += delta
+	ink.set_shader_parameter("clock",elapsed)
 
 func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 	skin = theme_data
@@ -71,8 +85,9 @@ func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 	plate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	plate.position = Vector2(220,76)
 	plate.size = Vector2(1160,585)
-	var ink := ShaderMaterial.new()
 	ink.shader = preload("res://scenes/book/layouts/atlas.gdshader")
+	ink.set_shader_parameter("mill_running",not state.get("moulin_visite",0))
+	ink.set_shader_parameter("flow_map",preload("res://assets/karn/livre/brumeval_flow.png"))
 	plate.material = ink
 	add_child(plate)
 	for i in choices.size():
@@ -109,6 +124,9 @@ func present(theme_data: BookTheme, choices: Array, state: Dictionary) -> void:
 	if actions.has("i1_relais"):
 		_pin("i1_relais","Colin",Vector2(1096,216),"Trois passes dans la cour. C’est lui qui tombe.")
 	var inn := "i1_derniere" if actions.has("i1_derniere") else "inn"
+	if not state.get("carte_consultee",false):
+		travel_hint = _label("Choisissez un losange, puis confirmez ici.",Vector2(830,739),Vector2(510,34),skin.font_bold,21,INK)
+		travel.connect(func(_index): state.carte_consultee = true, CONNECT_ONE_SHOT)
 	_pin(inn,"Sanglier boiteux",Vector2(416,600),"Rentrer pour le souper. Ma chambre est déjà payée." if inn == "i1_derniere" else "Chez Berthe. Ma chambre est payée pour ce soir.")
 	_pin("post","Poste de garde",Vector2(926,185),"La cour des recrues, en haut des marches.")
 	var outcomes := {"libre":"La barrière est tombée. La route est libre.","couple":"Huit couronnes pour le couple. Les autres attendent.","patures":"Les familles ont pris le chemin des pâtures."}
@@ -226,6 +244,8 @@ func _update() -> void:
 	go.position.y = 686
 	note.text = notes[selected]
 	go.visible = actions.has(selected)
+	if travel_hint:
+		travel_hint.text = "Choisissez un losange, puis confirmez ici." if go.visible else "Pour partir, choisissez un lieu marqué d’un losange."
 	if go.visible:
 		go.text = captions[selected]
 		_color(go,true)

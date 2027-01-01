@@ -299,6 +299,7 @@
     },
     {
       "id": "i1_portrait",
+      "handwritten_line": 6,
       "heading": "",
       "text": "« Comment je la reconnaîtrai ? »\nGaspard vous donne sa taille au pouce près, la couleur de ses yeux, puis celle qu’ils prennent au soleil. Une petite dent de travers en bas, à gauche. Il passe la langue sur les siennes pour vérifier le côté.\n« Et si elle me donne un faux nom ? »\nIl brise le cachet, sort une lettre et la déplie devant vous.\n« Faites-la écrire. »\nVous lisez le mot d’Éléonore.\nPapa, si tu passes devant chez Jeanne, prends-moi deux bobines de fil blanc. Du solide, cette fois. J’ai déjà perdu un bouton en mettant mon manteau.",
       "choices": [
@@ -346,7 +347,8 @@
           "text": "En rester là.",
           "next": "i1_lettre"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_prime",
@@ -408,7 +410,8 @@
           "text": "En rester là.",
           "next": "i1_lettre"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_karn",
@@ -459,7 +462,8 @@
           "text": "En rester là.",
           "next": "i1_lettre"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_lettre",
@@ -583,7 +587,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     }
   ]
 }

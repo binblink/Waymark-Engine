@@ -60,7 +60,16 @@ func add_variants(states: Dictionary) -> void:
 		variants.append(["i2_lanternes","i2_grilles",{"seconde_fraude":i}])
 		for lesson in [0,1]:
 			for road in [0,"libre"]:
-				variants.append(["i1_derniere","i1_carte",{"soir_annonce":i,"exercice_colin":lesson,"peage":road}])
+				for mill in [0,1]:
+					variants.append(["i1_derniere","i1_carte",{"soir_annonce":i,"exercice_colin":lesson,"peage":road,"moulin_visite":mill}])
+		variants.append(["i1_retour_forge","i1_carte",{"fer":"mensonge" if i else "deux","couronnes":62}])
+		variants.append(["i1_clous_rates","i1_carte",{"clous_tentes":1,"coupe_tentee":i}])
+		variants.append(["i1_coupe_ratee","i1_carte",{"clous_tentes":i,"coupe_tentee":1}])
+		variants.append(["i1_chute","i1_chute",{"jet_colin":"vingt" if i else "rate","passe_colin":"parole"}])
+		variants.append(["i1_survivant","i1_survivant",{"charrette_examinee":bool(i)}])
+		variants.append(["i1_tobin","i1_tobin",{"vu_parvis":i}])
+		variants.append(["i1_lest","i1_lest",{"vu_parvis":i,"corde_tobin":0,"quatrieme_tombe":0}])
+		variants.append(["i1_lest","i1_lest",{"vu_parvis":1,"corde_tobin":i,"quatrieme_tombe":1-i}])
 		variants.append(["i2_talons","i2_carte",{"botte_recousue":i}])
 		variants.append(["i2_grille_lavoir","i2_carte",{"aide_colin":i}])
 		variants.append(["i2_refus_veyr","i2_grilles",{"registre":i}])
@@ -182,7 +191,11 @@ func choose(index: int, face: int) -> void:
 	story.select_choice(index)
 	if face:
 		var die = story.session.get_child(-1)
-		check(die.breakdown.contains("+") and die.stage.get_children().any(func(node): return node is Label and node.visible and node.text==die.breakdown),"Bonus avant le lancer")
+		check(die.breakdown.contains("+") and die.stage.get_children().any(func(node): return node is Label and node.visible and node.text=="Seuil %d   ·   %s"%[die.roll.difficulty,die.breakdown]),"Seuil et bonus avant le lancer")
+		var target := 2
+		while target<20 and not die.succeeds(target,die.bonus,die.roll.difficulty):
+			target += 1
+		check(die.stage.get_node("Target").text.contains(str(target)),"Minimum réel avant le jet")
 		await die.landed(face)
 		if die.success: check(not die.fate.visible,"Pas de Destin après réussite")
 		if die.keep.visible: die.keep.pressed.emit()
@@ -289,6 +302,8 @@ func _ready() -> void:
 			story.restore(state.duplicate(true))
 			var expected: int = 0 if story._in_continue_mode else story._current_choices.size()
 			var source: String = layout._current_page.get_bound_arguments()[0]
+			if id == "i1_derniere":
+				check(source.contains("moulin") == not bool(state.vars.get("moulin_visite",0)),"Dernière visite du moulin")
 			var printed := ""
 			for part in 6:
 				await get_tree().process_frame
@@ -303,6 +318,10 @@ func _ready() -> void:
 					if used<120 and not (spread._plate.visible and col==spread._left):
 						print("SHORT ",key," ",col.name," ",used," ",col.get_parsed_text().left(28))
 					check(used>=90,key+" page presque vide")
+				if id=="i1_signet" and spread.continuation.is_empty():
+					check(spread.compare_ink,"Les deux graphies sont visibles "+key)
+					if spread.comparison_center.x < 800:
+						check(spread._left.position.y + spread._left.get_content_height() < spread.comparison_center.y-40,"Place des deux t "+key)
 				if id=="i1_derniere" and str(state.vars.get("peage",0))=="libre" and state.vars.get("exercice_colin",0)==1 and state.vars.get("soir_annonce",0)==1:
 					check(spread._left.get_parsed_text().contains("la place qu’elle vous a gardée.") and not spread._body.visible and spread._choices.get_child_count()==2,"Berthe et les deux choix en regard")
 				if spread._left.visible and spread._body.visible:

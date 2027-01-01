@@ -42,6 +42,10 @@ static func validate(scenes: Dictionary, start_scene: String, load_errors: Array
 			_check_combat_field(scene["combat"], ctx, scenes, errors)
 
 		var has_choices: bool = scene.has("choices") and not (scene["choices"] as Array).is_empty()
+		if scene.get("join_next",false):
+			var tail: Dictionary = scenes.get(scene.get("next",""),{})
+			if has_choices or tail.get("choices",[]).is_empty() or tail.has("combat") or tail.has("end") or tail.has("advancement") or tail.has("atlas") or tail.has("join_next"):
+				errors.append("%s: join_next exige une transition simple vers une scène de lecture avec choix." % ctx)
 
 		if not has_choices and not scene.has("end") and not scene.has("combat"):
 			if not scene.has("next"):

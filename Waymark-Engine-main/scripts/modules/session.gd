@@ -41,6 +41,7 @@ var title_screen
 var curtain: ColorRect
 var busy := false
 var duel_paused := false
+var demo := OS.has_feature("karn_demo") or "--demo" in OS.get_cmdline_user_args()
 
 
 func setup(controller: NarrativeController, view: Book, settings: Dictionary, testing: bool) -> void:
@@ -54,6 +55,7 @@ func setup(controller: NarrativeController, view: Book, settings: Dictionary, te
 	music.volume_db = linear_to_db(float(settings.get("volume",0.65)))
 	sound.volume_db = music.volume_db
 	file_path = "user://waymark_%s.json" % str(settings.get("save_id","main")).validate_filename()
+	if demo: file_path = file_path.get_basename()+"_demo.json"
 	layer = 50
 	add_child(shortcut)
 	shortcut.text = "Menu  ·  Échap"
@@ -131,6 +133,10 @@ func blocked() -> bool:
 func _update_ledger() -> void:
 	var v := story.vars
 	ledger.text = "Fiche  [I]     ·     %d / %d PV     ·     %s" % [v.pv,v.pv_max,EffectRunner.purse(v.couronnes)]
+	if folio_menu and story.get_current_scene_id() in ["p_pli","p_memoire"] and journal_read.is_empty():
+		ledger.text += "     ·     Dans le carnet, la plume signale une note à lire."
+		if ledger.get_combined_minimum_size().x > get_viewport().get_visible_rect().size.x - 24:
+			ledger.text = "Fiche  [I]     ·     La plume signale une note à lire dans le carnet."
 
 
 func _show_sheet() -> void:

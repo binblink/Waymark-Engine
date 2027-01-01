@@ -114,7 +114,8 @@
           "text": "Demander les livres d’Éléonore.",
           "next": "i1_prets"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_constance_aldren",
@@ -236,7 +237,8 @@
           "text": "Demander à voir le traité.",
           "next": "i1_signet"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_carte_karn",
@@ -246,6 +248,8 @@
     },
     {
       "id": "i1_signet",
+      "handwritten_line": 3,
+      "compare_ink": true,
       "heading": "",
       "text": [
         "Aldren va chercher le traité. Un bout de papier dépasse de la tranche.\n« Vous voulez bien me laisser la table ? » demandez-vous.\nLe prêtre emporte son registre. Vous ouvrez le livre au signet. Deux phrases, d’une écriture serrée.\nPère a dépensé une fortune pour retrouver un homme capable de parler aux morts. Il aurait peut-être dû commencer par écouter les vivants.",
@@ -353,7 +357,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_annee",
@@ -390,7 +395,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     }
   ]
 }

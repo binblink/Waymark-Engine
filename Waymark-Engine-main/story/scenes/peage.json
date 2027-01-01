@@ -122,7 +122,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_sifflet",
@@ -341,7 +342,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_passage_paye",
@@ -359,7 +361,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_repli",
@@ -387,7 +390,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_revers",
@@ -436,7 +440,8 @@
             "value": 5
           }
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_debande",
@@ -461,6 +466,7 @@
         "defeat_next": "i1_revers",
         "d20": {
           "gesture": "L’homme du péage prend son élan",
+          "wounded_gesture": "L’homme du péage vise vos genoux",
           "strike": "blade",
           "death_text": "Vous tombez dans le fossé. Au-dessus de vous, les hommes remettent la barrière en place.\n« Huit couronnes », dit le chef.\nLa dernière chose que vous entendez, c’est le cocher qui essaie de négocier.",
           "enemy": {

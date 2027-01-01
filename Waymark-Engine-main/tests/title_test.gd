@@ -135,6 +135,24 @@ func _ready() -> void:
 	game._end_screen.main_button.pressed.emit()
 	await settle()
 	check(screen.visible and not game._end_screen.visible,"Retour au titre depuis la fin")
+	var demo_game = load("res://Demo_Karn.tscn").instantiate()
+	add_child(demo_game)
+	var full_path = session.file_path
+	game = demo_game
+	story = game._narrative
+	session = story.session
+	check(session.demo and session.file_path.ends_with("_demo.json"),"Mode de démonstration isolé")
+	session.file_path = full_path.get_basename()+"_demo.json"
+	await settle()
+	session.title_screen.hide()
+	story.restore(states.i1_reveil_cloches.duplicate(true))
+	var seen = session.endings_seen()
+	story.select_choice(0)
+	await settle()
+	check(game._end_screen.visible and story._progress == null and game._end_screen._eyebrow_label.text=="FIN DE LA DÉMO","Fin de démo sans palier")
+	check(session.endings_seen()==seen and session.slot_data("auto").scene=="i1_reveil_cloches","Arrêt sans déblocage, reprise avant la fin")
+	DirAccess.remove_absolute(session._path("auto"))
+	session.file_path = full_path
 	DirAccess.remove_absolute(session.unlock_path())
 	for slot in ["auto","manual","choice"]:
 		DirAccess.remove_absolute(session._path(slot))

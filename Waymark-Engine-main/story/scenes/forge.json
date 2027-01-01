@@ -69,7 +69,23 @@
       "id": "i1_chutes",
       "heading": "",
       "text": [
-        "Dans le coffre à rebuts, vous trouvez deux bandes de fer tordues. Sur le mur, un gabarit pour les gonds et un bon de livraison cloué juste au-dessus.\n« Les bandes sont trop courtes, dit le maître. J’ai mesuré. »\nL’apprentie tend la main vers le gabarit. Il l’arrête.\n« On a déjà perdu assez de temps. »",
+        {
+          "condition": {
+            "and": [
+              {
+                "var": "clous_tentes",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "coupe_tentee",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          "text": "Dans le coffre à rebuts, vous trouvez deux bandes de fer tordues. Sur le mur, un gabarit pour les gonds et un bon de livraison cloué juste au-dessus.\n« Les bandes sont trop courtes, dit le maître. J’ai mesuré. »\nL’apprentie tend la main vers le gabarit. Il l’arrête.\n« On a déjà perdu assez de temps. »"
+        },
         {
           "condition": {
             "var": "clous_tentes",
@@ -178,23 +194,17 @@
       "id": "i1_clous_rates",
       "heading": "",
       "text": "« Vous pourriez lui revendre vos clous, proposez-vous au muletier. Avec ça, il y aurait de quoi forger les gonds. »\n« C’est justement ce qu’il m’a dit hier. »\n« Et combien il vous en donne ? »\n« Une remise sur ma prochaine commande. »\nVous regardez le forgeron. Il écarte les mains.\n« C’est une bonne remise. »\nLe muletier resserre la ficelle autour du sac et s’assoit dessus.",
-      "choices": [
-        {
-          "text": "Retourner au coffre.",
-          "next": "i1_chutes"
-        }
-      ]
+      "next": "i1_chutes",
+      "choices_only": true,
+      "join_next": true
     },
     {
       "id": "i1_coupe_ratee",
       "heading": "",
       "text": "Vous prenez la craie et dessinez un gond sur la première bande.\n« Ça tient tout juste », dites-vous.\nL’apprentie vous tend une chute déjà pliée. Vous la posez sur votre dessin. Le bout dépasse.\n« Il faut encore enrouler le fer autour de l’axe », dit-elle.\nVous effacez votre trait avec le pouce.\n« On va éviter de couper tout de suite. »",
-      "choices": [
-        {
-          "text": "Reprendre les mesures.",
-          "next": "i1_chutes"
-        }
-      ]
+      "next": "i1_chutes",
+      "choices_only": true,
+      "join_next": true
     },
     {
       "id": "i1_gabarit",
@@ -288,9 +298,21 @@
         {
           "condition": {
             "and": [
-              {"var": "solution_fer", "op": "eq", "value": "eloquence"},
-              {"var": "peage", "op": "neq", "value": 0},
-              {"var": "peage", "op": "neq", "value": "libre"}
+              {
+                "var": "solution_fer",
+                "op": "eq",
+                "value": "eloquence"
+              },
+              {
+                "var": "peage",
+                "op": "neq",
+                "value": 0
+              },
+              {
+                "var": "peage",
+                "op": "neq",
+                "value": "libre"
+              }
             ]
           },
           "text": "Le muletier empoche ses pièces.\n« Si vous prenez la route du sud, lisez bien le reçu. »\n« J’en viens. »\n« Huit couronnes ? »\n« Puis huit autres. »"
@@ -394,7 +416,8 @@
           "text": "Voir les prix.",
           "next": "i1_etabli"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_retour_forge",
@@ -418,12 +441,8 @@
           "text": "L’apprentie travaille à l’enclume. Elle vous salue de la tête sans perdre la cadence."
         }
       ],
-      "choices": [
-        {
-          "text": "Voir ce qu’il reste à vendre.",
-          "next": "i1_etabli"
-        }
-      ]
+      "next": "i1_etabli",
+      "join_next": true
     },
     {
       "id": "i1_etabli",
@@ -564,7 +583,8 @@
                 "value": 12
               }
             ]
-          }
+          },
+          "hint": "Jusqu’à 15 PV. Boire prend un tour en duel."
         },
         {
           "text": "Payer l’épée (52 couronnes).",
@@ -758,11 +778,25 @@
               },
               {
                 "or": [
-                  {"var": "couronnes", "op": "gte", "value": 35},
-                  {"and": [
-                    {"var": "fer", "op": "eq", "value": "deux"},
-                    {"var": "couronnes", "op": "gte", "value": 27}
-                  ]}
+                  {
+                    "var": "couronnes",
+                    "op": "gte",
+                    "value": 35
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "fer",
+                        "op": "eq",
+                        "value": "deux"
+                      },
+                      {
+                        "var": "couronnes",
+                        "op": "gte",
+                        "value": 27
+                      }
+                    ]
+                  }
                 ]
               }
             ]

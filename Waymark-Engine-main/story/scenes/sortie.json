@@ -539,6 +539,7 @@
         "defeat_next": "i2_revers",
         "d20": {
           "gesture": "Un homme de la patrouille arme son coup",
+          "wounded_gesture": "Un homme de la patrouille vous déborde",
           "strike": "blade",
           "death_text": "Un des hommes vous retourne du bout de sa botte.\n« Il respire encore. »\nL’autre s’accroupit pour vérifier. Il reste là jusqu’à ce que ce ne soit plus vrai.",
           "enemy": {

@@ -12,6 +12,8 @@ Après le troisième palier, le jour 6 mène au [Sonneur](Ecriture-Karn/04-La-de
 2. Attendre la fin de l’import des ressources.
 3. Appuyer sur **F5** pour commencer l’aventure.
 
+**Démo du premier chapitre.** Ouvrir [Demo_Karn.tscn](Waymark-Engine-main/Demo_Karn.tscn) et appuyer sur **F6**. Depuis la racine du dépôt, lancer `godot --path Waymark-Engine-main -- --demo` avec Godot 4.7.1 ou ajouter la fonctionnalité personnalisée `karn_demo` au préréglage d’export dédié. Le jeu normal conserve ses quatre chapitres. La démo s’arrête après la dernière page du premier chapitre et utilise ses propres sauvegardes. « Continuer » permet de relire la dernière page. Aucun transfert vers la version complète n’est configuré.
+
 Dans le grimoire, les flèches tournent les pages de récit. Au treuil, tirez la chaîne vers le bas ou appuyez sur **Entrée** pour chaque cran. Les trois losanges sous le dessin suivent votre progression.
 
 La première partie commence avec **Le Chasseur**. Donnez-lui un nom et signez le contrat. Une fin complète débloque le profil libre. Les anciennes sauvegardes conservent leur personnage.

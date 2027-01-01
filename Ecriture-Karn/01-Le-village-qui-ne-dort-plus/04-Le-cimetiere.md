@@ -232,6 +232,8 @@ Tobin fronce les sourcils.
 
 « J’ai dit que j’avais porté le cercueil. Pour ce qu’il y avait dedans, on m’a pas demandé mon avis. Le couvercle était déjà cloué quand on est arrivés, les trois autres et moi. »
 
+*On peut toujours demander le poids du cercueil. Si le chasseur a déjà vu le clocher, les boutons indiquent qu’il faut choisir entre la corde et la quatrième tombe. Quand il ne reste que le départ, une flèche mène à Marrek.*
+
 - « Il vous a paru léger ? » → Le poids du cercueil
 - « Vous en avez ouvert d’autres ? » → La quatrième tombe
 - Parler du clocher vide. → La corde *(vu_parvis = 1 et corde_tobin = 0)*
@@ -254,7 +256,6 @@ Il ramasse un clou rouillé sur sa manche.
 « Je lui ai envoyé un gamin ce matin. Le petit est revenu avec du linge pour couvrir les fosses. J’attends toujours le prêtre. »
 
 - « Le cercueil de Constance était léger ? » → Le poids du cercueil *(lest_connu = 0)*
-- Parler du clocher vide. → La corde *(vu_parvis = 1 et corde_tobin = 0)*
 - Prendre congé de Tobin. → La relève de Marrek
 
 ## Le poids du cercueil
@@ -273,8 +274,8 @@ Tobin se masse l’épaule.
 
 « Je peux vous dire une chose. Si on les a mises après, j’aimerais savoir ce que j’ai porté ce jour-là. »
 
-- « Vous en avez ouvert d’autres ? » → La quatrième tombe *(quatrieme_tombe = 0)*
-- Parler du clocher vide. → La corde *(vu_parvis = 1 et corde_tobin = 0)*
+- « Vous en avez ouvert d’autres ? » → La quatrième tombe *(quatrieme_tombe = 0 et corde_tobin = 0)*
+- Parler du clocher vide. → La corde *(vu_parvis = 1, quatrieme_tombe = 0 et corde_tobin = 0)*
 - Prendre congé de Tobin. → La relève de Marrek
 
 ## La relève de Marrek
@@ -369,5 +370,4 @@ Il vous montre ses paumes.
 « Avant, j’avais une corde trop fine qui me coupait les mains. Celle-là, on peut s’y mettre à quatre. Il m’a eu sur la relique, mais sur la corde, c’est moi qui ai fait une affaire. »
 
 - « Le cercueil de Constance était léger ? » → Le poids du cercueil *(lest_connu = 0)*
-- « À part ces trois tombes, vous en avez ouvert d’autres ? » → La quatrième tombe *(quatrieme_tombe = 0)*
 - Prendre congé de Tobin. → La relève de Marrek

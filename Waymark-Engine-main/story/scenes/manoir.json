@@ -222,6 +222,7 @@
         "defeat_next": "i2_capture_veyr",
         "d20": {
           "gesture": "Le garde lève son épée à deux mains",
+          "wounded_gesture": "Le garde retourne sa lame",
           "strike": "blade",
           "death_text": "Le garde lâche son épée et plaque ses deux mains sur la plaie.\n« Restez avec moi. »\nIl vous le demande encore une fois. Vous ne l’entendez plus.",
           "enemy": {

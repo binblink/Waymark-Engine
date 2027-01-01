@@ -94,24 +94,38 @@ func _cut(page: RichTextLabel, text: String, initial: bool, height: float) -> in
 	return cut if cut > 0 else maxi(low, 1)
 
 
+var compare_ink := false
+var comparison_center := Vector2.ZERO
+
 func _note_spread(text: String, note: String) -> bool:
 	var offset := text.find(note)
 	if offset < 0:
 		return false
 	var page := _left if offset==0 else _body
 	if offset>0: _write(_left,text.left(offset).strip_edges(),false)
-	page.clear()
+	if compare_ink and offset>0:
+		page = _left
+		page.add_text("\n")
+	else:
+		page.clear()
 	page.push_font(preload("res://assets/fonts/Caveat.ttf"),38+reading_size*3)
 	page.push_color(WINE)
 	page.add_text(note)
 	page.pop()
 	page.pop()
 	var after := text.substr(offset+note.length()).strip_edges()
-	if offset==0:
+	if offset==0 or compare_ink:
 		_write(_body,after,false)
+		if after.is_empty() and _actions.visible: _body.hide()
 	else:
-		_body.add_text("\n"+after)
-	return _left.get_content_height() <= _left.size.y and _body.get_content_height() <= _body.size.y
+		if not after.is_empty(): _body.add_text("\n"+after)
+	if _left.get_content_height() > _left.size.y or _body.get_content_height() > _body.size.y:
+		return false
+	if offset==0 and not compare_ink:
+		var inset := maxf(0.,(_left.size.y-maxi(_left.get_content_height(),_body.get_content_height()))*.33)
+		_left.offset_top += inset
+		if not _actions.visible: _body.offset_top += inset
+	return true
 
 
 func _at_boundary(text: String, i: int) -> bool:
@@ -257,6 +271,13 @@ func _paginate(source: String, has_title: bool, under_plate: bool, note: String)
 					_body.hide()
 					return
 			right = _fill_left(text,has_title)
+			# Short dialogue without buttons: keep both columns together,
+			# with matching insets rather than a full-width strip at the top.
+			if not has_title and not _actions.visible and note.is_empty() and _left.size.x == 500 and _left.get_content_height() < 500 and text.length() < 510:
+				for page in [_left,_body]:
+					page.position.x += 32
+					page.size.x -= 64
+				right = _fill_left(text,false,true)
 		_write(_body,right,initial)
 		if note.is_empty() and _body.get_content_height()<=_body.size.y and (not two or not right.is_empty() or _actions.visible and _body.size.y<145):
 			# Enlarged prose can strand the speaker on the facing page. Give
@@ -265,6 +286,10 @@ func _paginate(source: String, has_title: bool, under_plate: bool, note: String)
 				var end := _left.get_parsed_text().strip_edges()
 				if end.rfind("«")>end.rfind("»") or (end.ends_with("»") and not right.is_empty() and right[0]!=right[0].to_upper()):
 					continue
+			if two and not has_title and not _actions.visible and note.is_empty() and _left.size.x < 500:
+				var inset := maxf(0.,(minf(_left.size.y,_body.size.y)-maxf(_left.get_content_height(),_body.get_content_height()))*.35)
+				_left.offset_top += inset
+				_body.offset_top += inset
 			return
 	if under_plate:
 		right = _flow_under_plate(text)
@@ -378,6 +403,13 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 	_left.offset_top = 238 if has_title else 92
 	_body.offset_top = (150 if _left.visible else 238) if has_title else 92
 	var note: String = plate_data.get("handwritten","")
+	compare_ink = plate_data.get("compare_ink",false)
+	if compare_ink:
+		if text.begins_with(note):
+			comparison_center = Vector2(498,552)
+		else:
+			comparison_center = Vector2(1104,155)
+			_body.offset_top += 125
 	var under_plate: bool = _plate.visible and plate_data.get("ink_on_paper",false) and not has_title and caption.is_empty() and not _insert and not actor
 	_actions.visible = not choices.is_empty()
 	winch.dismiss()
@@ -480,6 +512,10 @@ func _paint(landscape: Texture2D, actor: Texture2D, plate_data: Dictionary) -> v
 func _draw() -> void:
 	if not is_node_ready():
 		return
+	if compare_ink and continuation.is_empty():
+		_ink_sample(comparison_center+Vector2(-111,-36),true)
+		_ink_sample(comparison_center+Vector2(111,-36),false)
+		_diamond(comparison_center,4,BRASS)
 	if not _heading.visible and not _chapter.visible:
 		if not _left.visible and not _caption.text.is_empty():
 			_ornament(Vector2(498,647), 103)
@@ -497,6 +533,21 @@ func _draw() -> void:
 	if not _plate.visible and not _left.visible and not _insert:
 		_compass(Vector2(498,370))
 
+
+func _ink_sample(origin: Vector2, pair: bool) -> void:
+	# Both fragments share the same downstroke and the hooked return stroke.
+	for x in ([-15,15] if pair else [0]):
+		_stroke(origin+Vector2(x,0),Vector2(12,-3),Vector2(-1,43),Vector2(-25,99),Vector2(16,60),5)
+	var end := 49.0 if pair else 29.0
+	_stroke(origin,Vector2(-end,53),Vector2(-end+24,44),Vector2(end+62,-6),Vector2(end-12,31),3)
+
+func _stroke(origin: Vector2, a: Vector2, b: Vector2, c: Vector2, d: Vector2, width: float) -> void:
+	var previous := a
+	for i in range(1,41):
+		var t := i/40.0
+		var point := a.bezier_interpolate(b,c,d,t)
+		draw_line(origin+previous,origin+point,WINE,width*(0.32+sin(t*PI)*0.82),true)
+		previous = point
 
 func _ornament(p: Vector2, width: float) -> void:
 	for side in [-1,1]:

@@ -2,6 +2,7 @@ extends Control
 ## Bandeau d'alerte : le geste de l'adversaire, puis ce qu'on peut faire.
 const GRAS := preload("res://assets/fonts/EBGaramond-Bold.ttf")
 var geste := ""
+var lesson := false
 var reduced := false
 var t := -1.0
 func _draw() -> void:
@@ -18,7 +19,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2(640,y),0,Vector2.ONE*choc)
 	var pt := 45; var lg := GRAS.get_string_size(geste,HORIZONTAL_ALIGNMENT_LEFT,-1,pt).x
 	_mot(geste,Vector2(-lg/2,4),pt,Color(1.0,0.90,0.74,a))
-	var bas := "Parez ou esquivez"
+	var bas := "Défense ou Esquive" if lesson else "Coup puissant"
 	var l2 := GRAS.get_string_size(bas,HORIZONTAL_ALIGNMENT_LEFT,-1,27).x
 	_mot(bas,Vector2(-l2/2,44),27,Color(1.0,0.46,0.22,a))
 	for s: int in [-1,1]:

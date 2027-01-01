@@ -109,7 +109,8 @@
       "choices": [
         {
           "text": "S’entraîner avec Colin.",
-          "next": "i1_essai"
+          "next": "i1_essai",
+          "hint": "Trois passes sans perdre de PV ni de Destin."
         },
         {
           "text": "Attendre la couturière sur la place.",
@@ -149,7 +150,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_roue",
@@ -769,12 +771,8 @@
         },
         "Colin se remet sur ses pieds, une poignée de paille dans le col. Il désigne la plus grande des deux recrues.\n« À vous. »\nL’autre s’avance à son tour."
       ],
-      "choices": [
-        {
-          "text": "Revenir sur la place.",
-          "next": "i1_fin_exercice"
-        }
-      ]
+      "next": "i1_fin_exercice",
+      "join_next": true
     },
     {
       "id": "i1_fin_exercice",
@@ -805,7 +803,11 @@
               "op": "set",
               "var": "exercice_apres_grille",
               "value": 1,
-              "condition": {"var": "vu_grille", "op": "eq", "value": 1}
+              "condition": {
+                "var": "vu_grille",
+                "op": "eq",
+                "value": 1
+              }
             },
             {
               "op": "set",
@@ -819,7 +821,8 @@
             "value": 1
           }
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_place",
@@ -831,7 +834,7 @@
             "op": "eq",
             "value": 1
           },
-          "text": "Vous notez deux choses côte à côte dans votre carnet.\nLes boutons de la chemise. La question du dîner.\nPour des gens censés oublier, ces deux-là ont plutôt bonne mémoire."
+          "text": "Vous notez deux choses côte à côte dans votre carnet.\nLes boutons de la chemise. La question du dîner."
         },
         {
           "condition": {
@@ -895,7 +898,8 @@
           "text": "Entrer dans la cour.",
           "next": "i1_essai"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_retour_place",
@@ -906,7 +910,8 @@
           "text": "Ouvrir le carnet à la page de Brumeval.",
           "next": "i1_carte"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_carte",
@@ -1006,7 +1011,8 @@
           "text": "Entrer dans l’église.",
           "next": "i1_aldren"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i1_grille",

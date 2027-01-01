@@ -408,6 +408,8 @@ Il a déjà compté les pièces. Vous les voyez toutes les cinq dans le creux de
 
 ### Le coffre
 
+*Présentation du maître uniquement si le chasseur n’a tenté ni la revente des clous ni le calcul.*
+
 Dans le coffre à rebuts, vous trouvez deux bandes de fer tordues. Sur le mur, un gabarit pour les gonds et un bon de livraison cloué juste au-dessus.
 
 « Les bandes sont trop courtes, dit le maître. J’ai mesuré. »
@@ -445,7 +447,7 @@ Vous regardez le forgeron. Il écarte les mains.
 
 Le muletier resserre la ficelle autour du sac et s’assoit dessus.
 
-- Retourner au coffre. → Le coffre
+*Enchaîner sur les solutions encore disponibles dans le coffre, sans bouton intermédiaire.*
 
 ### Le mauvais calcul
 
@@ -461,7 +463,7 @@ Vous effacez votre trait avec le pouce.
 
 « On va éviter de couper tout de suite. »
 
-- Reprendre les mesures. → Le coffre
+*Enchaîner sur les solutions encore disponibles dans le coffre, sans bouton intermédiaire.*
 
 ### Le gabarit
 
@@ -594,7 +596,7 @@ Le maître vous regarde.
 
 « Cinquante-deux au lieu de soixante. Ça vous va ? »
 
-- Voir les prix. → Le comptoir
+*Tourner la page pour voir les prix.*
 
 ### Le retour à la forge
 
@@ -610,7 +612,7 @@ Le forgeron fait mine de ne pas l’entendre.
 
 L’apprentie travaille à l’enclume. Elle vous salue de la tête sans perdre la cadence.
 
-- Voir ce qu’il reste à vendre. → Le comptoir
+*Le comptoir suit sur la même double page si la place le permet. Après un achat, les prix et les quantités sont actualisés sans répéter la réaction de l’apprentie.*
 
 ### Le comptoir
 
@@ -642,7 +644,7 @@ Une potion coûte 12 couronnes. Votre chambre au Sanglier est déjà payée.
 
 Bourse : {bourse}. Potions : {potions} sur 3.
 
-- *potions < 3 et couronnes ≥ 12* Une potion (12 couronnes). → Le comptoir
+- *potions < 3 et couronnes ≥ 12* Une potion (12 couronnes). *Jusqu’à 15 PV. Boire prend un tour en duel.* → Le comptoir
 - *prix_fer = 0 et arme ≠ Épée longue et fer = deux et couronnes ≥ 52* Payer l’épée (52 couronnes). → Le comptoir
 - *prix_fer = 0 et arme ≠ Épée longue et fer ≠ deux et couronnes ≥ 60* Payer l’épée (60 couronnes). → Le comptoir
 - *prix_fer = 0 et arme ≠ Épée longue, au moins 35 couronnes ou 27 si fer = deux* Négocier le prix de l’épée. *Éloquence 12* → Le prix de l’épée

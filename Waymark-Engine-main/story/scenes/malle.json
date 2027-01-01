@@ -412,6 +412,7 @@
         "defeat_next": "i2_perte",
         "d20": {
           "gesture": "Un pillard change son couteau de main",
+          "wounded_gesture": "Un pillard vise la gorge",
           "strike": "blade",
           "death_text": "Votre tête heurte la marche. Le bouclé se penche pour vous prendre le pouls.\n« Alors ? »\nIl secoue la tête et reprend son côté de la malle.",
           "enemy": {
