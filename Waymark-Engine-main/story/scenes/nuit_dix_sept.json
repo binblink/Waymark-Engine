@@ -24,7 +24,7 @@
       ],
       "choices": [
         {
-          "text": "La laisser me soigner.",
+          "text": "La laisser vous soigner.",
           "next": "i2_mur_soir",
           "condition": {
             "var": "soins_ysilde_j4",
@@ -202,7 +202,7 @@
       "text": "« Vous en aurez plus besoin que moi », dites-vous.\nYsilde montre le placard du menton. Derrière la porte entrouverte, vous distinguez une rangée de flacons identiques.\n« Vous êtes sûr de vouloir monter là-haut les mains vides ? »\nLa petite fiole est toujours à portée de votre main.",
       "choices": [
         {
-          "text": "La glisser dans mon sac.",
+          "text": "La glisser dans votre sac.",
           "next": "i2_parole_soir",
           "effects": [
             {

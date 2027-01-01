@@ -9,6 +9,15 @@ func _initialize() -> void:
 		"group":3,"flee":"road","dialogue":{"*":{"Persuader":{"dc":14,"next":"peace"},
 		"Corrompre":{"price":20,"next":"peace"},"Reddition":{"next":"peace"}}}}
 	var bell := config.duplicate(true)
+	var sequence := Duel.new(hero.duplicate(true),config)
+	sequence.reset()
+	for i in 1000:
+		var previous := sequence.heavy
+		sequence.prepare()
+		assert(not (previous and sequence.heavy))
+	assert(EffectRunner.purse(1)=="1 couronne" and EffectRunner.purse(2)=="2 couronnes")
+	check_special_rules(hero,config)
+	check_opportunity(hero,config)
 	bell.strike = "bell"
 	hero.approche_sonneur = "bras"
 	var observed := Duel.new(hero.duplicate(true),bell)
@@ -77,7 +86,7 @@ func _initialize() -> void:
 		assert(d.foe.pv==22 and hero.pv==40)
 		d.resolve("Défense",0)
 		d.resolve("Ennemi",8)
-		assert(hero.pv==34 and d.foe.pv==18 and d.test("Attaque").x==4 and d.test("Puissante").x==0)
+		assert(hero.pv==34 and d.foe.pv==18 and d.test("Attaque").x==4 and d.test("Puissante").x==4)
 	for face in [1,3,8,20]:
 		d.reset()
 		d.heavy = true
@@ -103,3 +112,98 @@ func _initialize() -> void:
 		assert(wounded.lethal()==(hp==10))
 	print("D20 PASS")
 	quit()
+
+func check_special_rules(hero: Dictionary, config: Dictionary) -> void:
+	var d := Duel.new(hero.duplicate(true),config.duplicate(true))
+	d.config.marrek = true
+	for move in ["Attaque","Puissante","Esquive"]:
+		for change in ["Défense","Potion","Persuader","Esquive" if move!="Esquive" else "Attaque"]:
+			d.reset()
+			d.heavy = false
+			var base := d.test(move).x
+			for i in 4:
+				assert(d.test(move).x == base - (4 if i>=2 else 0))
+				d.resolve(move,2)
+				d.resolve("Ennemi",2)
+			assert(d.test("Défense").x == 4)
+			d.resolve(change,2)
+			assert(not d.predictable(move) and d.test(move).x==base)
+	d.reset()
+	assert(d.streak==0 and d.repeated=="")
+	d.config.erase("marrek")
+	d.config.bell_cycle = true
+	for face in [2,20]:
+		d.reset()
+		for i in range(1,10):
+			d.turn = i
+			d.prepare()
+			assert(d.hand_raised() == (i%3==2))
+			assert(d.heavy == (i%3==0 and not (i==3 and face==20)))
+			if i==2:
+				var response := d.resolve("Puissante",face)
+				assert(response.replies == (0 if face==20 else 1))
+				assert(d.hand_raised() == (face==2))
+			else:
+				d.resolve("Attaque",2)
+			assert(d.streak==0)
+	d.reset()
+	assert(d.turn==1 and not d.heavy and not d.hand_raised() and d.interrupted_turn==0)
+
+func check_opportunity(hero: Dictionary, config: Dictionary) -> void:
+	var d := Duel.new(hero.duplicate(true),config.duplicate(true))
+	for action in ["Attaque","Puissante","Défense","Potion","Esquive","Persuader","Fuite"]:
+		d.reset()
+		d.heavy = true
+		d.resolve("Défense",0)
+		assert(not d.opportunity)
+		d.resolve("Ennemi",15)
+		assert(d.opportunity and d.test("Puissante").x==4 and d.foe.pv==26)
+		d.heavy = false
+		d.resolve(action,8)
+		assert(not d.opportunity and d.test("Puissante").x==0)
+		if action=="Puissante": assert(d.foe.pv==13)
+	for power in [true,false]:
+		for face in [2,20]:
+			d.reset()
+			d.heavy = power
+			d.resolve("Esquive",face)
+			assert(d.opportunity == (power and face==20))
+	d.reset()
+	d.heavy = true
+	d.hero.pv = 1
+	d.resolve("Défense",0)
+	d.resolve("Ennemi",20)
+	assert(not d.opportunity)
+	d.config.marrek = true
+	d.reset()
+	d.heavy = true
+	d.resolve("Esquive",20)
+	d.resolve("Esquive",20)
+	assert(d.opportunity and d.predictable("Esquive") and d.test("Esquive").x==4)
+	d.resolve("Puissante",2)
+	assert(not d.opportunity and not d.predictable("Esquive"))
+	d.rematch()
+	assert(d.rematch_bonus==0 and not d.opportunity)
+	d.config.erase("marrek")
+	d.config.bell_cycle = true
+	d.config.strike = "bell"
+	d.initial.approche_sonneur = "bras"
+	for attempt in 6:
+		if attempt==0: d.reset()
+		else: d.rematch()
+		var bonus := mini(attempt,Duel.REMATCH_CAP)
+		assert(d.rematch_bonus==bonus and not d.opportunity and d.turn==1)
+		assert(d.test("Attaque").x==4+bonus and d.test("Puissante").x==bonus)
+		assert(d.test("Ennemi").x==4 and d.test("Fuite").x==4 and d.test("Persuader").x==3)
+		d.turn = 3
+		d.prepare()
+		assert(d.test("Esquive").x==10+bonus)
+		d.resolve("Esquive",20)
+		d.turn += 1
+		d.prepare()
+		assert(d.opportunity and d.test("Puissante").x==4+bonus and d.test("Esquive").x==4+bonus)
+		d.resolve("Puissante",2)
+		d.turn += 1
+		d.prepare()
+		d.resolve("Puissante",12)
+		assert(d.interrupted_turn==6 and not d.opportunity)

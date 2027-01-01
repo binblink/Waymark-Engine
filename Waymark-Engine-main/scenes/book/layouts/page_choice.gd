@@ -1,9 +1,12 @@
 class_name PageChoice
 extends Button
 
+var skull := false
+
 func configure(title: String, font: Font) -> void:
 	var lines := title.split("\n",true,1)
-	text = lines[0]
+	skull = lines[0].begins_with("[skull]")
+	text = lines[0].trim_prefix("[skull]")
 	custom_minimum_size.y = 82 if lines.size() > 1 else 68
 	size_flags_horizontal = SIZE_EXPAND_FILL
 	autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -50,7 +53,7 @@ func fit_reading(width: float, count: int, level: int) -> int:
 	add_theme_font_size_override("font_size",point)
 	var font := get_theme_font("font")
 	var margin := 5 if count >= 4 else 10
-	var inset := 30 if level > 0 else 44
+	var inset := 45 if skull else (30 if level > 0 else 44)
 	var bottom := margin
 	var hint := get_node_or_null("Hint") as Label
 	if hint:
@@ -81,5 +84,15 @@ func _draw() -> void:
 	var inset := minf(25.0,get_theme_stylebox("normal").content_margin_left-12.0)
 	for side in [-1,1]:
 		var p := Vector2(inset if side < 0 else size.x-inset,size.y*0.5)
+		if skull and side<0:
+			var ink := Color("382014")
+			draw_circle(p+Vector2.UP*3,11,gold,true,-1,true)
+			draw_rect(Rect2(p+Vector2(-7,1),Vector2(14,11)),gold)
+			for x in [-4.5,4.5]:
+				draw_circle(p+Vector2(x,-2),3.4,ink,true,-1,true)
+			draw_colored_polygon(PackedVector2Array([p+Vector2.UP,p+Vector2(-2,5),p+Vector2(2,5)]),ink)
+			for x in [-4,0,4]:
+				draw_line(p+Vector2(x,8),p+Vector2(x,12),ink,1.3,true)
+			continue
 		draw_colored_polygon(PackedVector2Array([p+Vector2(-5,0),p+Vector2(0,-9),p+Vector2(5,0),p+Vector2(0,9)]),gold)
 		draw_circle(p,2,Color("412819"))

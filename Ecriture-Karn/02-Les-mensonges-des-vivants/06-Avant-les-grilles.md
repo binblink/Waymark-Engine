@@ -82,7 +82,7 @@ Elle la retire et la pose sur la table.
 
 « Les soins, c’est gratuit. Les fioles, je les vends. »
 
-Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+Bourse : {bourse}. Potions : {potions} sur 3.
 
 - Retourner à Brumeval. → Le départ de Lise
 - *potion_ysilde_j4 = 0 et couronnes ≥ 12 et potions < 3* Acheter la potion et partir (12 couronnes). → Le départ de Lise
@@ -342,7 +342,7 @@ Le marchand baisse la voix.
 
 - Exiger qu’il rembourse la garde. → Le compte est bon
 - Réclamer l’huile pour les familles. → La seconde livraison
-- Accepter quatre couronnes et me taire. → Quatre couronnes
+- Accepter quatre couronnes et vous taire. → Quatre couronnes
 
 ## Le compte est bon
 
@@ -643,7 +643,7 @@ Vous vérifiez ce qu’il vous reste dans votre sac. Une fois chez les Veyr, si 
 
 Il restait une potion chez Ysilde ce matin. Elle en demandait douze couronnes.
 
-Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+Bourse : {bourse}. Potions : {potions} sur 3.
 
 - *soins_ysilde_j4 = 0 et combat_loups = 1* Demander des soins à Ysilde. (Tous les PV · une fois aujourd’hui) → Chez Ysilde
 - *potion_ysilde_j4 = 0 et couronnes ≥ 12 et potions < 3* Acheter la potion (12 couronnes). → La chaussette
@@ -669,7 +669,7 @@ Vous avez retrouvé vos forces.
 
 « Douze couronnes, dit Ysilde. Ça aussi, ça n’a pas changé. »
 
-Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+Bourse : {bourse}. Potions : {potions} sur 3.
 
 - Traverser le gué et revenir au marché. → Brumeval, jour 4
 - *potion_ysilde_j4 = 0 et couronnes ≥ 12 et potions < 3* Acheter la potion (12 couronnes). → La chaussette
@@ -690,7 +690,7 @@ Vous lui montrez une chaussette de rechange.
 
 Ysilde vous prend la fiole des mains, vérifie le bouchon et vous la rend.
 
-Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+Bourse : {bourse}. Potions : {potions} sur 3.
 
 - *soins_ysilde_j4 = 0 et combat_loups = 1* Demander des soins à Ysilde. (Tous les PV · une fois aujourd’hui) → Chez Ysilde
 - Traverser le gué et revenir au marché. → Brumeval, jour 4

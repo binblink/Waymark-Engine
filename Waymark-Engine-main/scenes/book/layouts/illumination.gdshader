@@ -28,6 +28,7 @@ void fragment() {
 	if (has_portrait) {
 		vec2 uv = p * portrait_scale + vec2(0.50,0.327);
 		vec4 actor = texture(portrait,uv);
+		actor.a *= smoothstep(0.0,0.095,uv.x);
 		if (all(greaterThanEqual(uv,vec2(0.0))) && all(lessThanEqual(uv,vec2(1.0)))) {
 			art = vec4(mix(art.rgb,actor.rgb,actor.a),max(art.a,actor.a));
 		}

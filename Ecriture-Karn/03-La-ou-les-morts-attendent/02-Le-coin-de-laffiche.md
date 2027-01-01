@@ -104,7 +104,7 @@ Le barbu regarde la lame sous son menton.
 - *preuve_ravin = main* · Signaler le bandage à l’index droit. → Le doigt de trop
 - *preuve_ravin = aucune* · Examiner le portrait découpé. → intelligence 15 · Esprit analytique +2 · Nécessaire d’investigation +2 · réussite, La fente · échec, Trait pour trait
 - *preuve_ravin = aucune* · La convaincre de le laisser partir. → eloquence 15 · réussite, Le prix du trajet · échec, Le témoin
-- M’interposer, l’épée à la main. (Combat · fuite possible) → Entre collègues
+- Vous interposer, l’épée à la main. (Combat · fuite possible) → Entre collègues
 - Accepter le marché. → Le nœud
 
 ## Le doigt de trop
@@ -178,7 +178,7 @@ Vous aimeriez bien pouvoir lui dire qu’elle se trompe.
 « C’est le nez, hein ? dit le barbu. J’aurais dû le faire remettre en place. »
 
 - La convaincre de le laisser partir. → eloquence 15 · réussite, Le prix du trajet · échec, Le témoin
-- M’interposer, l’épée à la main. (Combat · fuite possible) → Entre collègues
+- Vous interposer, l’épée à la main. (Combat · fuite possible) → Entre collègues
 - Accepter le marché. → Le nœud
 
 ## Le prix du trajet
@@ -213,7 +213,7 @@ Le blessé vous attrape le poignet.
 
 « Dites-moi que vous savez faire une attelle. »
 
-- M’interposer, l’épée à la main. (Combat · fuite possible) → Entre collègues
+- Vous interposer, l’épée à la main. (Combat · fuite possible) → Entre collègues
 - Accepter le marché. → Le nœud
 - La laisser l’emmener. → En haut du lacet
 

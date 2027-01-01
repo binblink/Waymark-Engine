@@ -11,6 +11,7 @@ signal flip_finished
 @onready var _verso: BackBufferCopy = $Verso
 @onready var _leaf: MeshInstance2D = $Leaf
 @onready var _shadow: TextureRect = $Shadow
+static var reduced_motion := false
 var turning := false
 var _turn: Tween
 
@@ -39,6 +40,13 @@ func flip(update_content: Callable) -> void:
 	if turning:
 		cancel()
 	turning = true
+	if enabled and reduced_motion and DisplayServer.get_name() != "headless":
+		update_content.call()
+		$ContentRoot.modulate.a = .45
+		_turn = create_tween()
+		_turn.tween_property($ContentRoot,"modulate:a",1.,.16)
+		_turn.tween_callback(_finish)
+		return
 	if enabled and DisplayServer.get_name() != "headless":
 		var screen := get_viewport().get_texture().get_image()
 		var rect := _screen_rect()
@@ -72,6 +80,7 @@ func _set_progress(progress: float) -> void:
 
 
 func _finish() -> void:
+	$ContentRoot.modulate.a = 1.
 	_leaf.hide()
 	_shadow.hide()
 	_shadow.texture = null

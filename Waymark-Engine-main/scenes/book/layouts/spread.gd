@@ -15,6 +15,7 @@ const JADE := Color("103f3b")
 @onready var _actions: ScrollContainer = $Actions
 @onready var _choices: VBoxContainer = $Actions/Choices
 
+var winch := preload("res://scenes/book/layouts/winch.gd").new()
 var _stains := preload("res://scenes/book/layouts/blood_stains.gd").new()
 # A small drift of the pen, stable while the reader stays on the page.
 class Handwriting extends RichTextEffect:
@@ -39,6 +40,7 @@ var _original_plate: Material
 var _arrow := preload("res://scenes/book/layouts/turn_arrow.gd").new()
 var continuation := ""
 var pending_choices: Array[String] = []
+var decision_pending := false
 var pending_note := ""
 
 
@@ -54,6 +56,9 @@ func _ready() -> void:
 	_left.add_theme_constant_override("line_separation",1)
 	add_child(_left)
 	add_child(_arrow)
+	add_child(winch)
+	winch.dismiss()
+	winch.pulled.connect(_select.bind(0))
 	_arrow.pressed.connect(_select.bind(0))
 
 
@@ -109,11 +114,27 @@ func _note_spread(text: String, note: String) -> bool:
 	return _left.get_content_height() <= _left.size.y and _body.get_content_height() <= _body.size.y
 
 
+func _at_boundary(text: String, i: int) -> bool:
+	return i >= text.length() or text[i]=="\n" or (i>0 and i+1<text.length() and text[i]==" " and text[i-1] in ".!?…»" and text[i+1]==text[i+1].to_upper())
+
+func _rank(text: String, i: int) -> int:
+	if text[i]=="\n": return 0
+	return 2 if text.rfind("«",i)>text.rfind("»",i) else 1
+
+func _breaks(text: String, near: int) -> Array[int]:
+	var points: Array[int] = []
+	for i in range(1,text.length()-1):
+		if _at_boundary(text,i): points.append(i)
+	points.sort_custom(func(a,b):
+		var ra := _rank(text,a)
+		var rb := _rank(text,b)
+		return ra<rb if ra!=rb else absi(a-near)<absi(b-near))
+	return points
+
 func _sentence_cut(text: String, limit: int, floor_at: int) -> int:
 	if limit >= text.length(): return text.length()
 	for i in range(limit,maxi(0,floor_at),-1):
-		if text[i]=="\n": return i
-		if text[i]==" " and text[i-1] in ".!?…»" and i+1<text.length() and text[i+1]==text[i+1].to_upper():
+		if _at_boundary(text,i):
 			return i
 	return limit
 
@@ -147,16 +168,33 @@ func _fill_left(text: String, initial: bool, balance := false) -> String:
 					page.position.x += 36
 					page.size.x -= 72
 				return _fill_left(text,initial,true)
-	var boundary := _sentence_cut(text,cut,cut-135)
-	if boundary < cut:
-		_write(_left,text.left(cut),initial)
-		var used := _left.get_content_height()
-		_write(_left,text.left(boundary),initial)
-		_write(_body,text.substr(boundary).strip_edges(),false)
-		var speech := text.left(cut).get_slice_count("«") > text.left(cut).get_slice_count("»") or text[cut-1]=="»"
-		var minimum := 120 if speech else maxi(120,mini(500,used-40))
-		if _left.get_content_height()>=minimum and _body.get_content_height()<=room:
-			cut = boundary
+	if cut<text.length() and text[cut]!="\n":
+		_write(_left,text.left(cut).strip_edges(),initial)
+		_write(_body,text.substr(cut).strip_edges(),false)
+		var full := _left.get_content_height() >= 500 and not balance and not _actions.visible
+		var minimum := clampi(mini(_left.get_content_height(),_body.get_content_height()),120 if reading_size==0 else 90,150)
+		if text.length()<410:
+			minimum = mini(minimum,120)
+		var best := 4
+		for i in _breaks(text,cut):
+			var rank := _rank(text,i)
+			if rank>=best: continue
+			_write(_left,text.left(i).strip_edges(),initial)
+			var lh := _left.get_content_height()
+			if lh<minimum or lh>_left.size.y or (full and lh<500): continue
+			_write(_body,text.substr(i).strip_edges(),false)
+			var rh := _body.get_content_height()
+			if rh<minimum or rh>room: continue
+			# Preserve a full opening page when only a short paragraph fits above the fold.
+			if not balance and lh<300 and rh>lh*1.65: continue
+			cut = i
+			best = rank
+			if rank==0: break
+		if best>0 and not balance and not initial and text.length()<310 and room>=300 and _left.size.x>440:
+			for page in [_left,_body]:
+				page.position.x += 52
+				page.size.x -= 104
+			return _fill_left(text,false,true)
 	_write(_left,text.left(cut).strip_edges(),initial)
 	return text.substr(cut).strip_edges()
 
@@ -168,10 +206,7 @@ func _flow_under_plate(text: String) -> String:
 	_write(_body, text, false)
 	if _body.get_content_height() <= _body.size.y:
 		return text
-	var boundaries: Array[int] = []
-	for i in range(1, text.length()-1):
-		if text[i] == "\n" or (text[i] == " " and text[i-1] in ".!?…»" and text[i+1] == text[i+1].to_upper()):
-			boundaries.append(i)
+	var boundaries := _breaks(text,0)
 	for spacing in [2, 1]:
 		for column in [_left, _body]:
 			column.add_theme_constant_override("line_separation", spacing)
@@ -182,7 +217,7 @@ func _flow_under_plate(text: String) -> String:
 				continue
 			var side := _left.offset_bottom - height - _plate_bounds.position.y - 12
 			if side < (340 if reading_size>0 and pending_choices.size()>=3 else 392):
-				break
+				continue
 			var rest := text.substr(cut).strip_edges()
 			_write(_body, rest, false)
 			if _body.get_content_height() > _body.size.y:
@@ -212,9 +247,24 @@ func _paginate(source: String, has_title: bool, under_plate: bool, note: String)
 				page.add_theme_constant_override("paragraph_separation",roundi(page.get_theme_font_size("normal_font_size")*0.42))
 		if two:
 			if not note.is_empty() and _note_spread(text,note): return
+			# A brief prompt belongs on the left, with the alternatives opposite.
+			if not has_title and _actions.visible and note.is_empty() and text.length()<215:
+				_write(_left,text,false)
+				var height := _left.get_content_height()
+				if height>=120 and height<=_left.size.y and (height<=255 or text.length()<=165):
+					_left.offset_top += (_left.size.y-height)*.4
+					_body.clear()
+					_body.hide()
+					return
 			right = _fill_left(text,has_title)
 		_write(_body,right,initial)
 		if note.is_empty() and _body.get_content_height()<=_body.size.y and (not two or not right.is_empty() or _actions.visible and _body.size.y<145):
+			# Enlarged prose can strand the speaker on the facing page. Give
+			# long, linear scenes a continuation instead of cutting the reply.
+			if two and reading_size>0 and not _actions.visible and text.length()>420:
+				var end := _left.get_parsed_text().strip_edges()
+				if end.rfind("«")>end.rfind("»") or (end.ends_with("»") and not right.is_empty() and right[0]!=right[0].to_upper()):
+					continue
 			return
 	if under_plate:
 		right = _flow_under_plate(text)
@@ -282,6 +332,12 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 	$RightNumber.text = str(number * 2)
 	_plate.position = _plate_bounds.position
 	_plate.size = _plate_bounds.size
+	var decision: bool = plate_data.get("decision_plate",false) and landscape != null and not choices.is_empty()
+	decision_pending = decision and not text.is_empty()
+	_body.visible = not decision or decision_pending
+	if decision:
+		_plate.size = Vector2(492,656)
+		_plate.position = Vector2(252,64)
 	_paint(landscape, actor, plate_data)
 	if wounds >= 0 and actor and landscape:
 		_plate.material = preload("res://scenes/combat/engraving.gd").make(landscape,actor)
@@ -304,6 +360,7 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 	continuation = ""
 	pending_note = ""
 	pending_choices = choices
+	if decision_pending: choices = []
 	_prepare_choices(choices)
 	_body.offset_bottom = 689 if choices.is_empty() else _actions.offset_top - 3
 	_left.clear()
@@ -323,7 +380,27 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 	var note: String = plate_data.get("handwritten","")
 	var under_plate: bool = _plate.visible and plate_data.get("ink_on_paper",false) and not has_title and caption.is_empty() and not _insert and not actor
 	_actions.visible = not choices.is_empty()
-	if wounds >= 0.0:
+	winch.dismiss()
+	if plate_data.has("winch"):
+		_plate.position = Vector2(247,102)
+		_plate.size = Vector2(500,500)
+		_plate.material = winch.ink
+		winch.present(plate_data.winch-1,reading_size,plate_data.blocked,plate_data.bell)
+		_write(_body,text.replace("\n\n","\n"),false)
+		_body.offset_top = maxf(92,390-_body.get_content_height()/2.0)
+	elif decision:
+		if decision_pending:
+			_write(_body,text,false)
+			if _body.get_content_height() > _body.size.y:
+				_body.position.x = 836
+				_body.size.x = 536
+				_body.add_theme_constant_override("line_separation",0)
+				_body.add_theme_constant_override("paragraph_separation",roundi(_body.get_theme_font_size("normal_font_size")*0.42))
+				_write(_body,text,false)
+			_body.offset_top = maxf(92,390-_body.get_content_height()/2.0)
+		else:
+			_actions.offset_top = (92+_actions.offset_top)/2.0
+	elif wounds >= 0.0:
 		_body.rotation = deg_to_rad(-0.45-1.1*wounds)
 		_body.push_font(preload("res://assets/fonts/Caveat.ttf"),38+reading_size*3)
 		_body.push_customfx(_writing,{"wounds":wounds})
@@ -337,9 +414,11 @@ func show_page(text: String, choices: Array[String], landscape: Texture2D, actor
 		if not continuation.is_empty():
 			choices = []
 	is_linear = choices.is_empty()
-	_arrow.visible = is_linear
+	_arrow.visible = is_linear and not winch.visible
 	_actions.visible = not is_linear
-	if not is_linear:
+	if not is_linear and not decision and not _body.visible:
+		_actions.offset_top = (92+_actions.offset_top)*.5
+	elif not is_linear and not decision:
 		_actions.offset_top = minf(_actions.offset_top, _body.offset_top + _body.get_content_height() + 34)
 		_choices.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_actions.scroll_vertical = 0

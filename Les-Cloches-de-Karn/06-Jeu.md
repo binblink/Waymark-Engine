@@ -8,6 +8,20 @@ L’aventure propose une difficulté unique, normale, sans sélecteur au lanceme
 
 Un chasseur de primes au nom personnalisable. Des combats, du marchandage avec jets de dés et des confrontations que l’on peut résoudre grâce à ses caractéristiques, au dialogue et à la répartie.
 
+## Lecture et reprises
+
+La numérotation commence à 1 et 2 au nouveau contrat et continue après chaque duel et palier. Chaque sauvegarde mémorise le numéro de la première double page du passage, y compris si le joueur sauvegarde sur une suite. Une ancienne partie sans numéro reprend à 1 et 2. Boire une potion actualise la page en place. Le livre privilégie les fins de paragraphe, puis les fins de phrase hors dialogue. Il évite de séparer une réplique de son incise lorsque les deux colonnes le permettent. Pour une très courte scène à choix, le récit tient à gauche et les options lui font face. Au clocher comme dans les épilogues, une flèche peut remplacer un bouton de transition unique. Elle conserve les conditions et les conséquences de la transition. « Réduire les effets » remplace la page tournée par un fondu court.
+
+Le menu Charger propose les chapitres terminés. Les entrées sont le titre à Brumeval, le réveil du jour 3, l’aube du jour 5 et le matin à Karn. La partie enregistre l’état à l’entrée du chapitre. Le palier validé ou la fin du chapitre IV rend cet état disponible. Une nouvelle partie conserve chaque reprise jusqu’à ce que ce chapitre soit de nouveau achevé. Les anciennes sauvegardes ne permettent pas de reconstituer les débuts de chapitre antérieurs.
+
+Le menu identifie déjà le chapitre I à la porte de Brumeval et le IV au réveil à Karn. La fiche rappelle le Destin. Chaque palier décrit l’usage des cinq caractéristiques. L’Agilité améliore la précision du chasseur et réduit les chances de toucher de ses adversaires. Elle sert aussi à esquiver, à fuir et à se déplacer discrètement. La bourse accorde « 1 couronne ». La négociation à la forge exige au minimum le prix d’une réussite critique, 35 couronnes ou 27 après remise.
+
+Au deuxième passage devant le Sanglier, les muletiers ont fini de rentrer les bêtes. Après le gué, les flèches conduisent à la lisière puis chez Ysilde. Le joueur peut raconter un souvenir d’Aubin ou laisser Colin répondre. Le rapport, la seizième fiche et le passage au jour 4 restent acquis dans les deux cas. Après avoir parlé des lanternes, le chasseur peut laisser Mortemer partir sans évoquer Constance ni réclamer un écrit.
+
+Au clocher, la question sur les risques se lit à la fin du frottis. Si le chasseur a le registre et la fiole, il demande si le plan peut marcher, puis interroge Éléonore sur la relève à la fin du pari. Sinon, il passe directement à la question sur la relève. La question facultative à Constance et la réponse au garçon restent jouables. Le joueur découvre le prix de la relève avant de rouvrir le carnet.
+
+Le [treuil](../Apercus/Grimoire/treuil.png) occupe la page gauche. Trois tractions vers le bas ou trois pressions sur Entrée font monter la barre. Chaque cran est enregistré sur la même double page. Les losanges se remplissent au fil des tractions. Le récit à droite conserve le souvenir du cordon, le maillon qui échappe au chasseur, puis le cliquet. Aucun jet ni risque d’échec. La vue du parvis n’apparaît qu’après la poussée. La [dernière page du carnet](../Apercus/Grimoire/lecture_verite_carnet.png) rappelle les retours, trois choix et les seules fins découvertes sur six. « Cinquante couronnes » compte parmi ces fins sans débloquer le profil libre. Les deux départs du mercenaire comptent pour une seule fin.
+
 ## Création du personnage
 
 Pour la première partie, une double page sans flèches présente **Le Chasseur**. Le joueur le nomme et signe le contrat. Il commence avec 35 PV, 50 couronnes, 3 points de destin, une épée de valeur 4 et une armure légère de valeur 1. Il n’a ni potion ni accessoire. Son talent Instinct ajoute 2 aux jets de discrétion et de détection prévus dans les scènes, sans bonus de combat.
@@ -128,7 +142,7 @@ Une scène peut prévoir un avantage supplémentaire sur un 20 naturel ou une co
 
 #### Affichage du jet
 
-Avant le choix, afficher la caractéristique et le niveau de difficulté en toutes lettres. Garder le seuil exact et les bonus pour le lancer. Ne pas afficher de pourcentage de réussite.
+Avant le choix, afficher la caractéristique et le niveau de difficulté en toutes lettres. Dès l’ouverture du lancer, montrer le seuil, la caractéristique et chaque bonus ou malus. Ne pas afficher de pourcentage de réussite.
 
 > **[Éloquence — Difficile]** Convaincre le garde de vous laisser passer.
 
@@ -138,7 +152,7 @@ Une fois l’action choisie, le dé attend le [lancer du joueur](#lancer-du-d20)
 
 #### Points de destin
 
-Le joueur commence chaque aventure avec **3 points de destin** pour ses épreuves hors combat. Après avoir vu le premier résultat, il peut le conserver ou dépenser 1 point pour « Défier le destin ». Afficher le solde à côté de cette option.
+Le joueur commence chaque aventure avec **3 points de destin** pour ses épreuves hors combat. Uniquement après un premier échec, il peut le conserver ou dépenser 1 point pour « Défier le destin ». Afficher le solde à côté de cette option.
 
 Une animation distincte accompagne la relance du D20. Le seuil et les bonus restent identiques. Le second résultat remplace le premier, même s’il est moins favorable. Il est définitif, y compris sur un résultat critique.
 
@@ -272,7 +286,17 @@ Si l’adversaire commence, résoudre son action d’ouverture avant de proposer
 
 ### Intentions adverses
 
-Une attaque préparée a 35 % de chances d’être puissante. Si l’adversaire ouvre le combat, le premier coup est normal. Le coup supplémentaire après un 1 en fuite est également normal. Le jeu annonce la nature du coup quelle que soit la Perception. Si l’adversaire prend l’initiative, il frappe avant le premier choix. Au marché, Colin annonce son coup et montre comment le bloquer ou l’esquiver.
+Hors du cycle du Sonneur et de la première charge du sanglier, une attaque préparée a 35 % de chances d’être puissante après un coup normal. Après un coup puissant, le suivant est toujours normal. La charge du sanglier garde ses boutons à la même hauteur après le premier assaut. Le risque du duel contre le Sonneur est marqué par un crâne dessiné. Si l’adversaire ouvre le combat, le premier coup est normal. Le coup supplémentaire après un 1 en fuite est également normal. Le jeu annonce la nature du coup quelle que soit la Perception. Si l’adversaire prend l’initiative, il frappe avant le premier choix. Au marché, Colin annonce son coup et montre comment le bloquer ou l’esquiver.
+
+**Les gardes de Marrek.** Sur la route et dans la forêt, Marrek observe sans frapper. Après deux Attaques, Puissantes ou Esquives identiques de suite, il crie « Il recommence ! ». Le bouton annonce −4 pour chaque répétition supplémentaire. Une Puissante répétée subit donc −8 au total. Changer d’action coupe la série, même avec une potion, une défense ou une tentative de dialogue. Ouvrir puis refermer le menu du dialogue ne consomme aucun tour. Les coups des gardes ne coupent pas la série. La chasseuse ne bénéficie jamais de cette règle.
+
+**Le Sonneur.** Aux assauts 2, 5, 8 et suivants, une cloche sonne et la quatrième main se lève. Une Puissante réussie fait retomber la main, empêche le Sonneur de frapper à cet assaut et transforme le coup de l’assaut suivant en attaque normale. Sans interruption, les assauts 3, 6, 9 et suivants sont puissants et annoncés. Le cycle reste calé sur les multiples de trois. Le +2 à la première esquive reste indépendant du rythme. Une pause conserve le tour et les effets en cours. Un nouvel essai réinitialise le combat.
+
+**Ouverture.** Dans tous les duels, une esquive réussie contre un coup puissant ou une défense dont le chasseur sort vivant donne une ouverture, même si le coup gardé manque sa cible. Une riposte automatique ne la consomme pas. Au prochain choix seulement, la Puissante conserve sa précision normale. Toute action choisie dépense l’ouverture, même un échec. La garde et l’esquive peuvent aussitôt en créer une nouvelle. Le malus de Marrek reste indépendant. Aucun bouton ne passe en doré pendant une ouverture, une alerte ou le signal de la quatrième main. Seul le sanglier fait pulser Défense et Esquive pour guider le premier duel.
+
+**Revanche.** Face au Sonneur uniquement, le premier clic sur « Recommencer le combat » donne +1 aux jets d’Attaque, de Puissante et d’Esquive. Les essais suivants conservent ce +1 sans cumul. Le rappel apparaît au premier assaut de chaque revanche pour laisser ensuite le résultat du dernier coup visible. Ce bonus se cumule avec l’observation des bras et l’esquive face à une puissante. Il survit à la pause et aux revanches successives du même duel. Il ne fait partie ni du personnage ni des sauvegardes. Recharger la scène relance le combat sans bonus.
+
+**Portrait.** En dessous du tiers des PV maximum, le Chasseur apparaît blessé. À partir du tiers, il reprend son apparence habituelle. Cet effet visuel est indépendant du seuil de défaite mortelle.
 
 ### Lecture du duel et carnet de chasse
 

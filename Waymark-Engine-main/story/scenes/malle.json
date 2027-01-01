@@ -16,11 +16,11 @@
       "text": "Derrière les étals jaunes, deux hommes descendent une malle. L’un trébuche. Une bourse apparaît entre deux chemises.\n« Doucement ! » crie un vieux à sa fenêtre.\n« À qui est la malle ? »\n« À la boulangère. Elle vit là. »\nLe deuxième porteur essaie de fermer la porte du pied.",
       "choices": [
         {
-          "text": "M’arrêter devant la maison de Lise.",
+          "text": "Vous arrêter devant la maison de Lise.",
           "next": "i2_malle"
         },
         {
-          "text": "Poursuivre mon chemin.",
+          "text": "Poursuivre votre chemin.",
           "next": "i2_carte",
           "effects": [
             {
@@ -296,7 +296,7 @@
           "next": "i2_pillards"
         },
         {
-          "text": "M’écarter.",
+          "text": "Vous écarter.",
           "next": "i2_carte",
           "effects": [
             {
@@ -404,7 +404,7 @@
         "enemy_name": "Les pillards",
         "player_name": "{nom}",
         "enemy_skill": 5,
-        "enemy_stamina": 26,
+        "enemy_stamina": 32,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -415,11 +415,11 @@
           "strike": "blade",
           "death_text": "Votre tête heurte la marche. Le bouclé se penche pour vous prendre le pouls.\n« Alors ? »\nIl secoue la tête et reprend son côté de la malle.",
           "enemy": {
-            "pv": 26,
+            "pv": 32,
             "force": 3,
             "agilite": 5,
             "armor": 0,
-            "weapon": 5
+            "weapon": 6
           },
           "group": 2,
           "leader_portrait": true,

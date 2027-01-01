@@ -105,10 +105,10 @@ func _ready() -> void:
 	arena.replies = 0
 	arena.apply(15)
 	if DisplayServer.get_name()=="headless":
-		assert(panel._player._hp==31 and panel._enemy._hp==22)
+		assert(panel._player._hp==30 and panel._enemy._hp==28)
 	await get_tree().create_timer(2.8).timeout
 	assert(arena.duel.turn == 2 and not arena.tip.visible)
-	assert(panel._player._hp == 31 and panel._enemy._hp == 17)
+	assert(panel._player._hp == 30 and panel._enemy._hp == 23)
 	assert(arena.last.contains("Riposte"))
 	arena.action = "Ennemi"
 	arena.replies = 1

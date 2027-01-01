@@ -453,7 +453,7 @@
         "enemy_name": "Les hommes du péage",
         "player_name": "{nom}",
         "enemy_skill": 4,
-        "enemy_stamina": 24,
+        "enemy_stamina": 30,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -464,11 +464,11 @@
           "strike": "blade",
           "death_text": "Vous tombez dans le fossé. Au-dessus de vous, les hommes remettent la barrière en place.\n« Huit couronnes », dit le chef.\nLa dernière chose que vous entendez, c’est le cocher qui essaie de négocier.",
           "enemy": {
-            "pv": 24,
+            "pv": 30,
             "force": 3,
             "agilite": 4,
             "armor": 0,
-            "weapon": 4
+            "weapon": 5
           },
           "group": 3,
           "leader_portrait": true,

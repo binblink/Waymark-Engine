@@ -228,7 +228,8 @@
           }
         },
         {
-          "text": "☠  Affronter le Sonneur.",
+          "text": "Affronter le Sonneur.",
+          "icon": "skull",
           "next": "i4_duel",
           "hint": "Risque de mort · fuite impossible"
         },
@@ -247,7 +248,7 @@
         "enemy_name": "Le Sonneur",
         "player_name": "{nom}",
         "enemy_skill": 6,
-        "enemy_stamina": 36,
+        "enemy_stamina": 42,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -257,8 +258,9 @@
         "d20": {
           "gesture": "Le Sonneur lève toutes ses mains",
           "strike": "bell",
+          "bell_cycle": true,
           "enemy": {
-            "pv": 36,
+            "pv": 42,
             "force": 4,
             "agilite": 6,
             "armor": 0,
@@ -405,6 +407,7 @@
     },
     {
       "id": "i4_voix",
+      "turn_page": true,
       "heading": "",
       "text": "Constance se tourne vers vous.\n« Combien vous en reste-t-il ? »\n« De quoi ? »\n« De lits. »\nÉléonore sort la lettre de Perrine.\n« Je peux vous le dire. »\nElle lui lit le nombre.\n« Et pour les deux qu’on vient de rentrer ? » demande Constance.\nÉléonore regarde le chiffre, corrigé quatre fois.\n« Maman, qui te demande ça ? »\nConstance penche la tête, comme pour mieux entendre.\n« Vous voulez tous leurs noms ? »",
       "choices": [
@@ -441,6 +444,7 @@
     },
     {
       "id": "i4_attente",
+      "turn_page": true,
       "heading": "",
       "text": "« Vous voulez dire les malades ? » demande Constance.\n« Oui. »\nElle réfléchit.\n« On est quel jour ? »\nVous regardez Éléonore.\n« Pourquoi ? » demande Éléonore.\n« Parce que demain, ça fera trois jours. »",
       "choices": [
@@ -483,6 +487,7 @@
     },
     {
       "id": "i4_tirage",
+      "turn_page": true,
       "heading": "",
       "text": [
         "« Trop tard, répond Aldren. Une fois qu’on a présenté quelqu’un au clocher, on ne peut plus tirer un autre nom. C’est en bas de cet escalier qu’il nous a dit non. »\n« Et pour Ysilde ? »\n« On n’avait pas encore quitté Brumeval quand Constance a exigé qu’on recommence. »\n« Et cette fois-là, c’est le nom de maman qui est sorti », dit Éléonore.",
@@ -564,14 +569,10 @@
           },
           "text": "« Les noms sont toujours au manoir, dit Éléonore. Sans le livre, comment on retrouverait tous ceux qui vivaient ici ? Et on ne sait toujours pas ce qu’il y avait dans ce remède. »"
         },
-        "« Vous avez vu la dernière ligne ? » demande-t-elle.\n« Alors seulement les cloches se tairont. »\n« Non, plus bas. C’était encore sous la terre. J’y suis retournée cette nuit. »\nIl y a encore deux phrases. Vous vous penchez pour les lire.\nNous passons la garde d’une seule voix. Que nul ne fasse l’appel des morts pendant la relève."
+        "« Vous avez vu la dernière ligne ? » demande-t-elle.\n« Alors seulement les cloches se tairont. »\n« Non, plus bas. C’était encore sous la terre. J’y suis retournée cette nuit. »\nIl y a encore deux phrases. Vous vous penchez pour les lire.\nNous passons la garde d’une seule voix. Que nul ne fasse l’appel des morts pendant la relève.",
+        "« Qu’est-ce qu’on risque si on les appelle ? » demandez-vous."
       ],
-      "choices": [
-        {
-          "text": "« Qu’est-ce qu’on risque si on les appelle ? »",
-          "next": "i4_risque"
-        }
-      ]
+      "next": "i4_risque"
     },
     {
       "id": "i4_risque",
@@ -721,17 +722,14 @@
             }
           },
           "text": "« Combien de fois ils ont réussi à transmettre la garde ? » demandez-vous.\n« Dix. »\n« Et combien de fois ils ont ouvert ces portes ? »\n« Vous les avez vues. »\nÉléonore frotte une trace de charbon sur son pouce.\n« J’ai passé une semaine à me dire que si je trouvais les noms, je saurais quoi faire. »\nElle pose la main sur le livre.\n« Et voilà. »"
-        }
+        },
+        "« Qui peut prendre sa place ? » demandez-vous."
       ],
-      "choices": [
-        {
-          "text": "« Qui peut prendre sa place ? »",
-          "next": "i4_prix"
-        }
-      ]
+      "next": "i4_prix"
     },
     {
       "id": "i4_prix",
+      "turn_page": true,
       "heading": "",
       "text": [
         {
@@ -774,6 +772,9 @@
     },
     {
       "id": "i4_choix",
+      "illustration": "res://assets/karn/livre/maillon.png",
+      "ink_on_paper": true,
+      "decision_plate": true,
       "heading": "",
       "text": [
         "Constance fait glisser un maillon entre le pouce et l’index. Il y a une marque rouge à l’intérieur de son poignet.",

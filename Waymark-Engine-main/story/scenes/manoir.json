@@ -10,7 +10,7 @@
           "next": "i2_rayons"
         },
         {
-          "text": "Revenir à la grille et me faire annoncer.",
+          "text": "Revenir à la grille et vous faire annoncer.",
           "next": "i2_salon"
         }
       ]
@@ -79,7 +79,7 @@
           ]
         },
         {
-          "text": "Négocier ma sortie.",
+          "text": "Négocier votre sortie.",
           "roll": {
             "dice": "1d20",
             "stat": "eloquence",
@@ -101,7 +101,7 @@
       "text": "« Si vous me laissez sortir, personne ne saura que la porte était ouverte. »\n« Ma femme le saura. »\n« Vous comptez lui raconter ? »\nIl désigne la fenêtre d’en face. Une femme en tablier vous regarde, les bras croisés.\n« Elle m’a envoyé vous chercher. »",
       "choices": [
         {
-          "text": "Me rendre.",
+          "text": "Vous rendre.",
           "next": "i2_salon",
           "effects": [
             {
@@ -214,7 +214,7 @@
         "enemy_name": "Le garde des Veyr",
         "player_name": "{nom}",
         "enemy_skill": 4,
-        "enemy_stamina": 28,
+        "enemy_stamina": 34,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -225,11 +225,11 @@
           "strike": "blade",
           "death_text": "Le garde lâche son épée et plaque ses deux mains sur la plaie.\n« Restez avec moi. »\nIl vous le demande encore une fois. Vous ne l’entendez plus.",
           "enemy": {
-            "pv": 28,
+            "pv": 34,
             "force": 3,
             "agilite": 4,
             "armor": 1,
-            "weapon": 5
+            "weapon": 6
           },
           "recovery": 5,
           "flee": "i2_cour_veyr",

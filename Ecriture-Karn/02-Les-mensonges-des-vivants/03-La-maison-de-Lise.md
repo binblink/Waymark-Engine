@@ -26,8 +26,8 @@ Derrière les étals jaunes, deux hommes descendent une malle. L’un trébuche.
 
 Le deuxième porteur essaie de fermer la porte du pied.
 
-- M’arrêter devant la maison de Lise. → Les déménageurs
-- Poursuivre mon chemin. (Les deux hommes repartiront avec la malle.) → Brumeval, jour 3
+- Vous arrêter devant la maison de Lise. → Les déménageurs
+- Poursuivre votre chemin. (Les deux hommes repartiront avec la malle.) → Brumeval, jour 3
 
 ## Les déménageurs
 
@@ -174,7 +174,7 @@ La dernière marche est haute. Pour la descendre, ils vont devoir soulever la ma
 - Tirer la malle quand ils la soulèvent. → agilite 12 · réussite, Le seuil · échec, La bourse
 - Appeler la garde. → La bourse
 - Dégainer · dialogue possible → Les pillards
-- M’écarter. → Brumeval, jour 3
+- Vous écarter. → Brumeval, jour 3
 
 ## Les couteaux
 

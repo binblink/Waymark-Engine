@@ -24,15 +24,17 @@ func _ready() -> void:
 		pt -= 1
 	nameplate.add_theme_font_size_override("font_size",pt)
 	label(260,576,472,40,25,data.profil+"  ·  "+data.talent).add_theme_color_override("font_color",RED)
-	label(258,632,476,35,21,"Le corps, ce que vous avez appris à endurer.")
-	label(258,674,476,35,21,"L’esprit, ce que vous avez appris à comprendre.")
-	label(855,112,480,47,26,"FIN DU CHAPITRE " + ["I","II","III"][chapter-1]).add_theme_color_override("font_color",RED)
-	body = label(850,165,490,43,29)
-	mind = label(850,341,490,43,29)
+	label(258,632,476,35,21,"L’Agilité améliore aussi votre discrétion.")
+	label(258,674,476,35,21,"Elle rend les attaques ennemies moins précises.")
+	label(855,92,480,47,26,"FIN DU CHAPITRE " + ["I","II","III"][chapter-1]).add_theme_color_override("font_color",RED)
+	body = label(850,138,490,43,29)
+	mind = label(850,326,490,43,29)
 	for header in [body,mind]:
 		header.add_theme_color_override("font_color",RED)
 	for i in Build.KEYS.size():
-		var y := 215+i*55+(68 if i>=2 else 0)
+		var y := 182+i*71+(49 if i>=2 else 0)
+		var uses := ["PV, dégâts, intimidation et efforts physiques","Toucher, éviter les coups, esquiver et fuir","Déductions, connaissances et énigmes","Négociation, persuasion, mensonge et répartie","Indices, pièges, mensonges et embuscades"]
+		label(880,y+37,435,28,20,uses[i]).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		label(880,y,146,42,26,Build.STATS[i]).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		var marks := []
 		for j in 10:

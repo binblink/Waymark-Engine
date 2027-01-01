@@ -1,0 +1,170 @@
+﻿duel;force;agilite;pv;strategie;marge;victoires;assauts
+p_duel;5;5;35;Mixte;0;86,41;4,46
+p_duel;5;5;35;Mixte;1;86,87;4,47
+p_duel;5;5;35;Mixte;2;87,24;4,48
+p_duel;5;5;35;Mixte;3;87,24;4,48
+p_duel;5;5;35;Attentif;0;95,03;3,79
+p_duel;5;5;35;Attentif;1;95,55;3,80
+p_duel;5;5;35;Attentif;2;96,09;3,81
+p_duel;5;5;35;Attentif;3;96,09;3,81
+p_duel;5;5;35;Toujours garde;0;96,98;4,58
+p_duel;5;5;35;Toujours esquive;0;89,73;4,57
+p_duel;5;5;35;Toujours esquive;1;91,18;4,60
+p_duel;5;5;35;Toujours esquive;2;92,54;4,63
+p_duel;5;5;35;Toujours esquive;3;92,54;4,63
+i1_bandits;5;5;35;Mixte;0;81,85;4,74
+i1_bandits;5;5;35;Mixte;1;82,33;4,75
+i1_bandits;5;5;35;Mixte;2;82,62;4,76
+i1_bandits;5;5;35;Mixte;3;83,01;4,77
+i1_bandits;5;5;35;Attentif;0;89,24;4,61
+i1_bandits;5;5;35;Attentif;1;89,91;4,62
+i1_bandits;5;5;35;Attentif;2;90,72;4,64
+i1_bandits;5;5;35;Attentif;3;91,21;4,65
+i1_bandits;5;5;35;Toujours garde;0;90,46;5,20
+i1_bandits;5;5;35;Toujours esquive;0;84,69;4,75
+i1_bandits;5;5;35;Toujours esquive;1;85,97;4,78
+i1_bandits;5;5;35;Toujours esquive;2;87,36;4,81
+i1_bandits;5;5;35;Toujours esquive;3;88,44;4,84
+i2_pillards;5;6;35;Mixte;0;76,88;4,62
+i2_pillards;5;6;35;Mixte;1;77,31;4,63
+i2_pillards;5;6;35;Mixte;2;77,61;4,64
+i2_pillards;5;6;35;Mixte;3;78,01;4,65
+i2_pillards;5;6;35;Attentif;0;85,29;4,52
+i2_pillards;5;6;35;Attentif;1;85,99;4,54
+i2_pillards;5;6;35;Attentif;2;86,75;4,56
+i2_pillards;5;6;35;Attentif;3;87,33;4,58
+i2_pillards;5;6;35;Toujours garde;0;83,30;5,06
+i2_pillards;5;6;35;Toujours esquive;0;82,50;4,69
+i2_pillards;5;6;35;Toujours esquive;1;83,67;4,72
+i2_pillards;5;6;35;Toujours esquive;2;84,99;4,75
+i2_pillards;5;6;35;Toujours esquive;3;86,00;4,78
+i2_meute;5;6;35;Mixte;0;74,21;4,85
+i2_meute;5;6;35;Mixte;1;74,59;4,87
+i2_meute;5;6;35;Mixte;2;75,07;4,88
+i2_meute;5;6;35;Mixte;3;75,40;4,89
+i2_meute;5;6;35;Attentif;0;83,73;4,77
+i2_meute;5;6;35;Attentif;1;84,49;4,79
+i2_meute;5;6;35;Attentif;2;85,17;4,81
+i2_meute;5;6;35;Attentif;3;86,03;4,83
+i2_meute;5;6;35;Toujours garde;0;84,80;5,39
+i2_meute;5;6;35;Toujours esquive;0;77,42;4,88
+i2_meute;5;6;35;Toujours esquive;1;78,83;4,92
+i2_meute;5;6;35;Toujours esquive;2;80,08;4,96
+i2_meute;5;6;35;Toujours esquive;3;81,55;5,00
+i2_garde_veyr;5;6;35;Mixte;0;70,91;5,38
+i2_garde_veyr;5;6;35;Mixte;1;71,30;5,39
+i2_garde_veyr;5;6;35;Mixte;2;71,84;5,41
+i2_garde_veyr;5;6;35;Mixte;3;71,84;5,41
+i2_garde_veyr;5;6;35;Attentif;0;82,53;5,22
+i2_garde_veyr;5;6;35;Attentif;1;83,46;5,25
+i2_garde_veyr;5;6;35;Attentif;2;84,31;5,27
+i2_garde_veyr;5;6;35;Attentif;3;84,31;5,27
+i2_garde_veyr;5;6;35;Toujours garde;0;75,45;5,97
+i2_garde_veyr;5;6;35;Toujours esquive;0;80,04;5,50
+i2_garde_veyr;5;6;35;Toujours esquive;1;81,67;5,54
+i2_garde_veyr;5;6;35;Toujours esquive;2;83,13;5,58
+i2_garde_veyr;5;6;35;Toujours esquive;3;83,13;5,58
+i2_patrouille;5;6;35;Mixte;0;61,78;4,69
+i2_patrouille;5;6;35;Mixte;1;62,14;4,70
+i2_patrouille;5;6;35;Mixte;2;62,56;4,71
+i2_patrouille;5;6;35;Mixte;3;63,10;4,73
+i2_patrouille;5;6;35;Attentif;0;76,51;4,66
+i2_patrouille;5;6;35;Attentif;1;77,40;4,69
+i2_patrouille;5;6;35;Attentif;2;78,43;4,72
+i2_patrouille;5;6;35;Attentif;3;79,17;4,75
+i2_patrouille;5;6;35;Toujours garde;0;70,52;5,30
+i2_patrouille;5;6;35;Toujours esquive;0;71,66;4,58
+i2_patrouille;5;6;35;Toujours esquive;1;73,20;4,62
+i2_patrouille;5;6;35;Toujours esquive;2;74,94;4,67
+i2_patrouille;5;6;35;Toujours esquive;3;76,68;4,73
+i3_garde_route;6;6;38;Mixte;0;67,23;5,30
+i3_garde_route;6;6;38;Mixte;1;67,69;5,31
+i3_garde_route;6;6;38;Mixte;2;67,95;5,32
+i3_garde_route;6;6;38;Mixte;3;68,44;5,34
+i3_garde_route;6;6;38;Attentif;0;85,34;4,70
+i3_garde_route;6;6;38;Attentif;1;86,02;4,72
+i3_garde_route;6;6;38;Attentif;2;86,87;4,74
+i3_garde_route;6;6;38;Attentif;3;87,58;4,76
+i3_garde_route;6;6;38;Toujours garde;0;75,62;5,80
+i3_garde_route;6;6;38;Toujours esquive;0;80,33;5,05
+i3_garde_route;6;6;38;Toujours esquive;1;81,52;5,09
+i3_garde_route;6;6;38;Toujours esquive;2;82,89;5,13
+i3_garde_route;6;6;38;Toujours esquive;3;84,11;5,17
+i3_garde_foret;6;6;38;Mixte;0;58,73;4,91
+i3_garde_foret;6;6;38;Mixte;1;59,07;4,93
+i3_garde_foret;6;6;38;Mixte;2;59,42;4,94
+i3_garde_foret;6;6;38;Mixte;3;59,82;4,96
+i3_garde_foret;6;6;38;Attentif;0;77,85;4,47
+i3_garde_foret;6;6;38;Attentif;1;78,65;4,49
+i3_garde_foret;6;6;38;Attentif;2;79,42;4,52
+i3_garde_foret;6;6;38;Attentif;3;80,25;4,54
+i3_garde_foret;6;6;38;Toujours garde;0;64,52;5,43
+i3_garde_foret;6;6;38;Toujours esquive;0;72,10;4,80
+i3_garde_foret;6;6;38;Toujours esquive;1;73,70;4,85
+i3_garde_foret;6;6;38;Toujours esquive;2;75,30;4,90
+i3_garde_foret;6;6;38;Toujours esquive;3;76,73;4,95
+i3_chasseuse;6;6;38;Mixte;0;64,99;5,14
+i3_chasseuse;6;6;38;Mixte;1;65,43;5,16
+i3_chasseuse;6;6;38;Mixte;2;65,90;5,17
+i3_chasseuse;6;6;38;Mixte;3;66,21;5,18
+i3_chasseuse;6;6;38;Attentif;0;76,12;5,12
+i3_chasseuse;6;6;38;Attentif;1;76,83;5,15
+i3_chasseuse;6;6;38;Attentif;2;77,60;5,17
+i3_chasseuse;6;6;38;Attentif;3;78,47;5,20
+i3_chasseuse;6;6;38;Toujours garde;0;70,05;5,83
+i3_chasseuse;6;6;38;Toujours esquive;0;75,47;5,03
+i3_chasseuse;6;6;38;Toujours esquive;1;76,94;5,07
+i3_chasseuse;6;6;38;Toujours esquive;2;78,16;5,11
+i3_chasseuse;6;6;38;Toujours esquive;3;79,68;5,15
+i4_duel;6;7;38;Mixte;0;50,38;5,07
+i4_duel;6;7;38;Mixte;1;50,83;5,09
+i4_duel;6;7;38;Mixte;2;51,21;5,11
+i4_duel;6;7;38;Mixte;3;51,51;5,13
+i4_duel;6;7;38;Attentif;0;72,90;5,24
+i4_duel;6;7;38;Attentif;1;73,33;5,26
+i4_duel;6;7;38;Attentif;2;73,79;5,29
+i4_duel;6;7;38;Attentif;3;74,21;5,31
+i4_duel;6;7;38;Toujours garde;0;57,09;5,74
+i4_duel;6;7;38;Toujours esquive;0;59,84;5,22
+i4_duel;6;7;38;Toujours esquive;1;61,49;5,29
+i4_duel;6;7;38;Toujours esquive;2;63,27;5,36
+i4_duel;6;7;38;Toujours esquive;3;65,03;5,43
+i4_duel;5;8;35;Mixte;0;49,66;5,17
+i4_duel;5;8;35;Mixte;1;50,12;5,19
+i4_duel;5;8;35;Mixte;2;50,52;5,21
+i4_duel;5;8;35;Mixte;3;50,52;5,21
+i4_duel;5;8;35;Attentif;0;71,94;5,32
+i4_duel;5;8;35;Attentif;1;72,28;5,34
+i4_duel;5;8;35;Attentif;2;72,64;5,37
+i4_duel;5;8;35;Attentif;3;72,64;5,37
+i4_duel;5;8;35;Toujours garde;0;51,70;5,69
+i4_duel;5;8;35;Toujours esquive;0;65,68;5,26
+i4_duel;5;8;35;Toujours esquive;1;67,57;5,33
+i4_duel;5;8;35;Toujours esquive;2;69,29;5,39
+i4_duel;5;8;35;Toujours esquive;3;69,29;5,39
+i4_duel;6;7;19;Mixte;0;13,57;3,23
+i4_duel;6;7;19;Mixte;1;13,61;3,23
+i4_duel;6;7;19;Mixte;2;13,66;3,23
+i4_duel;6;7;19;Mixte;3;13,72;3,24
+i4_duel;6;7;19;Attentif;0;29,47;3,58
+i4_duel;6;7;19;Attentif;1;29,51;3,58
+i4_duel;6;7;19;Attentif;2;29,56;3,59
+i4_duel;6;7;19;Attentif;3;29,58;3,59
+i4_duel;6;7;19;Toujours garde;0;15,77;3,52
+i4_duel;6;7;19;Toujours esquive;0;18,76;3,36
+i4_duel;6;7;19;Toujours esquive;1;18,87;3,37
+i4_duel;6;7;19;Toujours esquive;2;19,02;3,38
+i4_duel;6;7;19;Toujours esquive;3;19,19;3,40
+i4_duel;8;5;44;Mixte;0;48,59;4,33
+i4_duel;8;5;44;Mixte;1;48,92;4,35
+i4_duel;8;5;44;Mixte;2;49,18;4,36
+i4_duel;8;5;44;Mixte;3;49,39;4,38
+i4_duel;8;5;44;Attentif;0;65,33;4,44
+i4_duel;8;5;44;Attentif;1;65,67;4,46
+i4_duel;8;5;44;Attentif;2;66,00;4,48
+i4_duel;8;5;44;Attentif;3;66,32;4,49
+i4_duel;8;5;44;Toujours garde;0;54,96;4,75
+i4_duel;8;5;44;Toujours esquive;0;55,51;4,46
+i4_duel;8;5;44;Toujours esquive;1;56,55;4,50
+i4_duel;8;5;44;Toujours esquive;2;57,81;4,55
+i4_duel;8;5;44;Toujours esquive;3;58,85;4,60

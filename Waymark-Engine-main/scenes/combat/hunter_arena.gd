@@ -2,14 +2,12 @@ extends Control
 
 signal finished(target: String)
 const Duel = preload("res://scripts/combat/hunter_duel.gd")
-const RULES := """[b]Lancer le D20[/b]
-Cliquez sur le dé ivoire ou faites-le glisser puis relâchez. Le dé noir appartient à l’adversaire.
-[b]Attaque[/b]
-D20 + Agilité contre 8 + Agilité adverse. Votre frappe puissante perd 4 de précision et multiplie les dégâts par 1,5. Un 20 double les dégâts. Sur un 1, la cible riposte à demi-puissance.
-[b]Défense[/b]
-L’ennemi annonce ses attaques puissantes (35 %). Elles doublent ses dégâts sans malus de précision. La garde réduit les dégâts de 70 % après armure. Contre une puissante, vous ripostez aussi à demi-dégâts si vous tenez encore debout. L’esquive remplace le jet adverse. Atteignez 10 + Agilité adverse pour éviter le coup. Sur un 1, dégâts × 1,5. Contre une puissante, esquive à +4 et riposte à pleine puissance en cas de réussite. Contre une attaque normale, riposte à demi-dégâts sur un 20 ou avec le talent Riposte.
-[b]Autres choix[/b]
-Une potion rend 15 PV et coûte un tour. La fuite utilise le seuil d’esquive. Un 1 donne à l’ennemi un coup normal supplémentaire. Chaque tentative de dialogue est unique."""
+const RULES := """[b]Lancer.[/b] Cliquez ou glissez le dé ivoire. Le dé noir appartient à l’adversaire.
+[b]Attaque.[/b] D20 + Agilité contre 8 + Agilité adverse. Puissante : −4 au jet, dégâts ×1,5. Sur un 20, dégâts doublés. Sur un 1, la cible riposte à demi-dégâts.
+[b]Défense.[/b] Un coup puissant double les dégâts. Jamais deux de suite. La garde réduit les dégâts de 70 % après armure. Contre une puissante, vous ripostez à demi-dégâts si vous survivez.
+[b]Esquive.[/b] Visez 10 + Agilité adverse. Sur un 1, dégâts ×1,5. Contre une puissante, esquive à +4 et riposte à pleine puissance si elle réussit. Sinon, demi-riposte sur un 20 ou avec Riposte en cas de réussite.
+[b]Ouverture.[/b] Esquivez un coup puissant ou survivez en garde. Au prochain assaut, la Puissante perd son malus de précision. Toute autre action laisse passer l’occasion.
+[b]Potion.[/b] +15 PV en un tour. [b]Fuite.[/b] Même seuil que l’esquive. Sur un 1, coup normal supplémentaire. [b]Dialogue.[/b] Une tentative par argument."""
 var panel: CombatPanel
 var effects := preload("res://scenes/combat/duel_effects.gd").new()
 var duel: Duel
@@ -25,6 +23,41 @@ var lost_hp := 0
 var finishing_move := ""
 var session
 var last := ""
+var hand_motion: Tween
+var bell_turn := 0
+var toll: AudioStreamPlayer
+
+func rules_text() -> String:
+	if duel.config.get("marrek",false):
+		return "[b]Marrek.[/b] À partir de la troisième Attaque, Puissante ou Esquive identique de suite, vous perdez 4 au jet, même avec une ouverture. Changez de geste pour surprendre les gardes.\n"+RULES
+	if duel.config.get("bell_cycle",false):
+		return "[b]Sonneur.[/b] Il frappe fort tous les trois assauts. Quand sa quatrième main se lève, réussissez une Puissante. Il ne frappera pas ce tour et son prochain coup sera normal.\n[b]Revanche.[/b] Dès la première revanche, +1 en Attaque, Puissante et Esquive, sans cumul.\n"+RULES
+	return RULES
+
+func move_hand(value: float) -> void:
+	if hand_motion: hand_motion.kill()
+	var mat: ShaderMaterial = panel._art.material
+	if effects.reduced():
+		mat.set_shader_parameter("fourth_hand",value)
+	else:
+		hand_motion = create_tween().set_trans(Tween.TRANS_SINE)
+		hand_motion.tween_property(mat,"shader_parameter/fourth_hand",value,.42)
+
+func signal_bell() -> void:
+	if bell_turn == duel.turn: return
+	bell_turn = duel.turn
+	move_hand(1.0)
+	if not session: return
+	# Reuse just the first toll of the prelude, fading out before the second.
+	toll = AudioStreamPlayer.new()
+	add_child(toll)
+	toll.stream = preload("res://assets/karn/sons/entree_sonneur.wav")
+	toll.bus = session.sound.bus
+	toll.volume_db = session.sound.volume_db
+	toll.play(panel.prelude.TOLLS[0] - .12)
+	var fade := toll.create_tween()
+	fade.tween_property(toll,"volume_linear",0.,.75).set_delay(.60)
+	fade.tween_callback(toll.queue_free)
 
 func caption(y: int, width: int, point: int) -> Label:
 	var item := Label.new()
@@ -54,14 +87,19 @@ func start() -> void:
 	add_child(die)
 	die.landed.connect(landed)
 	effects.setup(self)
-	retry()
+	retry(false)
 
-func retry() -> void:
+func retry(rematch := true) -> void:
+	bell_turn = 0
+	if is_instance_valid(toll): toll.queue_free()
+	if hand_motion: hand_motion.kill()
+	panel._art.material.set_shader_parameter("fourth_hand",0.0)
 	effects.reset()
 	clear()
 	panel._history.show()
 	panel._help.show()
-	duel.reset()
+	if rematch: duel.rematch()
+	else: duel.reset()
 	lost_hp = 0
 	finishing_move = ""
 	panel._history_lines.clear()
@@ -85,6 +123,7 @@ func begin_turn() -> void:
 		effects.announce()
 
 func sync() -> void:
+	panel._art.material.set_shader_parameter("wounded",duel.hero.pv*3 < duel.hero.pv_max)
 	panel._player.update_hp(duel.hero.pv)
 	panel._enemy.update_hp(duel.foe.pv)
 	var portraits := 1 if duel.config.get("leader_portrait",false) else maxi(1,duel.count_alive())
@@ -117,8 +156,20 @@ func menu(dialogue := false) -> void:
 		var label: String = duel.config.get("group_singular","bandit") if count == 1 else duel.config.get("group_plural","bandits")
 		headline.text += "  ·  %d %s" % [count,label]
 	note.add_theme_font_size_override("font_size",23)
-	note.text = "%d couronnes" % duel.hero.couronnes if dialogue else duel.hint()
+	note.text = EffectRunner.purse(duel.hero.couronnes) if dialogue else duel.hint()
 	info.text = last
+	if not dialogue and duel.streak >= 2:
+		info.text = "Marrek crie : « Il recommence ! »" if duel.streak == 2 else "Marrek a prévenu les gardes. Variez vos gestes."
+	if duel.hand_raised():
+		signal_bell()
+		note.text = "La quatrième main se lève."
+		info.text = "Une Puissante réussie brisera son rythme."
+	if not dialogue:
+		if duel.opportunity:
+			info.text = "Ouverture !  ·  Puissante sans malus de précision."
+		if duel.rematch_bonus and duel.turn == 1:
+			var rhythm := "Vous connaissez son rythme  ·  +%d" % duel.rematch_bonus
+			info.text = info.text+"\n"+rhythm if duel.hand_raised() or duel.opportunity else rhythm
 	tip.text = duel.config.get("first_tip","").replace(". Esquive", ".\nEsquive")
 	tip.visible = duel.turn == 1 and not dialogue and not tip.text.is_empty()
 	var warning: bool = duel.heavy and not dialogue and duel.config.has("gesture")
@@ -148,8 +199,9 @@ func menu(dialogue := false) -> void:
 		if duel.config.has("first_tip") and not duel.available(key): continue
 		var title := key if key != "Potion" else "Potion  ·  %d" % duel.hero.potions
 		if key == "Esquive" and duel.evasion_bonus(): title = "Esquive  +%d" % duel.evasion_bonus()
-		var gold: bool = key in ["Défense","Esquive"] if warning else key=="Attaque"
-		option(title,454+196*(i%2),(272 if tip.visible else 222)+74*floori(i/2.0),choose.bind(key),duel.available(key),false,gold)
+		if duel.predictable(key): title += " −4"
+		var gold := key == "Attaque" and not duel.heavy and not duel.hand_raised() and not duel.opportunity
+		option(title,454+196*(i%2),(272 if duel.config.has("first_tip") else 222)+74*floori(i/2.0),choose.bind(key),duel.available(key),false,gold)
 	if not duel.talks().is_empty():
 		option("Dialogue",463,444,menu.bind(true),duel.available("Dialogue"),true)
 
@@ -232,6 +284,9 @@ func _counter(direction: float, face: int, damage: int, contact: Callable, guard
 func _at_contact(face: int, result: Dictionary) -> void:
 	if action != "Ennemi": replies = result.replies
 	last = result.message
+	if action == "Puissante" and duel.interrupted_turn == duel.turn+1:
+		move_hand(0.0)
+		last = "La main retombe. Il ne frappe pas.  ·  "+last
 	if face in [1,20] and action in ["Ennemi","Attaque","Puissante","Esquive"]:
 		last = "%d naturel  ·  %s" % [face,last]
 	panel._history.show()
@@ -257,6 +312,7 @@ func advance() -> void:
 		if action == "Ennemi": duel.heavy = false
 		enemy_turn()
 	else:
+		if duel.hand_raised(): move_hand(0.0)
 		if not duel.opening: duel.turn += 1
 		duel.opening = false
 		duel.prepare()

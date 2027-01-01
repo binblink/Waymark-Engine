@@ -131,7 +131,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_volontaire",
@@ -365,7 +366,8 @@
           "text": "L’écouter lire.",
           "next": "i4_sentier"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_descente",
@@ -635,8 +637,19 @@
       "heading": "",
       "ending_path": true,
       "epilogue": true,
+      "text": "« Monsieur ? »\n« Oui ? »\n« Vous entendez ces gens, dans la rue ? »\n« Oui. »\nVous l’entendez rire.\n« Tu vois, ma fille ? Lui aussi, il les entend. »\nToute la ville récite ses noms. Par-dessus, les deux cloches sonnent sans s’arrêter.",
+      "next": "i4_chaine"
+    },
+    {
+      "id": "i4_chaine",
+      "heading": "",
+      "ending_path": true,
+      "epilogue": true,
+      "winch": 1,
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/treuil.png",
       "text": [
-        "« Monsieur ? »\n« Oui ? »\n« Vous entendez ces gens, dans la rue ? »\n« Oui. »\nVous l’entendez rire.\n« Tu vois, ma fille ? Lui aussi, il les entend. »\nToute la ville récite ses noms. Par-dessus, les deux cloches sonnent sans s’arrêter.\nDans la cour, vous posez les mains sur la barre. Vous revoyez la femme au guichet, son enfant dans les bras.",
+        "Dans la cour, vous posez les mains sur la barre. Vous revoyez la femme au guichet, son enfant dans les bras.",
         {
           "condition": {
             "var": "pensee_cordon",
@@ -661,8 +674,30 @@
           },
           "text": "S’il a vécu, il a plus de quinze ans."
         },
-        "Vous saisissez la chaîne du treuil.\nLe premier maillon vous échappe. Vous reprenez plus haut, de tout votre poids. La barre monte d’un cran. Puis d’un autre.\nElle dégage enfin les battants.\nVous poussez."
+        "À droite des battants, une chaîne pend en boucle.\nVous la prenez à deux mains."
       ],
+      "next": "i4_maillon"
+    },
+    {
+      "id": "i4_maillon",
+      "heading": "",
+      "ending_path": true,
+      "epilogue": true,
+      "text": "Le premier maillon vous échappe.\nLa chaîne file entre vos paumes. Vous la rattrapez à deux mains.\nDe l’autre côté des portes, quelqu’un frappe.\nTrois coups. Un temps. Trois autres.\nVous remontez les mains le long de la chaîne, jusqu’à vous hisser sur la pointe des pieds.",
+      "winch": 2,
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/treuil.png",
+      "next": "i4_barre"
+    },
+    {
+      "id": "i4_barre",
+      "heading": "",
+      "ending_path": true,
+      "epilogue": true,
+      "text": "La barre monte d’un cran. Puis d’un autre.\nEntre deux coups de cloche, vous entendez le cliquet retomber dans son encoche.\nVous lâchez un peu de chaîne. La barre tient.\nEncore un cran.\nVous reprenez la chaîne.",
+      "winch": 3,
+      "ink_on_paper": true,
+      "illustration": "res://assets/karn/livre/treuil.png",
       "next": "i4_portes"
     },
     {
@@ -672,7 +707,7 @@
       "epilogue": true,
       "ink_on_paper": true,
       "illustration": "res://assets/karn/livre/portes_karn.png",
-      "text": "De l’autre côté, un homme laisse tomber sa lance. Les autres reculent.\nLa lumière du matin entre dans la cour.\nPour la première fois depuis deux cent quatre-vingt-dix-sept ans, les portes de Karn sont ouvertes.",
+      "text": "La barre dégage enfin les battants.\nVous posez les mains à plat sur le bois.\nVous poussez.\nDe l’autre côté, un homme laisse tomber sa lance. Les autres reculent.\nLa lumière du matin entre dans la cour.\nPour la première fois depuis deux cent quatre-vingt-dix-sept ans, les portes de Karn sont ouvertes.",
       "choices": [
         {
           "text": "Apporter le remède au médecin.",
@@ -764,7 +799,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_retour_colin",
@@ -838,7 +874,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_retours",
@@ -992,7 +1029,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_manoir_fin",
@@ -1274,7 +1312,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_adresse",
@@ -1302,7 +1341,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_libre",
@@ -1383,7 +1423,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_fleurs",
@@ -1422,7 +1463,8 @@
             "value": "sonneur"
           }
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_courrier_mere",
@@ -1435,7 +1477,8 @@
           "text": "Accompagner Perrine.",
           "next": "i4_factrice"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_factrice",
@@ -1521,7 +1564,8 @@
           "text": "Attendre le bruit de ses pas.",
           "next": "i4_premiere_page"
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_premiere_page",
@@ -1723,7 +1767,8 @@
             }
           ]
         }
-      ]
+      ],
+      "turn_page": true
     },
     {
       "id": "i4_jugement",

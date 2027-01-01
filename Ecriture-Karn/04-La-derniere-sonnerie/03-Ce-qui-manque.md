@@ -38,7 +38,9 @@ Il y a encore deux phrases. Vous vous penchez pour les lire.
 
 Nous passons la garde d’une seule voix. Que nul ne fasse l’appel des morts pendant la relève.
 
-- « Qu’est-ce qu’on risque si on les appelle ? » → Une seule voix
+« Qu’est-ce qu’on risque si on les appelle ? » demandez-vous.
+
+→ Une seule voix
 
 ## Une seule voix
 
@@ -113,7 +115,9 @@ Elle pose la main sur le livre.
 
 « Et voilà. »
 
-- « Qui peut prendre sa place ? » → Le prix de la garde
+« Qui peut prendre sa place ? » demandez-vous.
+
+→ Le prix de la garde
 
 ## Le prix de la garde
 
@@ -145,7 +149,7 @@ Elle dégage une feuille de ses notes. Deux colonnes, l’une beaucoup plus cour
 
 « On les a mis au monastère. Aucun n’a pu rentrer chez lui. »
 
-- Montrer à Éléonore la page écrite au Sanglier. → Trois lignes
+→ Trois lignes
 
 ## Trois lignes
 
@@ -186,6 +190,8 @@ Elle vous rend le carnet.
 → Le maillon
 
 ## Le maillon
+
+*Constance et sa chaîne occupent la page de gauche. À droite, la flèche laisse le temps de lire la scène avant de tourner la page. Les choix apparaissent alors seuls face au dessin.*
 
 Constance fait glisser un maillon entre le pouce et l’index. Il y a une marque rouge à l’intérieur de son poignet.
 

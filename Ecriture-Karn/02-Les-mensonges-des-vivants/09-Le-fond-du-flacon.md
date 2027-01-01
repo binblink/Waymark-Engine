@@ -26,7 +26,7 @@ Elle ouvre sa boîte de remèdes.
 
 « Voyons un peu dans quel état vous revenez. »
 
-- *soins_ysilde_j4 = 0* La laisser me soigner. (Tous les PV · soin du jour) → Le vieux feuillet
+- *soins_ysilde_j4 = 0* La laisser vous soigner. (Tous les PV · soin du jour) → Le vieux feuillet
 - Passer à table. → Le vieux feuillet
 
 ## Le vieux feuillet
@@ -186,7 +186,7 @@ Ysilde montre le placard du menton. Derrière la porte entrouverte, vous disting
 
 La petite fiole est toujours à portée de votre main.
 
-- La glisser dans mon sac. → La réponse d’Ysilde
+- La glisser dans votre sac. → La réponse d’Ysilde
 - La laisser ici. (Vous partirez sans le remède de Karn.) → La réponse d’Ysilde
 
 ## La réponse d’Ysilde

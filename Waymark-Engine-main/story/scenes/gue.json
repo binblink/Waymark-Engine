@@ -388,12 +388,7 @@
         },
         "« On pourrait l’attacher », dites-vous.\n« Et le détacher quand ? »\nColin regarde le morceau de chemise dans sa main.\n« On en a gardé un au poste, au début. Deux jours. Il a rien mangé. Rien bu. Il s’est cassé les mains sur la porte. »\n« Vous l’avez laissé sortir ? »\n« C’est ce qui est marqué dans le registre. »\n« Vous étiez pas là ? »\n« Si. C’est mon écriture. »"
       ],
-      "choices": [
-        {
-          "text": "Rattraper Aubin.",
-          "next": "i2_lisiere"
-        }
-      ]
+      "next": "i2_lisiere"
     },
     {
       "id": "i2_lisiere",
@@ -410,12 +405,7 @@
         },
         "Le sentier se divise autour d’un gros rocher. Vous prenez à droite, Colin à gauche.\nDe l’autre côté, vous tombez nez à nez.\n« Vous l’avez vu ? » demande Colin.\nVous secouez la tête.\nVous revenez au rocher. Vous fouillez les fourrés, la lanterne au ras du sol. Deux fois, vous croyez entendre ses pas. Deux fois, c’est Colin.\nIl tremble tellement qu’il n’arrive plus à boutonner sa veste.\n« Venez. On va vous mettre au chaud. »"
       ],
-      "choices": [
-        {
-          "text": "Raccompagner Colin chez Ysilde.",
-          "next": "i2_rapport"
-        }
-      ]
+      "next": "i2_rapport"
     },
     {
       "id": "i2_rapport",
@@ -441,12 +431,33 @@
       ],
       "choices": [
         {
-          "text": "Regarder ce qu’écrit Ysilde.",
+          "text": "Raconter à Ysilde un souvenir d’Aubin.",
           "next": "i2_seize",
           "effects": [
             {
               "op": "set",
               "var": "rapport_gue",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "souvenir_colin",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "text": "Laisser Colin lui répondre.",
+          "next": "i2_seize",
+          "effects": [
+            {
+              "op": "set",
+              "var": "rapport_gue",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "souvenir_colin",
               "value": 1
             }
           ]
@@ -459,19 +470,45 @@
       "text": [
         {
           "condition": {
-            "var": "bottes_vues",
-            "op": "eq",
-            "value": 1
+            "and": [
+              {
+                "var": "bottes_vues",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "var": "souvenir_colin",
+                "op": "eq",
+                "value": 0
+              }
+            ]
           },
           "text": "« Il m’a montré trois bottes, dites-vous. Il a payé un sou pour les trois. Deux pieds gauches et un droit. »"
         },
         {
           "condition": {
-            "var": "bottes_vues",
-            "op": "eq",
-            "value": 0
+            "and": [
+              {
+                "var": "bottes_vues",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "var": "souvenir_colin",
+                "op": "eq",
+                "value": 0
+              }
+            ]
           },
           "text": "« Il était toujours en face de Lise, dites-vous. Sous la toile rouge. »"
+        },
+        {
+          "condition": {
+            "var": "souvenir_colin",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Vous vous tournez vers Colin.\n« Vous le connaissez depuis plus longtemps que moi. »\nIl fait rouler la plume entre ses doigts. Ysilde lui tend la main. Il la lui rend."
         },
         "Colin sourit.\n« Quand j’étais gosse, il me faisait essayer les deux chaussures, même si on lui en apportait qu’une à réparer. »\n« Pourquoi ? »\n« Il disait qu’il voulait pas faire de jalouse. »\nYsilde note l’histoire des chaussures et épingle la seizième fiche au mur.\nVous retrouvez la fiche de Perrine. Les trois mots ajoutés ce matin sont toujours là.\nVous vous souvenez d’avoir vu Ysilde les écrire.\nCette fois, vous n’avez pas besoin du carnet."
       ],

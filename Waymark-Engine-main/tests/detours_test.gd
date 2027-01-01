@@ -64,6 +64,8 @@ func play(path: String) -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var spread = layout._spread
+		if target in ["i4_tirage","i4_attente","i4_bilan","i4_pari","i4_prix"]:
+			check(story._in_continue_mode and spread._arrow.visible and not spread._actions.visible,"Tour de page au clocher")
 		if target == "i4_tirage":
 			check(page_text().contains("en bas de cet escalier"),"Refus avant de voir Constance")
 		if target == "i4_tabouret":
@@ -245,6 +247,14 @@ func _ready() -> void:
 		await read_rest(page)
 		var prose: String = page_text()
 		check(page.continuation.is_empty() and prose.contains("gonds") == (order in ["deux","gonds"]) and prose.contains("mules") == (order in ["deux","fers"]) and prose.contains("paie") == (order == "mensonge"),"Répercussion de la forge "+order)
+	for price in [1,26,27,34,35]:
+		for discount in [true,false]:
+			reset()
+			story.vars.merge({"couronnes":price,"fer":"deux" if discount else "gonds","prix_fer":0},true)
+			story._play_scene("i1_etabli")
+			var bargain: bool = story._current_choices.any(func(c): return c.text.begins_with("Négocier"))
+			check(bargain==(price>=(27 if discount else 35)),"Budget minimal à la forge")
+			if price==1: check(page_text().contains("1 couronne.") and not page_text().contains("1 couronnes"),"Singulier")
 	reset()
 	await play("peage barriere bandits")
 	var arena = game._combat_panel.hunter
@@ -252,7 +262,7 @@ func _ready() -> void:
 	game._combat_panel._open_page(true)
 	await get_tree().process_frame
 	var rules = game._combat_panel._content
-	check(rules.get_parsed_text().contains("esquive à +4") and rules.get_parsed_text().contains("35 %") and rules.get_content_height() <= rules.size.y, "Règles du duel (%s / %s)" % [rules.get_content_height(),rules.size.y])
+	check(rules.get_parsed_text().contains("esquive à +4") and rules.get_parsed_text().contains("Jamais deux de suite") and rules.get_content_height() <= rules.size.y, "Règles du duel (%s / %s)" % [rules.get_content_height(),rules.size.y])
 	game._combat_panel._close_page()
 	check(duel.count_alive() == 3,"Trois bandits")
 	duel.resolve("Persuader",20)
@@ -266,6 +276,14 @@ func _ready() -> void:
 	var question := "Vous voyez le trou dans le mur ? demandez-vous au cocher"
 	check(escape_page._left.get_parsed_text().contains(question) or escape_page._body.get_parsed_text().contains(question), "Incise du cocher isolée")
 	await play("pre_libre carte")
+	for price in [1,26,27,34,35]:
+		for discount in [true,false]:
+			reset()
+			story.vars.merge({"couronnes":price,"fer":"deux" if discount else "gonds","prix_fer":0},true)
+			story._play_scene("i1_etabli")
+			var bargain: bool = story._current_choices.any(func(c): return c.text.begins_with("Négocier"))
+			check(bargain==(price>=(27 if discount else 35)),"Budget minimal à la forge")
+			if price==1: check(page_text().contains("1 couronne.") and not page_text().contains("1 couronnes"),"Singulier")
 	reset()
 	await play("peage barriere bandits")
 	arena = game._combat_panel.hunter
@@ -346,6 +364,14 @@ func economy() -> void:
 	reset()
 	await play("forge commandes acompte forge_issue etabli carte retour_forge")
 	check(page_text().contains("couleur de la mule") and story.vars.couronnes==base.vars.couronnes+5,"Mensonge payé une seule fois")
+	for price in [1,26,27,34,35]:
+		for discount in [true,false]:
+			reset()
+			story.vars.merge({"couronnes":price,"fer":"deux" if discount else "gonds","prix_fer":0},true)
+			story._play_scene("i1_etabli")
+			var bargain: bool = story._current_choices.any(func(c): return c.text.begins_with("Négocier"))
+			check(bargain==(price>=(27 if discount else 35)),"Budget minimal à la forge")
+			if price==1: check(page_text().contains("1 couronne.") and not page_text().contains("1 couronnes"),"Singulier")
 	reset()
 	await play("peage barriere bandits")
 	var arena = game._combat_panel.hunter
@@ -1085,7 +1111,7 @@ func sonneur() -> void:
 		await play("i4_nef i4_appel i4_pilier i4_seuil/"+attempt)
 		check(story._current_choices.size()==2+int(remedy),"Fiole requise pour répondre")
 		var warning: Dictionary = story._current_choices[int(remedy)]
-		check(warning.text.contains("☠") and warning.hint.contains("mort"),"Risque annoncé")
+		check(warning.get("icon")=="skull" and not warning.text.contains("☠") and warning.hint.contains("mort"),"Risque annoncé")
 		await play("retour seuil")
 		if not early:
 			if battle:
@@ -1118,12 +1144,14 @@ func sonneur() -> void:
 				await play("regard")
 				check(story._current_choices[0].text.contains("Écoutez d’abord"),"Répondre au garçon")
 			await play("bilan")
+			check(page_text().contains("risque si on les appelle"),"Question du chasseur avant la réponse")
 			check(page_text().contains("quarante-deux")==remedy and page_text().contains("retournée cette nuit"),"Inscription complétée dans la nuit")
 			await play("risque")
 			check(page_text().contains("genoux")== (remedy and not battle),"Réponse au Sonneur")
 			check(page_text().contains("Anselme attend")==remedy and page_text().contains("que les appels s’arrêtent")!=remedy,"Les remèdes ou la relève")
 			if remedy:
 				await play("pari")
+				check(page_text().contains("Qui peut prendre sa place"),"Question sur la relève")
 				check(page_text().contains("demande Aldren")==visit,"Aldren ne parle que s’il est monté")
 			await play("prix carnet choix argent rupture choix")
 			check(story.vars.chaines_vues==1 and story._current_choices.size()==3+int(visit)+int(remedy),"Vision unique, options intactes")
@@ -1229,9 +1257,11 @@ func finales() -> void:
 		finish_and_return("sonneur")
 		await play("rite choix rite lecture treuil")
 		check(page_text().contains("deux cloches sonnent"),"Les cloches sonnent encore au treuil")
+		await play("chaine")
 		check(page_text().contains(["sur votre lance","était malade","plus de quinze ans"][i%3]),"Une pensée devant la barre")
 		check(story.vars.fiole_ysilde and not story.vars.registre and not story.session.ledger.visible,"Les noms, puis la barre")
-		check(not layout._spread._plate.visible and page_text().strip_edges().ends_with("Vous poussez."),"Attendre la poussée pour révéler le parvis")
+		await play("maillon barre")
+		check(layout._spread.winch.visible and layout._spread.winch.step==2 and page_text().strip_edges().ends_with("la chaîne."),"Attendre la poussée pour révéler le parvis")
 		await play("portes")
 		check(story.vars.fiole_ysilde and not story.vars.get("remede_livre",0),"La fiole reste au chasseur jusqu’au geste")
 		await play("remede")

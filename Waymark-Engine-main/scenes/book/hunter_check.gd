@@ -67,7 +67,7 @@ func _ready() -> void:
 	fit()
 	var stat := stat_name(roll)
 	bonus = int(data.get(roll.get("stat",""),0))
-	breakdown = "%s %d" % [stat,bonus]
+	breakdown = "%s %+d" % [stat,bonus]
 	var adjustment := int(roll.get("modifier",0))
 	if adjustment != 0:
 		bonus += adjustment
@@ -79,7 +79,8 @@ func _ready() -> void:
 			bonus += amount
 			breakdown += "   ·   %s %+d" % [item,amount]
 	line(62,45,stat)
-	line(128,28,"Seuil %d" % roll.difficulty)
+	line(113,28,"Seuil %d" % roll.difficulty)
+	line(151,24,breakdown)
 	terms = line(478,25,"Maintenez le clic sur le dé, faites un geste puis relâchez.")
 	status = line(509,32,"")
 	keep = option(323,"Accepter le résultat",finish)
@@ -108,7 +109,8 @@ func landed(result: int) -> void:
 	if face in [1,20]: outcome += " critique"
 	status.text = "Total %d   ·   %s" % [face+bonus,outcome]
 	status.add_theme_color_override("font_color",Color("ace1bf") if success else Color("ffa586"))
-	if roll.get("practice", false):
+	if roll.get("practice", false) or (success and not rerolled):
+		keep.position.x = 488
 		keep.show()
 		keep.grab_focus()
 	elif rerolled or data.destin <= 0:
@@ -117,11 +119,13 @@ func landed(result: int) -> void:
 	else:
 		keep.show()
 		fate.show()
+		line(639,22,"Hors combat, un point de Destin permet de relancer le dé. Le second résultat est définitif.").name = "FateHelp"
 		keep.grab_focus()
 
 func reroll() -> void:
 	if done or rerolled or data.destin <= 0 or not fate.visible: return
 	rerolled = true
+	stage.get_node("FateHelp").hide()
 	data.destin -= 1
 	face = 0
 	keep.hide()

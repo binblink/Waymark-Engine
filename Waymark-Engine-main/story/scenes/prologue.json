@@ -215,7 +215,7 @@
         "enemy_name": "Le sanglier",
         "player_name": "{nom}",
         "enemy_skill": 3,
-        "enemy_stamina": 22,
+        "enemy_stamina": 28,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -225,15 +225,16 @@
           "gesture": "Le sanglier gratte la boue",
           "strike": "charge",
           "enemy": {
-            "pv": 22,
+            "pv": 28,
             "force": 3,
             "agilite": 3,
             "armor": 0,
-            "weapon": 4
+            "weapon": 5
           },
           "recovery": 12,
           "initiative": "surprise",
           "first_heavy": true,
+          "defense_pulse": true,
           "first_tip": "Garde : coup amorti, petite riposte. Esquive : tout ou rien.",
           "defeat_effects": [
             {

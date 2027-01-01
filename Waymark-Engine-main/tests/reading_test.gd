@@ -52,6 +52,23 @@ func journal(sample: Dictionary, size: int) -> void:
 
 func add_variants(states: Dictionary) -> void:
 	var variants := []
+	for id in ["i4_treuil","i4_chaine","i4_maillon","i4_barre","i4_portes"]:
+		variants.append([id,"i4_choix",{"pensee_cordon":"enfant"}])
+	for i in [0,1]:
+		variants.append(["i2_rapport","i2_grilles",{"aide_colin":i}])
+		variants.append(["i2_seize","i2_grilles",{"souvenir_colin":i}])
+		variants.append(["i2_lanternes","i2_grilles",{"seconde_fraude":i}])
+		for lesson in [0,1]:
+			for road in [0,"libre"]:
+				variants.append(["i1_derniere","i1_carte",{"soir_annonce":i,"exercice_colin":lesson,"peage":road}])
+		variants.append(["i2_talons","i2_carte",{"botte_recousue":i}])
+		variants.append(["i2_grille_lavoir","i2_carte",{"aide_colin":i}])
+		variants.append(["i2_refus_veyr","i2_grilles",{"registre":i}])
+		for kit in [0,1]:
+			for scene_id in ["i4_bilan","i4_risque","i4_prix","i4_pari"]:
+				if scene_id=="i4_pari" and kit==0: continue
+				variants.append([scene_id,"i4_choix",{"choix_garcon":"voyage" if i else "libre","registre":kit,"fiole_ysilde":kit,"issue_sonneur":"vaincu" if i else "apaise"}])
+		variants.append(["i1_etabli","i1_carte",{"fer":"deux","couronnes":1+i*26}])
 	for known in [0,1]:
 		variants.append(["i2_registre","i2_carte",{"initiales_moulin":known}])
 		variants.append(["i1_emprunts","i1_prets",{"lecture_prets":known,"soupcon_karn":known}])
@@ -165,8 +182,55 @@ func choose(index: int, face: int) -> void:
 	story.select_choice(index)
 	if face:
 		var die = story.session.get_child(-1)
+		check(die.breakdown.contains("+") and die.stage.get_children().any(func(node): return node is Label and node.visible and node.text==die.breakdown),"Bonus avant le lancer")
 		await die.landed(face)
+		if die.success: check(not die.fate.visible,"Pas de Destin après réussite")
 		if die.keep.visible: die.keep.pressed.emit()
+
+func test_winch(state: Dictionary) -> void:
+	state.scene = "i4_chaine"
+	state.vars.pensee_cordon = "mains"
+	story.restore(state)
+	var machine = spread.winch
+	var folio: int = story.session.first_spread
+	for stage in 3:
+		if stage==1:
+			story.restore(story.session._snapshot().duplicate(true))
+		check(story.session.first_spread==folio,"Même double page pendant les trois tractions")
+		await get_tree().process_frame
+		check(machine.visible and machine.step==stage and not spread._arrow.visible,"Treuil, cran "+str(stage))
+		await snap("traction"+str(stage))
+		if stage==1:
+			var key := InputEventKey.new()
+			key.keycode = KEY_ENTER
+			key.pressed = true
+			layout._unhandled_input(key)
+		else:
+			var press := InputEventMouseButton.new()
+			press.button_index = MOUSE_BUTTON_LEFT
+			press.position = Vector2(377,221)
+			press.pressed = true
+			machine._gui_input(press)
+			var drag := InputEventMouseMotion.new()
+			if stage==0:
+				drag.position = press.position+Vector2.DOWN*23
+				machine._gui_input(drag)
+				press.pressed = false
+				machine._gui_input(press)
+				await get_tree().create_timer(.25).timeout
+				check(machine.lift==0. and story.get_current_scene_id()=="i4_chaine","Traction incomplète")
+				press.pressed = true
+				machine._gui_input(press)
+			if graphical and stage==0:
+				drag.position = press.position+Vector2.DOWN*51
+				machine._gui_input(drag)
+				await snap("traction_milieu")
+			drag.position = press.position+Vector2.DOWN*112
+			machine._gui_input(drag)
+		await get_tree().create_timer(.75).timeout
+	check(story.get_current_scene_id()=="i4_portes" and not machine.visible,"Trois tractions avant la lumière")
+	await snap("traction3")
+	story.session.sound.stop()
 
 func _ready() -> void:
 	game = load("res://scenes/story/game_demo.tscn").instantiate()
@@ -177,12 +241,23 @@ func _ready() -> void:
 	layout._page_flip.enabled = false
 	spread = layout._spread
 	var states: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	if not graphical or "--treuil" in OS.get_cmdline_user_args():
+		await test_winch(states.i4_choix.duplicate(true))
+		if graphical:
+			print("Treuil, erreurs ",failures)
+			get_tree().quit(failures)
+			return
 	var sample: Dictionary = states.i4_choix.duplicate(true)
 	sample.vars.merge({"choix_garcon":"voyage","rencontre_garcon":1,"date_convocation":1,"refus_garcon":1,"courrier_examine":1},true)
 	var extra: Dictionary = states.i2_grilles.duplicate(true)
 	extra.scene="i2_abandon_loups"
 	states[extra.scene]=extra
 	add_variants(states)
+	for vision in [0,1]:
+		for refusal in [0,1]:
+			var decision: Dictionary = states.i4_choix.duplicate(true)
+			decision.vars.merge({"chaines_vues":vision,"refus_garcon":refusal,"choix_garcon":"voyage","registre":1,"fiole_ysilde":1},true)
+			states["decision_%d_%d" % [vision,refusal]] = decision
 	var menu = story.session.menu
 	menu.config_path = "user://read_%d.cfg" % Time.get_ticks_usec()
 	menu.reading_size = 0
@@ -200,6 +275,8 @@ func _ready() -> void:
 			check(layout._number==number and story.get_current_scene_id()=="i1_arrivee" and before==story.vars,"Même passage")
 		check(spread.reading_size==size,"Option appliquée")
 		await journal(sample,size)
+		var broken := 0
+		var dialogue := 0
 		var count := 0
 		var extras := 0
 		var resized := false
@@ -207,9 +284,10 @@ func _ready() -> void:
 			var id: String = state.scene
 			var page: Dictionary = StoryLoader.get_scene(id)
 			if page.has("end") or page.has("advancement") or page.has("combat") or page.has("atlas"): continue
-			if graphical and id not in ["i1_lise","i1_arrivee","i3_sept","i2_matin_trois","i1_reveil_cloches","i4_carnet","p_choix","i4_choix"]: continue
+			if graphical and "--coupures" in OS.get_cmdline_user_args() and id not in ["i1_derniere","i1_lest","i2_talons","i2_grille_lavoir","i2_refus_veyr","i4_bilan","i4_pari"]: continue
+			if graphical and id not in ["i1_lise","i1_arrivee","i3_sept","i2_matin_trois","i1_reveil_cloches","i4_carnet","p_choix","i4_choix","i4_chaine","i4_maillon","i4_barre","i1_derniere","i1_lest","i2_grille_lavoir","i2_refus_veyr","i2_talons","i4_bilan","i4_pari"]: continue
 			story.restore(state.duplicate(true))
-			var expected: int = story._current_choices.size()
+			var expected: int = 0 if story._in_continue_mode else story._current_choices.size()
 			var source: String = layout._current_page.get_bound_arguments()[0]
 			var printed := ""
 			for part in 6:
@@ -225,6 +303,18 @@ func _ready() -> void:
 					if used<120 and not (spread._plate.visible and col==spread._left):
 						print("SHORT ",key," ",col.name," ",used," ",col.get_parsed_text().left(28))
 					check(used>=90,key+" page presque vide")
+				if id=="i1_derniere" and str(state.vars.get("peage",0))=="libre" and state.vars.get("exercice_colin",0)==1 and state.vars.get("soir_annonce",0)==1:
+					check(spread._left.get_parsed_text().contains("la place qu’elle vous a gardée.") and not spread._body.visible and spread._choices.get_child_count()==2,"Berthe et les deux choix en regard")
+				if spread._left.visible and spread._body.visible:
+					var left: String = spread._left.get_parsed_text().strip_edges()
+					var right: String = spread._body.get_parsed_text().strip_edges()
+					if size==0 and id in ["i1_derniere","i1_lest","i1_constance_aldren","i2_talons","i2_grille_lavoir","i2_refus_veyr"]:
+						for fragment in ["qu’elle vous a","le jour de","ce que je me dis.","les mêmes mots, la même","retrouvé ma fille."]:
+							check(not left.ends_with(fragment),key+" coupure "+fragment)
+					if left.rfind("«")>left.rfind("»") or (left.ends_with("»") and not right.is_empty() and right[0]!=right[0].to_upper()):
+						dialogue += 1
+					elif not left.is_empty() and not right.is_empty() and (not left[-1] in ".!?…»" or right[0]!=right[0].to_upper()):
+						broken += 1
 				if not spread.is_linear:
 					check(spread._choices.size.y<=spread._actions.size.y+1,key+" choices "+str(spread._choices.size.y)+" / "+str(spread._actions.size.y))
 					for button in spread._choices.get_children():
@@ -233,7 +323,18 @@ func _ready() -> void:
 							check(hint.get_rect().end.y<=button.size.y and hint.get_line_count()<=hint.get_visible_line_count(),key+" indice "+hint.text)
 				if spread._plate.visible:
 					check(part==0 and spread._plate.size.x>=300,key+" plate")
-				await snap(id+"_"+str(size)+"_"+str(part))
+				if spread.decision_pending:
+					await snap("maillon_"+str(size)+"_"+str(state.vars.get("chaines_vues",0))+"_"+str(state.vars.get("refus_garcon",0)))
+				else:
+					await snap(id+"_"+str(size)+"_"+str(part))
+				if spread.decision_pending:
+					check(spread._plate.visible and spread._arrow.visible and not spread._actions.visible,key+" maillon")
+					spread._arrow.pressed.emit()
+					await get_tree().process_frame
+					await get_tree().process_frame
+					check(not spread._body.visible and not spread._left.visible and spread._plate.visible and spread._actions.visible,key+" choix seuls")
+					check(spread._choices.size.y<=spread._actions.size.y+1,key+" décisions coupées")
+					await snap("decision_"+str(size)+"_"+str(state.vars.get("chaines_vues",0))+"_"+str(state.vars.get("refus_garcon",0)))
 				if spread.continuation.is_empty():
 					check(spread._choices.get_child_count()==expected,key+" missing choices")
 					check(words(source)==words(printed) or (page.get("heading","")!="" and words(source.substr(1))==words(printed)),key+" texte modifié "+printed.left(24))
@@ -252,7 +353,7 @@ func _ready() -> void:
 						check(layout._number==number and before==story.vars and story.get_current_scene_id()==id,key+" reprise sans rejouer")
 						check(layout._current_page.get_bound_arguments()[0]==rest,key+" reprise à la suite")
 					resized = true
-		print("Size ",size," spreads ",count," extra ",extras)
+		print("Size ",size," spreads ",count," extra ",extras," phrases ",broken," répliques ",dialogue)
 	if not graphical: await play_checkpoints(states)
 	DirAccess.remove_absolute(menu.config_path)
 	print("Reading errors ",failures)

@@ -77,6 +77,10 @@ Vous l’entendez rire.
 
 Toute la ville récite ses noms. Par-dessus, les deux cloches sonnent sans s’arrêter.
 
+→ Le treuil
+
+## Le treuil
+
 Dans la cour, vous posez les mains sur la barre. Vous revoyez la femme au guichet, son enfant dans les bras.
 
 *pensee_cordon = mains*
@@ -91,17 +95,47 @@ Vous ne savez toujours pas si l’enfant était malade.
 
 S’il a vécu, il a plus de quinze ans.
 
-Vous saisissez la chaîne du treuil.
+À droite des battants, une chaîne pend en boucle.
 
-Le premier maillon vous échappe. Vous reprenez plus haut, de tout votre poids. La barre monte d’un cran. Puis d’un autre.
+Vous la prenez à deux mains.
 
-Elle dégage enfin les battants.
+*Première traction sur la chaîne.*
 
-Vous poussez.
+## La chaîne
 
-→ Les portes de Karn
+Le premier maillon vous échappe.
+
+La chaîne file entre vos paumes. Vous la rattrapez à deux mains.
+
+De l’autre côté des portes, quelqu’un frappe.
+
+Trois coups. Un temps. Trois autres.
+
+Vous remontez les mains le long de la chaîne, jusqu’à vous hisser sur la pointe des pieds.
+
+*Deuxième traction sur la chaîne.*
+
+## La barre
+
+La barre monte d’un cran. Puis d’un autre.
+
+Entre deux coups de cloche, vous entendez le cliquet retomber dans son encoche.
+
+Vous lâchez un peu de chaîne. La barre tient.
+
+Encore un cran.
+
+Vous reprenez la chaîne.
+
+*Troisième traction sur la chaîne.*
 
 ## Les portes de Karn
+
+La barre dégage enfin les battants.
+
+Vous posez les mains à plat sur le bois.
+
+Vous poussez.
 
 De l’autre côté, un homme laisse tomber sa lance. Les autres reculent.
 

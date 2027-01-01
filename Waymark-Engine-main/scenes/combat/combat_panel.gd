@@ -159,6 +159,9 @@ func show_combat(
 	_art.texture = artwork if artwork else GradientTexture1D.new()
 	_art.material.set_shader_parameter("illustrated",artwork != null)
 	_set_portrait("player", player_portrait)
+	_art.material.set_shader_parameter("wounded",false)
+	var hunter_art := player_portrait != null and player_portrait.resource_path == "res://assets/karn/chasseur_duel.png"
+	_art.material.set_shader_parameter("wounded_portrait",preload("res://assets/karn/chasseur_blesse.png") if hunter_art else player_portrait)
 	_set_portrait("enemy", enemy_portrait)
 	_summary.text = opening if opening != "" else "Le duel commence."
 	_history_lines.append(_summary.text)
@@ -491,7 +494,7 @@ func _open_page(rules: bool) -> void:
 	_page.show()
 	_title.text = "Règles du duel" if rules else "Journal du combat"
 	_content.bbcode_enabled = rules
-	_content.text = (hunter.RULES if hunter else RULES) if rules else "\n\n".join(_history_lines)
+	_content.text = (hunter.rules_text() if hunter else RULES) if rules else "\n\n".join(_history_lines)
 	_content.scroll_to_line(0)
 	_close.grab_focus()
 

@@ -307,7 +307,7 @@ Colin regarde le morceau de chemise dans sa main.
 
 « Si. C’est mon écriture. »
 
-- Rattraper Aubin. → À la lisière
+→ À la lisière
 
 ## À la lisière
 
@@ -333,7 +333,7 @@ Il tremble tellement qu’il n’arrive plus à boutonner sa veste.
 
 « Venez. On va vous mettre au chaud. »
 
-- Raccompagner Colin chez Ysilde. → Le rapport
+→ Le rapport
 
 ## Le rapport
 
@@ -371,17 +371,28 @@ Elle prend un carré de papier sous le mortier.
 
 « Ça, je le sais. Dites-moi quelque chose sur lui. »
 
-- Regarder ce qu’écrit Ysilde. → La seizième fiche
+- Raconter à Ysilde un souvenir d’Aubin. → La seizième fiche
+- Laisser Colin lui répondre. → La seizième fiche
 
 ## La seizième fiche
 
-*bottes_vues = 1*
+*Vous répondez, bottes_vues = 1*
 
 « Il m’a montré trois bottes, dites-vous. Il a payé un sou pour les trois. Deux pieds gauches et un droit. »
 
-*bottes_vues = 0*
+*Vous répondez, bottes_vues = 0*
 
 « Il était toujours en face de Lise, dites-vous. Sous la toile rouge. »
+
+*Vous laissez Colin répondre*
+
+Vous vous tournez vers Colin.
+
+« Vous le connaissez depuis plus longtemps que moi. »
+
+Il fait rouler la plume entre ses doigts. Ysilde lui tend la main. Il la lui rend.
+
+*Dans les deux cas*
 
 Colin sourit.
 

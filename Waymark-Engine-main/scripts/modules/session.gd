@@ -10,6 +10,20 @@ var folio_menu := false
 var info := RichTextLabel.new()
 var file_path: String
 var reading := false
+var first_spread := 1
+var restored_spread := 1
+var chapter_start := {}
+const STARTS := ["p_titre","i2_matin_trois","i3_aube","i3_matin_karn"]
+
+func restore_reading(data: Dictionary) -> void:
+	restored_spread = maxi(1,int(data.get("spread",1)))
+	chapter_start = data.get("chapter_start",{}).duplicate(true)
+
+func finish_chapter(chapter: int) -> void:
+	if preview or not options.get("saves",false) or not _valid(chapter_start): return
+	if chapter_start.scene == STARTS[chapter-1]:
+		_write_slot("chapter%d" % chapter,chapter_start)
+
 var manual: Button
 var slots := {}
 var checkpoint := {}
@@ -116,7 +130,7 @@ func blocked() -> bool:
 
 func _update_ledger() -> void:
 	var v := story.vars
-	ledger.text = "Fiche  [I]     ·     %d / %d PV     ·     %d couronnes" % [v.pv,v.pv_max,v.couronnes]
+	ledger.text = "Fiche  [I]     ·     %d / %d PV     ·     %s" % [v.pv,v.pv_max,EffectRunner.purse(v.couronnes)]
 
 
 func _show_sheet() -> void:
@@ -265,6 +279,8 @@ func _begin_character(data: Dictionary) -> void:
 
 
 func reset_run() -> void:
+	restored_spread = 1
+	chapter_start = {}
 	journal_read = {}
 	journal_section = Journal.PEOPLE
 	music.stop()
@@ -278,7 +294,7 @@ func reset_run() -> void:
 
 func has_saves() -> bool:
 	if not preview:
-		for slot in slots:
+		for slot in slots.keys()+["chapter1","chapter2","chapter3","chapter4"]:
 			if FileAccess.file_exists(_path(slot)):
 				return true
 	return false
@@ -301,18 +317,38 @@ func has_custom_profile() -> bool:
 	var config := ConfigFile.new()
 	return config.load(unlock_path()) == OK and config.get_value("profiles","custom",false) == true
 
-func record_completion(ending: Dictionary) -> void:
-	if preview or not options.get("character_creation",false) or not ending.get("complete_adventure",false):
-		return
-	if ending.get("type","") in ["death","chapter"] or has_custom_profile():
-		return
+func endings_seen() -> Array:
 	var config := ConfigFile.new()
-	config.set_value("profiles","custom",true)
+	if config.load(unlock_path()) != OK: return []
+	return config.get_value("journal","endings",[])
+
+func record_completion(ending: Dictionary) -> void:
+	if preview or not options.get("character_creation",false): return
+	var complete: bool = ending.get("complete_adventure",false) and ending.get("type","") not in ["death","chapter"]
+	if not complete and story.get_current_scene_id()!="fin_cinquante": return
+	var config := ConfigFile.new()
+	config.load(unlock_path())
+	if complete: config.set_value("profiles","custom",true)
+	var seen: Array = config.get_value("journal","endings",[])
+	if not ending.title in seen: seen.append(ending.title)
+	config.set_value("journal","endings",seen)
 	if config.save(unlock_path()) != OK:
-		push_error("Impossible d’enregistrer le déblocage du profil libre.")
+		push_error("Impossible d’enregistrer la fin de l’aventure.")
 
 func enter(scene: Dictionary) -> void:
 	reading = not scene.has("combat") and not scene.has("end")
+	if reading:
+		if restored_spread > 0:
+			first_spread = restored_spread
+		elif int(scene.get("winch",0)) < 2:
+			first_spread = story._book.next_spread()
+		story._book.begin_scene(first_spread,restored_spread>0)
+		restored_spread = 0
+		if scene.id in STARTS:
+			chapter_start = {}
+			chapter_start = _snapshot().duplicate(true)
+	if scene.has("end") and scene.end.get("complete_adventure",false):
+		finish_chapter(4)
 	if sheet:
 		sheet.close()
 	ledger.visible = reading and not scene.get("epilogue",false) and options.get("character_creation",false) and story.vars.has("profil")
@@ -327,7 +363,7 @@ func enter(scene: Dictionary) -> void:
 		current_track = track
 		_play(music,track)
 	var cue: String = scene.get("sound",options.get("sound",""))
-	if cue != "" or not reading or not options.get("finish_cues",false):
+	if cue != "" or not reading or (not scene.has("winch") and scene.id!="i4_portes" and not options.get("finish_cues",false)):
 		_play(sound,cue)
 	if scene.get("ending_choice",false):
 		checkpoint = _snapshot().duplicate(true)
@@ -339,6 +375,11 @@ func enter(scene: Dictionary) -> void:
 		if scene.id != StoryLoader.get_start_scene() or story.vars.has("profil"):
 			_save("auto")
 
+
+func ring_winch() -> void:
+	# La résonance du dernier coup du prélude décroît sans autre frappe.
+	sound.stream = preload("res://assets/karn/sons/entree_sonneur.wav")
+	sound.play(preload("res://scenes/combat/bell_prelude.gd").TOLLS[-1]-.08)
 
 func _play(player: AudioStreamPlayer, path: String) -> void:
 	player.stop()
@@ -369,7 +410,9 @@ func _save_reading() -> void:
 
 
 func _snapshot() -> Dictionary:
-	var snapshot := {"scene":story.get_current_scene_id(),"vars":story.vars,"flags":story.flags}
+	var snapshot := {"scene":story.get_current_scene_id(),"vars":story.vars,"flags":story.flags,"spread":first_spread}
+	if not chapter_start.is_empty() and chapter_start.scene!=snapshot.scene:
+		snapshot.chapter_start = chapter_start
 	if options.get("journal") == "karn":
 		snapshot.journal_read = journal_read.duplicate()
 	return snapshot
@@ -382,6 +425,9 @@ func _save(slot := "manual") -> bool:
 	# Preserve the matching decision even when another run replaces the choice slot.
 	if not checkpoint.is_empty() and checkpoint.scene != data.scene:
 		data["checkpoint"] = checkpoint
+	return _write_slot(slot,data)
+
+func _write_slot(slot: String,data: Dictionary) -> bool:
 	var path := _path(slot)
 	var temp := path + ".tmp"
 	var file := FileAccess.open(temp, FileAccess.WRITE)

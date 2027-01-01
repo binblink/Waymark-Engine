@@ -30,7 +30,7 @@ Elle ouvre sa boîte de remèdes.
 
 « Si vous passez au poste, dites à Colin de venir me montrer sa main. »
 
-- La laisser me soigner. → Deux chemins
+- La laisser vous soigner. → Deux chemins
 - Partir sans soins. → Deux chemins
 
 ## Deux chemins
@@ -190,7 +190,7 @@ Tout accès à Karn est interdit à la garde. Risque de contagion.
 
 - *ordre_detention = 1* · Montrer la copie à ses hommes. → Deux témoins
 - *aide_colin = 1 ou confidence_marrek = 1* · Demander une demi-heure. → Une demi-heure
-- *aide_colin = 0 et confidence_marrek = 0* · Défendre ma cause. → Éloquence 12, réussite → Les recherches, échec → Les deux gardes
+- *aide_colin = 0 et confidence_marrek = 0* · Défendre votre cause. → Éloquence 12, réussite → Les recherches, échec → Les deux gardes
 - Forcer le passage. (Combat non mortel · reddition possible) → Les deux gardes
 
 ## Deux témoins
@@ -305,7 +305,7 @@ Une branche se redresse à votre droite. L’autre garde essaie de vous prendre 
 
 - *chemin_karn = route* · Dégainer. (Combat non mortel · reddition possible) → Sur les marches
 - *chemin_karn = foret* · Dégainer. (Combat non mortel · reddition possible) → Entre les sapins
-- Poser mon épée. → Le loquet
+- Poser votre épée. → Le loquet
 
 ## Sur les marches
 

@@ -533,7 +533,7 @@
           },
           "text": "Le maître vous garde l’épée pour {tarif} couronnes jusqu’à la fermeture."
         },
-        "Une potion coûte 12 couronnes. Votre chambre au Sanglier est déjà payée.\nBourse : {couronnes} couronnes. Potions : {potions} sur 3."
+        "Une potion coûte 12 couronnes. Votre chambre au Sanglier est déjà payée.\nBourse : {bourse}. Potions : {potions} sur 3."
       ],
       "choices": [
         {
@@ -755,6 +755,15 @@
                 "var": "arme",
                 "op": "neq",
                 "value": "Épée longue"
+              },
+              {
+                "or": [
+                  {"var": "couronnes", "op": "gte", "value": 35},
+                  {"and": [
+                    {"var": "fer", "op": "eq", "value": "deux"},
+                    {"var": "couronnes", "op": "gte", "value": 27}
+                  ]}
+                ]
               }
             ]
           }
@@ -859,7 +868,7 @@
           },
           "text": "« Soixante-dix », tranche le maître.\nL’apprentie lève les yeux de son ouvrage.\n« Moins huit, ajoute-t-il. Soixante-deux. »"
         },
-        "Vous soupesez l’épée longue. L’équilibre est bon.\nDégâts avant armure : {degats_actuels} → {degats_offre}.\nPrix : {tarif} couronnes. Bourse : {couronnes} couronnes."
+        "Vous soupesez l’épée longue. L’équilibre est bon.\nDégâts avant armure : {degats_actuels} → {degats_offre}.\nPrix : {tarif} couronnes. Bourse : {bourse}."
       ],
       "choices": [
         {

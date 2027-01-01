@@ -48,7 +48,7 @@
       "heading": "",
       "text": [
         "Vous allez prendre votre sac. Une fiole dépasse de la poche de côté.\n« C’est pour moi ? »\n« C’est pour vous montrer qu’elle rentre », dit Ysilde.\nElle la retire et la pose sur la table.\n« Douze couronnes. C’est la dernière. »\n« Je croyais que vous soigniez les gens pour rien. »\n« Les soins, c’est gratuit. Les fioles, je les vends. »",
-        "Bourse : {couronnes} couronnes. Potions : {potions} sur 3."
+        "Bourse : {bourse}. Potions : {potions} sur 3."
       ],
       "choices": [
         {
@@ -550,7 +550,7 @@
           "next": "i2_familles"
         },
         {
-          "text": "Accepter quatre couronnes et me taire.",
+          "text": "Accepter quatre couronnes et vous taire.",
           "next": "i2_silence_huile",
           "effects": [
             {
@@ -976,7 +976,7 @@
         "enemy_name": "La meute",
         "player_name": "{nom}",
         "enemy_skill": 6,
-        "enemy_stamina": 24,
+        "enemy_stamina": 30,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -987,11 +987,11 @@
           "strike": "claws",
           "death_text": "Vous cherchez votre épée dans la bruyère. Vos doigts se referment sur une touffe d’herbe.\nEn bas, le berger appelle ses chiens. Ils n’arriveront pas à temps.",
           "enemy": {
-            "pv": 24,
+            "pv": 30,
             "force": 3,
             "agilite": 6,
             "armor": 0,
-            "weapon": 4
+            "weapon": 5
           },
           "group": 2,
           "leader_portrait": true,
@@ -1138,7 +1138,7 @@
             "op": "eq",
             "value": 0
           },
-          "text": "Il restait une potion chez Ysilde ce matin. Elle en demandait douze couronnes.\nBourse : {couronnes} couronnes. Potions : {potions} sur 3."
+          "text": "Il restait une potion chez Ysilde ce matin. Elle en demandait douze couronnes.\nBourse : {bourse}. Potions : {potions} sur 3."
         }
       ],
       "choices": [
@@ -1232,7 +1232,7 @@
             "op": "eq",
             "value": 0
           },
-          "text": "« Il vous reste la potion de ce matin ? »\n« Douze couronnes, dit Ysilde. Ça aussi, ça n’a pas changé. »\nBourse : {couronnes} couronnes. Potions : {potions} sur 3."
+          "text": "« Il vous reste la potion de ce matin ? »\n« Douze couronnes, dit Ysilde. Ça aussi, ça n’a pas changé. »\nBourse : {bourse}. Potions : {potions} sur 3."
         }
       ],
       "choices": [
@@ -1295,7 +1295,7 @@
           "text": "Vous frappez à la porte de la cabane. Ysilde vous ouvre, de la farine jusqu’aux coudes."
         },
         "Vous comptez douze couronnes sur la table. Ysilde vous tend la fiole.\n« Vous avez de quoi l’envelopper ? »\nVous lui montrez une chaussette de rechange.\n« Elle est propre », précisez-vous.\nYsilde vous prend la fiole des mains, vérifie le bouchon et vous la rend.",
-        "Bourse : {couronnes} couronnes. Potions : {potions} sur 3."
+        "Bourse : {bourse}. Potions : {potions} sur 3."
       ],
       "choices": [
         {

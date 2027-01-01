@@ -68,6 +68,7 @@ Il a déjà pris de quoi écrire.
 
 - *seconde_fraude = 1* « Parlons plutôt du tirage de Constance. » → Le pli
 - *seconde_fraude = 0* « Écrivez plutôt ce que vous me demandez. » → La parole du doyen
+- Le laisser partir. → Les hommes du doyen
 
 ## Le pli
 

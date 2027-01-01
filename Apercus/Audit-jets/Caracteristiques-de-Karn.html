@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karn · Les caractéristiques</title>
+<style>
+*{box-sizing:border-box}body{background:#211e1a;color:#eee3cf;margin:0;font:17px/1.53 Georgia,serif}main{max-width:1070px;margin:auto;padding:5vw 4vw}header{color:#d7b87f;font: bold 13px system-ui;letter-spacing:.16em}h1,h2{font-weight:400;line-height:1.1}h1{font-size:clamp(34px,6vw,65px);margin:18px 0}h2{margin:38px 0 16px}a,b{color:#edc980}p{max-width:78ch}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}fieldset{border:1px solid #736146;min-width:0;padding:16px}legend{padding:0 6px;color:#edc980}select{font:inherit;background:#f1e7d0;color:#3a261c;border:0;border-radius:4px;padding:8px;width:100%;margin:4px 0 10px}small,code,label,th{font:14px/1.45 system-ui;color:#c7bcac}summary{cursor:pointer;color:#edc980}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px 6px;text-align:left;border-bottom:1px solid #54493a}td:last-child,th:last-child{text-align:right}td:last-child{white-space:nowrap;color:#f6cb82}code{display:block;font:12px monospace}article{overflow:auto}#stats{padding:15px 0;color:#e9c384}details{margin:18px 0}strong{color:#f3d9a8}
+</style>
+<main><header>LES CLOCHES DE KARN · ÉTUDE 02</header>
+<h1>Les caractéristiques</h1>
+<p>Première partie avec le Chasseur. Choisis tes six points, puis consulte un chapitre. Les points gagnés à sa fin ne s’appliquent qu’au chapitre suivant.</p>
+<section id="build"></section>
+<h2>Effets en jeu</h2>
+<label>Passage étudié<select id="chapter"><option value="1">Prologue et chapitre I</option><option value="2">Chapitre II</option><option value="3" selected>Chapitre III</option><option value="4">Chapitre IV</option></select></label>
+<div id="stats" aria-live="polite"></div><div id="passive"></div>
+<h2>Jets du récit</h2>
+<small>Probabilité avant relance. Les options concurrentes apparaissent ensemble pour comparer leurs chances. Instinct est inclus uniquement quand le jeu le prévoit.</small>
+<article><table><thead><tr><th>Action</th><th>Jet</th><th>Réussite</th></tr></thead><tbody id="rolls"></tbody></table></article>
+<h2>Duels</h2><p>Chances de victoire à pleine santé avec l’épée de départ et l’armure légère. Les résultats ne prédisent pas les conséquences d’un enchaînement de combats.</p>
+<table><thead><tr><th>Rencontre</th><th>Premier coup</th><th>Simple</th><th>Attentif</th></tr></thead><tbody id="combat"></tbody></table>
+<details><summary>Comment les résultats ont été obtenus</summary>
+<p>Simulations Godot via <code>tests/chasseur_balance.gd</code> avec 10 000 essais par configuration et rencontre. Le joueur simple réagit à 60 % des coups lourds, à parts égales entre garde et esquive. Le joueur attentif réagit à tous les coups lourds, utilise une Puissante en cas d’ouverture si le prochain coup est normal, varie ses gestes sous les yeux de Marrek et tente une Puissante quand le Sonneur lève sa quatrième main. Premier essai sans revanche, sans parole, potion, fuite, relance ni bonus d’observation du Sonneur. Les écarts d’un point de pourcentage peuvent relever du hasard.</p>
+<p><a href="Revanche-du-Sonneur.csv">Résultats des revanches du Sonneur</a> avec la progression de référence, deux épées et quatre niveaux de santé. En jeu, la revanche donne +1 dès le deuxième essai. Les bonus de +2 et +3 servent uniquement à la comparaison.</p>
+<p>Le simulateur repart à pleine vie. Dans le récit, la Force augmente le maximum de trois PV. La validation du palier II ne soigne pas. Les paliers I et III rendent la moitié du nouveau maximum.</p></details>
+<h2>Combats enchaînés</h2><p>Mesures fixes avec la progression de référence, indépendantes des menus ci-dessus. Chaque série commence à pleine santé. Le joueur simple doit remporter tous les duels. La potion est bue avant le dernier combat.</p><article><table><thead><tr><th>Série</th><th>PV avant le dernier duel<br>sans / avec potion</th><th>Sans potion</th><th>Avec potion</th></tr></thead><tbody><tr><td>Garde et patrouille</td><td>15,9 / 28,6</td><td>17,6 %</td><td>33,3 %</td></tr><tr><td>Loups, garde et patrouille</td><td>10,6 / 25,0</td><td>3,2 %</td><td>8,9 %</td></tr><tr><td>Même série avec soin d’Ysilde</td><td>15,9 / 28,6</td><td>12,8 %</td><td>24,4 %</td></tr><tr><td>Marrek puis chasseuse, sans surprise</td><td>18,4 / 31,0</td><td>16,7 %</td><td>32,7 %</td></tr><tr><td>Marrek puis chasseuse, embuscade subie</td><td>16,1 / 29,6</td><td>11,5 %</td><td>26,3 %</td></tr></tbody></table></article><p><small>Chapitre II en Force 5, Agilité 6. Chapitre III en Force 6, Agilité 6. Perception 6 sauf en cas de surprise (5).</small></p><h2>Où les points servent-ils ?</h2>
+<article><table><thead><tr><th>Caractéristique</th><th>P + I</th><th>II</th><th>III</th><th>IV</th><th>Total</th></tr></thead><tbody id="counts"></tbody></table></article>
+<p>35 choix avec jet hors entraînement. Le moulin compte une fois. Les tentatives sur des pages différentes comptent séparément, même quand elles s’excluent. Ce tableau indique les occasions écrites, pas leur fréquence dans une partie.</p>
+<p><strong>Corps.</strong> La Force augmente les dégâts et les PV maximum. L’Agilité sert à toucher, à éviter les coups, à esquiver et à fuir. À égalité d’Agilité, le chasseur commence normalement. Le sanglier et l’embuscade suivent leurs propres règles.</p>
+<p><strong>Esprit.</strong> L’Éloquence sert aussi à persuader ou à demander une reddition. L’intimidation utilise la Force. L’Intelligence peut épargner un combat grâce à l’ordre de Mortemer, à condition d’avoir la copie. Au dernier palier, les trois caractéristiques mentales se disputent une seule décision facultative.</p>
+<a href="Jets-de-Karn.html">Consulter les conséquences et les autres solutions</a>
+</main>
+<script>
+const jets=[[0,"p_sanglier","Passer au galop.","Agilité",13,0],[1,"i1_passage","Proposer une visite sous escorte.","Éloquence",12,0],[1,"i1_pression","« Vous risqueriez votre peau pour des morts ? »","Force",15,0],[1,"i1_chutes","Racheter les vieux clous.","Éloquence",12,0],[1,"i1_chutes","Calculer la découpe.","Intelligence",12,0],[1,"i1_etabli","Négocier le prix de l’épée.","Éloquence",12,0],[1,"i1_prets","Examiner les autres emprunts d’Éléonore.","Intelligence",12,0],[1,"i1_peage","Observer le fossé.","Perception",12,2],[1,"i1_barriere","Lui faire lever la barrière.","Force",12,0],[2,"i2_registre","Remonter les versements jusqu’à l’emprunt.","Intelligence",12,0],[2,"i2_roue","Traverser la poutre pour atteindre le frein.","Agilité",12,0],[2,"i2_roue","Soulever le contrepoids avec Tobin.","Force",12,0],[2,"i2_barrer","« Vous tenez à vos doigts ? »","Force",12,0],[2,"i2_barrer","Tirer la malle quand ils la soulèvent.","Agilité",12,0],[2,"i2_plateau","Le suivre sans bruit.","Agilité",12,2],[2,"i2_huile","Négocier un aperçu.","Éloquence",9,0],[2,"i2_empreinte","Repérer leur descente.","Perception",12,2],[2,"i2_empreinte","Gravir le ressaut.","Agilité",12,0],[2,"i2_roc_nu","Gravir le ressaut.","Agilité",12,0],[2,"i2_glissade","Repérer leur descente.","Perception",12,2],[2,"i2_rayons","Dégager le registre.","Agilité",12,2],[2,"i2_surpris","Négocier votre sortie.","Éloquence",12,0],[2,"i2_insister_veyr","Le convaincre.","Éloquence",12,0],[2,"i2_insister_veyr","L’intimider.","Force",15,0],[2,"i2_hommes","Les égarer.","Éloquence",12,0],[2,"i2_hommes","Citer l’ordre.","Intelligence",15,0],[3,"i3_ordre","Défendre votre cause.","Éloquence",12,0],[3,"i3_avis","Examiner l’avis.","Perception",18,2],[3,"i3_avis","Observer ses mains.","Perception",15,2],[3,"i3_partage","Examiner le portrait découpé.","Intelligence",15,0],[3,"i3_partage","La convaincre de le laisser partir.","Éloquence",15,0],[3,"i3_ressemblance","La convaincre de le laisser partir.","Éloquence",15,0],[4,"i4_pilier","Observer ses quatre bras.","Perception",15,2],[4,"i4_pilier","Repenser à l’ordonnance de Karn.","Intelligence",12,0],[4,"i4_pilier","Lui demander ce qu’elle a fait la première fois.","Éloquence",12,0]];
+const keys=['Force','Agilité','Intelligence','Éloquence','Perception'], roman=['I','II','III'], el=id=>document.getElementById(id);
+const duels=[
+[1,"Sanglier",3,[[87.2,95.3]]],
+[1,"Péage",4,[[81.5,89.7]]],
+[2,"Pillards",5,[[72,81.2],[76.6,85.7]]],
+[2,"Loups",6,[[74.6,81.4],[75.1,84]]],
+[2,"Garde du manoir",4,[[75,84.5],[71.8,83.3]]],
+[2,"Patrouille",5,[[68,78.6],[63.2,76.5]]],
+[3,"Marrek · route",5,[[68.2,84.8],[67.2,86.1],[73.4,87.5]]],
+[3,"Marrek · forêt",5,[[59.5,77.7],[57.9,79.2],[65.2,79.6]],[[68.2,84.8],[67.2,86.1],[73.4,87.5]]],
+[3,"Chasseuse",6,[[56,68.8],[65.1,76.7],[61.4,74.2]]],
+[4,"Sonneur",6,[[48.7,66.4],[53.8,71.3],[50.5,73.3],[49.8,72.3]]]];
+const options=list=>list.map(x=>'<option>'+x+'</option>').join('');
+el('build').innerHTML=roman.map((r,i)=>'<fieldset><legend>Fin du chapitre '+r+'</legend><label>Corps<select id="b'+i+'">'+options(keys.slice(0,2))+'</select></label><label>Esprit<select id="m'+i+'">'+options(keys.slice(2))+'</select></label></fieldset>').join('');
+el('b0').selectedIndex=1;el('m0').selectedIndex=2;el('m1').selectedIndex=1;
+function row(...cells){return '<tr><td>'+cells.join('</td><td>')+'</td></tr>'}
+function render(){
+ const c=+el('chapter').value,s={Force:5,Agilité:5,Intelligence:3,Éloquence:4,Perception:5};
+ for(let i=0;i<c-1;i++){s[el('b'+i).value]++;s[el('m'+i).value]++}
+ el('stats').textContent=keys.map(k=>k+' '+s[k]).join(' · ')+' · '+(20+3*s.Force)+' PV max · '+(4+s.Force)+' dégâts avant armure';
+ el('passive').textContent=['','Perception 5 permet de voir le poignet blessé et de proposer une potion si on en a une.','Avec 6 en Agilité, vous agissez avant les loups.',s.Perception>=6?'Embuscade repérée. Vous agissez avant les gardes en forêt.':'Embuscade non repérée. En forêt, les gardes frappent en premier, quelle que soit votre Agilité.','Derrière le pilier, une seule approche ou aucun jet.'][c];
+ el('rolls').innerHTML=jets.filter(j=>Math.max(1,j[0])===c).map(([ch,id,t,k,d,b])=>row(t+'<code>'+id+'</code>',k+' '+d+(b?' · Instinct +2':''),Math.max(5,Math.min(95,5*(21-d+s[k]+b)))+' %')).join('');
+ el('combat').innerHTML=duels.filter(d=>d[0]===c).map(([ch,t,a,base,seen])=>row(t,(seen?s.Perception>=6:s.Agilité>=a)?'Chasseur':'Adversaire',...(seen&&s.Perception>=6?seen:base)[s.Agilité-5].map(x=>x.toFixed(1).replace('.',',')+' %'))).join('');
+}
+el('counts').innerHTML=keys.map(k=>{const values=[1,2,3,4].map(c=>jets.filter(j=>j[3]===k&&Math.max(1,j[0])===c).length);return row(k,...values,values.reduce((a,b)=>a+b))}).join('');
+document.addEventListener('change',render);render();
+</script></html>

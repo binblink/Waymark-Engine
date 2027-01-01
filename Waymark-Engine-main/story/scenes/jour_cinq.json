@@ -24,7 +24,7 @@
       ],
       "choices": [
         {
-          "text": "La laisser me soigner.",
+          "text": "La laisser vous soigner.",
           "next": "i3_chemins",
           "effects": [
             {
@@ -278,7 +278,7 @@
           }
         },
         {
-          "text": "Défendre ma cause.",
+          "text": "Défendre votre cause.",
           "condition": {
             "and": [
               {
@@ -471,7 +471,7 @@
           ]
         },
         {
-          "text": "Poser mon épée.",
+          "text": "Poser votre épée.",
           "next": "i3_ecuries",
           "effects": [
             {
@@ -499,6 +499,7 @@
         "victory_next": "i3_passage_force",
         "defeat_next": "i3_ecuries",
         "d20": {
+          "marrek": true,
           "gesture": "Un garde lève son épée",
           "strike": "blade",
           "death_text": "Vous tombez en travers des marches. Le bol de Colin roule à côté de vous.\n« Je le voulais vivant ! » crie Marrek.\nLe plus jeune garde regarde son épée. Puis il vous regarde.\nCette fois, il ne demande rien.",
@@ -542,6 +543,7 @@
         "victory_next": "i3_passage_force",
         "defeat_next": "i3_ecuries",
         "d20": {
+          "marrek": true,
           "gesture": "Un garde lève son épée",
           "strike": "blade",
           "death_text": "La souche vous arrive à hauteur des yeux. Vous aviez pourtant bien entendu l’ordre de Marrek.\nPoser votre épée dessus.\nVous la lâchez à ses pieds.",
@@ -964,7 +966,7 @@
           }
         },
         {
-          "text": "M’interposer, l’épée à la main.",
+          "text": "Vous interposer, l’épée à la main.",
           "next": "i3_chasseuse",
           "hint": "Combat · fuite possible"
         },
@@ -1048,7 +1050,7 @@
           }
         },
         {
-          "text": "M’interposer, l’épée à la main.",
+          "text": "Vous interposer, l’épée à la main.",
           "next": "i3_chasseuse",
           "hint": "Combat · fuite possible"
         },
@@ -1075,7 +1077,7 @@
       "text": "« Si vous emmenez cet homme, dites-vous, vous laissez un blessé au fond d’un ravin. »\n« Je le laisse avec vous. »\nLa chasseuse détache une corde de sa ceinture.\nLe blessé vous attrape le poignet.\n« Dites-moi que vous savez faire une attelle. »",
       "choices": [
         {
-          "text": "M’interposer, l’épée à la main.",
+          "text": "Vous interposer, l’épée à la main.",
           "next": "i3_chasseuse",
           "hint": "Combat · fuite possible"
         },
@@ -1131,7 +1133,7 @@
         "enemy_name": "La chasseuse de primes",
         "player_name": "{nom}",
         "enemy_skill": 6,
-        "enemy_stamina": 32,
+        "enemy_stamina": 35,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -1142,7 +1144,7 @@
           "strike": "blade",
           "death_text": "La chasseuse vous rattrape par le col. Elle vous assied dans le gravier, le dos contre la roche.\n« Vous auriez dû passer votre chemin. »\nVous mourez avant de pouvoir lui retourner le compliment.",
           "enemy": {
-            "pv": 32,
+            "pv": 35,
             "force": 3,
             "agilite": 6,
             "armor": 1,

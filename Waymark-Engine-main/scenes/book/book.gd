@@ -23,16 +23,31 @@ func _ready() -> void:
 		_apply_theme()
 
 
+func next_spread() -> int:
+	return int(_layout._number)+1 if _layout and _layout.has_method("begin_scene") else 1
+
+func begin_scene(first: int, instant := false) -> void:
+	if _layout and _layout.has_method("begin_scene"):
+		_layout.begin_scene(first,instant)
+
+func restore_offset(count: int) -> void:
+	if _layout and _layout.has_method("restore_offset"):
+		_layout.restore_offset(count)
+
 func set_theme_resource(new_theme: BookTheme) -> void:
 	theme_resource = new_theme
 
 
-func set_plate(inscription: String, signature: String, title: String, ink := false, flip := false, handwritten := "") -> void:
+func set_plate(inscription: String, signature: String, title: String, ink := false, flip := false, handwritten := "", decision := false) -> void:
 	if _layout and _layout.has_method("set_plate"):
 		_layout.set_plate(inscription, signature, title, handwritten)
 	if _layout and _layout.has_method("set_plate_style"):
-		_layout.set_plate_style(ink, flip)
+		_layout.set_plate_style(ink, flip, decision)
 
+
+func set_winch(step: int, blocked: Callable, bell: Callable) -> void:
+	if _layout and _layout.has_method("set_winch"):
+		_layout.set_winch(step,blocked,bell)
 
 func set_headings(chapter: String, heading: String, caption: String) -> void:
 	if _layout and _layout.has_method("set_headings"):

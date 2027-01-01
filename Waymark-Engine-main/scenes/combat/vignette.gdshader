@@ -12,9 +12,12 @@ uniform float defeated = 0.0;
 uniform int standing = 1;
 uniform float ghost = 0.;
 uniform float poised = 0.0;
+uniform float fourth_hand = 0.0;
 // Seconds on the entrance timeline. Negative during ordinary play.
 uniform float entrance = -1.0;
 uniform sampler2D player_portrait : source_color, filter_linear, repeat_disable;
+uniform sampler2D wounded_portrait : source_color, filter_linear, repeat_disable;
+uniform bool wounded = false;
 uniform sampler2D enemy_portrait : source_color, filter_linear, repeat_disable;
 uniform vec2 player_extent;
 uniform vec2 enemy_extent;
@@ -96,7 +99,15 @@ void fragment() {
 				scene=mix(scene,composite(scene,player_portrait,(actor-trail)/player_extent),ghost*.25);
 			}
 		}
-		scene = composite(scene,player_portrait,(actor-origin)/player_extent);
+		vec2 hero_uv = (actor-origin)/player_extent;
+		vec3 behind_hero = scene;
+		scene = composite(scene,player_portrait,hero_uv);
+		if (wounded && all(greaterThanEqual(hero_uv,vec2(0.0))) && all(lessThanEqual(hero_uv,vec2(1.0)))) {
+			// Keep the travel portrait's silhouette, including fine hair.
+			float mask = smoothstep(.7,1.,texture(player_portrait,hero_uv).a);
+			scene = mix(scene,composite(scene,wounded_portrait,hero_uv),mask);
+		}
+		scene = mix(behind_hero,scene,smoothstep(0.,.065,hero_uv.x));
 	}
 	if (enemy_extent.x > 0.0) {
 		vec2 origin = vec2(1.0-enemy_extent.x,0.28*(1.0-enemy_extent.y));
@@ -105,7 +116,23 @@ void fragment() {
 		origin.x += poised * (sin(TIME*3.0)*0.004-0.007);
 		if (standing >= 3) scene = composite(scene,enemy_portrait,(actor-origin-vec2(0.13,0.05))/enemy_extent);
 		if (standing >= 2) scene = composite(scene,enemy_portrait,(actor-origin+vec2(0.11,0.04))/enemy_extent);
-		if (standing >= 1) scene = composite(scene,enemy_portrait,(actor-origin)/enemy_extent);
+		vec2 uv = (actor-origin)/enemy_extent;
+		if (fourth_hand > 0.0) {
+			// Pivot the open forearm at the sleeve, below the third fist.
+			vec2 joint = vec2(.677,.576);
+			vec2 arm = (uv-joint)*vec2(.6667,1.);
+			float mask = smoothstep(.66,.80,uv.x)*smoothstep(.0,.053,uv.y+.53*uv.x-.765);
+			float a = .245*fourth_hand*mask;
+			uv = joint + mat2(vec2(cos(a),sin(a)),vec2(-sin(a),cos(a)))*arm/vec2(.6667,1.);
+		}
+		// Feather the exposed back edge into the mist during a lunge.
+		float reach = smoothstep(.01,.12,-motion.y);
+		float fringe = .06 + reach * (.10 + .14 * smoke(uv*16.));
+		if (standing >= 1) scene = mix(scene,composite(scene,enemy_portrait,uv),1.-smoothstep(1.-fringe,1.,uv.x));
+		if (fourth_hand > 0.0) {
+			float light = 1.0-smoothstep(.03,.16,length((uv-vec2(.924,.424))*vec2(.6667,1.)));
+			scene += vec3(.38,.23,.08)*light*fourth_hand;
+		}
 	}
 	float loser = smoothstep(0.04, 0.24, (p.x-0.5)*defeated);
 	scene = mix(scene,vec3(dot(scene,vec3(0.21,0.72,0.07)))*0.46,loser);

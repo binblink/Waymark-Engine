@@ -33,6 +33,10 @@ static func apply_effects(effects: Array, vars: Dictionary, flags: Dictionary = 
 				push_warning("EffectRunner: op d'effet inconnu: '%s'" % op)
 
 
+static func purse(amount: int) -> String:
+	return "%d couronne%s" % [amount,"" if amount==1 else "s"]
+
+
 static func apply_templates(text: String, vars: Dictionary) -> String:
 	if not text.contains("{"):
 		return text
@@ -42,4 +46,6 @@ static func apply_templates(text: String, vars: Dictionary) -> String:
 		var value = display[key]
 		if value is float and is_finite(value) and value == floor(value) and absf(value) < 9.223372036854776e18:
 			display[key] = int(value)
+	if text.contains("{bourse}"):
+		display.bourse = purse(vars.get("couronnes",0))
 	return text.format(display)

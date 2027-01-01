@@ -142,13 +142,7 @@ func _process(delta: float) -> void:
 		banner.t = t*1.28
 		banner.queue_redraw()
 		if t>=1.: skip()
-	if arena.duel.heavy and not warning and arena.buttons.get_child_count()>=4 and arena.duel.hero.pv>0:
-		pulse += delta
-		var bright := 1.2+.22*sin(6.*pulse)
-		for index in [2,3]:
-			var button = arena.buttons.get_child(index)
-			if button.text.begins_with("Défense") or button.text.begins_with("Esquive"):
-				button.modulate = Color(bright,bright*.9,.78)
+	_pulse_defenses(delta)
 	hold = maxf(0.,hold-delta)
 	shield = move_toward(shield,float(raised or hold>0.),delta*5.)
 	param("acier",shield)
@@ -158,6 +152,15 @@ func _process(delta: float) -> void:
 		param("gerbe",sparks)
 	visible = warning or active_stroke or shield>0. or sparks>=0.
 	if visible: param("area",panel._stage.size*panel._stage.scale/size)
+
+func _pulse_defenses(delta: float) -> void:
+	if arena.duel.config.get("defense_pulse",false) and arena.duel.heavy and not warning and arena.buttons.get_child_count()>=4 and arena.duel.hero.pv>0:
+		pulse += delta
+		var bright := 1.2+.22*sin(6.*pulse)
+		for index in [2,3]:
+			var button = arena.buttons.get_child(index)
+			if button.text.begins_with("Défense") or button.text.begins_with("Esquive"):
+				button.modulate = Color(bright,bright*.9,.78)
 
 func block(hit: bool) -> void:
 	panel._player.update_hp(arena.duel.hero.pv)

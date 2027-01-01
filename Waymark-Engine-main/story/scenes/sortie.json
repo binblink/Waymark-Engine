@@ -132,6 +132,10 @@
             "op": "eq",
             "value": 0
           }
+        },
+        {
+          "text": "Le laisser partir.",
+          "next": "i2_hommes"
         }
       ]
     },
@@ -527,7 +531,7 @@
         "enemy_name": "Les hommes du doyen",
         "player_name": "{nom}",
         "enemy_skill": 5,
-        "enemy_stamina": 30,
+        "enemy_stamina": 33,
         "player_skill_var": "agilite",
         "player_stamina_var": "pv",
         "player_luck_var": "destin",
@@ -538,11 +542,11 @@
           "strike": "blade",
           "death_text": "Un des hommes vous retourne du bout de sa botte.\n« Il respire encore. »\nL’autre s’accroupit pour vérifier. Il reste là jusqu’à ce que ce ne soit plus vrai.",
           "enemy": {
-            "pv": 30,
+            "pv": 33,
             "force": 3,
             "agilite": 5,
             "armor": 0,
-            "weapon": 6
+            "weapon": 7
           },
           "recovery": 5,
           "group": 2,

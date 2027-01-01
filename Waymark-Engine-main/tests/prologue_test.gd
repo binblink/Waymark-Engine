@@ -223,7 +223,7 @@ func _ready() -> void:
 			match id:
 				"p_cloches":
 					check(prose.contains(["déjà passé","quelques pas","quelques pas","ceinture"][boar]),"Issue du sanglier")
-					check(story.vars.pv==[35,31,35,12][boar] and bool(story.vars.get("duel_sanglier",0))==(boar!=0),"Retour sur la route")
+					check(story.vars.pv==[35,30,35,12][boar] and bool(story.vars.get("duel_sanglier",0))==(boar!=0),"Retour sur la route")
 				"p_porte","p_seuil":
 					check(prose.contains("Vous saignez.") == (boar in [1,3] and (branch==0 or id=="p_seuil")),"Anselme et la blessure")
 				"i1_arrivee":
@@ -252,8 +252,8 @@ func _ready() -> void:
 				await get_tree().process_frame
 				check(spread._heading.visible == (id in ["p_route","p_titre"]),id + " titre")
 				check(spread._chapter.visible == spread._heading.visible,id + " chapitre")
-				check(spread._plate.visible == (id in ["p_route","p_chute","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_constance","i4_portes","i4_pierre","i4_tresse","i1_aldren","i2_lettres"]), id + " illustration")
-				check(spread._arrow.visible == (story._in_continue_mode or not spread.continuation.is_empty()), id + " flèche")
+				check(spread._plate.visible == (id in ["p_route","p_chute","p_roue","p_choix","p_titre","i1_berthe","i1_mortemer","i1_gaspard","i1_perrine","i1_marche","i1_couturiere","i2_gue","i2_clou","i2_aubin","i2_lavoir","i2_releve_poste","i2_perron","i2_chemise_bleue","i2_grilles","i2_boite","i2_doyen","i2_recette","i1_lest","i1_forge","i2_matin_trois","i2_lit","i2_crue","i1_etriers","i3_pain","i3_paves","i3_etal","i3_sept","i3_dix_huit","i4_appel","i4_choix","i4_chaine","i4_maillon","i4_barre","i4_constance","i4_portes","i4_pierre","i4_tresse","i1_aldren","i2_lettres"]), id + " illustration")
+				check((spread._arrow.visible or spread.winch.visible) == (story._in_continue_mode or spread.decision_pending or not spread.continuation.is_empty()), id + " flèche")
 				check(not spread._body.scroll_active and not spread._left.scroll_active, id + " défilement")
 				var overflow = spread._body.get_content_height() - spread._body.size.y
 				var actions = spread._choices.size.y - spread._actions.size.y if spread._actions.visible else 0
@@ -299,13 +299,24 @@ func _ready() -> void:
 					else:
 						check(turn.contains("civière") and not turn.contains("tresse jaune"), "La petite attend au poste")
 					check(spread._left.get_content_height() >= 300 and spread._body.get_content_height() >= 150, id + " page trop courte")
+				elif id in ["i4_treuil","i4_sortie_eglise","i4_pari"]:
+					# Short dialogue before the chain and the final homecoming.
+					check(spread._left.get_content_height() >= 200 and spread._body.get_content_height() >= 120, id + " double page déséquilibrée")
 				elif id in ["i3_rue","i3_ordonnance"]:
 					var ending := "un dernier clou." if id == "i3_rue" else "le nom de la marchande."
 					check(spread._body.get_parsed_text().ends_with(ending), id + " point de coupe")
 					check(spread._left.get_content_height() >= 300 and spread._body.get_content_height() >= 150, id + " page trop courte")
 				else:
 					check(spread._left.get_content_height() >= 500, id + " marge basse excessive")
-			if not spread.is_linear:
+			if spread.decision_pending:
+				check(id=="i4_choix" and spread._plate.visible and not spread._actions.visible,"Le maillon avant les décisions")
+				spread._arrow.pressed.emit()
+				if layout._page_flip.turning: await layout._page_flip.flip_finished
+				await get_tree().process_frame
+				check(not spread._body.visible and spread._actions.visible and spread._choices.get_child_count()==story._current_choices.size(),"Décisions sur la page suivante")
+			elif not spread.is_linear and not spread._body.visible:
+				check(spread._left.visible and spread._actions.visible and spread._actions.position.y>=92 and spread._choices.size.y<=spread._actions.size.y+1,id+" alternatives en regard")
+			elif not spread.is_linear:
 				var gap = spread._actions.position.y - spread._body.position.y - spread._body.get_content_height()
 				check(gap >= 0 and gap <= 35, id + " espace avant choix")
 			for column in [spread._left,spread._body]:
@@ -347,7 +358,7 @@ func _ready() -> void:
 			var gate := route % 8
 			match id:
 				"i1_derniere":
-					check(not prose.contains("Veyr") and prose.contains("aube"), "Discrétion et départ des muletiers")
+					check(not prose.contains("Veyr") and prose.contains("aube")==not stayed and prose.contains("portes de l’écurie")==stayed, "Discrétion et départ des muletiers")
 					check(prose.contains("leçon") == not bool(story.vars.get("exercice_colin",0)), "Dernière leçon")
 					if route == 10 and not stayed:
 						choice = 1
@@ -470,6 +481,7 @@ func _ready() -> void:
 					choice = [0,1,2,2][route%4]
 				"i2_main":
 					check(not prose.contains("vous mentez"),"Aucune preuve sans visite")
+				"i2_rapport": choice = route%2
 				"i2_berge_gue":
 					check(prose.contains("mon écriture") and prose.contains("Anselme") == (story.vars.anselme == "escorte"),"Registre et escorte")
 				"i2_lisiere":
@@ -676,10 +688,15 @@ func _ready() -> void:
 				"p_sanglier": choice = int(boar < 2)
 				"p_choix": choice = branch
 			# Loading a save above reopens the scene on its first spread.
-			while not spread.continuation.is_empty():
+			while spread.decision_pending or not spread.continuation.is_empty():
 				spread._arrow.pressed.emit()
 				if layout._page_flip.turning: await layout._page_flip.flip_finished
-			if spread.is_linear:
+			if spread.winch.visible:
+				var previous_id: String = story.get_current_scene_id()
+				spread.winch.pull()
+				await get_tree().create_timer(.7).timeout
+				check(story.get_current_scene_id()!=previous_id,"Traction au treuil")
+			elif spread.is_linear:
 				spread._arrow.pressed.emit()
 			else:
 				spread._choices.get_child(choice).pressed.emit()
@@ -700,7 +717,7 @@ func _ready() -> void:
 						continue
 					if id in ["i1_pression","i1_passage"]:
 						await trial.landed(18 if gate in [1,3] and route != 9 else 2)
-						check(trial.keep.visible and trial.fate.visible,"Destin à la grille")
+						check(trial.keep.visible and trial.fate.visible == not trial.success,"Destin à la grille")
 						if route == 9:
 							trial.fate.pressed.emit()
 							await trial.landed(20)

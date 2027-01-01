@@ -24,6 +24,35 @@ func _ready() -> void:
 	session.file_path = "user://test_slots_%d.json" % Time.get_ticks_usec()
 	game._book._layout._page_flip.enabled = false
 	var states = JSON.parse_string(FileAccess.get_file_as_string("res://tests/karn_checkpoints.json"))
+	if OS.get_cmdline_user_args().has("replay") or OS.get_cmdline_user_args().has("resume"):
+		session.file_path = "user://replay_karn.json"
+		if OS.get_cmdline_user_args().has("resume"):
+			check(session._load_save("manual"),"Reprise du parcours")
+			check(story.vars.pv==22 and story.vars.potions==0 and game._book._layout._number==24,"PV, potion et numéro après relance")
+			print("Reprise après fermeture ",story.get_current_scene_id()," ",game._book._layout._number," erreurs ",failures)
+		else:
+			var start: Dictionary = states.i1_marche.duplicate(true)
+			start.scene = "i1_barriere"
+			start.spread = 22
+			start.vars.pv = 7
+			start.vars.potions = 1
+			story.restore(start)
+			session._show_sheet()
+			session.sheet.drink()
+			session.sheet.close()
+			check(game._book._layout._number==22,"Potion sur la même page")
+			story._play_scene("i1_bandits")
+			var duel = game._combat_panel.hunter
+			duel.duel.resolve("Fuite",20)
+			duel.leave(duel.duel.destination)
+			await get_tree().process_frame
+			check(game._book._layout._number==23,"Carnet du duel")
+			story.select_choice(0)
+			check(game._book._layout._number==24 and session._save(),"Sauvegarde après duel")
+			print("Parcours potion et duel ",story.get_current_scene_id()," ",game._book._layout._number," erreurs ",failures)
+		get_tree().quit(failures)
+		return
+	await test_numbers(game,states.i1_marche)
 	await test_wounds(game,states.i1_marche)
 	story.restore(states.i1_marche.duplicate(true))
 	session._save()
@@ -164,6 +193,7 @@ func _ready() -> void:
 	var threshold: Dictionary = states.i4_seuil.duplicate(true)
 	threshold.vars.merge({"pv":18,"potions":2,"fiole_ysilde":0,"fiole_refusee":1},true)
 	story.restore(threshold)
+	await capture("risque_neutre")
 	var initial: Dictionary = story.vars.duplicate(true)
 	story.select_choice(0)
 	var panel = game._combat_panel
@@ -194,7 +224,13 @@ func _ready() -> void:
 	check(FileAccess.get_file_as_string(session.file_path)==manual,"Manuelle intacte après la mort")
 	# Finish an actual adventure from the tower, then resume the final page.
 	story.restore(states.i4_choix.duplicate(true))
+	var tower_number: int = game._book._layout._number
 	var tower: Dictionary = story.vars.duplicate(true)
+	var layout = game._book._layout
+	var auto_number: int = session.slot_data("auto").spread
+	layout._spread._arrow.pressed.emit()
+	check(layout._number == auto_number+1 and session._snapshot().spread==auto_number,"Sauvegarde depuis la seconde page")
+	check(session._load_save("auto") and layout._number==auto_number and layout._spread.decision_pending,"Reprise au début du passage")
 	var tower_choice := FileAccess.get_file_as_string(session._path("choice"))
 	for page in 32:
 		if story.get_current_scene_id()=="i4_route":
@@ -205,7 +241,11 @@ func _ready() -> void:
 	check(session._load_save("auto") and story.get_current_scene_id()=="i4_route","Reprise automatique à la dernière page")
 	story.select_choice(0)
 	check(ending.visible and ending.back.visible and session.has_custom_profile(),"Fin complète et profil libre")
+	check(ending.archive.text.contains("Le poids de la vérité") and ending.names.text.contains("Germain"),"Carnet final")
+	await capture("verite_carnet")
+	check(ending.memories.get_line_count()<=ending.memories.get_visible_line_count(),"Trois choix visibles")
 	ending.back.pressed.emit()
+	check(game._book._layout._number==tower_number,"Numéro au retour au choix")
 	check(story.get_current_scene_id()=="i4_choix" and session.ledger.visible,"Retour avant l’engagement")
 	for key in tower:
 		check(story.vars.get(key)==tower[key],"Avant le rite, restauration de "+key)
@@ -246,6 +286,39 @@ func _ready() -> void:
 	print("Sauvegardes de Karn, erreurs ",failures)
 	get_tree().quit(int(failures > 0))
 
+func test_numbers(game,fixture: Dictionary) -> void:
+	var story = game._narrative
+	var session = story.session
+	var layout = game._book._layout
+	var state := fixture.duplicate(true)
+	state.erase("spread")
+	story.restore(state)
+	check(layout._number==1,"Ancienne sauvegarde")
+	state.scene = "p_titre"
+	state.spread = 11
+	story.restore(state)
+	story._play_scene("i1_barriere")
+	story.vars.pv = 7
+	story.vars.potions = 1
+	session._show_sheet()
+	await capture("fiche_neutre")
+	session.sheet.drink()
+	session.sheet.close()
+	check(layout._number==12 and session.slot_data("auto").spread==12 and story.vars.pv==22,"Potion sans page en plus")
+	session._save()
+	story._play_scene("i1_marche")
+	check(session._load_save() and layout._number==12,"Charger dans le livre")
+	story._play_scene("i1_palier")
+	await capture("palier_neutre")
+	story._progress.adjust(0,1)
+	story._progress.adjust(2,1)
+	story._progress.submit()
+	check(layout._number==13 and session.slot_data("chapter1").scene=="p_titre","Palier et reprise du chapitre achevé")
+	check(session._load_save("chapter1") and layout._number==11,"Chapitre I")
+	check(session.menu._chapter("p_seuil")=="Chapitre I" and session.menu._chapter("i3_matin_karn")=="Chapitre IV","Limites des chapitres")
+	for slot in ["chapter1","auto","manual"]:
+		DirAccess.remove_absolute(session._path(slot))
+
 func test_wounds(game,fixture: Dictionary) -> void:
 	var story = game._narrative
 	var panel = game._combat_panel
@@ -266,6 +339,7 @@ func test_wounds(game,fixture: Dictionary) -> void:
 	for id in ["i1_bandits","i2_pillards","i2_meute","i2_garde_veyr","i2_patrouille","i3_garde_route","i3_garde_foret","i3_chasseuse"]:
 		story.vars.pv = 8
 		story.vars.potions = 1
+		var number: int = game._book._layout._number
 		story._play_scene(id)
 		var arena = panel.hunter
 		if panel.presenting:
@@ -278,6 +352,7 @@ func test_wounds(game,fixture: Dictionary) -> void:
 		arena.end_duel()
 		arena.effects.skip()
 		var spread = game._book._layout._spread
+		check(game._book._layout._number==number+1,"Numéro après duel")
 		check(game._book.visible and not panel.visible and spread._left.get_parsed_text().contains(arena.duel.config.death_text.get_slice("\n",0)),"Mort "+id)
 		story.select_choice(0)
 		check(panel.visible and arena.buttons.get_child_count()==4,"Actions de mort "+id)

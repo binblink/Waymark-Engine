@@ -4,7 +4,22 @@
       "id": "i1_derniere",
       "heading": "",
       "text": [
-        "Les muletiers rentrent leurs bêtes à l’écurie. L’un d’eux vous frôle avec une brassée de foin.\n« Laissez-moi passer, je voudrais dormir un peu. On part à l’aube. »\nVous avez passé une partie de l’après-midi à interroger les cochers. Aucun n’a pris de jeune femme seule à Brumeval ces derniers jours.\nBerthe ouvre les volets de la salle pour secouer une nappe. Elle vous aperçoit.\n« {nom} ! Vous venez ? On vous garde une place. »",
+        {
+          "condition": {
+            "var": "soir_annonce",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "Les muletiers rentrent leurs bêtes à l’écurie. L’un d’eux vous frôle avec une brassée de foin.\n« Laissez-moi passer, je voudrais dormir un peu. On part à l’aube. »\nVous avez passé une partie de l’après-midi à interroger les cochers. Aucun n’a pris de jeune femme seule à Brumeval ces derniers jours.\nBerthe ouvre les volets de la salle pour secouer une nappe. Elle vous aperçoit.\n« {nom} ! Vous venez ? On vous garde une place. »"
+        },
+        {
+          "condition": {
+            "var": "soir_annonce",
+            "op": "eq",
+            "value": 1
+          },
+          "text": "Les portes de l’écurie sont fermées. Derrière les vitres du Sanglier, Berthe pose un bol à la place qu’elle vous a gardée."
+        },
         {
           "condition": {
             "var": "exercice_colin",

@@ -40,12 +40,73 @@ func click() -> void:
 	mouse.position = get_viewport().get_visible_rect().size*.5
 	panel._input(mouse)
 
-func check_colors(warning: bool) -> void:
+func check_colors(preparing: bool) -> void:
 	var gold := []
 	for item in arena.buttons.get_children():
 		if item.kind==DuelButton.Kind.GOLD:
 			gold.append(item.text)
-	check(gold==(["Défense","Esquive  +4"] if warning else ["Attaque"]),"Priorités pendant l’assaut")
+	check(gold==([] if preparing else ["Attaque"]),"Couleur des actions pendant l’assaut")
+
+func pause_resume() -> void:
+	var event := InputEventAction.new()
+	event.action = "ui_cancel"
+	event.pressed = true
+	story.session._input(event)
+	check(get_tree().paused and story.session.menu.visible,"Pause du duel")
+	story.session.menu.hide()
+	check(not get_tree().paused,"Reprise du duel")
+
+func special_rules() -> void:
+	for id in ["i3_garde_route","i3_garde_foret","i3_chasseuse"]:
+		open(id)
+		fx.skip()
+		arena.duel.heavy = false
+		arena.duel.resolve("Attaque",2)
+		arena.duel.resolve("Attaque",2)
+		arena.menu()
+		pause_resume()
+		var expected: bool = id!="i3_chasseuse"
+		check(arena.buttons.get_child(0).text.contains("−4")==expected and arena.duel.predictable("Attaque")==expected,id+" malus")
+		if id=="i3_garde_route": await snap("marrek")
+		arena.retry()
+		check(arena.duel.streak==0,"Nouvel essai "+id)
+	open("i4_duel")
+	arena.duel.opening = false
+	arena.duel.turn = 2
+	arena.duel.prepare()
+	arena.menu()
+	await get_tree().create_timer(.5).timeout
+	check(arena.toll.playing and arena.note.text.contains("quatrième main"),"Signal sonore et visuel")
+	check_colors(true)
+	await snap("main")
+	pause_resume()
+	check(arena.duel.hand_raised() and arena.duel.turn==2,"Reprise au deuxième assaut")
+	arena.duel.resolve("Puissante",20)
+	pause_resume()
+	check(arena.duel.interrupted_turn==3,"Interruption conservée")
+	check(arena.duel.rematch_bonus==0,"Premier essai sans bonus")
+	arena.retry()
+	check(arena.duel.turn==1 and not arena.duel.heavy and arena.duel.interrupted_turn==0,"Nouvel essai du Sonneur")
+	if panel.presenting: click()
+	if panel._delay: panel._delay.kill()
+	arena.duel.opening = false
+	arena.duel.turn = 3
+	arena.duel.prepare()
+	arena.duel.resolve("Esquive",20)
+	arena.duel.turn = 4
+	arena.duel.prepare()
+	arena.duel.hero.pv = 11
+	arena.sync()
+	arena.menu()
+	check_colors(true)
+	check(arena.info.text.contains("Ouverture") and not arena.info.text.contains("+1"),"Ouverture sans rappel de revanche")
+	check(panel._art.material.get_shader_parameter("wounded"),"Blessé sous un tiers")
+	pause_resume()
+	check(arena.duel.opportunity and arena.duel.rematch_bonus==1,"Ouverture après pause")
+	await snap("ouverture")
+	arena.duel.hero.pv = 12
+	arena.sync()
+	check(not panel._art.material.get_shader_parameter("wounded"),"Portrait après soin")
 
 func _ready() -> void:
 	game = load("res://scenes/story/game_demo.tscn").instantiate()
@@ -57,13 +118,68 @@ func _ready() -> void:
 	if DisplayServer.get_name()=="headless":
 		open("p_duel")
 		check(not fx.warning and arena.tip.visible,"Headless")
+		check(arena.headline.text=="Attention !" and arena.buttons.get_child_count()>=4,"Alerte avec choix")
+		check_colors(true)
+		var button_y: float = arena.buttons.get_child(0).position.y
+		fx._pulse_defenses(.05)
+		for index in [2,3]:
+			check(arena.buttons.get_child(index).modulate!=Color.WHITE,"Tutoriel du sanglier")
+		arena.duel.heavy = false
+		arena.menu()
+		check_colors(false)
+		arena.duel.turn = 2
+		arena.menu()
+		check(arena.buttons.get_child(0).position.y==button_y,"Boutons fixes après le conseil")
+		open("i4_duel")
+		arena.duel.opening = false
+		for turn in [2,3,4]:
+			arena.duel.turn = turn
+			arena.duel.prepare()
+			arena.menu()
+			check_colors(turn!=4)
+			fx._pulse_defenses(.05)
+			for index in [2,3]:
+				check(arena.buttons.get_child(index).modulate==Color.WHITE,"Aucune pulsation contre le Sonneur")
+		arena.retry()
+		arena.duel.opening = false
+		arena.menu()
+		check(arena.info.text.contains("rythme") and arena.info.text.contains("+1"),"Bonus au premier assaut")
+		arena.duel.turn = 3
+		arena.duel.prepare()
+		arena.last = "Dernier coup"
+		arena.menu()
+		check(arena.info.text=="Dernier coup","Résultat préservé en revanche")
+		for id in ["i4_duel","i3_garde_route","i1_bandits"]:
+			open(id)
+			panel._open_page(true)
+			await get_tree().process_frame
+			var page = panel._content
+			check(page.get_parsed_text().contains("Ouverture") and page.get_content_height()<=page.size.y,"Règles "+id+" "+str(page.get_content_height()))
+			panel._close_page()
+		open("p_duel")
 		arena.duel.foe.pv = 0
 		arena.end_duel()
 		check(not fx.finishing and not panel.visible,"Page immédiate")
+		# Let the audio mixer release the interrupted bell before shutdown.
+		await get_tree().create_timer(.2).timeout
 		get_tree().quit(failures)
 		return
 	var menu = story.session.menu
 	menu.reduced = false
+	if "--charge" in OS.get_cmdline_user_args():
+		get_window().size = Vector2i(1600,900)
+		await get_tree().create_timer(.4).timeout
+		open("p_duel")
+		fx.skip()
+		await snap("sanglier_alerte")
+		arena.clear()
+		arena.action = "Ennemi"
+		arena.replies = 0
+		arena.apply(16)
+		await get_tree().create_timer(fx.SWING+.025).timeout
+		await snap("sanglier_charge")
+		get_tree().quit(failures)
+		return
 	for layout in ["window","full"]:
 		mode = layout
 		get_window().mode = Window.MODE_WINDOWED if mode=="window" else Window.MODE_FULLSCREEN
@@ -98,6 +214,7 @@ func _ready() -> void:
 			open(id,false)
 			check(not panel.presenting and not panel.prelude.visible and not story.session.sound.playing,"Sans entrée "+id)
 		menu.reduced = false
+		await special_rules()
 		for id in IDS:
 			open(id)
 			if id=="p_duel":
@@ -131,10 +248,10 @@ func _ready() -> void:
 				arena.apply(16)
 				check(not arena.die.visible,"Dé adverse retiré au choc")
 				await measure("guard",.41)
-				check(panel._player._hp==31 and panel._enemy._hp==22,"Garde avant riposte")
+				check(panel._player._hp==30 and panel._enemy._hp==28,"Garde avant riposte")
 				await snap("guard")
 				await measure("guard",1.12)
-				check(panel._enemy._hp==17,"Riposte")
+				check(panel._enemy._hp==23,"Riposte")
 				if panel._delay: panel._delay.kill()
 			else:
 				fx.skip()
@@ -207,7 +324,7 @@ func _ready() -> void:
 	await snap("mort")
 	story.select_choice(0)
 	arena.buttons.get_child(0).pressed.emit()
-	check(not fx.finishing and not fx.print_layer.visible and fx.shield==0. and story.vars.pv==35,"Revanche")
+	check(not fx.finishing and not fx.print_layer.visible and fx.shield==0. and story.vars.pv==35 and arena.duel.rematch_bonus==1,"Revanche")
 	menu.reduced = true
 	open("p_duel")
 	check(not panel.presenting and fx.warning,"Bandeau réduit")

@@ -98,7 +98,7 @@ func draw_section() -> void:
 	var state := ["Hors de combat","Gravement blessé","Blessé","Légèrement blessé","En bonne santé"]
 	condition.text = "%s   ·   %d / %d PV" % [state[clampi(quarter,0,4)],data.pv,data.pv_max]
 	vitality.size.x = clampf(340.0 * data.pv / data.pv_max,0,340)
-	purse.text = "%d couronnes    ·    Destin   %d / 3" % [data.couronnes,data.destin]
+	purse.text = "%s    ·    Destin   %d / 3" % [EffectRunner.purse(data.couronnes),data.destin]
 	profile.show()
 	portrait.show()
 	if current == 3:
@@ -110,17 +110,18 @@ func draw_section() -> void:
 		0:
 			for i in Build.KEYS.size():
 				var score := int(data[Build.KEYS[i]])
-				var y := 238+i*56
+				var y := 211+i*51
 				label(884,y,160,40,27,Build.STATS[i]).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 				for j in 10:
 					var mark := ColorRect.new()
 					mark.color = RED if j < score else Color("51291335")
 					place(mark,1065+j*18,y+15,13,12)
 				label(1250,y,60,40,28,str(score))
-			heading(545,"Talent  ·  "+data.talent)
+			heading(473,"Talent  ·  "+data.talent)
 			var talent := Build.TALENTS.find(data.talent)
 			if talent >= 0:
-				label(875,598,440,83,25,Build.EFFECTS[talent]).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				label(875,523,440,81,24,Build.EFFECTS[talent]).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			label(852,610,486,84,21,"Défier le destin hors combat\nAprès un échec, dépensez un point pour relancer.\nLe second résultat est définitif.")
 		1:
 			var slots := ["arme","armure","accessoire"]
 			for i in slots.size():

@@ -8,6 +8,8 @@ La visite de l’église et celle du cimetière ouvrent le retour au Sanglier. L
 
 ## La dernière tournée
 
+*Première visite*
+
 Les muletiers rentrent leurs bêtes à l’écurie. L’un d’eux vous frôle avec une brassée de foin.
 
 « Laissez-moi passer, je voudrais dormir un peu. On part à l’aube. »
@@ -17,6 +19,10 @@ Vous avez passé une partie de l’après-midi à interroger les cochers. Aucun 
 Berthe ouvre les volets de la salle pour secouer une nappe. Elle vous aperçoit.
 
 « {nom} ! Vous venez ? On vous garde une place. »
+
+*Retour après être resté sur la place*
+
+Les portes de l’écurie sont fermées. Derrière les vitres du Sanglier, Berthe pose un bol à la place qu’elle vous a gardée.
 
 *exercice_colin = 0*
 

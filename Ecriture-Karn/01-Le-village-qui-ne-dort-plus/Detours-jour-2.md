@@ -640,12 +640,12 @@ Le maître vous garde l’épée pour {tarif} couronnes jusqu’à la fermeture.
 
 Une potion coûte 12 couronnes. Votre chambre au Sanglier est déjà payée.
 
-Bourse : {couronnes} couronnes. Potions : {potions} sur 3.
+Bourse : {bourse}. Potions : {potions} sur 3.
 
 - *potions < 3 et couronnes ≥ 12* Une potion (12 couronnes). → Le comptoir
 - *prix_fer = 0 et arme ≠ Épée longue et fer = deux et couronnes ≥ 52* Payer l’épée (52 couronnes). → Le comptoir
 - *prix_fer = 0 et arme ≠ Épée longue et fer ≠ deux et couronnes ≥ 60* Payer l’épée (60 couronnes). → Le comptoir
-- *prix_fer = 0 et arme ≠ Épée longue* Négocier le prix de l’épée. *Éloquence 12* → Le prix de l’épée
+- *prix_fer = 0 et arme ≠ Épée longue, au moins 35 couronnes ou 27 si fer = deux* Négocier le prix de l’épée. *Éloquence 12* → Le prix de l’épée
 - *prix_fer = fixe et epee_achetee = 0* Revoir l’offre à {tarif} couronnes. → Le prix de l’épée
 - Revenir sur la place. → La carte
 
@@ -693,7 +693,7 @@ Vous soupesez l’épée longue. L’équilibre est bon.
 
 Dégâts avant armure : {degats_actuels} → {degats_offre}.
 
-Prix : {tarif} couronnes. Bourse : {couronnes} couronnes.
+Prix : {tarif} couronnes. Bourse : {bourse}.
 
 - *epee_achetee = 0 et tarif > 0 et couronnes ≥ tarif* Acheter et équiper ({tarif} couronnes). → Le comptoir
 - Reposer l’épée. → Le comptoir

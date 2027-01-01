@@ -151,6 +151,7 @@ func restore(data: Dictionary) -> void:
 	vars = data.vars
 	flags = data.flags
 	if session:
+		session.restore_reading(data)
 		session.restore_journal(data)
 	_play_scene(data.scene)
 
@@ -175,7 +176,7 @@ func select_choice(index: int) -> void:
 			_book.hide()
 		return
 
-	if _in_continue_mode:
+	if _in_continue_mode and _current_choices.is_empty():
 		_play_scene(_continue_next)
 		return
 
@@ -373,6 +374,7 @@ func _play_scene(scene_id: String) -> void:
 		_progress.chapter = chapter
 		_progress.hint = transition.get("hint","")
 		_progress.confirmed.connect(func(scores: Dictionary):
+			if session: session.finish_chapter(chapter)
 			vars.merge(scores,true)
 			EffectRunner.apply_effects(transition.get("effects",[]),vars, flags)
 			_play_scene(transition.next)
@@ -388,6 +390,7 @@ func _play_scene(scene_id: String) -> void:
 		if session:
 			session.record_completion(scene.end)
 			_end_screen.set_actions(session.can_return(scene.end),session.has_saves())
+			_end_screen.seen = session.endings_seen()
 		_end_screen.show_end(scene["end"], vars)
 		return
 
@@ -405,7 +408,14 @@ func _play_scene(scene_id: String) -> void:
 func refresh_reading() -> void:
 	var scene := StoryLoader.get_scene(_current_scene_id)
 	if _book.visible and not scene.has("combat") and not scene.has("end"):
-		_render_reading(scene)
+		if session:
+			session._save_reading()
+			var offset := maxi(0,_book.next_spread()-session.first_spread-1)
+			_book.begin_scene(session.first_spread,true)
+			_render_reading(scene)
+			_book.restore_offset(offset)
+		else:
+			_render_reading(scene)
 
 
 func _render_reading(scene: Dictionary) -> void:
@@ -429,7 +439,9 @@ func _render_reading(scene: Dictionary) -> void:
 		EffectRunner.apply_templates(scene.get("inscription", ""), vars),
 		EffectRunner.apply_templates(scene.get("signature", ""), vars),
 		EffectRunner.apply_templates(scene.get("title_plate", ""), vars),
-		scene.get("ink_on_paper", false), scene.get("flip_illustration", false), handwritten)
+		scene.get("ink_on_paper", false), scene.get("flip_illustration", false), handwritten, scene.get("decision_plate",false))
+	if scene.has("winch"):
+		_book.set_winch(scene.winch,session.blocked,session.ring_winch)
 	_book.set_headings(
 		EffectRunner.apply_templates(scene.get("chapter", ""), vars),
 		EffectRunner.apply_templates(scene.get("heading", StoryLoader.get_title()), vars),
@@ -442,7 +454,7 @@ func _render_reading(scene: Dictionary) -> void:
 		if ConditionEvaluator.is_visible(choice, flags, vars):
 			_current_choices.append(choice)
 
-	if _current_choices.is_empty():
+	if _current_choices.is_empty() or (scene.get("turn_page",false) and _current_choices.size()==1):
 		_in_continue_mode = true
 		_continue_next = scene.get("next", "")
 		_book.set_page(text, [], illustration, character)
@@ -452,6 +464,7 @@ func _render_reading(scene: Dictionary) -> void:
 		for choice in _current_choices:
 			var prefix := HunterCheck.prefix(choice.roll,vars) if _hunter_check(choice) else ""
 			var title := prefix + EffectRunner.apply_templates(choice.get("text", ""), vars)
+			if choice.get("icon","") == "skull": title = "[skull]"+title
 			var hint := EffectRunner.apply_templates(choice.get("hint", ""), vars)
 			if vars.get("pv_max",0)>0 and vars.get("pv",0)*4<=vars.pv_max:
 				var target := StoryLoader.get_scene(choice.get("next",""))

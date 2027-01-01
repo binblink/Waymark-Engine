@@ -21,7 +21,7 @@ Archives. Rien à vendre.
 Au-dessus de vous, quelqu’un ouvre une boîte à musique. L’air s’arrête au milieu d’une phrase.
 
 - Entrer dans les archives. → Les rayons
-- Revenir à la grille et me faire annoncer. → Le couvercle
+- Revenir à la grille et vous faire annoncer. → Le couvercle
 
 ## Les rayons
 
@@ -69,7 +69,7 @@ Il a une main sur la garde de son épée. Vous lâchez le livre et ramassez les 
 La porte de la cour est encore ouverte.
 
 - Le suivre chez Gaspard. → Le couvercle
-- Négocier ma sortie. → eloquence 12 · réussite, Le seuil · échec, La dernière sommation
+- Négocier votre sortie. → eloquence 12 · réussite, Le seuil · échec, La dernière sommation
 - Forcer le passage. (Combat · dialogue possible · fuite sans le livre) → Le garde des Veyr
 
 ## La dernière sommation
@@ -84,7 +84,7 @@ Il désigne la fenêtre d’en face. Une femme en tablier vous regarde, les bras
 
 « Elle m’a envoyé vous chercher. »
 
-- Me rendre. → Le couvercle
+- Vous rendre. → Le couvercle
 - Dégainer. (Combat · dialogue possible · fuite sans le livre) → Le garde des Veyr
 
 ## Le seuil

@@ -139,6 +139,8 @@ Constance penche la tête, comme pour mieux entendre.
 
 « Vous voulez tous leurs noms ? »
 
+*Si la question est indisponible, la flèche conduit directement à la suite.*
+
 - « Depuis combien de temps est-ce qu’ils attendent ? » → Trois jours · *Intelligence réussie derrière le pilier*
 - Se retourner au bruit des pas. → Dix-neuf ans · *choix_garcon = voyage*
 - Reprendre les notes d’Éléonore. → [Le frottis](03-Ce-qui-manque.md#le-frottis) · *choix_garcon ≠ voyage*
@@ -159,8 +161,9 @@ Vous regardez Éléonore.
 
 « Parce que demain, ça fera trois jours. »
 
-- Se retourner au bruit des pas. → Dix-neuf ans · *choix_garcon = voyage*
-- Reprendre les notes d’Éléonore. → [Le frottis](03-Ce-qui-manque.md#le-frottis) · *choix_garcon ≠ voyage*
+→ Dix-neuf ans · *choix_garcon = voyage*
+
+→ [Le frottis](03-Ce-qui-manque.md#le-frottis) · *choix_garcon ≠ voyage*
 
 ## Dix-neuf ans
 
@@ -217,7 +220,7 @@ Aldren ne répond pas.
 
 « Et moi, reprend le garçon, vous comptez me présenter combien de fois ? »
 
-- Se tourner vers lui. → Dans les yeux
+→ Dans les yeux
 
 ## Dans les yeux
 
